@@ -13,7 +13,7 @@
   },
   "scripts": {
     "dev": "dotenvx run -- next dev --turbopack",
-    "build": "dotenvx run -- next build --turbopack",
+    "build": "dotenvx run -- next build",
     "start": "dotenvx run -- next start",
     "lint": "dotenvx run -- eslint",
     "type-check": "tsc --noEmit",
