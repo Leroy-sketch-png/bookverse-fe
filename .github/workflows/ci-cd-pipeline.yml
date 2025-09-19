@@ -2,9 +2,9 @@ name: CI + CD Pipeline
 
 on:
   push:
-    branches: [main]      
+    branches: [main]
   pull_request:
-    branches: [main] 
+    branches: [main]
 
 jobs:
   build-and-test:
@@ -51,7 +51,7 @@ jobs:
         run: npm run test:ci
 
   deploy:
-    needs: build-and-test 
+    needs: build-and-test
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
