@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "dotenvx run -- next dev --turbopack",
+    "build": "dotenvx run -- next build --turbopack",
+    "start": "dotenvx run -- next start",
+    "lint": "dotenvx run -- eslint"
   },
   "dependencies": {
+    "@dotenvx/dotenvx": "^1.50.1",
     "@radix-ui/react-slot": "^1.2.3",
     "@tanstack/react-query": "^5.89.0",
     "class-variance-authority": "^0.7.1",
