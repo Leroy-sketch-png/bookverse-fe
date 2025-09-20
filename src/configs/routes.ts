@@ -3,6 +3,7 @@ const routes = {
 	signUp: '/auth/sign-up',
 	home: '/',
 	forgetPassword: '/auth/forgot-password',
+	dashboard: '/home/dashboard',
 }
 
 export default routes
