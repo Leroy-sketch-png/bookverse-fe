@@ -1,35 +1,23 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import AppProviders from "@/components/providers/AppProviders";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import AppProviders from '@/components/providers/AppProviders'
+import fonts from '@/configs/fonts'
+import { cn } from '@/lib/utils'
+import type { Metadata } from 'next'
+import './globals.css'
 
 export const metadata: Metadata = {
-  title: "Bookverse Project",
-  description: "Bookverse Project",
-};
+	title: 'Bookverse Project',
+}
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode
 }>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <AppProviders>{children}</AppProviders>
-      </body>
-    </html>
-  );
+	return (
+		<html lang='en'>
+			<body className={cn(fonts.sans.className, 'text-[0.9375rem]')}>
+				<AppProviders>{children}</AppProviders>
+			</body>
+		</html>
+	)
 }

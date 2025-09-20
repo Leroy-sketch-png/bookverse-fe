@@ -1,0 +1,103 @@
+'use client'
+import Alignment from '@/components/ui/alignment'
+import { Button } from '@/components/ui/button'
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/ui/password-input'
+import routes from '@/configs/routes'
+import { zodResolver } from '@hookform/resolvers/zod'
+import Link from 'next/link'
+import { useForm } from 'react-hook-form'
+import z from 'zod'
+
+const formSchema = z.object({
+	identifier: z.string().min(1, `Email or username can't be empty.`),
+	password: z.string().min(1, `Password can't be empty.`),
+})
+
+const LoginForm = () => {
+	const form = useForm<z.infer<typeof formSchema>>({
+		resolver: zodResolver(formSchema),
+		defaultValues: {
+			identifier: '',
+			password: '',
+		},
+	})
+
+	function onSubmit(values: z.infer<typeof formSchema>) {
+		console.log(values)
+	}
+
+	return (
+		<>
+			<div className='md:mb-8 mb-6'>
+				<h1 className='text-2xl font-bold'>Welcome to Bookverse</h1>
+				<p className='md:text-sm text-xs text-gray-500'>
+					Sign in to get personalized recommendations.
+				</p>
+			</div>
+
+			<Form {...form}>
+				<form onSubmit={form.handleSubmit(onSubmit)}>
+					<div className='space-y-4'>
+						<FormField
+							control={form.control}
+							name='identifier'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='text-black'>Email/Username</FormLabel>
+									<FormControl>
+										<Input
+											placeholder='example@gmail.com'
+											autoFocus
+											{...field}
+										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='password'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Password</FormLabel>
+									<FormControl>
+										<PasswordInput {...field} />
+									</FormControl>
+									<FormMessage />
+									<Alignment align='right'>
+										<Link
+											href={routes.forgetPassword}
+											className='text-[#11DCE8] font-medium
+											hover:underline text-xs'
+										>
+											Forgot Password?
+										</Link>
+									</Alignment>
+								</FormItem>
+							)}
+						/>
+					</div>
+					<Button
+						className='w-full mt-8 cursor-pointer 
+						bg-[#11DCE8] hover:bg-[#1ac0c9]'
+						size='lg'
+					>
+						Sign In
+					</Button>
+				</form>
+			</Form>
+		</>
+	)
+}
+
+export default LoginForm
