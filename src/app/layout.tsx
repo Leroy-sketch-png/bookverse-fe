@@ -2,8 +2,10 @@ import AppProviders from '@/components/providers/AppProviders'
 import fonts from '@/configs/fonts'
 import { cn } from '@/lib/utils'
 import type { Metadata } from 'next'
-import './globals.css'
 import NextTopLoader from 'nextjs-toploader'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
+import './globals.css'
 
 export const metadata: Metadata = {
 	title: 'Bookverse Project',
@@ -25,6 +27,16 @@ export default function RootLayout({
 					shadow={false}
 				/>
 				<AppProviders>{children}</AppProviders>
+				<ToastContainer
+					position='bottom-right'
+					autoClose={4000}
+					hideProgressBar={false}
+					newestOnTop={false}
+					closeOnClick
+					pauseOnHover
+					draggable
+					theme='colored'
+				/>
 			</body>
 		</html>
 	)

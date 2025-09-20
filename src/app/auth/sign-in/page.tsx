@@ -1,11 +1,11 @@
 import LoginForm from '@/app/auth/sign-in/components/LoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
+import routes from '@/configs/routes'
 import { Metadata } from 'next'
+import Link from 'next/link'
 import RightImage from './components/RightImage'
 import SocialLoginForm from './components/SocialLoginForm'
-import Link from 'next/link'
-import routes from '@/configs/routes'
 
 export const metadata: Metadata = {
 	title: 'Đăng nhập',
@@ -16,7 +16,6 @@ const SignInPage = () => {
 		<div className='flex h-screen items-stretch justify-center'>
 			<div className='lg:w-6/12 xl:w-5/12 md:w-8/12 w-full px-4 sm:px-16 py-10'>
 				<Logo className='select-none' />
-
 				<div className='mt-8'>
 					<LoginForm />
 					<DividerOr className='md:mt-3 mt-2' />
