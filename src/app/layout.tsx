@@ -9,6 +9,9 @@ import './globals.css'
 
 export const metadata: Metadata = {
 	title: 'Bookverse Project',
+	icons: {
+		icon: '/images/logo.png',
+	},
 }
 
 export default function RootLayout({
