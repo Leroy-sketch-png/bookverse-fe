@@ -1,11 +1,11 @@
 import LoginForm from '@/app/auth/sign-in/components/LoginForm'
+import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
 import routes from '@/configs/routes'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import RightImage from './components/RightImage'
-import SocialLoginForm from './components/SocialLoginForm'
 
 export const metadata: Metadata = {
 	title: 'Đăng nhập',

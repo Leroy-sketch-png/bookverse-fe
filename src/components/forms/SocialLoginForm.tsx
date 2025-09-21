@@ -1,22 +1,30 @@
 'use client'
+import FacebookIcon from '@/assets/icons/facebook'
 import { SocialLoginButton } from '@/components/ui/social-login-button'
 import React from 'react'
 import { FcGoogle } from 'react-icons/fc'
-import FacebookIcon from '@/assets/icons/facebook'
 
-const SocialLoginForm = () => {
+interface SocialLoginFormProps {
+	googleButtonText?: string
+	facebookButtonText?: string
+}
+
+const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
+	googleButtonText = 'Sign In with Google',
+	facebookButtonText = 'Sign In with Facebook',
+}) => {
 	return (
 		<div className='mt-3 flex flex-col md:gap-3 gap-2'>
 			<SocialLoginButton
 				icon={<FcGoogle size={20} />}
-				label='Sign In with Google'
+				label={googleButtonText}
 				className='cursor-pointer'
 				onClick={() => {}}
 			/>
 
 			<SocialLoginButton
 				icon={<FacebookIcon />}
-				label='Sign In with Facebook'
+				label={facebookButtonText}
 				className='cursor-pointer'
 				onClick={() => {}}
 			/>

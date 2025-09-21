@@ -1,0 +1,131 @@
+'use client'
+import { Button } from '@/components/ui/button'
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { LoadingButton } from '@/components/ui/loading-button'
+import { PasswordInput } from '@/components/ui/password-input'
+import { useSignUp } from '@/hooks'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import z from 'zod'
+
+const formSchema = z
+	.object({
+		email: z.email('Invalid email.'),
+		password: z
+			.string()
+			.min(1, "Password can't be empty.")
+			.min(6, 'Password must be at least 6 characters.'),
+		confirmPassword: z.string().min(1, "Confirm password can't be empty."),
+	})
+	.refine(data => data.password === data.confirmPassword, {
+		message: 'Password do not match',
+		path: ['confirmPassword'],
+	})
+
+const SignUpForm = () => {
+	const { mutate, isPending } = useSignUp()
+	const form = useForm<z.infer<typeof formSchema>>({
+		resolver: zodResolver(formSchema),
+		defaultValues: {
+			email: '',
+			password: '',
+			confirmPassword: '',
+		},
+	})
+
+	function onSubmit(values: z.infer<typeof formSchema>) {
+		mutate(
+			{
+				email: values.email,
+				password: values.password,
+			},
+			{
+				onSuccess: (data: any) => {
+					console.log(data)
+				},
+			},
+		)
+	}
+
+	return (
+		<>
+			<div className='md:mb-8 mb-6 flex flex-col items-center just-center text-center'>
+				<h1 className='text-2xl font-bold'>Get Started</h1>
+				<p className='md:text-sm text-xs text-gray-500'>
+					Create account and enjoy your hobby.
+				</p>
+			</div>
+
+			<Form {...form}>
+				<form onSubmit={form.handleSubmit(onSubmit)}>
+					<div className='space-y-4'>
+						<FormField
+							control={form.control}
+							name='email'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Email</FormLabel>
+									<FormControl>
+										<Input
+											placeholder='example@gmail.com'
+											autoFocus
+											{...field}
+										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='password'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Password</FormLabel>
+									<FormControl>
+										<PasswordInput {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='confirmPassword'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Confirm Password</FormLabel>
+									<FormControl>
+										<PasswordInput {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+					</div>
+					{isPending ? (
+						<LoadingButton text='Please wait...' className='w-full mt-8' />
+					) : (
+						<Button
+							className='w-full mt-8 cursor-pointer 
+						bg-[#11DCE8] hover:bg-[#1ac0c9]'
+							size='lg'
+						>
+							Sign Up
+						</Button>
+					)}
+				</form>
+			</Form>
+		</>
+	)
+}
+
+export default SignUpForm
