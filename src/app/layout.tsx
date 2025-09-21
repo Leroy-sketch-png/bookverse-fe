@@ -8,7 +8,7 @@ import 'react-toastify/dist/ReactToastify.css'
 import './globals.css'
 
 export const metadata: Metadata = {
-	title: 'Bookverse Project',
+	title: 'Bookverse',
 	icons: {
 		icon: '/images/logo.png',
 	},

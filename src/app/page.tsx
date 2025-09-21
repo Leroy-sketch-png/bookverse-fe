@@ -1,3 +1,65 @@
-export default function Home() {
-	return <h1>Welcome to my app</h1>
+import Logo from '@/components/Logo'
+import LottieLanding from '@/components/LottieLanding'
+import TypewriterLandingDescription from '@/components/TypewriterLandingDescription'
+import { Button } from '@/components/ui/button'
+import routes from '@/configs/routes'
+import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
+
+const LandingPage = () => {
+	return (
+		<div className='relative flex flex-col md:gap-4 gap-3 md:p-6 p-4 h-screen'>
+			<div
+				className='flex md:items-center md:justify-between md:gap-2 gap-3 md:px-6 px-4
+			md:flex-row flex-col'
+			>
+				<Logo />
+				<Button className='cursor-pointer'>
+					<Link href={routes.logIn}>Get Started</Link>
+				</Button>
+			</div>
+
+			<div className='flex flex-1 h-full items-stretch justify-center md:gap-3 gap-2'>
+				<div
+					className='lg:w-6/12 xl:w-5/12 md:w-8/12 w-full px-6 sm:px-8 ml-2
+				flex flex-col justify-center md:gap-5 gap-4 md:pb-24 pb-14 md:text-left text-center'
+				>
+					<div className='flex flex-col relative'>
+						<h1 className='md:text-4xl text-2xl font-bold text-[#11DCE8]'>
+							BookVerse Hub
+						</h1>
+						<TypewriterLandingDescription />
+					</div>
+
+					<p className='md:text-base text-sm text-black/50'>
+						BookVerse is a smart e-commerce platform designed to make
+						discovering, buying, and enjoying books easier than ever. With
+						intelligent recommendations, readers can quickly find titles that
+						match their interests and needs. The platform also connects authors,
+						publishers, and readers in one seamless ecosystem. BookVerse is
+						where technology meets the love of reading.
+					</p>
+
+					<Button className='group md:w-fit' asChild>
+						<Link href={routes.logIn}>
+							Get Started
+							<ArrowRight
+								className='ml-2 h-5 transition-all mr-2 group-hover:ml-4 
+								group-hover:mr-0 ease-out'
+							/>
+						</Link>
+					</Button>
+				</div>
+
+				<div
+					className='flex-1 flex items-center max-lg:hidden
+            overflow-hidden justify-center select-none'
+				>
+					<LottieLanding />
+				</div>
+			</div>
+		</div>
+	)
 }
+
+export default LandingPage
