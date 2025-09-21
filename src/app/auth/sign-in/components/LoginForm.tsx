@@ -48,7 +48,7 @@ const LoginForm = () => {
 
 	return (
 		<>
-			<div className='md:mb-8 mb-6'>
+			<div className='md:mb-8 mb-6 flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Welcome to Bookverse</h1>
 				<p className='md:text-sm text-xs text-gray-500'>
 					Sign in to get personalized recommendations.

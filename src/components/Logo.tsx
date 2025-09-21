@@ -17,7 +17,7 @@ export default function Logo({
 	return (
 		<Link
 			href={routes.home}
-			className={cn('inline-flex items-center', className)}
+			className={cn('inline-flex items-center select-none', className)}
 		>
 			<Image
 				alt='logo'
