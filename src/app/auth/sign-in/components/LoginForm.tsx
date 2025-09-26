@@ -18,10 +18,11 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 import z from 'zod'
 
 const formSchema = z.object({
-	identifier: z.string().min(1, `Email or username can't be empty.`),
+	emailOrUsername: z.string().min(1, `Email or username can't be empty.`),
 	password: z.string().min(1, `Password can't be empty.`),
 })
 
@@ -31,15 +32,18 @@ const LoginForm = () => {
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
-			identifier: '',
+			emailOrUsername: '',
 			password: '',
 		},
 	})
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		mutate(values, {
-			onSuccess: (data: any) => {
-				if (data) {
+			onSuccess: data => {
+				if (!data.code) {
+					toast.success(data.message, {
+						position: 'bottom-right',
+					})
 					router.push(routes.dashboard)
 				}
 			},
@@ -60,7 +64,7 @@ const LoginForm = () => {
 					<div className='space-y-4'>
 						<FormField
 							control={form.control}
-							name='identifier'
+							name='emailOrUsername'
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel className='text-black'>Email/Username</FormLabel>

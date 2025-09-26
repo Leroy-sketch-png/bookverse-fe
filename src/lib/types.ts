@@ -1,9 +1,51 @@
+import { RoleEnum } from '@/lib/enums'
+
 export type SignInDto = {
-	identifier: string
+	emailOrUsername: string
 	password: string
 }
 
 export type SignUpDto = {
 	email: string
 	password: string
+	username: string
+}
+
+export type SignInResponse = {
+	code: number
+	message: string
+	result: {
+		token: string
+		authenticated: boolean
+		lastLogin: Date
+		user: User
+	}
+}
+
+export type User = {
+	id: number
+	username: string
+	email: string
+	enabled: boolean
+	roles: {
+		id: number
+		name: RoleEnum
+	}[]
+}
+
+export type SignUpResponse = {
+	code: number
+	message: string
+	result: string
+}
+
+export type VerifyOtpDto = {
+	email: string
+	otp: string
+}
+
+export type VerifyOtpResponse = {
+	code: number
+	message: string
+	result: string
 }

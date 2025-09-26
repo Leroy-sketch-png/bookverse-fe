@@ -15,6 +15,7 @@ import { useSignUp } from '@/hooks'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
+import { omit } from 'lodash'
 
 const formSchema = z
 	.object({
@@ -24,6 +25,10 @@ const formSchema = z
 			.min(1, "Password can't be empty.")
 			.min(6, 'Password must be at least 6 characters.'),
 		confirmPassword: z.string().min(1, "Confirm password can't be empty."),
+		username: z
+			.string()
+			.min(1, "Username can't be empty.")
+			.min(6, 'Username must be at least 6 characters.'),
 	})
 	.refine(data => data.password === data.confirmPassword, {
 		message: 'Password do not match',
@@ -38,21 +43,16 @@ const SignUpForm = () => {
 			email: '',
 			password: '',
 			confirmPassword: '',
+			username: '',
 		},
 	})
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
-		mutate(
-			{
-				email: values.email,
-				password: values.password,
+		mutate(omit(values, ['confirmPassword']), {
+			onSuccess: data => {
+				console.log(data)
 			},
-			{
-				onSuccess: (data: any) => {
-					console.log(data)
-				},
-			},
-		)
+		})
 	}
 
 	return (
@@ -79,6 +79,19 @@ const SignUpForm = () => {
 											autoFocus
 											{...field}
 										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='username'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Username</FormLabel>
+									<FormControl>
+										<Input placeholder='ngocanh?' autoFocus {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
