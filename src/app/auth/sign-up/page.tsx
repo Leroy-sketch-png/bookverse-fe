@@ -2,15 +2,10 @@ import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Metadata } from 'next'
 import RightImage from './components/RightImage'
 import SignUpForm from './components/SignUpForm'
 import Link from 'next/link'
 import routes from '@/configs/routes'
-
-export const metadata: Metadata = {
-	title: 'Đăng ký',
-}
 
 const SignUpPage = () => {
 	return (
