@@ -1,12 +1,19 @@
+'use client'
 import LoginForm from '@/app/auth/sign-in/components/LoginForm'
+import NotFoundPage from '@/app/not-found'
 import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
 import routes from '@/configs/routes'
+import useAuth from '@/hooks/use-auth'
 import Link from 'next/link'
 import RightImage from './components/RightImage'
 
 const SignInPage = () => {
+	const { isLoggedIn } = useAuth()
+
+	if (isLoggedIn) return <NotFoundPage />
+
 	return (
 		<div className='flex h-screen items-stretch justify-center'>
 			<div className='lg:w-6/12 xl:w-5/12 md:w-8/12 w-full px-4 sm:px-16 py-10'>

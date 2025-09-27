@@ -5,5 +5,10 @@ export const apiEndpoints = {
 		google: '/auth/google',
 		verifyOtp: '/auth/verify-otp',
 		sendOtp: '/auth/send-otp',
+		refreshToken: '/auth/refresh-token',
+		logOut: '/auth/logout',
+	},
+	user: {
+		myInfo: '/users/my-info',
 	},
 }

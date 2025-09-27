@@ -6,12 +6,14 @@ import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import RightImage from './components/RightImage'
 import VerifyOtpForm from './components/VerifyOtpForm'
+import useAuth from '@/hooks/use-auth'
 
 const VerifyOtpContent = () => {
+	const { isLoggedIn } = useAuth()
 	const searchParams = useSearchParams()
 	const token = searchParams.get('token')
 
-	if (!token || (token && !decryptPayload(token))) {
+	if (!token || (token && !decryptPayload(token)) || isLoggedIn) {
 		return <NotFoundPage />
 	}
 

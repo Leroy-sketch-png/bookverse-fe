@@ -1,13 +1,20 @@
+'use client'
+import NotFoundPage from '@/app/not-found'
 import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import routes from '@/configs/routes'
+import useAuth from '@/hooks/use-auth'
+import Link from 'next/link'
 import RightImage from './components/RightImage'
 import SignUpForm from './components/SignUpForm'
-import Link from 'next/link'
-import routes from '@/configs/routes'
 
 const SignUpPage = () => {
+	const { isLoggedIn } = useAuth()
+
+	if (isLoggedIn) return <NotFoundPage />
+
 	return (
 		<div className='flex lg:h-screen items-stretch justify-center'>
 			<ScrollArea className='xl:w-[55%] lg:w-[52%] md:w-10/12 w-full'>

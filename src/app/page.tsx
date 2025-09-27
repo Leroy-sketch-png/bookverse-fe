@@ -1,12 +1,15 @@
+'use client'
 import Logo from '@/components/Logo'
 import LottieLanding from '@/components/LottieLanding'
 import TypewriterLandingDescription from '@/components/TypewriterLandingDescription'
 import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
+import useAuth from '@/hooks/use-auth'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 const LandingPage = () => {
+	const { isLoggedIn } = useAuth()
 	return (
 		<div className='relative flex flex-col md:gap-4 gap-3 md:p-6 p-4 h-screen'>
 			<div
@@ -15,7 +18,9 @@ const LandingPage = () => {
 			>
 				<Logo />
 				<Button className='cursor-pointer'>
-					<Link href={routes.logIn}>Get Started</Link>
+					<Link href={`${isLoggedIn ? routes.dashboard : routes.logIn}`}>
+						Get Started
+					</Link>
 				</Button>
 			</div>
 
@@ -41,7 +46,7 @@ const LandingPage = () => {
 					</p>
 
 					<Button className='group md:w-fit' asChild>
-						<Link href={routes.logIn}>
+						<Link href={`${isLoggedIn ? routes.dashboard : routes.logIn}`}>
 							Get Started
 							<ArrowRight
 								className='ml-2 h-5 transition-all mr-2 group-hover:ml-4 
