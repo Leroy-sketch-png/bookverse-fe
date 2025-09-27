@@ -11,11 +11,15 @@ import {
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { PasswordInput } from '@/components/ui/password-input'
+import routes from '@/configs/routes'
 import { useSignUp } from '@/hooks'
+import { encryptPayload } from '@/lib/utils'
+import { useAppStore } from '@/store'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { omit } from 'lodash'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
-import { omit } from 'lodash'
 
 const formSchema = z
 	.object({
@@ -36,6 +40,8 @@ const formSchema = z
 	})
 
 const SignUpForm = () => {
+	const router = useRouter()
+	const { setEmailOtpVerified } = useAppStore()
 	const { mutate, isPending } = useSignUp()
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -48,9 +54,21 @@ const SignUpForm = () => {
 	})
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
+		setEmailOtpVerified(values.email)
+		const token = encryptPayload({
+			email: '',
+			username: '',
+		})
+		router.push(`${routes.verifyOtp}?token=${encodeURIComponent(token)}`)
 		mutate(omit(values, ['confirmPassword']), {
-			onSuccess: data => {
-				console.log(data)
+			onSuccess: (data, variables) => {
+				if (!data.code) {
+					const token = encryptPayload({
+						email: variables.email,
+						username: variables.username,
+					})
+					router.push(`${routes.verifyOtp}?token=${encodeURIComponent(token)}`)
+				}
 			},
 		})
 	}

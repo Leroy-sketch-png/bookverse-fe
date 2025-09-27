@@ -49,3 +49,13 @@ export type VerifyOtpResponse = {
 	message: string
 	result: string
 }
+
+export type SendOtpDto = {
+	email: string
+}
+
+export type SendOtpResponse = {
+	code: number
+	message: string
+	result: string
+}
