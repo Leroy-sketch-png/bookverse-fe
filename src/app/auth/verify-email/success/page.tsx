@@ -7,12 +7,14 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import CenterImage from './components/CenterImage'
+import useAuth from '@/hooks/use-auth'
 
 const VerifyEmailSuccessContent = () => {
+	const { isLoggedIn } = useAuth()
 	const searchParams = useSearchParams()
 	const token = searchParams.get('token')
 
-	if (!token || (token && !decryptPayload(token))) {
+	if (!token || (token && !decryptPayload(token)) || isLoggedIn) {
 		return <NotFoundPage />
 	}
 

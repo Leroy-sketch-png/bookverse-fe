@@ -59,3 +59,17 @@ export type SendOtpResponse = {
 	message: string
 	result: string
 }
+
+export type SignInGoogleDto = {
+	idToken: string
+	accessToken?: string
+	refreshToken?: string
+}
+
+export type SignInGoogleResponse = SignInResponse
+
+export type RefreshTokenDto = {
+	token: string
+}
+
+export type RefreshTokenResponse = SignInResponse

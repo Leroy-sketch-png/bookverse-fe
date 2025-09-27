@@ -2,12 +2,15 @@
 import FacebookIcon from '@/assets/icons/facebook'
 import { SocialLoginButton } from '@/components/ui/social-login-button'
 import routes from '@/configs/routes'
+import { useGoogle } from '@/hooks'
+import { SignInGoogleResponse } from '@/lib/types'
 import { handleAxiosError } from '@/lib/utils'
-import { signInGoogle } from '@/services'
+import { useUserStore } from '@/store'
 import { useGoogleLogin } from '@react-oauth/google'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import { FcGoogle } from 'react-icons/fc'
+import { toast } from 'react-toastify'
 
 interface SocialLoginFormProps {
 	googleButtonText?: string
@@ -19,12 +22,23 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 	facebookButtonText = 'Sign In with Facebook',
 }) => {
 	const router = useRouter()
+	const { mutate } = useGoogle()
+	const { setUser } = useUserStore()
 	const googleLogin = useGoogleLogin({
 		onSuccess: async tokenResponse => {
 			try {
 				if (tokenResponse.access_token) {
-					await signInGoogle(tokenResponse.access_token)
-					router.push(routes.dashboard)
+					mutate(tokenResponse.access_token, {
+						onSuccess: (data: SignInGoogleResponse) => {
+							if (!data.code) {
+								toast.success(data.message, {
+									position: 'bottom-right',
+								})
+								setUser(data.result.user)
+								router.push(routes.dashboard)
+							}
+						},
+					})
 				}
 			} catch (err) {
 				handleAxiosError(err)
