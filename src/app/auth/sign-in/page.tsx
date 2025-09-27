@@ -3,13 +3,8 @@ import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
 import routes from '@/configs/routes'
-import { Metadata } from 'next'
 import Link from 'next/link'
 import RightImage from './components/RightImage'
-
-export const metadata: Metadata = {
-	title: 'Đăng nhập',
-}
 
 const SignInPage = () => {
 	return (
