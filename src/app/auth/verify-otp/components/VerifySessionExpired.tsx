@@ -1,0 +1,26 @@
+'use client'
+import { Button } from '@/components/ui/button'
+import routes from '@/configs/routes'
+import Link from 'next/link'
+
+const VerifySessionExpired = () => {
+	return (
+		<div className='flex flex-col items-center justify-center text-center p-6 md:gap-2 gap-1'>
+			<h1 className='text-2xl font-bold'>Verification Session Expired</h1>
+			<p className='md:text-sm text-xs text-gray-500'>
+				Your email verification session has expired. Please start the sign up
+				process again.
+			</p>
+
+			<Button
+				className='md:w-[80%] w-full md:mt-4 mt-2 cursor-pointer 
+                        bg-[#11DCE8] hover:bg-[#1ac0c9]'
+				size='lg'
+			>
+				<Link href={routes.signUp}>Sign Up Again</Link>
+			</Button>
+		</div>
+	)
+}
+
+export default VerifySessionExpired

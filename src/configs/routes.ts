@@ -4,6 +4,8 @@ const routes = {
 	home: '/',
 	forgetPassword: '/auth/forgot-password',
 	dashboard: '/home/dashboard',
+	verifyOtp: '/auth/verify-otp',
+	emailVerifiedSuccess: '/auth/verify-email/success',
 }
 
 export default routes

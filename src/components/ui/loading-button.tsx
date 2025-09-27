@@ -14,7 +14,7 @@ export function LoadingButton({
 	className,
 }: LoadingButtonProps) {
 	return (
-		<Button disabled className={cn('relative', className)}>
+		<Button disabled className={cn('relative py-5', className)}>
 			<Loader2 className='mr-1 h-4 w-4 animate-spin' aria-hidden='true' />
 			{text}
 		</Button>

@@ -34,6 +34,7 @@
 		"axios": "^1.12.2",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
+		"input-otp": "^1.4.2",
 		"lodash": "^4.17.21",
 		"lottie-react": "^2.4.1",
 		"lucide-react": "^0.544.0",
@@ -46,6 +47,7 @@
 		"react-simple-typewriter": "^5.0.1",
 		"react-toastify": "^11.0.5",
 		"tailwind-merge": "^3.3.1",
+		"uuid": "^13.0.0",
 		"zod": "^4.1.9",
 		"zustand": "^5.0.8"
 	},

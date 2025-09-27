@@ -1,0 +1,50 @@
+'use client'
+import NotFoundPage from '@/app/not-found'
+import { Button } from '@/components/ui/button'
+import routes from '@/configs/routes'
+import { decryptPayload } from '@/lib/utils'
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
+import CenterImage from './components/CenterImage'
+
+const VerifyEmailSuccessContent = () => {
+	const searchParams = useSearchParams()
+	const token = searchParams.get('token')
+
+	if (!token || (token && !decryptPayload(token))) {
+		return <NotFoundPage />
+	}
+
+	return (
+		<div className='flex flex-col h-screen items-center justify-center text-center'>
+			<div className='flex items-center max-lg:hidden overflow-hidden justify-center select-none'>
+				<CenterImage />
+			</div>
+
+			<div className='flex flex-col items-center justify-center text-center'>
+				<h1 className='text-2xl font-bold'>Email Verified Successfully</h1>
+				<p className='md:text-sm text-xs text-gray-500'>
+					Your email has been verified. You can now log in to your account.
+				</p>
+			</div>
+
+			<Button
+				className='mt-8 cursor-pointer bg-[#11DCE8] hover:bg-[#1ac0c9]'
+				size='lg'
+			>
+				<Link href={routes.logIn}>Sign In</Link>
+			</Button>
+		</div>
+	)
+}
+
+const VerifyEmailSuccessPage = () => {
+	return (
+		<Suspense fallback={<h1>Loading...</h1>}>
+			<VerifyEmailSuccessContent />
+		</Suspense>
+	)
+}
+
+export default VerifyEmailSuccessPage
