@@ -40,7 +40,10 @@ export default function useAuth() {
 				router.push(routes.logIn)
 			}
 		},
-		onError: error => handleAxiosError(error),
+		onError: error => {
+			console.log(error)
+			handleAxiosError(error)
+		},
 	})
 
 	const { mutate: mutateLogout } = useMutation({

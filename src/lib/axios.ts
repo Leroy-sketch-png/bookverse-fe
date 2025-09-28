@@ -1,13 +1,9 @@
 'use client'
 import app from '@/configs/app'
 import routes from '@/configs/routes'
-import { useRefreshToken } from '@/hooks'
-import { RefreshTokenResponse } from '@/lib/types'
-import { handleAxiosError } from '@/lib/utils'
+import { refreshToken } from '@/services'
 import axios from 'axios'
-import { useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
-import { useLocalStorage } from 'usehooks-ts'
 
 export const api = axios.create({
 	baseURL: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000/api',
@@ -31,12 +27,7 @@ api.interceptors.request.use(
 api.interceptors.response.use(
 	response => response,
 	async error => {
-		const router = useRouter()
-		const { mutate } = useRefreshToken()
-		const [accessToken, setAccessToken, removeAccessToken] = useLocalStorage(
-			'accessToken',
-			'',
-		)
+		const accessToken = localStorage.getItem('accessToken')
 		const originalRequest = error.config
 
 		if (error.response?.status === 401 && !originalRequest._retry) {
@@ -46,27 +37,21 @@ api.interceptors.response.use(
 					toast.error('Your session has expired. Please log in again.', {
 						position: 'bottom-right',
 					})
-					router.push(routes.logIn)
+					window.location.href = routes.logIn
 					return
 				}
 
-				mutate(
-					{ token: accessToken },
-					{
-						onSuccess: (data: RefreshTokenResponse) => {
-							if (!data.code) setAccessToken(data.result.token)
-						},
-						onError: err => handleAxiosError(err),
-					},
-				)
-
-				if (accessToken?.trim())
-					originalRequest.headers['Authorization'] = `Bearer ${accessToken}`
+				const data = await refreshToken({ token: accessToken })
+				if (!data.code && data.result?.token) {
+					localStorage.setItem('accessToken', data.result.token)
+					originalRequest.headers['Authorization'] =
+						`Bearer ${data.result.token}`
+				}
 
 				return api(originalRequest)
 			} catch (err) {
-				removeAccessToken()
-				router.push(routes.logIn)
+				localStorage.removeItem('accessToken')
+				window.location.href = routes.logIn
 				return Promise.reject(err)
 			}
 		}
