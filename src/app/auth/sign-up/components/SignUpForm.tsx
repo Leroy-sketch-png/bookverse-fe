@@ -55,11 +55,6 @@ const SignUpForm = () => {
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		setEmailOtpVerified(values.email)
-		const token = encryptPayload({
-			email: '',
-			username: '',
-		})
-		router.push(`${routes.verifyOtp}?token=${encodeURIComponent(token)}`)
 		mutate(omit(values, ['confirmPassword']), {
 			onSuccess: (data, variables) => {
 				if (!data.code) {
