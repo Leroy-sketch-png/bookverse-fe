@@ -3,7 +3,7 @@ import queryKeys from '@/configs/query-keys'
 import routes from '@/configs/routes'
 import { SignInResponse, User } from '@/lib/types'
 import { handleAxiosError } from '@/lib/utils'
-import { getMyInfo, logOut, signIn } from '@/services'
+import { getMe, logOut, signIn } from '@/services'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -16,7 +16,7 @@ export default function useAuth() {
 		'isLoggedIn',
 		false,
 	)
-	const [accessToken] = useLocalStorage('accessToken', '')
+	const [accessToken, setAccessToken] = useLocalStorage('accessToken', '')
 	const router = useRouter()
 
 	const {
@@ -24,8 +24,8 @@ export default function useAuth() {
 		error,
 		isSuccess,
 	} = useQuery<User | undefined>({
-		queryKey: queryKeys.myInfo,
-		queryFn: getMyInfo,
+		queryKey: queryKeys.me,
+		queryFn: getMe,
 		enabled: isLoggedIn,
 	})
 
@@ -37,20 +37,18 @@ export default function useAuth() {
 					position: 'bottom-right',
 				})
 				setIsLoggedIn(true)
-				router.push(routes.logIn)
+				setAccessToken(data.result.token)
+				router.push(routes.dashboard)
 			}
 		},
-		onError: error => {
-			console.log(error)
-			handleAxiosError(error)
-		},
+		onError: error => handleAxiosError(error),
 	})
 
 	const { mutate: mutateLogout } = useMutation({
 		mutationFn: logOut,
 		onSuccess: () => {
 			removeIsLoggedIn()
-			queryClient.removeQueries({ queryKey: queryKeys.myInfo })
+			queryClient.removeQueries({ queryKey: queryKeys.me })
 		},
 	})
 

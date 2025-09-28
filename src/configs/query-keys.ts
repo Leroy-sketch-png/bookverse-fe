@@ -1,5 +1,5 @@
 const queryKeys = {
-	myInfo: ['myInfo'],
+	me: ['me'],
 }
 
 export default queryKeys

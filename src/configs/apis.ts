@@ -9,6 +9,6 @@ export const apiEndpoints = {
 		logOut: '/auth/logout',
 	},
 	user: {
-		myInfo: '/users/my-info',
+		me: '/me',
 	},
 }
