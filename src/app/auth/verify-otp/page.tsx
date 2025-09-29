@@ -2,17 +2,21 @@
 import NotFoundPage from '@/app/not-found'
 import Logo from '@/components/Logo'
 import Loading from '@/components/ui/loading'
-import useAuth from '@/hooks/use-auth'
 import { decryptPayload } from '@/lib/utils'
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import RightImage from './components/RightImage'
 import VerifyOtpForm from './components/VerifyOtpForm'
+import { useAuthStore } from '@/store'
 
 const VerifyOtpContent = () => {
-	const { isLoggedIn } = useAuth()
+	const { isLoggedIn, hasHydrated } = useAuthStore()
 	const searchParams = useSearchParams()
 	const token = searchParams.get('token')
+
+	if (!hasHydrated) {
+		return <Loading />
+	}
 
 	if (!token || (token && !decryptPayload(token)) || isLoggedIn) {
 		return <NotFoundPage />

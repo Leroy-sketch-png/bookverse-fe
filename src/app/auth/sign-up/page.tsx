@@ -5,13 +5,18 @@ import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import routes from '@/configs/routes'
-import useAuth from '@/hooks/use-auth'
 import Link from 'next/link'
 import RightImage from './components/RightImage'
 import SignUpForm from './components/SignUpForm'
+import { useAuthStore } from '@/store'
+import Loading from '@/components/ui/loading'
 
 const SignUpPage = () => {
-	const { isLoggedIn } = useAuth()
+	const { isLoggedIn, hasHydrated } = useAuthStore()
+
+	if (!hasHydrated) {
+		return <Loading />
+	}
 
 	if (isLoggedIn) return <NotFoundPage />
 

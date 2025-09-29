@@ -13,10 +13,11 @@ import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { PasswordInput } from '@/components/ui/password-input'
 import routes from '@/configs/routes'
-import useAuth from '@/hooks/use-auth'
+import { useSignIn } from '@/hooks'
 import { encryptPayload } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
 
@@ -26,7 +27,8 @@ const formSchema = z.object({
 })
 
 const LoginForm = () => {
-	const { logIn, isLoggingIn } = useAuth()
+	const { mutate, isPending } = useSignIn()
+	const router = useRouter()
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -37,7 +39,11 @@ const LoginForm = () => {
 	const emailOrUsername = form.getValues('emailOrUsername')
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
-		logIn(values)
+		mutate(values, {
+			onSuccess: data => {
+				if (!data.code) router.push(routes.dashboard)
+			},
+		})
 	}
 
 	return (
@@ -96,7 +102,7 @@ const LoginForm = () => {
 							)}
 						/>
 					</div>
-					{isLoggingIn ? (
+					{isPending ? (
 						<LoadingButton text='Please wait...' className='w-full mt-8' />
 					) : (
 						<Button
