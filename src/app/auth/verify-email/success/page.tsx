@@ -8,6 +8,7 @@ import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import CenterImage from './components/CenterImage'
 import useAuth from '@/hooks/use-auth'
+import Loading from '@/components/ui/loading'
 
 const VerifyEmailSuccessContent = () => {
 	const { isLoggedIn } = useAuth()
@@ -43,7 +44,7 @@ const VerifyEmailSuccessContent = () => {
 
 const VerifyEmailSuccessPage = () => {
 	return (
-		<Suspense fallback={<h1>Loading...</h1>}>
+		<Suspense fallback={<Loading />}>
 			<VerifyEmailSuccessContent />
 		</Suspense>
 	)

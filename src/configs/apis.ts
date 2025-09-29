@@ -7,6 +7,7 @@ export const apiEndpoints = {
 		sendOtp: '/auth/send-otp',
 		refreshToken: '/auth/refresh-token',
 		logOut: '/auth/logout',
+		changePassword: '/auth/change-forgot-password',
 	},
 	user: {
 		me: '/me',

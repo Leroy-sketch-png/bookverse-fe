@@ -1,12 +1,13 @@
 'use client'
 import NotFoundPage from '@/app/not-found'
 import Logo from '@/components/Logo'
+import Loading from '@/components/ui/loading'
+import useAuth from '@/hooks/use-auth'
 import { decryptPayload } from '@/lib/utils'
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import RightImage from './components/RightImage'
 import VerifyOtpForm from './components/VerifyOtpForm'
-import useAuth from '@/hooks/use-auth'
 
 const VerifyOtpContent = () => {
 	const { isLoggedIn } = useAuth()
@@ -37,7 +38,7 @@ const VerifyOtpContent = () => {
 
 const VerifyOtpPage = () => {
 	return (
-		<Suspense fallback={<h1>Loading...</h1>}>
+		<Suspense fallback={<Loading />}>
 			<VerifyOtpContent />
 		</Suspense>
 	)

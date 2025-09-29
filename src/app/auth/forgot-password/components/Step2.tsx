@@ -1,0 +1,218 @@
+'use client'
+import { Button } from '@/components/ui/button'
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import Loader from '@/components/ui/loader'
+import { PasswordInput } from '@/components/ui/password-input'
+import patterns from '@/configs/patterns'
+import routes from '@/configs/routes'
+import { ChangePasswordResponse, SendOtpResponse } from '@/lib/types'
+import { handleAxiosError } from '@/lib/utils'
+import { changePassword, sendOtp } from '@/services'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from '@tanstack/react-query'
+import { ArrowLeft } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
+import { useCountdown } from 'usehooks-ts'
+import { z } from 'zod'
+
+const formSchema = z
+	.object({
+		newPassword: z
+			.string()
+			.min(1, 'Password cannot be empty.')
+			.min(6, 'Password must be at least 6 characters long.'),
+		otpCode: z
+			.string()
+			.min(1, 'OTP code cannot be empty.')
+			.regex(patterns.otpCode, 'Invalid OTP code.'),
+		confirmNewPassword: z.string().min(1, 'Confirm password cannot be empty.'),
+	})
+	.refine(data => data.newPassword === data.confirmNewPassword, {
+		message: 'New password do not match',
+		path: ['confirmNewPassword'],
+	})
+
+export default function Step2({
+	email,
+	onPrevStep,
+}: {
+	email: string
+	onPrevStep: () => void
+}) {
+	const form = useForm<z.infer<typeof formSchema>>({
+		resolver: zodResolver(formSchema),
+		defaultValues: {
+			newPassword: '',
+			otpCode: '',
+			confirmNewPassword: '',
+		},
+	})
+
+	const [count, { startCountdown, stopCountdown, resetCountdown }] =
+		useCountdown({
+			countStart: 60,
+		})
+
+	const router = useRouter()
+
+	const { mutate, isPending } = useMutation({
+		mutationFn: changePassword,
+		onError: error => handleAxiosError(error),
+		onSuccess: (data: ChangePasswordResponse) => {
+			if (!data.code) {
+				toast.success('Password reset successfully', {
+					position: 'bottom-right',
+				})
+				router.push(routes.logIn)
+			}
+		},
+	})
+
+	const { mutate: resendCode } = useMutation({
+		mutationFn: sendOtp,
+		onSuccess: (data: SendOtpResponse) => {
+			if (!data.code) {
+				toast.success('Please check your email to enter the OTP code.', {
+					position: 'bottom-right',
+				})
+			}
+		},
+		onError: error => handleAxiosError(error),
+	})
+
+	useEffect(() => {
+		startCountdown()
+		return () => {
+			stopCountdown()
+		}
+	}, [startCountdown, stopCountdown])
+
+	function resendOtpCode() {
+		resendCode({
+			email,
+		})
+		resetCountdown()
+		startCountdown()
+	}
+
+	function onSubmit(values: z.infer<typeof formSchema>) {
+		const { newPassword, otpCode } = values
+		mutate({
+			otp: otpCode,
+			email,
+			password: newPassword,
+			confirmPassword: newPassword,
+		})
+	}
+
+	return (
+		<Form {...form}>
+			{isPending && <Loader />}
+			<form onSubmit={form.handleSubmit(onSubmit)}>
+				<div className='flex flex-col items-center justify-center text-center'>
+					<h1 className='text-2xl font-bold mb-2'>Reset Password</h1>
+					<h2 className='mb-6'>
+						The verification code has been sent to your email{' '}
+						<span className='text-sm font-medium'>{email}</span>
+					</h2>
+				</div>
+
+				<div className='space-y-4'>
+					<FormField
+						control={form.control}
+						name='newPassword'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>New password</FormLabel>
+								<FormControl>
+									<PasswordInput {...field} />
+								</FormControl>
+
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+					<FormField
+						control={form.control}
+						name='confirmNewPassword'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>Confirm password</FormLabel>
+								<FormControl>
+									<PasswordInput {...field} />
+								</FormControl>
+
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+					<FormField
+						control={form.control}
+						name='otpCode'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>OTP Code</FormLabel>
+								<FormControl>
+									<Input placeholder='XXXXXXXX' {...field} />
+								</FormControl>
+
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+				</div>
+
+				<div className='relative flex flex-col items-end justify-end mt-3'>
+					<button
+						disabled={count > 0}
+						onClick={resendOtpCode}
+						className={`text-primary-500 font-medium text-sm 
+                        disabled:opacity-80 flex items-center justify-center cursor-pointer 
+                        ${count > 0 && 'pointer-events-none'} opacity-60 hover:opacity-100 ease-in-out transition-all`}
+					>
+						{count > 0 && (
+							<span className='text-xs text-primary-400 font-normal mr-1'>
+								({count})
+							</span>
+						)}
+						Resend OTP
+					</button>
+				</div>
+
+				<div className='flex flex-col items-center justify-center mt-2'>
+					<Button
+						className='cursor-pointer bg-[#11DCE8] hover:bg-[#1ac0c9]
+                    md:w-[50%] w-full'
+					>
+						Submit
+					</Button>
+
+					<Button
+						className='mt-8 w-full rounded-full group cursor-pointer'
+						size='lg'
+						variant='outline'
+						type='button'
+						onClick={onPrevStep}
+					>
+						<ArrowLeft
+							className='mr-2 h-5 transition-all ease-out ml-2 
+                    group-hover:mr-4 group-hover:ml-0'
+						/>
+						Back
+					</Button>
+				</div>
+			</form>
+		</Form>
+	)
+}
