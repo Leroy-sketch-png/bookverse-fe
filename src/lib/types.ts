@@ -18,19 +18,26 @@ export type SignInResponse = {
 		token: string
 		authenticated: boolean
 		lastLogin: Date
-		user: User
+		user: {
+			id: number
+			username: string
+			email: string
+			enabled: boolean
+			roles: {
+				id: number
+				name: RoleEnum
+			}[]
+		}
 	}
 }
 
 export type User = {
 	id: number
-	username: string
-	email: string
-	enabled: boolean
-	roles: {
-		id: number
-		name: RoleEnum
-	}[]
+	userId: number
+	fullName: string
+	location: string
+	accountType: string
+	preferences: string
 }
 
 export type SignUpResponse = {
@@ -82,3 +89,9 @@ export type ChangePasswordDto = {
 }
 
 export type ChangePasswordResponse = SignInResponse
+
+export type GetMeResponse = {
+	code: number
+	message: string
+	result: User
+}
