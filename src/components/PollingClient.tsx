@@ -2,25 +2,23 @@
 
 import { useRefreshToken } from '@/hooks'
 import { RefreshTokenResponse } from '@/lib/types'
-import { handleAxiosError } from '@/lib/utils'
-import { useEffect } from 'react'
-import { useLocalStorage } from 'usehooks-ts'
+import { useEffect, useState } from 'react'
 
 export default function PollingClient() {
-	const [accessToken, setAccessToken] = useLocalStorage('accessToken', '')
+	const [, setAccessToken] = useState<string>('')
 	const { mutate } = useRefreshToken()
 
 	useEffect(() => {
+		const token = localStorage.getItem('accessToken') ?? ''
+		setAccessToken(token)
 		const fetchData = async () => {
-			if (accessToken?.trim()) {
+			if (token.trim()) {
 				mutate(
+					{ token },
 					{
-						token: accessToken,
-					},
-					{
-						onError: err => handleAxiosError(err),
 						onSuccess: (data: RefreshTokenResponse) => {
 							if (!data.code) {
+								localStorage.setItem('accessToken', data.result.token)
 								setAccessToken(data.result.token)
 							}
 						},
@@ -32,7 +30,7 @@ export default function PollingClient() {
 		fetchData()
 		const interval = setInterval(fetchData, 5000)
 		return () => clearInterval(interval)
-	}, [accessToken, mutate, setAccessToken])
+	}, [mutate])
 
 	return null
 }

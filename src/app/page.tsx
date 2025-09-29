@@ -4,12 +4,12 @@ import LottieLanding from '@/components/LottieLanding'
 import TypewriterLandingDescription from '@/components/TypewriterLandingDescription'
 import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
-import useAuth from '@/hooks/use-auth'
+import { useAuthStore } from '@/store'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 const LandingPage = () => {
-	const { isLoggedIn } = useAuth()
+	const { isLoggedIn } = useAuthStore()
 	return (
 		<div className='relative flex flex-col md:gap-4 gap-3 md:p-6 p-4 h-screen'>
 			<div

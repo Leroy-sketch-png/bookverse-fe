@@ -4,13 +4,18 @@ import NotFoundPage from '@/app/not-found'
 import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
+import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
-import useAuth from '@/hooks/use-auth'
+import { useAuthStore } from '@/store'
 import Link from 'next/link'
 import RightImage from './components/RightImage'
 
 const SignInPage = () => {
-	const { isLoggedIn } = useAuth()
+	const { isLoggedIn, hasHydrated } = useAuthStore()
+
+	if (!hasHydrated) {
+		return <Loading />
+	}
 
 	if (isLoggedIn) return <NotFoundPage />
 
