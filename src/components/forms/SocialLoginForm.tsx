@@ -5,7 +5,7 @@ import routes from '@/configs/routes'
 import { useGoogle } from '@/hooks'
 import { SignInGoogleResponse } from '@/lib/types'
 import { handleAxiosError } from '@/lib/utils'
-import { useAuthStore, useUserStore } from '@/store'
+import { useAuthStore } from '@/store'
 import { useGoogleLogin } from '@react-oauth/google'
 import { useRouter } from 'next/navigation'
 import React from 'react'
@@ -24,7 +24,6 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 	const { setIsLoggedIn } = useAuthStore()
 	const router = useRouter()
 	const { mutate } = useGoogle()
-	const { setUser } = useUserStore()
 	const googleLogin = useGoogleLogin({
 		flow: 'auth-code',
 		onSuccess: async response => {
@@ -33,12 +32,11 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 					mutate(response.code, {
 						onSuccess: async (data: SignInGoogleResponse) => {
 							if (!data.code) {
-								toast.success(data.message, {
+								toast.success('Login successful!', {
 									position: 'bottom-right',
 								})
 								localStorage.setItem('accessToken', data.result.token)
 								setIsLoggedIn(true)
-								setUser(data.result.user)
 								router.push(routes.dashboard)
 							}
 						},

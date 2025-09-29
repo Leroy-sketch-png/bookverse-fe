@@ -19,6 +19,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 import z from 'zod'
 
 const formSchema = z.object({
@@ -41,7 +42,12 @@ const LoginForm = () => {
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		mutate(values, {
 			onSuccess: data => {
-				if (!data.code) router.push(routes.dashboard)
+				if (!data.code) {
+					toast.success('Login successful!', {
+						position: 'bottom-right',
+					})
+					router.push(routes.dashboard)
+				}
 			},
 		})
 	}

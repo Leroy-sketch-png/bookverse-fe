@@ -53,3 +53,10 @@ export const changePassword = async (changePasswordDto: ChangePasswordDto) => {
 	)
 	return res.data
 }
+
+export const signOut = async (token: string) => {
+	const res = await api.post(apiEndpoints.auth.logOut, {
+		token,
+	})
+	return res.data
+}
