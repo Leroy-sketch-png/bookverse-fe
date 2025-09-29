@@ -73,3 +73,12 @@ export type RefreshTokenDto = {
 }
 
 export type RefreshTokenResponse = SignInResponse
+
+export type ChangePasswordDto = {
+	email: string
+	otp: string
+	password: string
+	confirmPassword: string
+}
+
+export type ChangePasswordResponse = SignInResponse

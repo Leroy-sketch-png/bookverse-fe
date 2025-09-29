@@ -14,6 +14,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { PasswordInput } from '@/components/ui/password-input'
 import routes from '@/configs/routes'
 import useAuth from '@/hooks/use-auth'
+import { encryptPayload } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
 import { useForm } from 'react-hook-form'
@@ -33,6 +34,7 @@ const LoginForm = () => {
 			password: '',
 		},
 	})
+	const emailOrUsername = form.getValues('emailOrUsername')
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		logIn(values)
@@ -79,7 +81,11 @@ const LoginForm = () => {
 									<FormMessage />
 									<Alignment align='right'>
 										<Link
-											href={routes.forgetPassword}
+											href={`${routes.forgetPassword}/?token=${encodeURIComponent(
+												encryptPayload({
+													emailOrUsername,
+												}),
+											)}`}
 											className='text-[#11DCE8] font-medium
 											hover:underline text-xs'
 										>

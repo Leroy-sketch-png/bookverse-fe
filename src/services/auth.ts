@@ -1,6 +1,7 @@
 import { apiEndpoints } from '@/configs/apis'
 import { api } from '@/lib/axios'
 import {
+	ChangePasswordDto,
 	RefreshTokenDto,
 	SendOtpDto,
 	SignInDto,
@@ -19,10 +20,8 @@ export const signUp = async (data: SignUpDto) => {
 }
 
 export const signInGoogle = async (token: string) => {
-	const res = await api.post(apiEndpoints.auth.google, { idToken: token })
-	const data = res.data
-	localStorage.setItem('jwt', data.jwt)
-	return data
+	const res = await api.post(apiEndpoints.auth.google, { code: token })
+	return res.data
 }
 
 export const verifyOtp = async (verifyOtpDto: VerifyOtpDto) => {
@@ -44,5 +43,13 @@ export const logOut = async (token: string) => {
 	const res = await api.post(apiEndpoints.auth.logOut, {
 		token,
 	})
+	return res.data
+}
+
+export const changePassword = async (changePasswordDto: ChangePasswordDto) => {
+	const res = await api.post(
+		apiEndpoints.auth.changePassword,
+		changePasswordDto,
+	)
 	return res.data
 }

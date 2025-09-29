@@ -25,10 +25,11 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 	const { mutate } = useGoogle()
 	const { setUser } = useUserStore()
 	const googleLogin = useGoogleLogin({
-		onSuccess: async tokenResponse => {
+		flow: 'auth-code',
+		onSuccess: async response => {
 			try {
-				if (tokenResponse.access_token) {
-					mutate(tokenResponse.access_token, {
+				if (response.code) {
+					mutate(response.code, {
 						onSuccess: (data: SignInGoogleResponse) => {
 							if (!data.code) {
 								toast.success(data.message, {
