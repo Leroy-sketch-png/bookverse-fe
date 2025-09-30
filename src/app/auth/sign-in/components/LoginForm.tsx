@@ -16,7 +16,6 @@ import routes from '@/configs/routes'
 import { useSignIn } from '@/hooks'
 import { encryptPayload } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
@@ -50,6 +49,13 @@ const LoginForm = () => {
 				}
 			},
 		})
+	}
+
+	const handleForgotPassword = () => {
+		const token = encryptPayload({
+			emailOrUsername,
+		})
+		router.push(`${routes.forgetPassword}/?token=${encodeURIComponent(token)}`)
 	}
 
 	return (
@@ -92,17 +98,13 @@ const LoginForm = () => {
 									</FormControl>
 									<FormMessage />
 									<Alignment align='right'>
-										<Link
-											href={`${routes.forgetPassword}/?token=${encodeURIComponent(
-												encryptPayload({
-													emailOrUsername,
-												}),
-											)}`}
+										<p
+											onClick={handleForgotPassword}
 											className='text-[#11DCE8] font-medium
-											hover:underline text-xs'
+											hover:underline text-xs cursor-pointer'
 										>
 											Forgot Password?
-										</Link>
+										</p>
 									</Alignment>
 								</FormItem>
 							)}
