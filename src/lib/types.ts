@@ -101,6 +101,8 @@ export type SetupProfileDto = {
 	location: string
 	accountType: AccountTypeEnum
 	preferences: string
+	phoneNumber: string
+	bio?: string
 }
 
 export type SetupProfileResponse = GetMeResponse

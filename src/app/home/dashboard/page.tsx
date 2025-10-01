@@ -13,6 +13,12 @@ const HomePage = () => {
 	const { data, isLoading, error } = useGetMe(isLoggedIn === true)
 
 	useEffect(() => {
+		if (data) {
+			setUser(data.result)
+		}
+	}, [data, setUser])
+
+	useEffect(() => {
 		if (error) {
 			const axiosError = error as any
 			if (axiosError?.response?.data?.message === 'Profile not found') {
@@ -20,12 +26,6 @@ const HomePage = () => {
 			}
 		}
 	}, [error, router])
-
-	useEffect(() => {
-		if (data) {
-			setUser(data.result)
-		}
-	}, [data, setUser])
 
 	useEffect(() => {
 		if (!isLoggedIn && hasHydrated) {

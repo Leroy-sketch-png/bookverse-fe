@@ -18,13 +18,15 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from '@/components/ui/select'
+import patterns from '@/configs/patterns'
 import routes from '@/configs/routes'
 import { useSetupProfile } from '@/hooks'
 import { AccountTypeEnum } from '@/lib/enums'
 import { SetupProfileResponse } from '@/lib/types'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { omit } from 'lodash'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import z from 'zod'
@@ -36,11 +38,15 @@ const formSchema = z.object({
 		AccountTypeEnum,
 		'Please select your account type (Buyer or Seller).',
 	),
+	phoneNumber: z.string().regex(patterns.phoneNumber, 'Invalid phone number.'),
+	bio: z.string().optional(),
 })
 
 const SetupProfileForm = () => {
 	const [selectedBookGenres, setSelectedBookGenres] = useState<string[]>([])
 	const router = useRouter()
+	const [isClickedSubmitButton, setIsClickedSubmitButton] =
+		useState<boolean>(false)
 	const { mutate, isPending } = useSetupProfile()
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -48,20 +54,30 @@ const SetupProfileForm = () => {
 			fullName: '',
 			location: '',
 			accountType: AccountTypeEnum.BUYER,
+			phoneNumber: '',
+			bio: undefined,
 		},
 	})
 	const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
+	useEffect(() => {
+		if (!selectedBookGenres?.length && isClickedSubmitButton)
+			setErrorMessage('Please select the book genres you are interested in.')
+		else setErrorMessage(null)
+	}, [selectedBookGenres, isClickedSubmitButton])
+
 	function onSubmit(values: z.infer<typeof formSchema>) {
-		if (selectedBookGenres.length === 0) {
+		setIsClickedSubmitButton(true)
+		if (!selectedBookGenres.length) {
 			setErrorMessage('Please select the book genres you are interested in.')
 			return
 		}
 		setErrorMessage(null)
 		mutate(
 			{
-				...values,
+				...omit(values, ['bio']),
 				preferences: selectedBookGenres.join(','),
+				...(values?.bio?.trim() ? { bio: values.bio.trim() } : {}),
 			},
 			{
 				onSuccess: (data: SetupProfileResponse) => {
@@ -69,6 +85,7 @@ const SetupProfileForm = () => {
 						toast.success('Profile setup successful!', {
 							position: 'bottom-right',
 						})
+						setIsClickedSubmitButton(false)
 						router.push(routes.dashboard)
 					}
 				},
@@ -104,6 +121,19 @@ const SetupProfileForm = () => {
 						/>
 						<FormField
 							control={form.control}
+							name='phoneNumber'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='text-black'>Phone number</FormLabel>
+									<FormControl>
+										<Input placeholder='0393873630' autoFocus {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
 							name='location'
 							render={({ field }) => (
 								<FormItem>
@@ -113,6 +143,19 @@ const SetupProfileForm = () => {
 											placeholder='KTX Khu B, DHQG-HCM, Thu Duc District, HCM City'
 											{...field}
 										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='bio'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='text-black'>Bio (Optional)</FormLabel>
+									<FormControl>
+										<Input placeholder='Software Engineer' {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
