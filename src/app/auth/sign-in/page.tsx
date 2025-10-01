@@ -4,29 +4,40 @@ import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
 import Loading from '@/components/ui/loading'
+import Spinner from '@/components/ui/spinner'
 import routes from '@/configs/routes'
-import { useAuthStore } from '@/store'
+import { useAuthStore, useUserStore } from '@/store'
 import Link from 'next/link'
+import { useState } from 'react'
 import LoginForm from './components/LoginForm'
 import RightImage from './components/RightImage'
 
 const SignInPage = () => {
-	const { isLoggedIn, hasHydrated } = useAuthStore()
+	const [isPendingGoogleLogin, setIsPendingGoogleLogin] =
+		useState<boolean>(false)
+	const { hasHydrated } = useAuthStore()
+	const { user } = useUserStore()
 
 	if (!hasHydrated) {
 		return <Loading />
 	}
 
-	if (isLoggedIn) return <NotFoundPage />
+	if (user) return <NotFoundPage />
 
 	return (
 		<div className='flex h-screen items-stretch justify-center'>
+			{isPendingGoogleLogin && (
+				<div className='absolute inset-0 bg-white/70 flex items-center justify-center z-50'>
+					<Spinner />
+				</div>
+			)}
+
 			<div className='lg:w-6/12 xl:w-5/12 md:w-8/12 w-full px-4 sm:px-16 py-10'>
 				<Logo className='select-none' />
 				<div className='mt-8'>
 					<LoginForm />
 					<DividerOr className='md:mt-3 mt-2' />
-					<SocialLoginForm />
+					<SocialLoginForm setIsPendingGoogleLogin={setIsPendingGoogleLogin} />
 					<div
 						className='flex items-center md:gap-2 gap-1 md:mt-4 mt-3 text-sm
 					text-center justify-center'

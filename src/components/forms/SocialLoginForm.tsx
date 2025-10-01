@@ -8,22 +8,29 @@ import { handleAxiosError } from '@/lib/utils'
 import { useAuthStore } from '@/store'
 import { useGoogleLogin } from '@react-oauth/google'
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { FcGoogle } from 'react-icons/fc'
 import { toast } from 'react-toastify'
 
 interface SocialLoginFormProps {
 	googleButtonText?: string
 	facebookButtonText?: string
+	setIsPendingGoogleLogin: (isPendingGoogleLogin: boolean) => void
 }
 
 const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 	googleButtonText = 'Sign In with Google',
 	facebookButtonText = 'Sign In with Facebook',
+	setIsPendingGoogleLogin,
 }) => {
 	const { setIsLoggedIn } = useAuthStore()
 	const router = useRouter()
-	const { mutate } = useGoogle()
+	const { mutate, isPending } = useGoogle()
+
+	useEffect(() => {
+		setIsPendingGoogleLogin(isPending)
+	}, [isPending, setIsPendingGoogleLogin])
+
 	const googleLogin = useGoogleLogin({
 		flow: 'auth-code',
 		onSuccess: async response => {
@@ -46,7 +53,9 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 				handleAxiosError(err)
 			}
 		},
-		onError: error => handleAxiosError(error),
+		onError: error => {
+			handleAxiosError(error)
+		},
 	})
 
 	return (
