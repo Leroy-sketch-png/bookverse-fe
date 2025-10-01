@@ -1,4 +1,4 @@
-import { RoleEnum } from '@/lib/enums'
+import { AccountTypeEnum, RoleEnum } from '@/lib/enums'
 
 export type SignInDto = {
 	emailOrUsername: string
@@ -95,3 +95,12 @@ export type GetMeResponse = {
 	message: string
 	result: User
 }
+
+export type SetupProfileDto = {
+	fullName: string
+	location: string
+	accountType: AccountTypeEnum
+	preferences: string
+}
+
+export type SetupProfileResponse = GetMeResponse

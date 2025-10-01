@@ -5,7 +5,7 @@ export const apiEndpoints = {
 		google: '/auth/google',
 		verifyOtp: '/auth/verify-otp',
 		sendOtp: '/auth/send-otp',
-		refreshToken: '/auth/refresh-token',
+		refreshToken: '/auth/refresh',
 		logOut: '/auth/logout',
 		changePassword: '/auth/change-forgot-password',
 	},

@@ -6,6 +6,7 @@ const lottieAnimations = {
 	verifyEmail: require('./lottie-verify-email.json'),
 	emailVerifiedSuccess: require('./lottie-email-verified-success.json'),
 	loading: require('./lottie-loading.json'),
+	setupProfile: require('./lottie-setup-profile.json'),
 }
 
 export default lottieAnimations
