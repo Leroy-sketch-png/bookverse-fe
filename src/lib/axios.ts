@@ -37,6 +37,7 @@ api.interceptors.response.use(
 					toast.error('Your session has expired. Please log in again.', {
 						position: 'bottom-right',
 					})
+					localStorage.clear()
 					window.location.href = routes.logIn
 					return
 				}

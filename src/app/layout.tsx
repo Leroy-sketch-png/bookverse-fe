@@ -6,7 +6,6 @@ import NextTopLoader from 'nextjs-toploader'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import './globals.css'
-// import PollingClient from '@/components/PollingClient'
 
 export const metadata: Metadata = {
 	title: 'Bookverse',
@@ -30,10 +29,7 @@ export default function RootLayout({
 					showSpinner={false}
 					shadow={false}
 				/>
-				<AppProviders>
-					{/* <PollingClient /> */}
-					{children}
-				</AppProviders>
+				<AppProviders>{children}</AppProviders>
 				<ToastContainer
 					position='bottom-right'
 					autoClose={4000}

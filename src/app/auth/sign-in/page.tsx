@@ -1,5 +1,4 @@
 'use client'
-import LoginForm from '@/app/auth/sign-in/components/LoginForm'
 import NotFoundPage from '@/app/not-found'
 import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
@@ -8,6 +7,7 @@ import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { useAuthStore } from '@/store'
 import Link from 'next/link'
+import LoginForm from './components/LoginForm'
 import RightImage from './components/RightImage'
 
 const SignInPage = () => {
