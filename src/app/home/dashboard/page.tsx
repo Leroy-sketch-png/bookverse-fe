@@ -3,6 +3,7 @@
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { useGetMe } from '@/hooks'
+import { useGetTrendingBooks, useGetAIPicks } from '@/hooks/use-get-books'
 import { useAuthStore, useUserStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -12,6 +13,10 @@ const HomePage = () => {
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const { setUser, user } = useUserStore()
 	const { data, isLoading, error } = useGetMe(isLoggedIn === true)
+
+	const { data: trendingData, isLoading: trendingLoading } =
+		useGetTrendingBooks()
+	const { data: aiPicksData, isLoading: aiPicksLoading } = useGetAIPicks()
 
 	useEffect(() => {
 		if (data) setUser(data.result)
@@ -46,11 +51,7 @@ const HomePage = () => {
 						Order Now
 					</button>
 				</div>
-				<img
-					src='/book-sample.jpg'
-					alt='Book Cover'
-					className='w-24 h-32 object-cover rounded-md'
-				/>
+				<img alt='Book Cover' className='w-24 h-32 object-cover rounded-md' />
 			</div>
 
 			<div className='flex gap-2 overflow-x-auto pb-2'>
@@ -68,40 +69,54 @@ const HomePage = () => {
 				<h3 className='font-semibold flex items-center gap-1 mb-2'>
 					🔥 Trending in Vietnam
 				</h3>
-				<div className='grid grid-cols-2 sm:grid-cols-3 gap-4'>
-					{[1, 2, 3].map(i => (
-						<div key={i} className='space-y-1'>
-							<img
-								src='/book-sample.jpg'
-								alt='Book'
-								className='rounded-lg w-full h-40 object-cover'
-							/>
-							<p className='text-sm font-medium truncate'>The Kite Runner</p>
-							<p className='text-red-500 text-sm font-semibold'>$14.99</p>
-						</div>
-					))}
-				</div>
+				{trendingLoading ? (
+					<div className='flex justify-center py-4'>
+						<Loading />
+					</div>
+				) : (
+					<div className='grid grid-cols-2 sm:grid-cols-3 gap-4'>
+						{trendingData?.result.data.slice(0, 3).map(book => (
+							<div key={book.id} className='space-y-1'>
+								<img
+									alt={book.title}
+									src={book.coverImage || '/default-book-cover.jpg'}
+									className='rounded-lg w-full h-40 object-cover'
+								/>
+								<p className='text-sm font-medium truncate'>{book.title}</p>
+								<p className='text-red-500 text-sm font-semibold'>
+									${book.price}
+								</p>
+							</div>
+						))}
+					</div>
+				)}
 			</section>
 
 			<section>
 				<h3 className='font-semibold flex items-center gap-1 mb-2'>
 					🤖 AI Picks for You
 				</h3>
-				<div className='grid grid-cols-2 sm:grid-cols-3 gap-4'>
-					{[1, 2, 3].map(i => (
-						<div key={i} className='space-y-1'>
-							<img
-								src='/book-sample.jpg'
-								alt='Book'
-								className='rounded-lg w-full h-40 object-cover'
-							/>
-							<p className='text-sm font-medium truncate'>
-								The Subtle Art of Not Giving a F*ck
-							</p>
-							<p className='text-red-500 text-sm font-semibold'>$20.99</p>
-						</div>
-					))}
-				</div>
+				{aiPicksLoading ? (
+					<div className='flex justify-center py-4'>
+						<Loading />
+					</div>
+				) : (
+					<div className='grid grid-cols-2 sm:grid-cols-3 gap-4'>
+						{aiPicksData?.result.data.slice(0, 3).map(book => (
+							<div key={book.id} className='space-y-1'>
+								<img
+									alt={book.title}
+									src={book.coverImage || '/default-book-cover.jpg'}
+									className='rounded-lg w-full h-40 object-cover'
+								/>
+								<p className='text-sm font-medium truncate'>{book.title}</p>
+								<p className='text-red-500 text-sm font-semibold'>
+									${book.price}
+								</p>
+							</div>
+						))}
+					</div>
+				)}
 			</section>
 
 			<section>
@@ -115,7 +130,6 @@ const HomePage = () => {
 					{[1, 2, 3].map(i => (
 						<div key={i} className='flex flex-col items-center min-w-[80px]'>
 							<img
-								src='/author-sample.jpg'
 								alt='Author'
 								className='w-16 h-16 rounded-full object-cover'
 							/>
