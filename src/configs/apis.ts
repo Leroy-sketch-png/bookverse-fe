@@ -12,4 +12,7 @@ export const apiEndpoints = {
 	user: {
 		me: '/me',
 	},
+	book: {
+		getBooks: '/books',
+	},
 }

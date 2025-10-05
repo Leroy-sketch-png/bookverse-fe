@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { bookService, BooksResponse } from '@/services/books'
+import bookService from '@/services/books'
+import type { BooksResponse } from '@/lib/types'
 
 export const useGetTrendingBooks = () => {
 	return useQuery<BooksResponse>({
