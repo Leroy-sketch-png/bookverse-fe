@@ -21,7 +21,7 @@ const BookSection = ({ title, books, loading }: BookSectionProps) => (
 					<div key={book.id} className='space-y-1'>
 						<img
 							alt={book.title}
-							src={book.coverImage || '/default-book-cover.jpg'}
+							src={'/images/logo.png'}
 							className='rounded-lg w-full h-44 object-cover shadow-sm'
 						/>
 						<p className='text-sm font-medium truncate'>{book.title}</p>
