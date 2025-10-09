@@ -106,3 +106,38 @@ export type SetupProfileDto = {
 }
 
 export type SetupProfileResponse = GetMeResponse
+
+export interface Book {
+	id: string
+	title: string
+	price: number
+	coverImage?: string
+	author: string
+	category?: string
+}
+
+export interface Pagination {
+	total: number
+	limit: number
+	has_next: boolean
+	page: number
+}
+
+export interface BooksResult {
+	pagination: Pagination
+	data: Book[]
+}
+
+export interface BooksResponse {
+	code: number
+	message: string
+	result: BooksResult
+}
+
+export interface GetBooksParams {
+	q?: string
+	author_id?: string
+	category_id?: string
+	page?: number
+	limit?: number
+}
