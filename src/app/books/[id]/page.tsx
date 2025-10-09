@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { Star } from 'lucide-react'
 
 interface BookDetailPageProps {
-	params: { id: string }
+	params: Promise<{ id: string }>
 }
 
 const booksData = [
@@ -22,8 +22,8 @@ const booksData = [
 	},
 ]
 
-export default function BookDetailPage({ params }: BookDetailPageProps) {
-	const { id } = params
+const BookDetailPage = async ({ params }: BookDetailPageProps) => {
+	const { id } = await params
 	const book = booksData.find(b => b.id === id)
 	if (!book) return notFound()
 
@@ -140,3 +140,4 @@ export default function BookDetailPage({ params }: BookDetailPageProps) {
 		</div>
 	)
 }
+export default BookDetailPage
