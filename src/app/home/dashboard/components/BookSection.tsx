@@ -1,7 +1,8 @@
 'use client'
 
-import Link from 'next/link'
 import Loading from '@/components/ui/loading'
+import Image from 'next/image'
+import Link from 'next/link'
 
 interface BookSectionProps {
 	title: string
@@ -10,7 +11,6 @@ interface BookSectionProps {
 }
 
 const BookSection = ({ title, books, loading }: BookSectionProps) => {
-	// Dữ liệu mẫu (chỉ dùng khi API chưa có data)
 	const dummyBooks = [
 		{
 			id: 1,
@@ -55,9 +55,12 @@ const BookSection = ({ title, books, loading }: BookSectionProps) => {
 							href={`/books/${book.id}`}
 							className='space-y-1 hover:scale-105 transition-transform duration-200 block'
 						>
-							<img
-								alt={book.title}
+							<Image
 								src={book.image || '/images/logo.png'}
+								alt={book.title}
+								width={320}
+								height={176}
+								sizes='(max-width: 640px) 100vw, 320px'
 								className='rounded-lg w-full h-44 object-cover shadow-sm'
 							/>
 							<p className='text-sm font-medium truncate'>{book.title}</p>

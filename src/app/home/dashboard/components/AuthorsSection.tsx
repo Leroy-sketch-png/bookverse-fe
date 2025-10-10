@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+
 const dummyAuthors = [
 	{ id: 1, name: 'John Freeman', role: 'Writer', avatar: '/images/logo.png' },
 	{ id: 2, name: 'Sarah Lee', role: 'Novelist', avatar: '/images/logo.png' },
@@ -20,9 +22,11 @@ const AuthorsSection = () => (
 					key={author.id}
 					className='flex flex-col items-center min-w-[80px] text-center'
 				>
-					<img
+					<Image
 						src={author.avatar}
 						alt={author.name}
+						width={64}
+						height={64}
 						className='w-16 h-16 rounded-full object-cover shadow-sm'
 					/>
 					<p className='text-sm font-medium mt-2'>{author.name}</p>

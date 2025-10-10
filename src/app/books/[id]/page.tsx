@@ -1,5 +1,6 @@
-import { notFound } from 'next/navigation'
 import { Star } from 'lucide-react'
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
 
 interface BookDetailPageProps {
 	params: Promise<{ id: string }>
@@ -29,12 +30,15 @@ const BookDetailPage = async ({ params }: BookDetailPageProps) => {
 
 	return (
 		<div className='min-h-screen bg-white px-6 sm:px-12 py-10'>
-			{/* Ảnh + thông tin cơ bản */}
 			<div className='flex flex-col sm:flex-row gap-8'>
-				<img
+				<Image
 					src={book.image || '/images/logo.png'}
 					alt={book.title}
+					width={320}
+					height={480}
+					sizes='(max-width: 640px) 100vw, 320px'
 					className='w-full sm:w-[320px] h-[480px] object-cover rounded-2xl shadow-lg'
+					priority
 				/>
 
 				<div className='flex-1 space-y-3'>
@@ -124,9 +128,11 @@ const BookDetailPage = async ({ params }: BookDetailPageProps) => {
 							key={i}
 							className='min-w-[160px] flex-shrink-0 space-y-1 hover:scale-105 transition'
 						>
-							<img
+							<Image
 								src={`https://picsum.photos/200/300?random=${i}`}
 								alt='recommend'
+								width={200}
+								height={300}
 								className='w-full h-48 object-cover rounded-xl'
 							/>
 							<p className='text-sm font-medium truncate'>The Kite Runner</p>
