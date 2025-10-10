@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+
 const OfferBanner = () => (
 	<div className='flex items-center justify-between bg-blue-100 rounded-xl p-4'>
 		<div>
@@ -9,9 +11,11 @@ const OfferBanner = () => (
 				Order Now
 			</button>
 		</div>
-		<img
-			alt='Book Offer'
+		<Image
 			src='/images/logo.png'
+			alt='Book Offer'
+			width={96}
+			height={128}
 			className='w-24 h-32 object-cover rounded-md shadow-sm'
 		/>
 	</div>

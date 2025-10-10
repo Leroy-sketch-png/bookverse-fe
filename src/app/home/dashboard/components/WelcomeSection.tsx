@@ -8,7 +8,8 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 	return (
 		<div>
 			<h2 className='text-lg font-semibold'>
-				Good morning, {user.fullName} 👋
+				<span className='text-sm'>Good morning</span>,{' '}
+				{user.fullName || 'John Doe'} 👋
 			</h2>
 		</div>
 	)
