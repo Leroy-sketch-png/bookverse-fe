@@ -12,6 +12,7 @@ import BookSection from './components/BookSection'
 import CategoryTabs from './components/CategoryTabs'
 import OfferBanner from './components/OfferBanner'
 import WelcomeSection from './components/WelcomeSection'
+import BestSellingBooks from '@/app/home/dashboard/components/BestSellingBooks'
 
 const HomePage = () => {
 	const router = useRouter()
@@ -47,6 +48,7 @@ const HomePage = () => {
 	return (
 		<div className='p-4 space-y-6'>
 			<WelcomeSection user={user} />
+			<BestSellingBooks />
 			<OfferBanner />
 			<CategoryTabs />
 			<BookSection
