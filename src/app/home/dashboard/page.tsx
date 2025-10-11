@@ -3,15 +3,15 @@
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { useGetMe } from '@/hooks'
-import { useGetTrendingBooks, useGetAIPicks } from '@/hooks/use-get-books'
+import { useGetAIPicks, useGetTrendingBooks } from '@/hooks/use-get-books'
 import { useAuthStore, useUserStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
-import WelcomeSection from './components/WelcomeSection'
-import OfferBanner from './components/OfferBanner'
-import CategoryTabs from './components/CategoryTabs'
-import BookSection from './components/BookSection'
 import AuthorsSection from './components/AuthorsSection'
+import BookSection from './components/BookSection'
+import CategoryTabs from './components/CategoryTabs'
+import OfferBanner from './components/OfferBanner'
+import WelcomeSection from './components/WelcomeSection'
 
 const HomePage = () => {
 	const router = useRouter()
