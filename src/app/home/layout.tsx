@@ -19,7 +19,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	return (
 		<div>
 			<div className='min-h-screen bg-white pb-16'>{children}</div>
-
+			{/* 
 			<nav className='flex justify-around items-center py-2 border-t bg-white fixed bottom-0 left-0 right-0'>
 				<Link
 					href='/home/dashboard'
@@ -49,7 +49,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					<User className='h-5 w-5' />
 					<span className='text-xs'>Profile</span>
 				</Link>
-			</nav>
+			</nav> */}
 		</div>
 	)
 }
