@@ -125,6 +125,8 @@ export default function SearchPage() {
 								src={book.img}
 								alt={book.title}
 								className='w-full h-44 object-cover rounded-lg mb-3'
+								width={200}
+								height={200}
 							/>
 							<h3 className='text-sm font-semibold text-gray-900 line-clamp-2 mb-1'>
 								{book.title}

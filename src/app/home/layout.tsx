@@ -36,7 +36,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			href: '/home/dashboard',
 			activeColor: 'text-blue-600',
 		},
-		{ name: 'Search', icon: SearchIcon, href: '/home/search' },
+		{ name: 'Search', icon: SearchIcon, href: '/home/dashboard/search' },
 		{ name: 'Library', icon: LibraryIcon, href: '/library' },
 		{ name: 'Categories', icon: GridIcon, href: '/categories' },
 		{ name: 'Discover', icon: CompassIcon, href: '/discover' },
