@@ -14,7 +14,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { PasswordInput } from '@/components/ui/password-input'
 import routes from '@/configs/routes'
 import { useSignIn } from '@/hooks'
-import { encryptPayload } from '@/lib/utils'
+import { decodeJWT, encryptPayload } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
@@ -45,6 +45,7 @@ const LoginForm = () => {
 					toast.success('Login successful!', {
 						position: 'bottom-right',
 					})
+					console.log(decodeJWT(data.result.token))
 					router.push(routes.dashboard)
 				}
 			},
