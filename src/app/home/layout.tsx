@@ -2,8 +2,23 @@
 
 import { ReactNode } from 'react'
 import Link from 'next/link'
-import { Home, ShoppingCart, User, Search } from 'lucide-react'
+import {
+	BellIcon,
+	CompassIcon,
+	GridIcon,
+	HomeIcon,
+	LibraryIcon,
+	StarIcon,
+	SearchIcon,
+} from 'lucide-react'
 import { usePathname } from 'next/navigation'
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from '@/components/ui/popover'
+import Logo from '@/components/Logo'
+import Profile from './Profile'
 
 interface HomeLayoutProps {
 	children: ReactNode
@@ -12,44 +27,117 @@ interface HomeLayoutProps {
 export default function HomeLayout({ children }: HomeLayoutProps) {
 	const pathname = usePathname()
 
-	const isActive = (paths: string[]) => {
-		return paths.some(path => pathname === path)
-	}
+	const isActive = (path: string) => pathname === path
+
+	const navItems = [
+		{
+			name: 'Home',
+			icon: HomeIcon,
+			href: '/home/dashboard',
+			activeColor: 'text-blue-600',
+		},
+		{ name: 'Search', icon: SearchIcon, href: '/home/search' },
+		{ name: 'Library', icon: LibraryIcon, href: '/library' },
+		{ name: 'Categories', icon: GridIcon, href: '/categories' },
+		{ name: 'Discover', icon: CompassIcon, href: '/discover' },
+		{ name: 'Top Charts', icon: StarIcon, href: '/top' },
+	]
 
 	return (
-		<div>
-			<div className='min-h-screen bg-white pb-16'>{children}</div>
-			{/* 
-			<nav className='flex justify-around items-center py-2 border-t bg-white fixed bottom-0 left-0 right-0'>
-				<Link
-					href='/home/dashboard'
-					className={`flex flex-col items-center ${isActive(['/home/dashboard', '/home']) ? 'text-blue-500' : 'text-gray-500'}`}
-				>
-					<Home className='h-5 w-5' />
-					<span className='text-xs'>Home</span>
-				</Link>
-				<Link
-					href='/home/search'
-					className={`flex flex-col items-center ${isActive(['/home/search']) ? 'text-blue-500' : 'text-gray-500'}`}
-				>
-					<Search className='h-5 w-5' />
-					<span className='text-xs'>Search</span>
-				</Link>
-				<Link
-					href='/cart'
-					className={`flex flex-col items-center ${isActive(['/cart']) ? 'text-blue-500' : 'text-gray-500'}`}
-				>
-					<ShoppingCart className='h-5 w-5' />
-					<span className='text-xs'>Cart</span>
-				</Link>
-				<Link
-					href='/profile'
-					className={`flex flex-col items-center ${isActive(['/profile']) ? 'text-blue-500' : 'text-gray-500'}`}
-				>
-					<User className='h-5 w-5' />
-					<span className='text-xs'>Profile</span>
-				</Link>
-			</nav> */}
+		<div className='flex flex-col min-h-screen'>
+			<header className='sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200'>
+				<div className='flex items-center justify-between px-6 py-4 relative'>
+					<Logo />
+
+					{/* Desktop */}
+					<nav className='hidden md:flex items-center gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'>
+						{navItems.map(item => {
+							const Icon = item.icon
+							const active = isActive(item.href)
+							return (
+								<Link
+									key={item.name}
+									href={item.href}
+									className={`flex flex-col items-center gap-1 transition-colors ${
+										active
+											? 'text-blue-600'
+											: 'text-slate-600 hover:text-slate-800'
+									}`}
+								>
+									<Icon size={20} />
+									<span className='text-xs font-medium'>{item.name}</span>
+								</Link>
+							)
+						})}
+					</nav>
+
+					<div className='flex items-center gap-4'>
+						<Popover>
+							<PopoverTrigger asChild>
+								<button className='relative p-2 rounded-xl hover:bg-slate-100 transition-colors duration-200'>
+									<BellIcon className='text-slate-600' size={22} />
+									<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
+								</button>
+							</PopoverTrigger>
+							<PopoverContent className='mr-4 w-80 p-4 shadow-xl border-slate-200'>
+								<div className='flex items-center justify-between mb-4'>
+									<h3 className='font-semibold text-slate-800'>
+										Notifications
+									</h3>
+									<span className='text-xs text-blue-600 font-medium'>
+										3 new
+									</span>
+								</div>
+								<div className='space-y-3'>
+									<div className='p-3 bg-blue-50 rounded-lg border border-blue-100'>
+										<p className='text-sm font-medium text-slate-800'>
+											New book recommendation
+										</p>
+										<p className='text-xs text-slate-600 mt-1'>
+											&apos;The Midnight Library&apos; matches your interests
+										</p>
+									</div>
+									<div className='p-3 rounded-lg border border-slate-100'>
+										<p className='text-sm font-medium text-slate-800'>
+											Reading goal achieved
+										</p>
+										<p className='text-xs text-slate-600 mt-1'>
+											You&apos;ve completed this week&apos;s reading target
+										</p>
+									</div>
+								</div>
+							</PopoverContent>
+						</Popover>
+
+						<Profile />
+					</div>
+				</div>
+			</header>
+
+			{/* Main */}
+			<main className='flex-1 overflow-y-auto'>
+				<div className='mx-auto px-6'>{children}</div>
+			</main>
+
+			{/* Mobile */}
+			<nav className='md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2 backdrop-blur-md'>
+				{navItems.map(item => {
+					const Icon = item.icon
+					const active = isActive(item.href)
+					return (
+						<Link
+							key={item.name}
+							href={item.href}
+							className={`flex flex-col items-center text-xs font-medium ${
+								active ? 'text-blue-600' : 'text-slate-600 hover:text-slate-800'
+							}`}
+						>
+							<Icon size={22} />
+							<span>{item.name}</span>
+						</Link>
+					)
+				})}
+			</nav>
 		</div>
 	)
 }
