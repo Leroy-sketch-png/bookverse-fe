@@ -13,11 +13,15 @@ import CategoryTabs from './components/CategoryTabs'
 import OfferBanner from './components/OfferBanner'
 import WelcomeSection from './components/WelcomeSection'
 import BestSellingBooks from '@/app/home/dashboard/components/BestSellingBooks'
+import SearchBar from './components/SearchBook'
+import { useBooks } from '@/hooks/useBooks'
+import BookSlider from './components/BookSlider'
 
 const HomePage = () => {
 	const router = useRouter()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const { setUser, user } = useUserStore()
+	const { books } = useBooks()
 	const { data, isLoading, error } = useGetMe(isLoggedIn === true)
 
 	const { data: trendingData, isLoading: trendingLoading } =
@@ -50,7 +54,13 @@ const HomePage = () => {
 			<WelcomeSection user={user} />
 			<BestSellingBooks />
 			<OfferBanner />
-			<CategoryTabs />
+			<div className='flex items-center justify-between md:gap-2 gap-1'>
+				<CategoryTabs />
+				<SearchBar />
+			</div>
+			<div className='container mx-auto px-4'>
+				<BookSlider books={books} />
+			</div>
 			<BookSection
 				title='🔥 Trending in Vietnam'
 				books={trendingData?.result.data ?? []}

@@ -1,7 +1,8 @@
 'use client'
 
+import { Barcode, Camera, Search } from 'lucide-react'
+import Image from 'next/image'
 import { useState } from 'react'
-import { Search, Camera, Barcode } from 'lucide-react'
 
 const quickCategories = [
 	{ name: 'Fiction', count: '2,847 books', color: 'bg-indigo-200' },
@@ -120,7 +121,7 @@ export default function SearchPage() {
 							key={index}
 							className='bg-white rounded-xl shadow-sm p-3 hover:shadow-md transition cursor-pointer'
 						>
-							<img
+							<Image
 								src={book.img}
 								alt={book.title}
 								className='w-full h-44 object-cover rounded-lg mb-3'

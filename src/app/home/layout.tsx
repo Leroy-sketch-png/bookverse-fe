@@ -18,7 +18,7 @@ import {
 	PopoverTrigger,
 } from '@/components/ui/popover'
 import Logo from '@/components/Logo'
-import Profile from './Profile'
+import Profile from './dashboard/components/Profile'
 
 interface HomeLayoutProps {
 	children: ReactNode
