@@ -6,6 +6,7 @@ import NextTopLoader from 'nextjs-toploader'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import './globals.css'
+import Footer from '@/components/footer/Footer'
 
 export const metadata: Metadata = {
 	title: 'Bookverse',
@@ -30,6 +31,7 @@ export default function RootLayout({
 					shadow={false}
 				/>
 				<AppProviders>{children}</AppProviders>
+				<Footer />
 				<ToastContainer
 					position='bottom-right'
 					autoClose={4000}
