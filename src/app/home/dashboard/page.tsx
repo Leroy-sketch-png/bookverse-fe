@@ -34,17 +34,17 @@ const HomePage = () => {
 		}
 	}, [error, router])
 
-	useEffect(() => {
-		if (!isLoggedIn && hasHydrated) {
-			router.push(routes.logIn)
-		}
-	}, [isLoggedIn, router, hasHydrated])
+	// useEffect(() => {
+	// 	if (!isLoggedIn && hasHydrated) {
+	// 		router.push(routes.logIn)
+	// 	}
+	// }, [isLoggedIn, router, hasHydrated])
 
-	if (!hasHydrated || isLoading || !user) return <Loading />
+	if (!hasHydrated || isLoading) return <Loading />
 
 	return (
 		<div className='space-y-6 md:py-6 py-4'>
-			<WelcomeSection user={user} />
+			{/* <WelcomeSection user={user} /> */}
 			<BestSellingBooks />
 			<OfferBanner />
 			<div className='relative flex flex-col md:gap-3 gap-2 md:mt-8 mt-4'>
