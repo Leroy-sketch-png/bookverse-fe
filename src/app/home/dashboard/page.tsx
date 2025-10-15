@@ -1,21 +1,18 @@
 'use client'
 
+import BestSellingBooks from '@/app/home/dashboard/components/BestSellingBooks'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { useGetMe } from '@/hooks'
-import { useGetAIPicks, useGetTrendingBooks } from '@/hooks/use-get-books'
+import { useBooks } from '@/hooks/useBooks'
 import { useAuthStore, useUserStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
-import AuthorsSection from './components/AuthorsSection'
-import BookSection from './components/BookSection'
+import BookSlider from './components/BookSlider'
 import CategoryTabs from './components/CategoryTabs'
 import OfferBanner from './components/OfferBanner'
-import WelcomeSection from './components/WelcomeSection'
-import BestSellingBooks from '@/app/home/dashboard/components/BestSellingBooks'
 import SearchBar from './components/SearchBook'
-import { useBooks } from '@/hooks/useBooks'
-import BookSlider from './components/BookSlider'
+import WelcomeSection from './components/WelcomeSection'
 
 const HomePage = () => {
 	const router = useRouter()
@@ -23,10 +20,6 @@ const HomePage = () => {
 	const { setUser, user } = useUserStore()
 	const { books } = useBooks()
 	const { data, isLoading, error } = useGetMe(isLoggedIn === true)
-
-	const { data: trendingData, isLoading: trendingLoading } =
-		useGetTrendingBooks()
-	const { data: aiPicksData, isLoading: aiPicksLoading } = useGetAIPicks()
 
 	useEffect(() => {
 		if (data) setUser(data.result)
@@ -50,28 +43,27 @@ const HomePage = () => {
 	if (!hasHydrated || isLoading || !user) return <Loading />
 
 	return (
-		<div className='p-4 space-y-6'>
+		<div className='space-y-6 md:py-6 py-4'>
 			<WelcomeSection user={user} />
 			<BestSellingBooks />
 			<OfferBanner />
-			<div className='flex items-center justify-between md:gap-2 gap-1'>
-				<CategoryTabs />
-				<SearchBar />
+			<div className='relative flex flex-col md:gap-3 gap-2 md:mt-8 mt-4'>
+				<div className='flex flex-col'>
+					<h2 className='text-xl font-bold text-slate-800'>Available Books</h2>
+					<p className='text-sm text-slate-600'>
+						Browse our collection of books currently in stock and ready for you
+						to explore.
+					</p>
+				</div>
+
+				<div className='flex items-center justify-between md:gap-2 gap-1'>
+					<CategoryTabs />
+					<SearchBar />
+				</div>
+				<div className='container mx-auto px-4 flex flex-col md:gap-3 gap-2'>
+					<BookSlider books={books} />
+				</div>
 			</div>
-			<div className='container mx-auto px-4'>
-				<BookSlider books={books} />
-			</div>
-			<BookSection
-				title='🔥 Trending in Vietnam'
-				books={trendingData?.result.data ?? []}
-				loading={trendingLoading}
-			/>
-			<BookSection
-				title='🤖 AI Picks for You'
-				books={aiPicksData?.result.data ?? []}
-				loading={aiPicksLoading}
-			/>
-			<AuthorsSection />
 		</div>
 	)
 }
