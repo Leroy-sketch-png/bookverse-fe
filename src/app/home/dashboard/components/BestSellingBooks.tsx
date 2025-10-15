@@ -131,7 +131,7 @@ const BestSellingBooks = () => {
 	}
 
 	return (
-		<div className='relative md:px-6 px-3 md:py-4 py-2'>
+		<div className='relative md:py-4 py-2'>
 			<div className='flex justify-between items-center md:mb-4 mb-2'>
 				<div className='flex flex-col'>
 					<h2 className='text-xl font-bold text-slate-800'>
