@@ -57,7 +57,9 @@ export function NavigationMenuDemo() {
 		<NavigationMenu viewport={false}>
 			<NavigationMenuList>
 				<NavigationMenuItem>
-					<NavigationMenuTrigger>Home</NavigationMenuTrigger>
+					<NavigationMenuTrigger className='bg-transparent'>
+						Home
+					</NavigationMenuTrigger>
 					<NavigationMenuContent>
 						<ul className='grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]'>
 							<li className='row-span-3'>
@@ -88,7 +90,9 @@ export function NavigationMenuDemo() {
 					</NavigationMenuContent>
 				</NavigationMenuItem>
 				<NavigationMenuItem>
-					<NavigationMenuTrigger>Components</NavigationMenuTrigger>
+					<NavigationMenuTrigger className='bg-transparent'>
+						Components
+					</NavigationMenuTrigger>
 					<NavigationMenuContent>
 						<ul className='grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]'>
 							{components.map(component => (

@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/popover'
 import Logo from '@/components/Logo'
 import Profile from './dashboard/components/Profile'
+import { MobileAuthenticatedNavbar } from '@/components/navbar/MobileAuthenticatedNavbar'
 
 interface HomeLayoutProps {
 	children: ReactNode
@@ -47,9 +48,10 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 		<div className='flex flex-col min-h-screen'>
 			<header className='sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200'>
 				<div className='flex items-center justify-between px-6 py-4 relative'>
-					<Logo />
+					<div className='hidden md:block'>
+						<Logo />
+					</div>
 
-					{/* Desktop */}
 					<nav className='hidden md:flex items-center gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'>
 						{navItems.map(item => {
 							const Icon = item.icon
@@ -71,7 +73,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						})}
 					</nav>
 
-					<div className='flex items-center gap-4'>
+					<div className='items-center gap-4 hidden md:flex'>
 						<Popover>
 							<PopoverTrigger asChild>
 								<button className='relative p-2 rounded-xl hover:bg-slate-100 transition-colors duration-200'>
@@ -111,33 +113,15 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 
 						<Profile />
 					</div>
+
+					<div className='block md:hidden'>
+						<MobileAuthenticatedNavbar />
+					</div>
 				</div>
 			</header>
-
-			{/* Main */}
 			<main className='flex-1 overflow-y-auto'>
 				<div className='mx-auto px-6'>{children}</div>
 			</main>
-
-			{/* Mobile */}
-			<nav className='md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2 backdrop-blur-md'>
-				{navItems.map(item => {
-					const Icon = item.icon
-					const active = isActive(item.href)
-					return (
-						<Link
-							key={item.name}
-							href={item.href}
-							className={`flex flex-col items-center text-xs font-medium ${
-								active ? 'text-blue-600' : 'text-slate-600 hover:text-slate-800'
-							}`}
-						>
-							<Icon size={22} />
-							<span>{item.name}</span>
-						</Link>
-					)
-				})}
-			</nav>
 		</div>
 	)
 }

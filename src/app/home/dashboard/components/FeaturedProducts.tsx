@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, StarIcon } from 'lucide-react'
+import Loading from '@/components/ui/loading'
 
 interface Book {
 	id: string
@@ -14,7 +15,7 @@ interface Book {
 	discount?: number
 }
 
-const BestSellingBooks = () => {
+const FeaturedProducts = () => {
 	const [currentSlide, setCurrentSlide] = useState(0)
 	const [books, setBooks] = useState<Book[]>([])
 
@@ -115,31 +116,18 @@ const BestSellingBooks = () => {
 		)
 	}
 
-	if (books.length === 0) {
-		return (
-			<div className='w-full mx-auto px-6 py-12'>
-				<div className='flex justify-between items-center mb-8'>
-					<h2 className='text-3xl font-bold text-slate-800'>
-						Best Selling Books
-					</h2>
-				</div>
-				<div className='flex justify-center items-center h-48'>
-					<p className='text-gray-500'>Loading books...</p>
-				</div>
-			</div>
-		)
-	}
+	if (books.length === 0) return <Loading />
 
 	return (
 		<div className='relative md:py-4 py-2'>
 			<div className='flex justify-between items-center md:mb-4 mb-2'>
 				<div className='flex flex-col'>
 					<h2 className='text-xl font-bold text-slate-800'>
-						Best Selling Books
+						Featured Products
 					</h2>
 					<p className='text-sm text-slate-600'>
-						Discover the most loved and trending books that readers can&apos;t
-						put down
+						Explore our hand-picked selection of top products that customers
+						love
 					</p>
 				</div>
 
@@ -245,4 +233,4 @@ const BestSellingBooks = () => {
 	)
 }
 
-export default BestSellingBooks
+export default FeaturedProducts
