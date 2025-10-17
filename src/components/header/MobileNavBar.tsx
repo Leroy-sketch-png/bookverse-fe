@@ -1,7 +1,7 @@
 'use client'
 
-import { Menu } from 'lucide-react'
-import Link from 'next/link'
+import Profile from '@/app/home/dashboard/components/Profile'
+import Logo from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import {
 	Sheet,
@@ -11,8 +11,13 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from '@/components/ui/sheet'
+import routes from '@/configs/routes'
+import { useAuthStore } from '@/store'
+import { Menu } from 'lucide-react'
+import Link from 'next/link'
 
 export function MobileNav() {
+	const { isLoggedIn } = useAuthStore()
 	return (
 		<Sheet>
 			<SheetTrigger asChild>
@@ -26,10 +31,10 @@ export function MobileNav() {
 				</Button>
 			</SheetTrigger>
 
-			<SheetContent side='left' className='w-64 sm:w-80'>
+			<SheetContent side='right' className='w-75 sm:w-80'>
 				<SheetHeader>
 					<SheetTitle className='text-lg font-semibold text-slate-700'>
-						Menu
+						<Logo />
 					</SheetTitle>
 				</SheetHeader>
 
@@ -70,6 +75,25 @@ export function MobileNav() {
 						</Link>
 					</SheetClose>
 				</nav>
+
+				{isLoggedIn ? (
+					<div className='flex flex-col items-center justify-center mt-14'>
+						<Profile />
+					</div>
+				) : (
+					<div
+						className='flex items-center justify-center gap-3 flex-col
+				px-10 mt-14'
+					>
+						<Button className='cursor-pointer w-full' variant='outline' asChild>
+							<Link href={routes.logIn}>Login</Link>
+						</Button>
+
+						<Button className='cursor-pointer w-full' asChild>
+							<Link href={routes.signUp}>Register</Link>
+						</Button>
+					</div>
+				)}
 			</SheetContent>
 		</Sheet>
 	)

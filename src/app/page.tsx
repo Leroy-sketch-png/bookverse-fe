@@ -11,6 +11,7 @@ import Link from 'next/link'
 import Profile from '@/app/home/dashboard/components/Profile'
 import { NavigationMenuDemo } from '@/components/header/NavigationMenuDemo'
 import { MobileNav } from '@/components/header/MobileNavBar'
+import LandingButtons from '@/components/buttons/LandingButtons'
 
 const LandingPage = () => {
 	const { isLoggedIn } = useAuthStore()
@@ -30,11 +31,6 @@ const LandingPage = () => {
   ${isScrolled ? 'py-2 md:py-2 shadow-md' : 'py-4 md:py-5'} md:px-6 px-4`}
 			>
 				<div className='flex w-full items-center justify-between md:hidden'>
-					<Logo
-						className={`transition-transform duration-300 ${
-							isScrolled ? 'scale-90' : 'scale-100'
-						}`}
-					/>
 					<MobileNav />
 				</div>
 
@@ -47,19 +43,7 @@ const LandingPage = () => {
 
 					<NavigationMenuDemo />
 
-					{isLoggedIn ? (
-						<Profile />
-					) : (
-						<div className='flex items-center justify-center gap-2'>
-							<Button className='cursor-pointer' variant='outline' asChild>
-								<Link href={routes.logIn}>Login</Link>
-							</Button>
-
-							<Button className='cursor-pointer' asChild>
-								<Link href={routes.signUp}>Register</Link>
-							</Button>
-						</div>
-					)}
+					{isLoggedIn ? <Profile /> : <LandingButtons />}
 				</div>
 			</header>
 
