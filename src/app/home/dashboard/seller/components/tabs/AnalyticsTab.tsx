@@ -1,11 +1,10 @@
 'use client'
-import React from 'react'
 import { BarChart3, DollarSign, ShoppingBag, Users } from 'lucide-react'
+import SalesChart from '../SalesChart'
 
 const AnalyticsTab = () => {
 	return (
-		<div className='space-y-6 h-[2000px]'>
-			{/* Header */}
+		<div className='space-y-6'>
 			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between'>
 				<h1 className='text-2xl font-semibold text-gray-800'>
 					Seller Analytics
@@ -13,7 +12,6 @@ const AnalyticsTab = () => {
 				<p className='text-sm text-gray-500'>Updated just now</p>
 			</div>
 
-			{/* Stats cards */}
 			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
 				<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
 					<div>
@@ -56,34 +54,21 @@ const AnalyticsTab = () => {
 				</div>
 			</div>
 
-			{/* Sales trend */}
 			<div className='bg-white border border-gray-100 rounded-xl shadow-sm p-5'>
 				<h2 className='text-lg font-semibold text-gray-800 mb-3'>
 					Sales Overview
 				</h2>
-				<div className='text-sm text-gray-500'>
+				<div className='text-sm text-gray-500 md:mb-3 mb-2'>
 					<p>
-						This week’s sales increased by{' '}
+						This week&apos;s sales increased by{' '}
 						<span className='text-green-600'>12%</span> compared to last week.
-						You’re on track to exceed your monthly goal!
+						You&apos;re on track to exceed your monthly goal!
 					</p>
 				</div>
-				<div className='mt-5 h-32 flex items-end justify-between gap-2'>
-					{[50, 70, 40, 90, 60, 80, 100].map((h, i) => (
-						<div
-							key={i}
-							className='flex-1 bg-blue-100 rounded-md relative overflow-hidden'
-							style={{ height: `${h}%` }}
-						>
-							<div className='absolute bottom-0 w-full bg-blue-500 h-full'></div>
-						</div>
-					))}
-				</div>
-				<div className='mt-3 flex justify-between text-xs text-gray-400'>
-					{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
-						<span key={day}>{day}</span>
-					))}
-				</div>
+				<SalesChart
+					data={[50, 70, 40, 90, 60, 80, 100]}
+					labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
+				/>
 			</div>
 
 			{/* Recent Orders + Top Products */}
