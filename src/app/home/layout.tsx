@@ -1,25 +1,26 @@
 'use client'
 
-import { ReactNode } from 'react'
-import Link from 'next/link'
+import Logo from '@/components/Logo'
+import { MobileAuthenticatedNavbar } from '@/components/navbar/MobileAuthenticatedNavbar'
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from '@/components/ui/popover'
 import {
 	BellIcon,
 	CompassIcon,
 	GridIcon,
 	HomeIcon,
 	LibraryIcon,
-	StarIcon,
 	SearchIcon,
+	StoreIcon,
 } from 'lucide-react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from '@/components/ui/popover'
-import Logo from '@/components/Logo'
+import { ReactNode } from 'react'
 import Profile from './dashboard/components/Profile'
-import { MobileAuthenticatedNavbar } from '@/components/navbar/MobileAuthenticatedNavbar'
+import { useUserStore } from '@/store'
 
 interface HomeLayoutProps {
 	children: ReactNode
@@ -27,8 +28,12 @@ interface HomeLayoutProps {
 
 export default function HomeLayout({ children }: HomeLayoutProps) {
 	const pathname = usePathname()
+	const { user } = useUserStore()
 
-	const isActive = (path: string) => pathname === path
+	const isActive = (path: string) => {
+		const cleanPath = path.split('?')[0]
+		return pathname === cleanPath
+	}
 
 	const navItems = [
 		{
@@ -41,7 +46,16 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 		{ name: 'Library', icon: LibraryIcon, href: '/library' },
 		{ name: 'Categories', icon: GridIcon, href: '/categories' },
 		{ name: 'Discover', icon: CompassIcon, href: '/discover' },
-		{ name: 'Top Charts', icon: StarIcon, href: '/top' },
+		...(user?.accountType !== 'seller'
+			? [
+					{
+						name: 'Seller',
+						icon: StoreIcon,
+						href: '/home/dashboard/seller?tab=analytics',
+						activeColor: 'text-green-600',
+					},
+				]
+			: []),
 	]
 
 	return (
@@ -119,7 +133,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					</div>
 				</div>
 			</header>
-			<main className='flex-1 overflow-y-auto'>
+			<main className='flex-1'>
 				<div className='mx-auto px-6'>{children}</div>
 			</main>
 		</div>

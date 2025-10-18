@@ -9,8 +9,8 @@ interface AppLayoutProps {
 const AppLayout = ({ children }: AppLayoutProps) => {
 	return (
 		<div className='flex flex-col min-h-screen'>
-			<main className='flex-1 overflow-y-auto'>
-				<div className='mx-auto px-6 '>{children}</div>
+			<main className='flex-1'>
+				<div className='mx-auto px-6'>{children}</div>
 			</main>
 		</div>
 	)
