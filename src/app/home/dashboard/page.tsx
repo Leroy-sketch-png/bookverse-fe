@@ -1,7 +1,8 @@
 'use client'
 
-import FeaturedProducts from '@/app/home/dashboard/components/FeaturedProducts'
 import WelcomeSection from '@/app/home/dashboard/components/WelcomeSection'
+import PopularBooks from '@/components/PopularBooks'
+import TrendingBooks from '@/components/TrendingBooks'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { useGetMe } from '@/hooks'
@@ -44,9 +45,10 @@ const HomePage = () => {
 
 	return (
 		<div className='space-y-6 md:py-6 py-4'>
-			<WelcomeSection user={user} />
-			<FeaturedProducts />
+			{user && <WelcomeSection user={user} />}
+			<TrendingBooks />
 			<OfferBanner />
+			<PopularBooks />
 			<div className='relative flex flex-col md:gap-3 gap-2 md:mt-8 mt-4'>
 				<div className='flex flex-col'>
 					<h2 className='text-xl font-bold text-slate-800'>Available Books</h2>
