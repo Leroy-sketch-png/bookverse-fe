@@ -14,6 +14,7 @@ import BookSlider from './components/BookSlider'
 import CategoryTabs from './components/CategoryTabs'
 import OfferBanner from './components/OfferBanner'
 import SearchBar from './components/SearchBook'
+import AuthorsList from '@/app/home/dashboard/components/AuthorsList'
 
 const HomePage = () => {
 	const router = useRouter()
@@ -35,13 +36,13 @@ const HomePage = () => {
 		}
 	}, [error, router])
 
-	useEffect(() => {
-		if (!isLoggedIn && hasHydrated) {
-			router.push(routes.logIn)
-		}
-	}, [isLoggedIn, router, hasHydrated])
+	// useEffect(() => {
+	// 	if (!isLoggedIn && hasHydrated) {
+	// 		router.push(routes.logIn)
+	// 	}
+	// }, [isLoggedIn, router, hasHydrated])
 
-	if (!hasHydrated || isLoading || !user) return <Loading />
+	if (!hasHydrated || isLoading) return <Loading />
 
 	return (
 		<div className='space-y-6 md:py-6 py-4'>
@@ -49,6 +50,7 @@ const HomePage = () => {
 			<TrendingBooks />
 			<OfferBanner />
 			<PopularBooks />
+
 			<div className='relative flex flex-col md:gap-3 gap-2 md:mt-8 mt-4'>
 				<div className='flex flex-col'>
 					<h2 className='text-xl font-bold text-slate-800'>Available Books</h2>
@@ -58,13 +60,40 @@ const HomePage = () => {
 					</p>
 				</div>
 
-				<div className='flex items-center justify-between md:gap-2 gap-1'>
-					<CategoryTabs />
-					<SearchBar />
+				<div className='relative flex flex-col'>
+					<div className='flex items-center justify-between md:gap-2 gap-1'>
+						<CategoryTabs />
+						<SearchBar />
+					</div>
+
+					<div className='px-4 flex flex-col md:gap-3 gap-2'>
+						<BookSlider books={books} />
+					</div>
 				</div>
-				<div className='container mx-auto px-4 flex flex-col md:gap-3 gap-2'>
-					<BookSlider books={books} />
+			</div>
+
+			<div className='relative flex flex-col'>
+				<div className='flex items-end justify-between md:mb-5 mb-3'>
+					<div className='flex flex-col'>
+						<h2 className='text-xl font-bold text-slate-800'>
+							Featured Authors
+						</h2>
+						<p className='text-sm text-slate-600'>
+							Discover inspiring authors and follow them for their newest
+							releases.
+						</p>
+					</div>
+
+					<button
+						className='text-sm font-medium text-indigo-600 
+	hover:text-indigo-700 cursor-pointer transition-colors 
+	hover:bg-indigo-50 px-3 py-1.5 rounded-md'
+					>
+						See all →
+					</button>
 				</div>
+
+				<AuthorsList />
 			</div>
 		</div>
 	)
