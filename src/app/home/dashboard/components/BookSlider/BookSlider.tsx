@@ -56,7 +56,6 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				}}
 				pagination={{
 					clickable: true,
-					el: '.book-slider-pagination',
 				}}
 				autoplay={{
 					delay: 4500,
@@ -72,12 +71,13 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 					swiper.navigation.init()
 					swiper.navigation.update()
 				}}
-				className='!pb-12'
 			>
 				{books.map(book => (
 					<SwiperSlide key={book.id}>
-						<div className='bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 p-3 flex flex-col'>
-							{/* Image placeholder */}
+						<div
+							className='bg-white rounded-xl shadow-sm border 
+						border-gray-100 hover:shadow-md transition-all duration-300 p-3 flex flex-col'
+						>
 							<div className='relative w-full h-48 bg-gray-100 rounded-lg mb-3 flex items-center justify-center'>
 								<span className='text-gray-400 text-sm'>Book Cover</span>
 								<button className='absolute top-2 right-2 bg-indigo-600 hover:bg-indigo-700 text-white p-2 rounded-full shadow-md transition-all duration-300'>
@@ -85,7 +85,6 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 								</button>
 							</div>
 
-							{/* Info */}
 							<div className='flex flex-col flex-grow'>
 								<h3 className='text-base font-semibold text-slate-800 line-clamp-2'>
 									{book.title}
@@ -122,8 +121,6 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 					</button>
 				</div>
 			</Swiper>
-
-			<div className='book-slider-pagination flex justify-center gap-1 [&_.swiper-pagination-bullet]:w-2.5 [&_.swiper-pagination-bullet]:h-2.5 [&_.swiper-pagination-bullet]:bg-slate-300 [&_.swiper-pagination-bullet-active]:bg-indigo-500' />
 		</section>
 	)
 }
