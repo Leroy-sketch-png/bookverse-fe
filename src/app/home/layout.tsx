@@ -47,7 +47,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 		{ name: 'Library', icon: LibraryIcon, href: '/library' },
 		{ name: 'Categories', icon: GridIcon, href: '/categories' },
 		{ name: 'Discover', icon: CompassIcon, href: '/discover' },
-		...(user?.accountType !== 'seller'
+		...(user?.accountType === 'SELLER'
 			? [
 					{
 						name: 'Seller',
