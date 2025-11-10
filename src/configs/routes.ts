@@ -7,6 +7,15 @@ const routes = {
 	verifyOtp: '/auth/verify-otp',
 	emailVerifiedSuccess: '/auth/verify-email/success',
 	setupProfile: '/onboarding/profile/setup',
+	seller: {
+		onboarding: '/onboarding/seller',
+		dashboard: '/home/dashboard/seller?tab=analytics',
+		listings: '/home/dashboard/seller?tab=products',
+		orders: '/home/dashboard/seller?tab=orders',
+		settings: '/home/dashboard/seller?tab=settings',
+		addListing: '/seller/listings/add',
+		editListing: (id: string) => `/seller/listings/${id}/edit`,
+	},
 }
 
 export default routes
