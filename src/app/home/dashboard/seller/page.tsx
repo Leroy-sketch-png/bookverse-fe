@@ -21,7 +21,7 @@ function SellerDashboardContent() {
 	}, [hasHydrated, isLoggedIn, router])
 
 	if (!hasHydrated) return <Loading />
-	
+
 	// Only sellers can access this dashboard
 	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
 		return <NotFoundPage />

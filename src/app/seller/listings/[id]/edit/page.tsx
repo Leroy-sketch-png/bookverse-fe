@@ -2,13 +2,18 @@
 
 import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, use } from 'react'
 import Loading from '@/components/ui/loading'
 import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import EditBookListingForm from './components/EditBookListingForm'
 
-export default function EditListingPage({ params }: { params: { id: string } }) {
+export default function EditListingPage({
+	params,
+}: {
+	params: Promise<{ id: string }>
+}) {
+	const { id } = use(params)
 	const { user } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
@@ -20,7 +25,7 @@ export default function EditListingPage({ params }: { params: { id: string } }) 
 	}, [hasHydrated, isLoggedIn, router])
 
 	if (!hasHydrated) return <Loading />
-	
+
 	// Only sellers can edit listings
 	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
 		return <NotFoundPage />
@@ -34,7 +39,7 @@ export default function EditListingPage({ params }: { params: { id: string } }) 
 					Update your book listing information
 				</p>
 			</div>
-			<EditBookListingForm listingId={params.id} />
+			<EditBookListingForm listingId={id} />
 		</div>
 	)
 }

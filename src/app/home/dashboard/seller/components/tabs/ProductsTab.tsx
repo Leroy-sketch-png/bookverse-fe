@@ -7,11 +7,9 @@ import { Edit, Plus, Search, Trash2 } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { LoadingButton } from '@/components/ui/loading-button'
-import {
-	useGetSellerListings,
-	useDeleteBookListing,
-} from '@/hooks/use-seller'
+import { useGetSellerListings, useDeleteBookListing } from '@/hooks/use-seller'
 import type { BookListing } from '@/lib/types'
+import Image from 'next/image'
 
 const ProductsTab = () => {
 	const { data: listingsData, isLoading } = useGetSellerListings()
@@ -95,13 +93,13 @@ const ProductsTab = () => {
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Active</p>
 					<p className='text-2xl font-bold mt-1 text-green-600'>
-						{listings.filter((l) => l.status === 'active').length}
+						{listings.filter(l => l.status === 'active').length}
 					</p>
 				</div>
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Out of Stock</p>
 					<p className='text-2xl font-bold mt-1 text-red-600'>
-						{listings.filter((l) => l.status === 'out_of_stock').length}
+						{listings.filter(l => l.status === 'out_of_stock').length}
 					</p>
 				</div>
 				<div className='bg-card border border-border rounded-lg p-4'>
@@ -121,7 +119,7 @@ const ProductsTab = () => {
 						<Input
 							placeholder='Search by title or author...'
 							value={searchQuery}
-							onChange={(e) => setSearchQuery(e.target.value)}
+							onChange={e => setSearchQuery(e.target.value)}
 							className='pl-10'
 						/>
 					</div>
@@ -129,7 +127,7 @@ const ProductsTab = () => {
 					{/* Status Filter */}
 					<select
 						value={filterStatus}
-						onChange={(e) => setFilterStatus(e.target.value)}
+						onChange={e => setFilterStatus(e.target.value)}
 						className='px-4 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring min-w-[150px]'
 					>
 						<option value='all'>All Status</option>
@@ -187,18 +185,23 @@ const ProductsTab = () => {
 								</tr>
 							</thead>
 							<tbody className='divide-y divide-border'>
-								{filteredListings.map((listing) => (
-									<tr key={listing.id} className='hover:bg-muted/30 transition-colors'>
+								{filteredListings.map(listing => (
+									<tr
+										key={listing.id}
+										className='hover:bg-muted/30 transition-colors'
+									>
 										<td className='px-4 py-4'>
 											<div className='flex items-center gap-3'>
-												<div className='w-12 h-16 bg-muted rounded flex-shrink-0 overflow-hidden'>
-													<img
-														src={listing.images?.[0] || '/images/placeholder-book.jpg'}
+												<div className='w-12 h-16 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
+													<Image
+														src={
+															listing.images?.[0] ||
+															'/images/placeholder-book.jpg'
+														}
 														alt={listing.title}
-														className='w-full h-full object-cover'
-														onError={(e) => {
-															e.currentTarget.src = '/images/placeholder-book.jpg'
-														}}
+														fill
+														className='object-cover'
+														sizes='48px'
 													/>
 												</div>
 												<div className='min-w-0'>
@@ -229,7 +232,9 @@ const ProductsTab = () => {
 										<td className='px-4 py-4 text-sm hidden lg:table-cell'>
 											{listing.sold}
 										</td>
-										<td className='px-4 py-4'>{getStatusBadge(listing.status)}</td>
+										<td className='px-4 py-4'>
+											{getStatusBadge(listing.status)}
+										</td>
 										<td className='px-4 py-4'>
 											<div className='flex items-center justify-end gap-2'>
 												<Link href={routes.seller.editListing(listing.id)}>
@@ -245,7 +250,9 @@ const ProductsTab = () => {
 													variant='ghost'
 													size='sm'
 													className='h-8 w-8 p-0 text-destructive hover:text-destructive'
-													onClick={() => handleDelete(listing.id, listing.title)}
+													onClick={() =>
+														handleDelete(listing.id, listing.title)
+													}
 												>
 													<Trash2 className='h-4 w-4' />
 												</Button>
@@ -270,4 +277,3 @@ const ProductsTab = () => {
 }
 
 export default ProductsTab
-

@@ -6,12 +6,15 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { Package, Search, Truck } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import {
-	useGetSellerOrders,
-	useUpdateOrderStatus,
-} from '@/hooks/use-seller'
+import { useGetSellerOrders, useUpdateOrderStatus } from '@/hooks/use-seller'
+import Image from 'next/image'
 
-type OrderStatus = 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
+type OrderStatus =
+	| 'pending'
+	| 'processing'
+	| 'shipped'
+	| 'delivered'
+	| 'cancelled'
 
 const OrdersTab = () => {
 	const { data: ordersData, isLoading } = useGetSellerOrders()
@@ -125,19 +128,19 @@ const OrdersTab = () => {
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Pending</p>
 					<p className='text-2xl font-bold mt-1 text-yellow-600'>
-						{orders.filter((o) => o.status === 'pending').length}
+						{orders.filter(o => o.status === 'pending').length}
 					</p>
 				</div>
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Processing</p>
 					<p className='text-2xl font-bold mt-1 text-blue-600'>
-						{orders.filter((o) => o.status === 'processing').length}
+						{orders.filter(o => o.status === 'processing').length}
 					</p>
 				</div>
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Shipped</p>
 					<p className='text-2xl font-bold mt-1 text-purple-600'>
-						{orders.filter((o) => o.status === 'shipped').length}
+						{orders.filter(o => o.status === 'shipped').length}
 					</p>
 				</div>
 			</div>
@@ -151,7 +154,7 @@ const OrdersTab = () => {
 						<Input
 							placeholder='Search by order number, book, or buyer...'
 							value={searchQuery}
-							onChange={(e) => setSearchQuery(e.target.value)}
+							onChange={e => setSearchQuery(e.target.value)}
 							className='pl-10'
 						/>
 					</div>
@@ -159,7 +162,7 @@ const OrdersTab = () => {
 					{/* Status Filter */}
 					<select
 						value={filterStatus}
-						onChange={(e) => setFilterStatus(e.target.value)}
+						onChange={e => setFilterStatus(e.target.value)}
 						className='px-4 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring min-w-[150px]'
 					>
 						<option value='all'>All Status</option>
@@ -183,7 +186,7 @@ const OrdersTab = () => {
 						</p>
 					</div>
 				) : (
-					filteredOrders.map((order) => (
+					filteredOrders.map(order => (
 						<div
 							key={order.id}
 							className='bg-card border border-border rounded-lg p-4 sm:p-6 hover:shadow-md transition-shadow'
@@ -212,14 +215,13 @@ const OrdersTab = () => {
 								<div className='space-y-3'>
 									{order.books.map((book, index) => (
 										<div key={index} className='flex items-start gap-4'>
-											<div className='w-16 h-20 bg-muted rounded flex-shrink-0 overflow-hidden'>
-												<img
+											<div className='w-16 h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
+												<Image
 													src={book.image || '/images/placeholder-book.jpg'}
 													alt={book.title}
-													className='w-full h-full object-cover'
-													onError={e => {
-														e.currentTarget.src = '/images/placeholder-book.jpg'
-													}}
+													fill
+													className='object-cover'
+													sizes='64px'
 												/>
 											</div>
 											<div>
@@ -302,13 +304,11 @@ const OrdersTab = () => {
 			{showTrackingModal && (
 				<div className='fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50'>
 					<div className='bg-card rounded-lg p-6 max-w-md w-full shadow-xl'>
-						<h3 className='text-lg font-semibold mb-4'>
-							Add Tracking Number
-						</h3>
+						<h3 className='text-lg font-semibold mb-4'>Add Tracking Number</h3>
 						<Input
 							placeholder='Enter tracking number'
 							value={trackingNumber}
-							onChange={(e) => setTrackingNumber(e.target.value)}
+							onChange={e => setTrackingNumber(e.target.value)}
 							className='mb-4'
 						/>
 						<div className='flex gap-3'>
@@ -344,4 +344,3 @@ const OrdersTab = () => {
 }
 
 export default OrdersTab
-

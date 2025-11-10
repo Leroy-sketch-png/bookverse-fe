@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { Textarea } from '@/components/ui/textarea'
+import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Upload, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -60,12 +61,9 @@ const editBookListingSchema = z.object({
 		)
 		.optional()
 		.or(z.literal('')),
-	condition: z.enum(
-		['new', 'like_new', 'very_good', 'good', 'acceptable'],
-		{
-			message: 'Please select the book condition',
-		},
-	),
+	condition: z.enum(['new', 'like_new', 'very_good', 'good', 'acceptable'], {
+		message: 'Please select the book condition',
+	}),
 	category: z.enum(
 		[
 			'fiction',
@@ -274,9 +272,7 @@ export default function EditBookListingForm({
 							className={`cursor-pointer ${images.length >= 5 ? 'opacity-50 cursor-not-allowed' : ''}`}
 						>
 							<Upload className='h-12 w-12 mx-auto mb-4 text-muted-foreground' />
-							<p className='text-sm font-medium mb-1'>
-								Click to upload images
-							</p>
+							<p className='text-sm font-medium mb-1'>Click to upload images</p>
 							<p className='text-xs text-muted-foreground'>
 								PNG, JPG up to 5MB (max 5 images)
 							</p>
@@ -288,11 +284,13 @@ export default function EditBookListingForm({
 						<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4'>
 							{images.map((image, index) => (
 								<div key={image.id} className='relative group'>
-									<div className='aspect-[3/4] bg-muted rounded-lg overflow-hidden border border-border'>
-										<img
+									<div className='aspect-[3/4] bg-muted rounded-lg overflow-hidden border border-border relative'>
+										<Image
 											src={image.url}
 											alt={`Upload ${index + 1}`}
-											className='w-full h-full object-cover'
+											fill
+											className='object-cover'
+											sizes='(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw'
 										/>
 									</div>
 									<button
@@ -358,10 +356,7 @@ export default function EditBookListingForm({
 								<FormItem>
 									<FormLabel>ISBN</FormLabel>
 									<FormControl>
-										<Input
-											placeholder='Enter ISBN (optional)'
-											{...field}
-										/>
+										<Input placeholder='Enter ISBN (optional)' {...field} />
 									</FormControl>
 									<FormDescription>10 or 13 digits, no hyphens</FormDescription>
 									<FormMessage />

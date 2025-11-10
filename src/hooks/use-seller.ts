@@ -14,10 +14,7 @@ import {
 import { queryKeys } from '@/configs/query-keys'
 import routes from '@/configs/routes'
 import { handleAxiosError } from '@/lib/utils'
-import type {
-	BookListingDto,
-	UpdateOrderStatusDto,
-} from '@/lib/types'
+import type { BookListingDto, UpdateOrderStatusDto } from '@/lib/types'
 
 export function useRegisterSeller() {
 	const router = useRouter()
@@ -28,7 +25,7 @@ export function useRegisterSeller() {
 			toast.success('Successfully registered as a seller!')
 			router.push(routes.seller.dashboard)
 		},
-		onError: (error) => handleAxiosError(error),
+		onError: error => handleAxiosError(error),
 	})
 }
 
@@ -50,7 +47,7 @@ export function useCreateBookListing() {
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
 			router.push(routes.seller.listings)
 		},
-		onError: (error) => handleAxiosError(error),
+		onError: error => handleAxiosError(error),
 	})
 }
 
@@ -74,7 +71,7 @@ export function useUpdateBookListing() {
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
 			router.push(routes.seller.listings)
 		},
-		onError: (error) => handleAxiosError(error),
+		onError: error => handleAxiosError(error),
 	})
 }
 
@@ -87,7 +84,7 @@ export function useDeleteBookListing() {
 			toast.success('Listing deleted successfully!')
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
 		},
-		onError: (error) => handleAxiosError(error),
+		onError: error => handleAxiosError(error),
 	})
 }
 
@@ -108,6 +105,6 @@ export function useUpdateOrderStatus() {
 			toast.success('Order status updated successfully!')
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.orders] })
 		},
-		onError: (error) => handleAxiosError(error),
+		onError: error => handleAxiosError(error),
 	})
 }

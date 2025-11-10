@@ -20,7 +20,7 @@ export default function AddBookListingPage() {
 	}, [hasHydrated, isLoggedIn, router])
 
 	if (!hasHydrated) return <Loading />
-	
+
 	// Only sellers can add listings
 	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
 		return <NotFoundPage />

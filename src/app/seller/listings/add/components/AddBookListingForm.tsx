@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { Textarea } from '@/components/ui/textarea'
+import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Upload, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -60,12 +61,9 @@ const addBookListingSchema = z.object({
 		)
 		.optional()
 		.or(z.literal('')),
-	condition: z.enum(
-		['new', 'like_new', 'very_good', 'good', 'acceptable'],
-		{
-			message: 'Please select the book condition',
-		},
-	),
+	condition: z.enum(['new', 'like_new', 'very_good', 'good', 'acceptable'], {
+		message: 'Please select the book condition',
+	}),
 	category: z.enum(
 		[
 			'fiction',
@@ -141,27 +139,27 @@ export default function AddBookListingForm() {
 		}
 
 		// Validate file sizes (max 5MB each)
-		const oversizedFiles = files.filter((file) => file.size > 5 * 1024 * 1024)
+		const oversizedFiles = files.filter(file => file.size > 5 * 1024 * 1024)
 		if (oversizedFiles.length > 0) {
 			toast.error('Each image must be less than 5MB')
 			return
 		}
 
-		setImageFiles((prev) => [...prev, ...files])
+		setImageFiles(prev => [...prev, ...files])
 
 		// Create previews
-		files.forEach((file) => {
+		files.forEach(file => {
 			const reader = new FileReader()
 			reader.onloadend = () => {
-				setImagePreviews((prev) => [...prev, reader.result as string])
+				setImagePreviews(prev => [...prev, reader.result as string])
 			}
 			reader.readAsDataURL(file)
 		})
 	}
 
 	const removeImage = (index: number) => {
-		setImageFiles((prev) => prev.filter((_, i) => i !== index))
-		setImagePreviews((prev) => prev.filter((_, i) => i !== index))
+		setImageFiles(prev => prev.filter((_, i) => i !== index))
+		setImagePreviews(prev => prev.filter((_, i) => i !== index))
 	}
 
 	const onSubmit = (data: AddBookListingFormData) => {
@@ -216,11 +214,15 @@ export default function AddBookListingForm() {
 							<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4'>
 								{imagePreviews.map((preview, index) => (
 									<div key={index} className='relative group'>
-										<img
-											src={preview}
-											alt={`Preview ${index + 1}`}
-											className='w-full h-32 object-cover rounded-lg border border-border'
-										/>
+										<div className='relative w-full h-32 rounded-lg border border-border overflow-hidden'>
+											<Image
+												src={preview}
+												alt={`Preview ${index + 1}`}
+												fill
+												className='object-cover'
+												sizes='(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw'
+											/>
+										</div>
 										<button
 											type='button'
 											onClick={() => removeImage(index)}
@@ -322,7 +324,7 @@ export default function AddBookListingForm() {
 											type='number'
 											placeholder='e.g., 1960'
 											{...field}
-											onChange={(e) =>
+											onChange={e =>
 												field.onChange(
 													e.target.value ? parseInt(e.target.value) : undefined,
 												)
@@ -355,7 +357,7 @@ export default function AddBookListingForm() {
 											{...field}
 											className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring'
 										>
-											{bookCategories.map((cat) => (
+											{bookCategories.map(cat => (
 												<option key={cat.value} value={cat.value}>
 													{cat.label}
 												</option>
@@ -378,7 +380,7 @@ export default function AddBookListingForm() {
 											{...field}
 											className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring'
 										>
-											{bookConditions.map((cond) => (
+											{bookConditions.map(cond => (
 												<option key={cond.value} value={cond.value}>
 													{cond.label}
 												</option>
@@ -415,7 +417,7 @@ export default function AddBookListingForm() {
 												step='0.01'
 												placeholder='9.99'
 												{...field}
-												onChange={(e) =>
+												onChange={e =>
 													field.onChange(parseFloat(e.target.value) || 0)
 												}
 												className='pl-7'
@@ -438,7 +440,7 @@ export default function AddBookListingForm() {
 											type='number'
 											placeholder='1'
 											{...field}
-											onChange={(e) =>
+											onChange={e =>
 												field.onChange(parseInt(e.target.value) || 1)
 											}
 										/>
@@ -476,37 +478,37 @@ export default function AddBookListingForm() {
 									{field.value.length}/2000 characters (minimum 50 characters)
 								</FormDescription>
 								<FormMessage />
-					</FormItem>
-					)}
-				/>
-			</div>
-
-			{/* Action Buttons */}
-			<div className='flex gap-3 pt-4'>
-				<Button
-					type='button'
-					variant='outline'
-					onClick={() => router.back()}
-					disabled={form.formState.isSubmitting}
-					className='flex-1 md:flex-initial md:min-w-[120px]'
-				>
-					Cancel
-				</Button>
-				{isPending ? (
-					<LoadingButton
-						text='Creating...'
-						className='flex-1 md:flex-initial md:min-w-[200px]'
+							</FormItem>
+						)}
 					/>
-				) : (
+				</div>
+
+				{/* Action Buttons */}
+				<div className='flex gap-3 pt-4'>
 					<Button
-						type='submit'
-						className='flex-1 md:flex-initial md:min-w-[200px]'
+						type='button'
+						variant='outline'
+						onClick={() => router.back()}
+						disabled={form.formState.isSubmitting}
+						className='flex-1 md:flex-initial md:min-w-[120px]'
 					>
-						Create Listing
+						Cancel
 					</Button>
-				)}
-			</div>
-		</form>
-	</Form>
-)
+					{isPending ? (
+						<LoadingButton
+							text='Creating...'
+							className='flex-1 md:flex-initial md:min-w-[200px]'
+						/>
+					) : (
+						<Button
+							type='submit'
+							className='flex-1 md:flex-initial md:min-w-[200px]'
+						>
+							Create Listing
+						</Button>
+					)}
+				</div>
+			</form>
+		</Form>
+	)
 }

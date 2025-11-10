@@ -86,7 +86,7 @@ const SetupProfileForm = () => {
 							position: 'bottom-right',
 						})
 						setIsClickedSubmitButton(false)
-						
+
 						// Redirect based on account type
 						if (values.accountType === AccountTypeEnum.SELLER) {
 							router.push(routes.seller.onboarding)

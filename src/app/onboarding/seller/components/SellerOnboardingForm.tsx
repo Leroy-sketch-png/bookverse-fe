@@ -38,7 +38,7 @@ const sellerOnboardingSchema = z.object({
 	responseTime: z.enum(['within_1_hour', 'within_6_hours', 'within_24_hours'], {
 		message: 'Please select your expected response time',
 	}),
-	termsAccepted: z.boolean().refine((val) => val === true, {
+	termsAccepted: z.boolean().refine(val => val === true, {
 		message: 'You must accept the seller terms and conditions',
 	}),
 })
@@ -218,22 +218,22 @@ export default function SellerOnboardingForm() {
 										<FormMessage />
 									</div>
 								</FormItem>
-					)}
-					/>
-				</div>
+							)}
+						/>
+					</div>
 
-				{/* Action Buttons */}
-				<div className='flex gap-3 pt-4'>
-					{isPending ? (
-						<LoadingButton text='Registering...' className='w-full' />
-					) : (
-						<Button type='submit' className='w-full'>
-							Complete Registration
-						</Button>
-					)}
+					{/* Action Buttons */}
+					<div className='flex gap-3 pt-4'>
+						{isPending ? (
+							<LoadingButton text='Registering...' className='w-full' />
+						) : (
+							<Button type='submit' className='w-full'>
+								Complete Registration
+							</Button>
+						)}
+					</div>
 				</div>
-			</div>
-		</form>
-	</Form>
-)
+			</form>
+		</Form>
+	)
 }
