@@ -15,4 +15,11 @@ export const apiEndpoints = {
 	book: {
 		getBooks: '/books',
 	},
+	seller: {
+		register: '/seller/register',
+		listings: '/seller/listings',
+		listing: (id: string) => `/seller/listings/${id}`,
+		orders: '/seller/orders',
+		order: (id: string) => `/seller/orders/${id}`,
+	},
 }
