@@ -15,6 +15,7 @@ import {
 	LibraryIcon,
 	SearchIcon,
 	StoreIcon,
+	ShoppingCartIcon,
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -124,6 +125,13 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 								</div>
 							</PopoverContent>
 						</Popover>
+						<Link
+							href='/home/cart'
+							className='relative p-2 rounded-xl hover:bg-slate-100 transition-colors duration-200'
+						>
+							<ShoppingCartIcon className='text-slate-600' size={22} />
+							<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
+						</Link>
 
 						<Profile />
 					</div>
