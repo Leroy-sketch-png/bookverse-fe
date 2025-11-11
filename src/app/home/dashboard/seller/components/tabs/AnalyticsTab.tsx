@@ -1,15 +1,35 @@
 'use client'
-import { BarChart3, DollarSign, ShoppingBag, Users } from 'lucide-react'
+import {
+	BarChart3,
+	DollarSign,
+	ShoppingBag,
+	Users,
+	ArrowRight,
+} from 'lucide-react'
+import Link from 'next/link'
 import SalesChart from '../SalesChart'
+import routes from '@/configs/routes'
+import { Button } from '@/components/ui/button'
 
 const AnalyticsTab = () => {
 	return (
 		<div className='space-y-6'>
-			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between'>
-				<h1 className='text-2xl font-semibold text-gray-800'>
-					Seller Analytics
-				</h1>
-				<p className='text-sm text-gray-500'>Updated just now</p>
+			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
+				<div>
+					<h1 className='text-2xl font-semibold text-gray-800'>
+						Seller Analytics
+					</h1>
+					<p className='text-sm text-gray-500 mt-1'>Updated just now</p>
+				</div>
+				<Link href={routes.seller.analytics}>
+					<Button
+						variant='outline'
+						className='border-orange-200 text-orange-600 hover:bg-orange-50 hover:text-orange-700 hover:border-orange-300 transition-colors'
+					>
+						View Full Analytics
+						<ArrowRight size={16} className='ml-2' />
+					</Button>
+				</Link>
 			</div>
 
 			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
