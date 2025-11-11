@@ -389,3 +389,29 @@ export type CustomerInsightsResponse = {
 	message: string
 	result: CustomerInsights
 }
+
+// Revenue Trend Types
+export type RevenueTrendDataPoint = {
+	date: string // Format: "YYYY-MM-DD"
+	revenue: number
+	orders: number
+}
+
+export type RevenueTrend = {
+	data: RevenueTrendDataPoint[]
+	summary: {
+		totalRevenue: number
+		averageRevenue: number
+		peakDay: {
+			date: string
+			revenue: number
+		}
+		trend: number // Percentage change vs previous period
+	}
+}
+
+export type RevenueTrendResponse = {
+	code: number
+	message: string
+	result: RevenueTrend
+}

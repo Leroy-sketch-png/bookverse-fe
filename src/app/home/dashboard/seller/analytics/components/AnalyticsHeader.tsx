@@ -4,11 +4,19 @@ import { Button } from '@/components/ui/button'
 import { Download, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import routes from '@/configs/routes'
+import { toast } from 'react-toastify'
 
-export default function AnalyticsHeader() {
+interface AnalyticsHeaderProps {
+	onExport?: () => void
+}
+
+export default function AnalyticsHeader({ onExport }: AnalyticsHeaderProps) {
 	const handleExport = () => {
-		// TODO: Implement export functionality
-		console.log('Exporting analytics report...')
+		if (onExport) {
+			onExport()
+		} else {
+			toast.info('Export feature will be available soon!')
+		}
 	}
 
 	return (

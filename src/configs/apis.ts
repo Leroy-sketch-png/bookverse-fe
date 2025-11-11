@@ -30,6 +30,7 @@ export const apiEndpoints = {
 				`/seller/${sellerId}/conversion-funnel`,
 			customerInsights: (sellerId: number) =>
 				`/seller/${sellerId}/customer-insights`,
+			revenueTrend: (sellerId: number) => `/seller/${sellerId}/revenue-trend`,
 		},
 	},
 }

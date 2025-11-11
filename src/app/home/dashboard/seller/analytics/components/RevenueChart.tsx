@@ -1,47 +1,203 @@
 'use client'
 
+import { useState } from 'react'
+import { Line } from 'react-chartjs-2'
+import {
+	Chart as ChartJS,
+	CategoryScale,
+	LinearScale,
+	PointElement,
+	LineElement,
+	Title,
+	Tooltip,
+	Legend,
+	Filler,
+} from 'chart.js'
 import { AnalyticsPeriod } from '@/lib/types'
+import { useGetRevenueTrend } from '@/hooks/use-seller'
+
+// Register Chart.js components
+ChartJS.register(
+	CategoryScale,
+	LinearScale,
+	PointElement,
+	LineElement,
+	Title,
+	Tooltip,
+	Legend,
+	Filler,
+)
 
 interface RevenueChartProps {
 	sellerId: number
 	period: AnalyticsPeriod
 }
 
-export default function RevenueChart({}: RevenueChartProps) {
+const periodOptions: { label: string; value: AnalyticsPeriod }[] = [
+	{ label: '7 Days', value: '7d' },
+	{ label: '30 Days', value: '30d' },
+	{ label: '90 Days', value: '90d' },
+	{ label: '1 Year', value: '1y' },
+]
+
+export default function RevenueChart({
+	sellerId,
+	period: initialPeriod,
+}: RevenueChartProps) {
+	const [selectedPeriod, setSelectedPeriod] =
+		useState<AnalyticsPeriod>(initialPeriod)
+	const { data, isLoading } = useGetRevenueTrend(sellerId, selectedPeriod)
+
+	const revenueData = data?.result
+
+	// Prepare chart data
+	const chartData = {
+		labels: revenueData?.data.map(d => {
+			const date = new Date(d.date)
+			return date.toLocaleDateString('en-US', {
+				month: 'short',
+				day: 'numeric',
+			})
+		}),
+		datasets: [
+			{
+				label: 'Revenue',
+				data: revenueData?.data.map(d => d.revenue),
+				borderColor: 'rgb(249, 115, 22)', // Orange-500
+				backgroundColor: 'rgba(249, 115, 22, 0.1)',
+				fill: true,
+				tension: 0.4,
+				pointRadius: 3,
+				pointHoverRadius: 6,
+				pointBackgroundColor: 'rgb(249, 115, 22)',
+				pointBorderColor: '#fff',
+				pointBorderWidth: 2,
+			},
+		],
+	}
+
+	const options = {
+		responsive: true,
+		maintainAspectRatio: false,
+		plugins: {
+			legend: {
+				display: false,
+			},
+			tooltip: {
+				backgroundColor: 'rgba(0, 0, 0, 0.8)',
+				titleColor: '#fff',
+				bodyColor: '#fff',
+				padding: 12,
+				borderColor: 'rgba(249, 115, 22, 0.3)',
+				borderWidth: 1,
+				callbacks: {
+					label: (context: any) => {
+						const value = context.parsed.y
+						const index = context.dataIndex
+						const orders = revenueData?.data[index]?.orders || 0
+						return [`Revenue: ${value.toLocaleString()} đ`, `Orders: ${orders}`]
+					},
+				},
+			},
+		},
+		scales: {
+			x: {
+				grid: {
+					display: false,
+				},
+				ticks: {
+					font: {
+						size: 11,
+					},
+					color: '#6b7280',
+				},
+			},
+			y: {
+				grid: {
+					color: 'rgba(0, 0, 0, 0.05)',
+				},
+				ticks: {
+					font: {
+						size: 11,
+					},
+					color: '#6b7280',
+					callback: (value: any) => {
+						if (value >= 1000000) {
+							return `${(value / 1000000).toFixed(1)}M đ`
+						} else if (value >= 1000) {
+							return `${(value / 1000).toFixed(0)}K đ`
+						}
+						return `${value} đ`
+					},
+				},
+			},
+		},
+	}
+
 	return (
 		<div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
 			<div className='flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4'>
-				<h2 className='text-xl font-bold text-gray-800'>📈 Revenue Trend</h2>
+				<div>
+					<h2 className='text-xl font-bold text-gray-800'>📈 Revenue Trend</h2>
+					{revenueData && (
+						<div className='mt-2 flex flex-wrap gap-4 text-sm text-gray-600'>
+							<span>
+								<strong className='text-gray-800'>
+									{revenueData.summary.totalRevenue.toLocaleString()} đ
+								</strong>{' '}
+								total
+							</span>
+							<span>•</span>
+							<span>
+								<strong className='text-gray-800'>
+									{revenueData.summary.averageRevenue.toLocaleString()} đ
+								</strong>{' '}
+								avg/day
+							</span>
+							<span>•</span>
+							<span
+								className={
+									revenueData.summary.trend >= 0
+										? 'text-green-600 font-semibold'
+										: 'text-red-600 font-semibold'
+								}
+							>
+								{revenueData.summary.trend >= 0 ? '↑' : '↓'}{' '}
+								{Math.abs(revenueData.summary.trend).toFixed(1)}%
+							</span>
+						</div>
+					)}
+				</div>
 				<div className='flex gap-2'>
-					<button className='px-3 py-1 text-sm rounded-lg border-2 border-gray-200 hover:border-orange-500 transition-colors'>
-						7 Days
-					</button>
-					<button className='px-3 py-1 text-sm rounded-lg border-2 border-orange-500 bg-orange-500 text-white font-semibold'>
-						30 Days
-					</button>
-					<button className='px-3 py-1 text-sm rounded-lg border-2 border-gray-200 hover:border-orange-500 transition-colors'>
-						90 Days
-					</button>
-					<button className='px-3 py-1 text-sm rounded-lg border-2 border-gray-200 hover:border-orange-500 transition-colors'>
-						1 Year
-					</button>
+					{periodOptions.map(option => (
+						<button
+							key={option.value}
+							onClick={() => setSelectedPeriod(option.value)}
+							className={`px-3 py-1 text-sm rounded-lg border-2 transition-colors ${
+								selectedPeriod === option.value
+									? 'border-orange-500 bg-orange-500 text-white font-semibold'
+									: 'border-gray-200 hover:border-orange-500'
+							}`}
+						>
+							{option.label}
+						</button>
+					))}
 				</div>
 			</div>
 
-			{/* Chart Placeholder */}
-			<div className='h-[300px] bg-gray-50 rounded-lg flex flex-col items-center justify-center text-center p-6'>
-				<div className='text-gray-600 font-semibold mb-2'>
-					📊 Line Chart: Daily revenue over time
-				</div>
-				<div className='text-sm text-gray-500 space-y-1'>
-					<p>Peak: 15/10 (2.5M đ) • Average: 1.5M đ/day • Trend: +24%</p>
-					<p className='mt-4'>
-						<span className='inline-block w-3 h-3 bg-blue-500 rounded-full mr-2'></span>
-						Current Period •
-						<span className='inline-block w-3 h-3 bg-red-500 rounded-full mx-2'></span>
-						Previous Period (comparison)
-					</p>
-				</div>
+			{/* Chart */}
+			<div className='h-[300px]'>
+				{isLoading ? (
+					<div className='h-full bg-gray-50 rounded-lg flex items-center justify-center'>
+						<div className='text-gray-500'>Loading chart data...</div>
+					</div>
+				) : revenueData ? (
+					<Line data={chartData} options={options} />
+				) : (
+					<div className='h-full bg-gray-50 rounded-lg flex items-center justify-center'>
+						<div className='text-gray-500'>No data available</div>
+					</div>
+				)}
 			</div>
 		</div>
 	)

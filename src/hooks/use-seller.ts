@@ -15,6 +15,7 @@ import {
 	getTrafficSources,
 	getConversionFunnel,
 	getCustomerInsights,
+	getRevenueTrend,
 } from '@/services/seller'
 import { queryKeys } from '@/configs/query-keys'
 import routes from '@/configs/routes'
@@ -170,6 +171,17 @@ export function useGetCustomerInsights(
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.customerInsights(period),
 		queryFn: () => getCustomerInsights(sellerId, period),
+		enabled: !!sellerId,
+	})
+}
+
+export function useGetRevenueTrend(
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+) {
+	return useQuery({
+		queryKey: queryKeys.seller.analytics.revenueTrend(period),
+		queryFn: () => getRevenueTrend(sellerId, period),
 		enabled: !!sellerId,
 	})
 }
