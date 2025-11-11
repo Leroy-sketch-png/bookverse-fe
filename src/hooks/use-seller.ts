@@ -16,6 +16,8 @@ import {
 	getConversionFunnel,
 	getCustomerInsights,
 	getRevenueTrend,
+	applyForProSeller,
+	bulkUploadBooks,
 } from '@/services/seller'
 import { queryKeys } from '@/configs/query-keys'
 import routes from '@/configs/routes'
@@ -183,5 +185,36 @@ export function useGetRevenueTrend(
 		queryKey: queryKeys.seller.analytics.revenueTrend(period),
 		queryFn: () => getRevenueTrend(sellerId, period),
 		enabled: !!sellerId,
+	})
+}
+
+export function useApplyForProSeller() {
+	const router = useRouter()
+
+	return useMutation({
+		mutationFn: applyForProSeller,
+		onSuccess: () => {
+			toast.success(
+				'PRO application submitted! We will review within 2-3 business days.',
+			)
+			router.push(routes.seller.dashboard)
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+
+export function useBulkUploadBooks() {
+	const queryClient = useQueryClient()
+	const router = useRouter()
+
+	return useMutation({
+		mutationFn: bulkUploadBooks,
+		onSuccess: data => {
+			const count = data.result?.length || 0
+			toast.success(`Successfully uploaded ${count} books!`)
+			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
+			router.push(routes.seller.listings)
+		},
+		onError: error => handleAxiosError(error),
 	})
 }
