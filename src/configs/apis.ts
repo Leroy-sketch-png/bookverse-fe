@@ -19,8 +19,13 @@ export const apiEndpoints = {
 		register: '/seller/register',
 		listings: '/seller/listings',
 		listing: (id: string) => `/seller/listings/${id}`,
+		bulkUpload: '/seller/listings/bulk-upload',
 		orders: '/seller/orders',
 		order: (id: string) => `/seller/orders/${id}`,
+		pro: {
+			apply: '/seller/pro/apply',
+			status: '/seller/pro/status',
+		},
 		analytics: {
 			stats: (sellerId: number) => `/seller/${sellerId}/stats`,
 			topProducts: (sellerId: number) => `/seller/${sellerId}/top-products`,
