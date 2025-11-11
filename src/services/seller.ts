@@ -14,6 +14,7 @@ import type {
 	TrafficSourcesResponse,
 	ConversionFunnelResponse,
 	CustomerInsightsResponse,
+	RevenueTrendResponse,
 	AnalyticsPeriod,
 } from '@/lib/types'
 
@@ -194,6 +195,19 @@ export const getCustomerInsights = async (
 ): Promise<CustomerInsightsResponse> => {
 	const response = await api.get<CustomerInsightsResponse>(
 		apiEndpoints.seller.analytics.customerInsights(sellerId),
+		{
+			params: { period },
+		},
+	)
+	return response.data
+}
+
+export const getRevenueTrend = async (
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+): Promise<RevenueTrendResponse> => {
+	const response = await api.get<RevenueTrendResponse>(
+		apiEndpoints.seller.analytics.revenueTrend(sellerId),
 		{
 			params: { period },
 		},

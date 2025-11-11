@@ -16,6 +16,7 @@ export const queryKeys = {
 				'seller-customer-insights',
 				period,
 			],
+			revenueTrend: (period: string) => ['seller-revenue-trend', period],
 		},
 	},
 }
