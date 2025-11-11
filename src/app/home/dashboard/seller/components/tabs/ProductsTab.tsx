@@ -3,15 +3,17 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import routes from '@/configs/routes'
-import { Edit, Plus, Search, Trash2 } from 'lucide-react'
+import { Edit, Plus, Search, Trash2, Upload } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { useGetSellerListings, useDeleteBookListing } from '@/hooks/use-seller'
 import type { BookListing } from '@/lib/types'
 import Image from 'next/image'
+import { useUserStore } from '@/store'
 
 const ProductsTab = () => {
+	const user = useUserStore(state => state.user)
 	const { data: listingsData, isLoading } = useGetSellerListings()
 	const { mutate: deleteListing } = useDeleteBookListing()
 	const [searchQuery, setSearchQuery] = useState('')
@@ -66,6 +68,8 @@ const ProductsTab = () => {
 		)
 	}
 
+	const isPro = user?.accountType === 'PRO_SELLER'
+
 	return (
 		<div className='space-y-6'>
 			{/* Header */}
@@ -76,12 +80,22 @@ const ProductsTab = () => {
 						Manage your book inventory
 					</p>
 				</div>
-				<Link href={routes.seller.addListing}>
-					<Button className='w-full sm:w-auto'>
-						<Plus className='h-4 w-4 mr-2' />
-						Add New Listing
-					</Button>
-				</Link>
+				<div className='flex flex-col sm:flex-row gap-2 w-full sm:w-auto'>
+					{isPro && (
+						<Link href={routes.seller.bulkUpload}>
+							<Button variant='outline' className='w-full sm:w-auto'>
+								<Upload className='mr-2 h-4 w-4' />
+								Bulk Upload
+							</Button>
+						</Link>
+					)}
+					<Link href={routes.seller.addListing}>
+						<Button className='w-full sm:w-auto'>
+							<Plus className='mr-2 h-4 w-4' />
+							Add Listing
+						</Button>
+					</Link>
+				</div>
 			</div>
 
 			{/* Stats Cards */}
