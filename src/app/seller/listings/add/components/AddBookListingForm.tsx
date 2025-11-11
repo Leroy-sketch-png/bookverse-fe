@@ -1,0 +1,514 @@
+'use client'
+
+import { Button } from '@/components/ui/button'
+import {
+	Form,
+	FormControl,
+	FormDescription,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { LoadingButton } from '@/components/ui/loading-button'
+import { Textarea } from '@/components/ui/textarea'
+import Image from 'next/image'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Upload, X } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
+import { z } from 'zod'
+import { useCreateBookListing } from '@/hooks/use-seller'
+
+const bookConditions = [
+	{ value: 'new', label: 'New' },
+	{ value: 'like_new', label: 'Like New' },
+	{ value: 'very_good', label: 'Very Good' },
+	{ value: 'good', label: 'Good' },
+	{ value: 'acceptable', label: 'Acceptable' },
+] as const
+
+const bookCategories = [
+	{ value: 'fiction', label: 'Fiction' },
+	{ value: 'non_fiction', label: 'Non-Fiction' },
+	{ value: 'science', label: 'Science' },
+	{ value: 'history', label: 'History' },
+	{ value: 'biography', label: 'Biography' },
+	{ value: 'self_help', label: 'Self-Help' },
+	{ value: 'technology', label: 'Technology' },
+	{ value: 'art', label: 'Art' },
+	{ value: 'children', label: 'Children' },
+	{ value: 'comics', label: 'Comics & Graphic Novels' },
+] as const
+
+const addBookListingSchema = z.object({
+	title: z
+		.string()
+		.min(3, 'Title must be at least 3 characters')
+		.max(200, 'Title must be less than 200 characters'),
+	author: z
+		.string()
+		.min(2, 'Author name must be at least 2 characters')
+		.max(100, 'Author name must be less than 100 characters'),
+	isbn: z
+		.string()
+		.regex(
+			/^(?:\d{10}|\d{13})$/,
+			'ISBN must be either 10 or 13 digits (no hyphens)',
+		)
+		.optional()
+		.or(z.literal('')),
+	condition: z.enum(['new', 'like_new', 'very_good', 'good', 'acceptable'], {
+		message: 'Please select the book condition',
+	}),
+	category: z.enum(
+		[
+			'fiction',
+			'non_fiction',
+			'science',
+			'history',
+			'biography',
+			'self_help',
+			'technology',
+			'art',
+			'children',
+			'comics',
+		],
+		{
+			message: 'Please select a category',
+		},
+	),
+	price: z
+		.number()
+		.min(0.01, 'Price must be at least $0.01')
+		.max(10000, 'Price must be less than $10,000'),
+	stock: z
+		.number()
+		.int('Stock must be a whole number')
+		.min(1, 'Stock must be at least 1')
+		.max(1000, 'Stock must be less than 1,000'),
+	description: z
+		.string()
+		.min(50, 'Description must be at least 50 characters')
+		.max(2000, 'Description must be less than 2000 characters'),
+	publishYear: z
+		.number()
+		.int('Year must be a whole number')
+		.min(1800, 'Year must be 1800 or later')
+		.max(new Date().getFullYear(), `Year cannot be in the future`)
+		.optional(),
+	publisher: z
+		.string()
+		.max(100, 'Publisher name must be less than 100 characters')
+		.optional()
+		.or(z.literal('')),
+})
+
+type AddBookListingFormData = z.infer<typeof addBookListingSchema>
+
+export default function AddBookListingForm() {
+	const router = useRouter()
+	const { mutate: createListing, isPending } = useCreateBookListing()
+	const [imageFiles, setImageFiles] = useState<File[]>([])
+	const [imagePreviews, setImagePreviews] = useState<string[]>([])
+
+	const form = useForm<AddBookListingFormData>({
+		resolver: zodResolver(addBookListingSchema),
+		defaultValues: {
+			title: '',
+			author: '',
+			isbn: '',
+			condition: 'good',
+			category: 'fiction',
+			price: 0,
+			stock: 1,
+			description: '',
+			publishYear: undefined,
+			publisher: '',
+		},
+	})
+
+	const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const files = Array.from(e.target.files || [])
+		if (imageFiles.length + files.length > 5) {
+			toast.error('Maximum 5 images allowed')
+			return
+		}
+
+		// Validate file sizes (max 5MB each)
+		const oversizedFiles = files.filter(file => file.size > 5 * 1024 * 1024)
+		if (oversizedFiles.length > 0) {
+			toast.error('Each image must be less than 5MB')
+			return
+		}
+
+		setImageFiles(prev => [...prev, ...files])
+
+		// Create previews
+		files.forEach(file => {
+			const reader = new FileReader()
+			reader.onloadend = () => {
+				setImagePreviews(prev => [...prev, reader.result as string])
+			}
+			reader.readAsDataURL(file)
+		})
+	}
+
+	const removeImage = (index: number) => {
+		setImageFiles(prev => prev.filter((_, i) => i !== index))
+		setImagePreviews(prev => prev.filter((_, i) => i !== index))
+	}
+
+	const onSubmit = (data: AddBookListingFormData) => {
+		if (imageFiles.length === 0) {
+			toast.error('Please upload at least one book image')
+			return
+		}
+
+		createListing({
+			...data,
+			publisher: data.publisher || '',
+			publishYear: data.publishYear || new Date().getFullYear(),
+			images: imageFiles,
+		})
+	}
+
+	return (
+		<Form {...form}>
+			<form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
+				{/* Book Images */}
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6'>
+					<h2 className='text-xl font-semibold mb-4'>Book Images</h2>
+
+					<div className='space-y-4'>
+						{/* Image Upload Area */}
+						<div className='border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary transition-colors'>
+							<input
+								type='file'
+								accept='image/*'
+								multiple
+								onChange={handleImageUpload}
+								className='hidden'
+								id='image-upload'
+								disabled={imageFiles.length >= 5}
+							/>
+							<label
+								htmlFor='image-upload'
+								className='cursor-pointer flex flex-col items-center gap-2'
+							>
+								<Upload className='h-12 w-12 text-muted-foreground' />
+								<div>
+									<p className='font-medium'>Click to upload images</p>
+									<p className='text-sm text-muted-foreground'>
+										PNG, JPG up to 5MB each (max 5 images)
+									</p>
+								</div>
+							</label>
+						</div>
+
+						{/* Image Previews */}
+						{imagePreviews.length > 0 && (
+							<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4'>
+								{imagePreviews.map((preview, index) => (
+									<div key={index} className='relative group'>
+										<div className='relative w-full h-32 rounded-lg border border-border overflow-hidden'>
+											<Image
+												src={preview}
+												alt={`Preview ${index + 1}`}
+												fill
+												className='object-cover'
+												sizes='(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw'
+											/>
+										</div>
+										<button
+											type='button'
+											onClick={() => removeImage(index)}
+											className='absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full opacity-0 group-hover:opacity-100 transition-opacity'
+										>
+											<X className='h-4 w-4' />
+										</button>
+										{index === 0 && (
+											<span className='absolute bottom-2 left-2 px-2 py-1 bg-primary text-primary-foreground text-xs rounded'>
+												Cover
+											</span>
+										)}
+									</div>
+								))}
+							</div>
+						)}
+					</div>
+				</div>
+
+				{/* Basic Information */}
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6 space-y-4'>
+					<h2 className='text-xl font-semibold border-b border-border pb-2'>
+						Basic Information
+					</h2>
+
+					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+						<FormField
+							control={form.control}
+							name='title'
+							render={({ field }) => (
+								<FormItem className='md:col-span-2'>
+									<FormLabel className='required'>Book Title</FormLabel>
+									<FormControl>
+										<Input
+											placeholder='e.g., To Kill a Mockingbird'
+											{...field}
+										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='author'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='required'>Author</FormLabel>
+									<FormControl>
+										<Input placeholder='e.g., Harper Lee' {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='isbn'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>ISBN</FormLabel>
+									<FormControl>
+										<Input
+											placeholder='e.g., 9780061120084'
+											{...field}
+											maxLength={13}
+										/>
+									</FormControl>
+									<FormDescription>10 or 13 digits (optional)</FormDescription>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='publisher'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Publisher</FormLabel>
+									<FormControl>
+										<Input placeholder='e.g., HarperCollins' {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='publishYear'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Publication Year</FormLabel>
+									<FormControl>
+										<Input
+											type='number'
+											placeholder='e.g., 1960'
+											{...field}
+											onChange={e =>
+												field.onChange(
+													e.target.value ? parseInt(e.target.value) : undefined,
+												)
+											}
+											value={field.value || ''}
+										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+					</div>
+				</div>
+
+				{/* Category & Condition */}
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6 space-y-4'>
+					<h2 className='text-xl font-semibold border-b border-border pb-2'>
+						Classification
+					</h2>
+
+					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+						<FormField
+							control={form.control}
+							name='category'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='required'>Category</FormLabel>
+									<FormControl>
+										<select
+											{...field}
+											className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring'
+										>
+											{bookCategories.map(cat => (
+												<option key={cat.value} value={cat.value}>
+													{cat.label}
+												</option>
+											))}
+										</select>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='condition'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='required'>Condition</FormLabel>
+									<FormControl>
+										<select
+											{...field}
+											className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring'
+										>
+											{bookConditions.map(cond => (
+												<option key={cond.value} value={cond.value}>
+													{cond.label}
+												</option>
+											))}
+										</select>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+					</div>
+				</div>
+
+				{/* Pricing & Stock */}
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6 space-y-4'>
+					<h2 className='text-xl font-semibold border-b border-border pb-2'>
+						Pricing & Inventory
+					</h2>
+
+					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+						<FormField
+							control={form.control}
+							name='price'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='required'>Price (USD)</FormLabel>
+									<FormControl>
+										<div className='relative'>
+											<span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
+												$
+											</span>
+											<Input
+												type='number'
+												step='0.01'
+												placeholder='9.99'
+												{...field}
+												onChange={e =>
+													field.onChange(parseFloat(e.target.value) || 0)
+												}
+												className='pl-7'
+											/>
+										</div>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='stock'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className='required'>Stock Quantity</FormLabel>
+									<FormControl>
+										<Input
+											type='number'
+											placeholder='1'
+											{...field}
+											onChange={e =>
+												field.onChange(parseInt(e.target.value) || 1)
+											}
+										/>
+									</FormControl>
+									<FormDescription>
+										How many copies do you have?
+									</FormDescription>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+					</div>
+				</div>
+
+				{/* Description */}
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6 space-y-4'>
+					<h2 className='text-xl font-semibold border-b border-border pb-2'>
+						Description
+					</h2>
+
+					<FormField
+						control={form.control}
+						name='description'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel className='required'>Book Description</FormLabel>
+								<FormControl>
+									<Textarea
+										placeholder='Provide a detailed description of the book condition, any defects, what makes it special, etc.'
+										className='min-h-[150px] resize-y'
+										{...field}
+									/>
+								</FormControl>
+								<FormDescription>
+									{field.value.length}/2000 characters (minimum 50 characters)
+								</FormDescription>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+				</div>
+
+				{/* Action Buttons */}
+				<div className='flex gap-3 pt-4'>
+					<Button
+						type='button'
+						variant='outline'
+						onClick={() => router.back()}
+						disabled={form.formState.isSubmitting}
+						className='flex-1 md:flex-initial md:min-w-[120px]'
+					>
+						Cancel
+					</Button>
+					{isPending ? (
+						<LoadingButton
+							text='Creating...'
+							className='flex-1 md:flex-initial md:min-w-[200px]'
+						/>
+					) : (
+						<Button
+							type='submit'
+							className='flex-1 md:flex-initial md:min-w-[200px]'
+						>
+							Create Listing
+						</Button>
+					)}
+				</div>
+			</form>
+		</Form>
+	)
+}
