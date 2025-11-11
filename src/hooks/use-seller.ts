@@ -10,11 +10,20 @@ import {
 	deleteBookListing,
 	getSellerOrders,
 	updateOrderStatus,
+	getSellerStats,
+	getTopProducts,
+	getTrafficSources,
+	getConversionFunnel,
+	getCustomerInsights,
 } from '@/services/seller'
 import { queryKeys } from '@/configs/query-keys'
 import routes from '@/configs/routes'
 import { handleAxiosError } from '@/lib/utils'
-import type { BookListingDto, UpdateOrderStatusDto } from '@/lib/types'
+import type {
+	BookListingDto,
+	UpdateOrderStatusDto,
+	AnalyticsPeriod,
+} from '@/lib/types'
 
 export function useRegisterSeller() {
 	const router = useRouter()
@@ -106,5 +115,61 @@ export function useUpdateOrderStatus() {
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.orders] })
 		},
 		onError: error => handleAxiosError(error),
+	})
+}
+
+// Analytics Hooks
+export function useGetSellerStats(
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+) {
+	return useQuery({
+		queryKey: queryKeys.seller.analytics.stats(period),
+		queryFn: () => getSellerStats(sellerId, period),
+		enabled: !!sellerId,
+	})
+}
+
+export function useGetTopProducts(
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+) {
+	return useQuery({
+		queryKey: queryKeys.seller.analytics.topProducts(period),
+		queryFn: () => getTopProducts(sellerId, period),
+		enabled: !!sellerId,
+	})
+}
+
+export function useGetTrafficSources(
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+) {
+	return useQuery({
+		queryKey: queryKeys.seller.analytics.trafficSources(period),
+		queryFn: () => getTrafficSources(sellerId, period),
+		enabled: !!sellerId,
+	})
+}
+
+export function useGetConversionFunnel(
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+) {
+	return useQuery({
+		queryKey: queryKeys.seller.analytics.conversionFunnel(period),
+		queryFn: () => getConversionFunnel(sellerId, period),
+		enabled: !!sellerId,
+	})
+}
+
+export function useGetCustomerInsights(
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+) {
+	return useQuery({
+		queryKey: queryKeys.seller.analytics.customerInsights(period),
+		queryFn: () => getCustomerInsights(sellerId, period),
+		enabled: !!sellerId,
 	})
 }
