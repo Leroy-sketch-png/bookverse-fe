@@ -13,6 +13,7 @@ const routes = {
 		listings: '/home/dashboard/seller?tab=products',
 		orders: '/home/dashboard/seller?tab=orders',
 		settings: '/home/dashboard/seller?tab=settings',
+		analytics: '/home/dashboard/seller/analytics',
 		addListing: '/seller/listings/add',
 		editListing: (id: string) => `/seller/listings/${id}/edit`,
 	},

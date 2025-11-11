@@ -1,0 +1,139 @@
+'use client'
+
+import { useGetTopProducts, useGetCustomerInsights } from '@/hooks/use-seller'
+import { AnalyticsPeriod } from '@/lib/types'
+import { LoadingButton } from '@/components/ui/loading-button'
+import Image from 'next/image'
+
+interface AnalyticsInsightsProps {
+	sellerId: number
+	period: AnalyticsPeriod
+}
+
+export default function AnalyticsInsights({
+	sellerId,
+	period,
+}: AnalyticsInsightsProps) {
+	const { data: topProductsData, isLoading: loadingProducts } =
+		useGetTopProducts(sellerId, period)
+	const { data: customerData, isLoading: loadingCustomers } =
+		useGetCustomerInsights(sellerId, period)
+
+	const topProducts = topProductsData?.result || []
+	const insights = customerData?.result
+
+	if (loadingProducts && loadingCustomers) {
+		return (
+			<div className='flex items-center justify-center min-h-[200px]'>
+				<LoadingButton text='Loading insights...' />
+			</div>
+		)
+	}
+
+	const formatCurrency = (amount: number) => {
+		return new Intl.NumberFormat('vi-VN', {
+			style: 'currency',
+			currency: 'VND',
+		}).format(amount)
+	}
+
+	return (
+		<div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
+			{/* Top Performing Products */}
+			<div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
+				<h2 className='text-xl font-bold text-gray-800 mb-4'>
+					🏆 Top Performing Products
+				</h2>
+				{loadingProducts ? (
+					<LoadingButton text='Loading...' />
+				) : (
+					<div className='space-y-3'>
+						{topProducts.slice(0, 5).map(product => (
+							<div
+								key={product.productId}
+								className='flex items-center gap-4 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors'
+							>
+								<div className='w-10 h-14 bg-gray-100 rounded flex-shrink-0 flex items-center justify-center text-2xl relative'>
+									{product.imageUrl ? (
+										<Image
+											src={product.imageUrl}
+											alt={product.title}
+											fill
+											className='object-cover rounded'
+											sizes='40px'
+										/>
+									) : (
+										'📕'
+									)}
+								</div>
+								<div className='flex-1 min-w-0'>
+									<p className='text-sm font-semibold text-gray-800 truncate'>
+										{product.title}
+									</p>
+									<p className='text-xs text-gray-500'>
+										{formatCurrency(product.price)}
+									</p>
+								</div>
+								<div className='text-right'>
+									<p className='text-sm font-bold text-gray-700'>
+										{product.sales}
+									</p>
+									<p className='text-xs text-gray-500'>sales</p>
+								</div>
+								<div className='text-right'>
+									<p className='text-sm font-bold text-green-600'>
+										{formatCurrency(product.revenue)}
+									</p>
+									<p className='text-xs text-gray-500'>revenue</p>
+								</div>
+							</div>
+						))}
+					</div>
+				)}
+			</div>
+
+			{/* Customer Insights */}
+			<div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
+				<h2 className='text-xl font-bold text-gray-800 mb-4'>
+					👥 Customer Insights
+				</h2>
+				{loadingCustomers ? (
+					<LoadingButton text='Loading...' />
+				) : (
+					<div className='space-y-3'>
+						<div className='p-4 bg-gray-50 rounded-lg'>
+							<p className='text-sm text-gray-500 mb-1'>Total Customers</p>
+							<p className='text-2xl font-bold text-gray-800'>
+								{insights?.totalCustomers?.toLocaleString() || '0'}
+							</p>
+						</div>
+						<div className='p-4 bg-gray-50 rounded-lg'>
+							<p className='text-sm text-gray-500 mb-1'>Repeat Customers</p>
+							<p className='text-2xl font-bold text-gray-800'>
+								{insights?.repeatCustomers?.toLocaleString() || '0'} (
+								{insights?.repeatRate?.toFixed(1) || '0'}%)
+							</p>
+						</div>
+						<div className='p-4 bg-gray-50 rounded-lg'>
+							<p className='text-sm text-gray-500 mb-1'>New Customers (30d)</p>
+							<p className='text-2xl font-bold text-gray-800'>
+								{insights?.newCustomers?.toLocaleString() || '0'}
+								<span className='text-sm text-green-600 ml-2'>
+									↑ {insights?.newCustomersTrend?.toFixed(1) || '0'}%
+								</span>
+							</p>
+						</div>
+						<div className='p-4 bg-gray-50 rounded-lg'>
+							<p className='text-sm text-gray-500 mb-1'>
+								Avg Customer Lifetime Value
+							</p>
+							<p className='text-2xl font-bold text-gray-800'>
+								{formatCurrency(insights?.avgLifetimeValue || 0)}
+							</p>
+						</div>
+					</div>
+				)}
+			</div>
+		</div>
+	)
+}

@@ -21,5 +21,15 @@ export const apiEndpoints = {
 		listing: (id: string) => `/seller/listings/${id}`,
 		orders: '/seller/orders',
 		order: (id: string) => `/seller/orders/${id}`,
+		analytics: {
+			stats: (sellerId: number) => `/seller/${sellerId}/stats`,
+			topProducts: (sellerId: number) => `/seller/${sellerId}/top-products`,
+			trafficSources: (sellerId: number) =>
+				`/seller/${sellerId}/traffic-sources`,
+			conversionFunnel: (sellerId: number) =>
+				`/seller/${sellerId}/conversion-funnel`,
+			customerInsights: (sellerId: number) =>
+				`/seller/${sellerId}/customer-insights`,
+		},
 	},
 }

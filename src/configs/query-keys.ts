@@ -4,6 +4,19 @@ export const queryKeys = {
 		listings: 'seller-listings',
 		listing: 'seller-listing',
 		orders: 'seller-orders',
+		analytics: {
+			stats: (period: string) => ['seller-stats', period],
+			topProducts: (period: string) => ['seller-top-products', period],
+			trafficSources: (period: string) => ['seller-traffic-sources', period],
+			conversionFunnel: (period: string) => [
+				'seller-conversion-funnel',
+				period,
+			],
+			customerInsights: (period: string) => [
+				'seller-customer-insights',
+				period,
+			],
+		},
 	},
 }
 

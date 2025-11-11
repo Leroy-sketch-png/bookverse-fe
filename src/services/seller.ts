@@ -9,6 +9,12 @@ import type {
 	SellerOrdersResponse,
 	UpdateOrderStatusDto,
 	UpdateOrderStatusResponse,
+	SellerStatsResponse,
+	TopProductsResponse,
+	TrafficSourcesResponse,
+	ConversionFunnelResponse,
+	CustomerInsightsResponse,
+	AnalyticsPeriod,
 } from '@/lib/types'
 
 export const registerAsSeller = async (
@@ -125,6 +131,72 @@ export const updateOrderStatus = async (
 	const response = await api.patch<UpdateOrderStatusResponse>(
 		apiEndpoints.seller.order(id),
 		data,
+	)
+	return response.data
+}
+
+// Analytics Services
+export const getSellerStats = async (
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+): Promise<SellerStatsResponse> => {
+	const response = await api.get<SellerStatsResponse>(
+		apiEndpoints.seller.analytics.stats(sellerId),
+		{
+			params: { period },
+		},
+	)
+	return response.data
+}
+
+export const getTopProducts = async (
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+): Promise<TopProductsResponse> => {
+	const response = await api.get<TopProductsResponse>(
+		apiEndpoints.seller.analytics.topProducts(sellerId),
+		{
+			params: { period },
+		},
+	)
+	return response.data
+}
+
+export const getTrafficSources = async (
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+): Promise<TrafficSourcesResponse> => {
+	const response = await api.get<TrafficSourcesResponse>(
+		apiEndpoints.seller.analytics.trafficSources(sellerId),
+		{
+			params: { period },
+		},
+	)
+	return response.data
+}
+
+export const getConversionFunnel = async (
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+): Promise<ConversionFunnelResponse> => {
+	const response = await api.get<ConversionFunnelResponse>(
+		apiEndpoints.seller.analytics.conversionFunnel(sellerId),
+		{
+			params: { period },
+		},
+	)
+	return response.data
+}
+
+export const getCustomerInsights = async (
+	sellerId: number,
+	period: AnalyticsPeriod = '30d',
+): Promise<CustomerInsightsResponse> => {
+	const response = await api.get<CustomerInsightsResponse>(
+		apiEndpoints.seller.analytics.customerInsights(sellerId),
+		{
+			params: { period },
+		},
 	)
 	return response.data
 }
