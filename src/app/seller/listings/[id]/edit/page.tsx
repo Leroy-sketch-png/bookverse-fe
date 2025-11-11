@@ -7,6 +7,8 @@ import Loading from '@/components/ui/loading'
 import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import EditBookListingForm from './components/EditBookListingForm'
+import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 
 export default function EditListingPage({
 	params,
@@ -33,6 +35,14 @@ export default function EditListingPage({
 
 	return (
 		<div className='container mx-auto px-4 py-8 max-w-4xl'>
+			<Link
+				href={routes.seller.listings}
+				className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6'
+			>
+				<ArrowLeft className='w-4 h-4' />
+				<span className='text-sm font-medium'>Back to Products</span>
+			</Link>
+
 			<div className='mb-8'>
 				<h1 className='text-3xl font-bold'>Edit Book Listing</h1>
 				<p className='text-muted-foreground mt-2'>
