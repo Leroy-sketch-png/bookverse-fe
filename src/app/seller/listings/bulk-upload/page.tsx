@@ -1,0 +1,118 @@
+'use client'
+
+import { useUserStore, useAuthStore } from '@/store'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
+import Loading from '@/components/ui/loading'
+import NotFoundPage from '@/app/not-found'
+import routes from '@/configs/routes'
+import BulkUploadForm from './components/BulkUploadForm'
+import { ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
+import ProBadge from '@/components/ProBadge'
+
+export default function BulkUploadPage() {
+	const { user } = useUserStore()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
+	const router = useRouter()
+
+	useEffect(() => {
+		if (hasHydrated && !isLoggedIn) {
+			router.push(routes.logIn)
+		}
+	}, [hasHydrated, isLoggedIn, router])
+
+	if (!hasHydrated) return <Loading />
+
+	// Only PRO sellers can access bulk upload
+	if (!user || !isLoggedIn || user.accountType !== 'PRO_SELLER') {
+		return <NotFoundPage />
+	}
+
+	return (
+		<div className='min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8'>
+			<div className='max-w-7xl mx-auto'>
+				{/* Header */}
+				<div className='mb-8'>
+					<Link
+						href={routes.seller.listings}
+						className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-4'
+					>
+						<ArrowLeft className='w-4 h-4' />
+						<span className='text-sm font-medium'>Back to Listings</span>
+					</Link>
+
+					<div className='flex items-center gap-3 mb-2'>
+						<h1 className='text-3xl font-bold text-slate-800'>
+							Bulk Upload Books
+						</h1>
+						<ProBadge variant='compact' />
+					</div>
+					<p className='text-slate-600'>
+						Upload multiple book listings at once using a CSV file (up to 100
+						books per upload)
+					</p>
+				</div>
+
+				{/* Instructions Card */}
+				<div className='bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8'>
+					<h3 className='font-semibold text-blue-900 mb-3'>
+						CSV Format Instructions:
+					</h3>
+					<div className='text-sm text-blue-800 space-y-2'>
+						<p>Your CSV file must include the following columns (in order):</p>
+						<ol className='list-decimal list-inside space-y-1 ml-2'>
+							<li>
+								<strong>title</strong> - Book title (required)
+							</li>
+							<li>
+								<strong>author</strong> - Author name (required)
+							</li>
+							<li>
+								<strong>isbn</strong> - ISBN number (optional)
+							</li>
+							<li>
+								<strong>publisher</strong> - Publisher name (required)
+							</li>
+							<li>
+								<strong>publishYear</strong> - Year published (required, e.g.
+								2023)
+							</li>
+							<li>
+								<strong>category</strong> - One of: fiction, non_fiction,
+								science, history, technology, arts, business, self_help,
+								children, young_adult
+							</li>
+							<li>
+								<strong>condition</strong> - One of: new, like_new, very_good,
+								good, acceptable
+							</li>
+							<li>
+								<strong>price</strong> - Price in dollars (required, e.g. 19.99)
+							</li>
+							<li>
+								<strong>stock</strong> - Quantity available (required, integer)
+							</li>
+							<li>
+								<strong>description</strong> - Book description (required, min
+								20 characters)
+							</li>
+						</ol>
+						<div className='mt-3 pt-3 border-t border-blue-300'>
+							<a
+								href='/templates/bulk-upload-template.csv'
+								download
+								className='text-blue-600 hover:text-blue-700 font-medium underline'
+							>
+								Download CSV Template
+							</a>
+						</div>
+					</div>
+				</div>
+
+				{/* Upload Form */}
+				<BulkUploadForm />
+			</div>
+		</div>
+	)
+}

@@ -1,0 +1,344 @@
+'use client'
+
+import { Button } from '@/components/ui/button'
+import { LoadingButton } from '@/components/ui/loading-button'
+import { Upload, CheckCircle, XCircle, AlertCircle } from 'lucide-react'
+import { useState } from 'react'
+import { z } from 'zod'
+import { useBulkUploadBooks } from '@/hooks/use-seller'
+import type { BulkBookUploadDto } from '@/lib/types'
+
+const categories = [
+	'fiction',
+	'non_fiction',
+	'science',
+	'history',
+	'technology',
+	'arts',
+	'business',
+	'self_help',
+	'children',
+	'young_adult',
+]
+
+const conditions = ['new', 'like_new', 'very_good', 'good', 'acceptable']
+
+const bookRowSchema = z.object({
+	title: z.string().min(1, 'Title required').max(200),
+	author: z.string().min(1, 'Author required').max(100),
+	isbn: z.string().max(13).optional().or(z.literal('')),
+	publisher: z.string().min(1, 'Publisher required').max(100),
+	publishYear: z.coerce.number().int().min(1800).max(new Date().getFullYear()),
+	category: z.enum(categories as [string, ...string[]]),
+	condition: z.enum(conditions as [string, ...string[]]),
+	price: z.coerce.number().positive().max(10000),
+	stock: z.coerce.number().int().positive().max(10000),
+	description: z.string().min(20, 'Min 20 chars').max(2000),
+})
+
+type BookRow = z.infer<typeof bookRowSchema>
+
+interface ParsedRow {
+	rowNumber: number
+	data: Partial<BookRow>
+	errors: string[]
+	isValid: boolean
+}
+
+export default function BulkUploadForm() {
+	const [file, setFile] = useState<File | null>(null)
+	const [parsedRows, setParsedRows] = useState<ParsedRow[]>([])
+	const { mutate: uploadBooks, isPending } = useBulkUploadBooks()
+
+	const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const selectedFile = e.target.files?.[0]
+		if (!selectedFile) return
+
+		if (!selectedFile.name.endsWith('.csv')) {
+			alert('Please upload a CSV file')
+			return
+		}
+
+		if (selectedFile.size > 5 * 1024 * 1024) {
+			// 5MB limit
+			alert('File size must be less than 5MB')
+			return
+		}
+
+		setFile(selectedFile)
+		parseCSV(selectedFile)
+	}
+
+	const parseCSV = (file: File) => {
+		const reader = new FileReader()
+
+		reader.onload = e => {
+			const text = e.target?.result as string
+			const lines = text.split('\n').filter(line => line.trim())
+
+			if (lines.length === 0) {
+				alert('CSV file is empty')
+				return
+			}
+
+			// Skip header row
+			const dataLines = lines.slice(1)
+
+			if (dataLines.length === 0) {
+				alert('No data rows found in CSV')
+				return
+			}
+
+			if (dataLines.length > 100) {
+				alert('Maximum 100 rows allowed per upload')
+				return
+			}
+
+			const parsed: ParsedRow[] = dataLines.map((line, index) => {
+				const values = line.split(',').map(v => v.trim())
+
+				const rowData: Partial<BookRow> = {
+					title: values[0],
+					author: values[1],
+					isbn: values[2],
+					publisher: values[3],
+					publishYear: parseInt(values[4]),
+					category: values[5],
+					condition: values[6],
+					price: parseFloat(values[7]),
+					stock: parseInt(values[8]),
+					description: values[9],
+				}
+
+				const errors: string[] = []
+
+				try {
+					bookRowSchema.parse(rowData)
+				} catch (error) {
+					if (error instanceof z.ZodError) {
+						error.issues.forEach((err: z.ZodIssue) => {
+							errors.push(`${err.path.join('.')}: ${err.message}`)
+						})
+					}
+				}
+
+				return {
+					rowNumber: index + 2, // +2 because header is row 1
+					data: rowData,
+					errors,
+					isValid: errors.length === 0,
+				}
+			})
+
+			setParsedRows(parsed)
+		}
+
+		reader.onerror = () => {
+			alert('Error reading file')
+		}
+
+		reader.readAsText(file)
+	}
+
+	const handleUpload = async () => {
+		const validRows = parsedRows.filter(row => row.isValid)
+
+		if (validRows.length === 0) {
+			alert('No valid rows to upload. Please fix errors first.')
+			return
+		}
+
+		const books: BulkBookUploadDto[] = validRows.map(row => ({
+			title: row.data.title!,
+			author: row.data.author!,
+			isbn: row.data.isbn,
+			publisher: row.data.publisher!,
+			publishYear: row.data.publishYear!,
+			category: row.data.category!,
+			condition: row.data.condition!,
+			price: row.data.price!,
+			stock: row.data.stock!,
+			description: row.data.description!,
+		}))
+
+		uploadBooks(books, {
+			onSuccess: () => {
+				// Reset form after success
+				setFile(null)
+				setParsedRows([])
+			},
+		})
+	}
+
+	const validCount = parsedRows.filter(r => r.isValid).length
+	const errorCount = parsedRows.filter(r => !r.isValid).length
+
+	return (
+		<div className='space-y-6'>
+			{/* File Upload */}
+			<div className='bg-white rounded-lg shadow-sm border border-slate-200 p-6'>
+				<h2 className='text-lg font-semibold mb-4'>1. Upload CSV File</h2>
+
+				{!file ? (
+					<div className='border-2 border-dashed border-slate-300 rounded-lg p-12 text-center'>
+						<input
+							type='file'
+							id='csv-upload'
+							accept='.csv'
+							onChange={handleFileChange}
+							className='hidden'
+						/>
+						<label
+							htmlFor='csv-upload'
+							className='cursor-pointer flex flex-col items-center gap-3'
+						>
+							<Upload className='h-16 w-16 text-slate-400' />
+							<div>
+								<p className='font-medium text-slate-700'>
+									Click to upload CSV file
+								</p>
+								<p className='text-sm text-slate-500 mt-1'>
+									Max 100 rows, up to 5MB
+								</p>
+							</div>
+						</label>
+					</div>
+				) : (
+					<div className='flex items-center justify-between bg-slate-100 p-4 rounded-lg'>
+						<div>
+							<p className='font-medium text-slate-800'>{file.name}</p>
+							<p className='text-sm text-slate-500'>
+								{(file.size / 1024).toFixed(2)} KB
+							</p>
+						</div>
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => {
+								setFile(null)
+								setParsedRows([])
+							}}
+						>
+							Remove
+						</Button>
+					</div>
+				)}
+			</div>
+
+			{/* Preview & Validation */}
+			{parsedRows.length > 0 && (
+				<div className='bg-white rounded-lg shadow-sm border border-slate-200 p-6'>
+					<h2 className='text-lg font-semibold mb-4'>
+						2. Review & Validate ({parsedRows.length} rows)
+					</h2>
+
+					{/* Summary Stats */}
+					<div className='grid grid-cols-3 gap-4 mb-6'>
+						<div className='bg-slate-50 p-4 rounded-lg text-center'>
+							<p className='text-sm text-slate-600'>Total Rows</p>
+							<p className='text-2xl font-bold text-slate-800'>
+								{parsedRows.length}
+							</p>
+						</div>
+						<div className='bg-green-50 p-4 rounded-lg text-center'>
+							<CheckCircle className='h-6 w-6 text-green-600 mx-auto mb-1' />
+							<p className='text-sm text-green-700'>Valid</p>
+							<p className='text-2xl font-bold text-green-800'>{validCount}</p>
+						</div>
+						<div className='bg-red-50 p-4 rounded-lg text-center'>
+							<XCircle className='h-6 w-6 text-red-600 mx-auto mb-1' />
+							<p className='text-sm text-red-700'>Errors</p>
+							<p className='text-2xl font-bold text-red-800'>{errorCount}</p>
+						</div>
+					</div>
+
+					{/* Table Preview */}
+					<div className='overflow-x-auto max-h-96 border rounded-lg'>
+						<table className='w-full text-sm'>
+							<thead className='bg-slate-100 sticky top-0'>
+								<tr>
+									<th className='px-3 py-2 text-left'>#</th>
+									<th className='px-3 py-2 text-left'>Title</th>
+									<th className='px-3 py-2 text-left'>Author</th>
+									<th className='px-3 py-2 text-left'>Price</th>
+									<th className='px-3 py-2 text-left'>Stock</th>
+									<th className='px-3 py-2 text-left'>Status</th>
+								</tr>
+							</thead>
+							<tbody>
+								{parsedRows.map(row => (
+									<tr
+										key={row.rowNumber}
+										className={`border-t ${!row.isValid ? 'bg-red-50' : ''}`}
+									>
+										<td className='px-3 py-2'>{row.rowNumber}</td>
+										<td className='px-3 py-2'>{row.data.title}</td>
+										<td className='px-3 py-2'>{row.data.author}</td>
+										<td className='px-3 py-2'>${row.data.price}</td>
+										<td className='px-3 py-2'>{row.data.stock}</td>
+										<td className='px-3 py-2'>
+											{row.isValid ? (
+												<CheckCircle className='h-4 w-4 text-green-600' />
+											) : (
+												<div className='group relative'>
+													<AlertCircle className='h-4 w-4 text-red-600 cursor-help' />
+													<div className='hidden group-hover:block absolute z-10 bg-slate-900 text-white text-xs rounded p-2 -top-2 left-6 w-64'>
+														{row.errors.join(', ')}
+													</div>
+												</div>
+											)}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			)}
+
+			{/* Upload Button */}
+			{parsedRows.length > 0 && (
+				<div className='bg-white rounded-lg shadow-sm border border-slate-200 p-6'>
+					<h2 className='text-lg font-semibold mb-4'>3. Create Listings</h2>
+
+					{errorCount > 0 && (
+						<div className='bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4'>
+							<p className='text-sm text-yellow-800'>
+								<strong>Warning:</strong> {errorCount} row(s) have errors and
+								will be skipped. Only {validCount} valid listings will be
+								created.
+							</p>
+						</div>
+					)}
+
+					<div className='flex gap-3'>
+						<Button
+							variant='outline'
+							onClick={() => {
+								setFile(null)
+								setParsedRows([])
+							}}
+							className='flex-1'
+						>
+							Cancel
+						</Button>
+						{isPending ? (
+							<LoadingButton
+								text={`Uploading ${validCount} books...`}
+								className='flex-1'
+							/>
+						) : (
+							<Button
+								onClick={handleUpload}
+								disabled={validCount === 0}
+								className='flex-1'
+							>
+								Upload {validCount} Book{validCount !== 1 ? 's' : ''}
+							</Button>
+						)}
+					</div>
+				</div>
+			)}
+		</div>
+	)
+}
