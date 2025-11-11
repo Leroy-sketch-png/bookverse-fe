@@ -24,7 +24,8 @@ export const apiEndpoints = {
 		analytics: {
 			stats: (sellerId: number) => `/seller/${sellerId}/stats`,
 			topProducts: (sellerId: number) => `/seller/${sellerId}/top-products`,
-			trafficSources: (sellerId: number) => `/seller/${sellerId}/traffic-sources`,
+			trafficSources: (sellerId: number) =>
+				`/seller/${sellerId}/traffic-sources`,
 			conversionFunnel: (sellerId: number) =>
 				`/seller/${sellerId}/conversion-funnel`,
 			customerInsights: (sellerId: number) =>
