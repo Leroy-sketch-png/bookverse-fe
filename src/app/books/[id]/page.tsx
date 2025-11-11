@@ -1,6 +1,8 @@
-import { Star } from 'lucide-react'
+import { Star, ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import routes from '@/configs/routes'
 
 interface BookDetailPageProps {
 	params: Promise<{ id: string }>
@@ -30,6 +32,14 @@ const BookDetailPage = async ({ params }: BookDetailPageProps) => {
 
 	return (
 		<div className='min-h-screen bg-white px-6 sm:px-12 py-10'>
+			<Link
+				href={routes.dashboard}
+				className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6'
+			>
+				<ArrowLeft className='w-4 h-4' />
+				<span className='text-sm font-medium'>Back to Shop</span>
+			</Link>
+
 			<div className='flex flex-col sm:flex-row gap-8'>
 				<Image
 					src={book.image || '/images/logo.png'}
