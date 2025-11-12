@@ -287,7 +287,7 @@ const CartPage = () => {
 								</div>
 
 								<Link
-									href='/checkout'
+									href='/home/checkout/shipping'
 									className='w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200 text-center block text-sm sm:text-base'
 								>
 									Proceed to Checkout
