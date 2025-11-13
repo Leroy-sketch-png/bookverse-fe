@@ -20,6 +20,10 @@ import type {
 	ProSellerApplicationResponse,
 	BulkBookUploadDto,
 	BulkBookUploadResponse,
+	CreatePromotionDto,
+	UpdatePromotionDto,
+	PromotionResponse,
+	PromotionsListResponse,
 } from '@/lib/types'
 
 export const registerAsSeller = async (
@@ -265,6 +269,51 @@ export const bulkUploadBooks = async (
 	const response = await api.post<BulkBookUploadResponse>(
 		apiEndpoints.seller.bulkUpload,
 		{ books },
+	)
+	return response.data
+}
+
+// Promotion Services
+export const getPromotions = async (): Promise<PromotionsListResponse> => {
+	const response = await api.get<PromotionsListResponse>(
+		apiEndpoints.seller.promotions.list,
+	)
+	return response.data
+}
+
+export const getPromotion = async (id: string): Promise<PromotionResponse> => {
+	const response = await api.get<PromotionResponse>(
+		apiEndpoints.seller.promotions.get(id),
+	)
+	return response.data
+}
+
+export const createPromotion = async (
+	data: CreatePromotionDto,
+): Promise<PromotionResponse> => {
+	const response = await api.post<PromotionResponse>(
+		apiEndpoints.seller.promotions.create,
+		data,
+	)
+	return response.data
+}
+
+export const updatePromotion = async (
+	id: string,
+	data: UpdatePromotionDto,
+): Promise<PromotionResponse> => {
+	const response = await api.patch<PromotionResponse>(
+		apiEndpoints.seller.promotions.update(id),
+		data,
+	)
+	return response.data
+}
+
+export const deletePromotion = async (
+	id: string,
+): Promise<{ code: number; message: string }> => {
+	const response = await api.delete<{ code: number; message: string }>(
+		apiEndpoints.seller.promotions.delete(id),
 	)
 	return response.data
 }

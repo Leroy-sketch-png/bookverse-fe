@@ -26,6 +26,13 @@ export const apiEndpoints = {
 			apply: '/seller/pro/apply',
 			status: '/seller/pro/status',
 		},
+		promotions: {
+			list: '/seller/promotions',
+			create: '/seller/promotions',
+			get: (id: string) => `/seller/promotions/${id}`,
+			update: (id: string) => `/seller/promotions/${id}`,
+			delete: (id: string) => `/seller/promotions/${id}`,
+		},
 		analytics: {
 			stats: (sellerId: number) => `/seller/${sellerId}/stats`,
 			topProducts: (sellerId: number) => `/seller/${sellerId}/top-products`,
