@@ -20,10 +20,7 @@ const AnalyticsTab = () => {
 	const isPro = user?.accountType === 'PRO_SELLER'
 
 	// Fetch real seller stats
-	const { data: statsData, isLoading } = useGetSellerStats(
-		user?.id || 0,
-		'30d',
-	)
+	const { data: statsData, isLoading } = useGetSellerStats(user?.id || 0, '30d')
 	const stats = statsData?.result
 
 	return (
