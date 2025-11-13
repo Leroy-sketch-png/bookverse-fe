@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import routes from '@/configs/routes'
-import { Edit, Plus, Search, Trash2, Upload } from 'lucide-react'
+import { Edit, Plus, Search, Trash2, Upload, Tag } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { LoadingButton } from '@/components/ui/loading-button'
@@ -82,12 +82,20 @@ const ProductsTab = () => {
 				</div>
 				<div className='flex flex-col sm:flex-row gap-2 w-full sm:w-auto'>
 					{isPro && (
-						<Link href={routes.seller.bulkUpload}>
-							<Button variant='outline' className='w-full sm:w-auto'>
-								<Upload className='mr-2 h-4 w-4' />
-								Bulk Upload
-							</Button>
-						</Link>
+						<>
+							<Link href={routes.seller.promotions}>
+								<Button variant='outline' className='w-full sm:w-auto'>
+									<Tag className='mr-2 h-4 w-4' />
+									Promotions
+								</Button>
+							</Link>
+							<Link href={routes.seller.bulkUpload}>
+								<Button variant='outline' className='w-full sm:w-auto'>
+									<Upload className='mr-2 h-4 w-4' />
+									Bulk Upload
+								</Button>
+							</Link>
+						</>
 					)}
 					<Link href={routes.seller.addListing}>
 						<Button className='w-full sm:w-auto'>
