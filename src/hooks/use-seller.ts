@@ -31,7 +31,6 @@ import type {
 	BookListingDto,
 	UpdateOrderStatusDto,
 	AnalyticsPeriod,
-	CreatePromotionDto,
 	UpdatePromotionDto,
 } from '@/lib/types'
 
