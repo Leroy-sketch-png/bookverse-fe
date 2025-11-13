@@ -22,8 +22,10 @@ function AnalyticsDashboardContent() {
 
 	if (!hasHydrated) return <Loading />
 
-	// Only sellers can access analytics
-	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
+	// Only sellers (including PRO sellers) can access analytics
+	const isSeller =
+		user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
+	if (!user || !isLoggedIn || !isSeller) {
 		return <NotFoundPage />
 	}
 

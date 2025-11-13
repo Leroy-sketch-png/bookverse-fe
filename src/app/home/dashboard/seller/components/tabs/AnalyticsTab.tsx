@@ -5,13 +5,18 @@ import {
 	ShoppingBag,
 	Users,
 	ArrowRight,
+	Star,
 } from 'lucide-react'
 import Link from 'next/link'
 import SalesChart from '../SalesChart'
 import routes from '@/configs/routes'
 import { Button } from '@/components/ui/button'
+import { useUserStore } from '@/store'
 
 const AnalyticsTab = () => {
+	const { user } = useUserStore()
+	const isPro = user?.accountType === 'PRO_SELLER'
+
 	return (
 		<div className='space-y-6'>
 			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
@@ -31,6 +36,34 @@ const AnalyticsTab = () => {
 					</Button>
 				</Link>
 			</div>
+
+			{/* PRO Upgrade Banner - Only for regular sellers */}
+			{!isPro && (
+				<div className='bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl shadow-lg p-6 text-white'>
+					<div className='flex items-start justify-between gap-4'>
+						<div className='flex-1'>
+							<div className='flex items-center gap-2 mb-2'>
+								<Star className='h-6 w-6 fill-white' />
+								<h3 className='text-xl font-bold'>Upgrade to PRO Seller</h3>
+							</div>
+							<p className='text-white/90 mb-4'>
+								Unlock bulk uploads, promotions, advanced analytics, and
+								priority support. Take your book business to the next level.
+							</p>
+							<Link href={routes.seller.upgradeToPro}>
+								<Button
+									variant='secondary'
+									className='bg-white text-orange-600 hover:bg-gray-100'
+								>
+									Learn More & Apply
+									<ArrowRight size={16} className='ml-2' />
+								</Button>
+							</Link>
+						</div>
+						<div className='hidden sm:block text-6xl'>⭐</div>
+					</div>
+				</div>
+			)}
 
 			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
 				<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>

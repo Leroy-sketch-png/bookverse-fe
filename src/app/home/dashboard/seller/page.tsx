@@ -22,8 +22,10 @@ function SellerDashboardContent() {
 
 	if (!hasHydrated) return <Loading />
 
-	// Only sellers can access this dashboard
-	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
+	// Only sellers (including PRO sellers) can access this dashboard
+	const isSeller =
+		user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
+	if (!user || !isLoggedIn || !isSeller) {
 		return <NotFoundPage />
 	}
 

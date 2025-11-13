@@ -16,6 +16,8 @@ const routes = {
 		analytics: '/home/dashboard/seller/analytics',
 		addListing: '/seller/listings/add',
 		editListing: (id: string) => `/seller/listings/${id}/edit`,
+		bulkUpload: '/seller/listings/bulk-upload',
+		upgradeToPro: '/seller/upgrade-to-pro',
 	},
 }
 

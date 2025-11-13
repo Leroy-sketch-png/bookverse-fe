@@ -161,6 +161,29 @@ export type SellerRegistrationResponse = {
 	}
 }
 
+// PRO Seller Types
+export type ProSellerApplicationDto = {
+	businessName: string
+	businessAddress: string
+	businessPhone: string
+	taxId: string
+	businessLicenseNumber?: string
+	businessDescription: string
+	yearsInBusiness?: number
+	monthlyInventory?: number
+	documents?: File[] // Business license, tax docs (optional for demo)
+}
+
+export type ProSellerApplicationResponse = {
+	code: number
+	message: string
+	result: {
+		applicationId: number
+		status: 'pending' | 'approved' | 'rejected'
+		submittedAt: Date
+	}
+}
+
 export type BookListingDto = {
 	title: string
 	author: string
@@ -174,6 +197,21 @@ export type BookListingDto = {
 	description: string
 	images: File[]
 }
+
+export type BulkBookUploadDto = {
+	title: string
+	author: string
+	isbn?: string
+	publisher: string
+	publishYear: number
+	category: string
+	condition: string
+	price: number
+	stock: number
+	description: string
+}
+
+export type BulkBookUploadResponse = BookListingsResponse
 
 export type BookListing = {
 	id: string

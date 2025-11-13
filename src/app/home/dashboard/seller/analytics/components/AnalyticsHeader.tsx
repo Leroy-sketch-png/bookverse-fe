@@ -5,12 +5,17 @@ import { Download, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import routes from '@/configs/routes'
 import { toast } from 'react-toastify'
+import ProBadge from '@/components/ProBadge'
+import { useUserStore } from '@/store'
 
 interface AnalyticsHeaderProps {
 	onExport?: () => void
 }
 
 export default function AnalyticsHeader({ onExport }: AnalyticsHeaderProps) {
+	const { user } = useUserStore()
+	const isPro = user?.accountType === 'PRO_SELLER'
+
 	const handleExport = () => {
 		if (onExport) {
 			onExport()
@@ -33,10 +38,13 @@ export default function AnalyticsHeader({ onExport }: AnalyticsHeaderProps) {
 
 				<div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4'>
 					<div>
-						<h1 className='text-2xl font-bold'>⭐ PRO Analytics Dashboard</h1>
-						<div className='inline-block mt-2 px-3 py-1 bg-white text-orange-600 rounded-full text-sm font-bold'>
-							⭐ PRO SELLER
+						<div className='flex items-center gap-3 mb-2'>
+							<h1 className='text-2xl font-bold'>Analytics Dashboard</h1>
+							{isPro && <ProBadge variant='default' />}
 						</div>
+						<p className='text-white/90 text-sm'>
+							Track your sales, revenue, and customer insights
+						</p>
 					</div>
 					<Button
 						onClick={handleExport}

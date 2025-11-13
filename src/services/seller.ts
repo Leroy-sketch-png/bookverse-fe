@@ -16,6 +16,10 @@ import type {
 	CustomerInsightsResponse,
 	RevenueTrendResponse,
 	AnalyticsPeriod,
+	ProSellerApplicationDto,
+	ProSellerApplicationResponse,
+	BulkBookUploadDto,
+	BulkBookUploadResponse,
 } from '@/lib/types'
 
 export const registerAsSeller = async (
@@ -211,6 +215,56 @@ export const getRevenueTrend = async (
 		{
 			params: { period },
 		},
+	)
+	return response.data
+}
+
+export const applyForProSeller = async (
+	data: ProSellerApplicationDto,
+): Promise<ProSellerApplicationResponse> => {
+	const formData = new FormData()
+
+	// Append basic fields
+	formData.append('businessName', data.businessName)
+	formData.append('businessAddress', data.businessAddress)
+	formData.append('businessPhone', data.businessPhone)
+	formData.append('taxId', data.taxId)
+	formData.append('businessDescription', data.businessDescription)
+
+	// Append optional fields
+	if (data.businessLicenseNumber) {
+		formData.append('businessLicenseNumber', data.businessLicenseNumber)
+	}
+	if (data.yearsInBusiness !== undefined) {
+		formData.append('yearsInBusiness', data.yearsInBusiness.toString())
+	}
+	if (data.monthlyInventory !== undefined) {
+		formData.append('monthlyInventory', data.monthlyInventory.toString())
+	}
+
+	// Append documents
+	data.documents?.forEach(doc => {
+		formData.append('documents', doc)
+	})
+
+	const response = await api.post<ProSellerApplicationResponse>(
+		apiEndpoints.seller.pro.apply,
+		formData,
+		{
+			headers: {
+				'Content-Type': 'multipart/form-data',
+			},
+		},
+	)
+	return response.data
+}
+
+export const bulkUploadBooks = async (
+	books: BulkBookUploadDto[],
+): Promise<BulkBookUploadResponse> => {
+	const response = await api.post<BulkBookUploadResponse>(
+		apiEndpoints.seller.bulkUpload,
+		{ books },
 	)
 	return response.data
 }
