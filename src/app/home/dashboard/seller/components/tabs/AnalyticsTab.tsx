@@ -12,10 +12,19 @@ import SalesChart from '../SalesChart'
 import routes from '@/configs/routes'
 import { Button } from '@/components/ui/button'
 import { useUserStore } from '@/store'
+import { useGetSellerStats } from '@/hooks/use-seller'
+import { LoadingButton } from '@/components/ui/loading-button'
 
 const AnalyticsTab = () => {
 	const { user } = useUserStore()
 	const isPro = user?.accountType === 'PRO_SELLER'
+
+	// Fetch real seller stats
+	const { data: statsData, isLoading } = useGetSellerStats(
+		user?.id || 0,
+		'30d',
+	)
+	const stats = statsData?.result
 
 	return (
 		<div className='space-y-6'>
@@ -65,47 +74,63 @@ const AnalyticsTab = () => {
 				</div>
 			)}
 
-			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-				<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
-					<div>
-						<p className='text-sm text-gray-500'>Total Revenue</p>
-						<h3 className='text-xl font-semibold text-gray-800'>$12,450</h3>
-					</div>
-					<div className='p-3 bg-green-100 rounded-lg'>
-						<DollarSign className='text-green-600' size={20} />
-					</div>
+			{isLoading ? (
+				<div className='flex justify-center py-12'>
+					<LoadingButton text='Loading stats...' />
 				</div>
+			) : (
+				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+						<div>
+							<p className='text-sm text-gray-500'>Total Revenue</p>
+							<h3 className='text-xl font-semibold text-gray-800'>
+								${stats?.revenue?.total?.toLocaleString() || '0'}
+							</h3>
+						</div>
+						<div className='p-3 bg-green-100 rounded-lg'>
+							<DollarSign className='text-green-600' size={20} />
+						</div>
+					</div>
 
-				<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
-					<div>
-						<p className='text-sm text-gray-500'>Orders</p>
-						<h3 className='text-xl font-semibold text-gray-800'>324</h3>
+					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+						<div>
+							<p className='text-sm text-gray-500'>Orders</p>
+							<h3 className='text-xl font-semibold text-gray-800'>
+								{stats?.sales?.total?.toLocaleString() || '0'}
+							</h3>
+						</div>
+						<div className='p-3 bg-blue-100 rounded-lg'>
+							<ShoppingBag className='text-blue-600' size={20} />
+						</div>
 					</div>
-					<div className='p-3 bg-blue-100 rounded-lg'>
-						<ShoppingBag className='text-blue-600' size={20} />
-					</div>
-				</div>
 
-				<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
-					<div>
-						<p className='text-sm text-gray-500'>Customers</p>
-						<h3 className='text-xl font-semibold text-gray-800'>182</h3>
+					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+						<div>
+							<p className='text-sm text-gray-500'>Active Listings</p>
+							<h3 className='text-xl font-semibold text-gray-800'>
+								{stats?.listings?.active?.toLocaleString() || '0'}
+							</h3>
+						</div>
+						<div className='p-3 bg-yellow-100 rounded-lg'>
+							<Users className='text-yellow-600' size={20} />
+						</div>
 					</div>
-					<div className='p-3 bg-yellow-100 rounded-lg'>
-						<Users className='text-yellow-600' size={20} />
-					</div>
-				</div>
 
-				<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
-					<div>
-						<p className='text-sm text-gray-500'>Conversion Rate</p>
-						<h3 className='text-xl font-semibold text-gray-800'>3.4%</h3>
-					</div>
-					<div className='p-3 bg-purple-100 rounded-lg'>
-						<BarChart3 className='text-purple-600' size={20} />
+					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+						<div>
+							<p className='text-sm text-gray-500'>Conversion Rate</p>
+							<h3 className='text-xl font-semibold text-gray-800'>
+								{stats?.conversionRate
+									? `${stats.conversionRate.toFixed(1)}%`
+									: '0%'}
+							</h3>
+						</div>
+						<div className='p-3 bg-purple-100 rounded-lg'>
+							<BarChart3 className='text-purple-600' size={20} />
+						</div>
 					</div>
 				</div>
-			</div>
+			)}
 
 			<div className='bg-white border border-gray-100 rounded-xl shadow-sm p-5'>
 				<h2 className='text-lg font-semibold text-gray-800 mb-3'>
