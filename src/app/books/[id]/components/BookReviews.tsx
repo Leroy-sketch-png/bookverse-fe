@@ -3,7 +3,11 @@
 import { Star, ThumbsUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
-import { useGetBookReviews, useCreateReview, useMarkReviewHelpful } from '@/hooks/use-reviews'
+import {
+	useGetBookReviews,
+	useCreateReview,
+	useMarkReviewHelpful,
+} from '@/hooks/use-reviews'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { useUserStore } from '@/store'
 import type { CreateReviewDto } from '@/lib/types'
@@ -51,7 +55,11 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 		})
 	}
 
-	const renderStars = (rating: number, interactive = false, onRate?: (rate: number) => void) => {
+	const renderStars = (
+		rating: number,
+		interactive = false,
+		onRate?: (rate: number) => void,
+	) => {
 		return (
 			<div className='flex gap-1'>
 				{[1, 2, 3, 4, 5].map(star => (
@@ -76,7 +84,8 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 	}
 
 	const renderRatingBar = (stars: number, count: number) => {
-		const percentage = stats.totalReviews > 0 ? (count / stats.totalReviews) * 100 : 0
+		const percentage =
+			stats.totalReviews > 0 ? (count / stats.totalReviews) * 100 : 0
 
 		return (
 			<div className='flex items-center gap-3 text-sm'>
@@ -114,7 +123,8 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 							{renderStars(Math.round(stats.averageRating))}
 						</div>
 						<p className='text-muted-foreground'>
-							{stats.totalReviews} {stats.totalReviews === 1 ? 'review' : 'reviews'}
+							{stats.totalReviews}{' '}
+							{stats.totalReviews === 1 ? 'review' : 'reviews'}
 						</p>
 					</div>
 
@@ -122,7 +132,12 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 					<div className='space-y-2'>
 						{[5, 4, 3, 2, 1].map(stars => (
 							<div key={stars}>
-								{renderRatingBar(stars, stats.ratingDistribution[stars as keyof typeof stats.ratingDistribution])}
+								{renderRatingBar(
+									stars,
+									stats.ratingDistribution[
+										stars as keyof typeof stats.ratingDistribution
+									],
+								)}
 							</div>
 						))}
 					</div>
@@ -131,7 +146,10 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 
 			{/* Write Review Button */}
 			{user && !showReviewForm && (
-				<Button onClick={() => setShowReviewForm(true)} className='w-full md:w-auto'>
+				<Button
+					onClick={() => setShowReviewForm(true)}
+					className='w-full md:w-auto'
+				>
 					Write a Review
 				</Button>
 			)}
@@ -144,9 +162,7 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 					<div className='space-y-4'>
 						<div>
 							<Label>Your Rating</Label>
-							<div className='mt-2'>
-								{renderStars(rating, true, setRating)}
-							</div>
+							<div className='mt-2'>{renderStars(rating, true, setRating)}</div>
 						</div>
 
 						<div>
@@ -222,7 +238,9 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 							</div>
 
 							{/* Review Content */}
-							<p className='text-gray-700 mb-4 leading-relaxed'>{review.comment}</p>
+							<p className='text-gray-700 mb-4 leading-relaxed'>
+								{review.comment}
+							</p>
 
 							{/* Helpful Button */}
 							<div className='flex items-center gap-4'>

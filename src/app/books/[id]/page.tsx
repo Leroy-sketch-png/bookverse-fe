@@ -31,8 +31,10 @@ const booksData = [
 
 const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { id } = use(params)
-	const [activeTab, setActiveTab] = useState<'description' | 'reviews' | 'seller'>('description')
-	
+	const [activeTab, setActiveTab] = useState<
+		'description' | 'reviews' | 'seller'
+	>('description')
+
 	const book = booksData.find(b => b.id === id)
 	if (!book) return notFound()
 

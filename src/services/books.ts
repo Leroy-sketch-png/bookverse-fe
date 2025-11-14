@@ -88,4 +88,3 @@ export const markReviewHelpful = async (
 	)
 	return response.data
 }
-
