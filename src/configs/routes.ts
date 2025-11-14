@@ -18,6 +18,9 @@ const routes = {
 		editListing: (id: string) => `/seller/listings/${id}/edit`,
 		bulkUpload: '/seller/listings/bulk-upload',
 		upgradeToPro: '/seller/upgrade-to-pro',
+		promotions: '/seller/promotions',
+		createPromotion: '/seller/promotions/create',
+		editPromotion: (id: string) => `/seller/promotions/${id}/edit`,
 	},
 }
 

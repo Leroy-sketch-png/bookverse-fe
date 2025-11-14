@@ -18,6 +18,11 @@ import {
 	getRevenueTrend,
 	applyForProSeller,
 	bulkUploadBooks,
+	getPromotions,
+	getPromotion,
+	createPromotion,
+	updatePromotion,
+	deletePromotion,
 } from '@/services/seller'
 import { queryKeys } from '@/configs/query-keys'
 import routes from '@/configs/routes'
@@ -26,6 +31,7 @@ import type {
 	BookListingDto,
 	UpdateOrderStatusDto,
 	AnalyticsPeriod,
+	UpdatePromotionDto,
 } from '@/lib/types'
 
 export function useRegisterSeller() {
@@ -214,6 +220,66 @@ export function useBulkUploadBooks() {
 			toast.success(`Successfully uploaded ${count} books!`)
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
 			router.push(routes.seller.listings)
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+
+// Promotion Hooks
+export function useGetPromotions() {
+	return useQuery({
+		queryKey: [queryKeys.seller.promotions],
+		queryFn: getPromotions,
+	})
+}
+
+export function useGetPromotion(id: string) {
+	return useQuery({
+		queryKey: [queryKeys.seller.promotion, id],
+		queryFn: () => getPromotion(id),
+		enabled: !!id,
+	})
+}
+
+export function useCreatePromotion() {
+	const router = useRouter()
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: createPromotion,
+		onSuccess: () => {
+			toast.success('Promotion created successfully!')
+			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.promotions] })
+			router.push(routes.seller.promotions)
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+
+export function useUpdatePromotion() {
+	const router = useRouter()
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: ({ id, data }: { id: string; data: UpdatePromotionDto }) =>
+			updatePromotion(id, data),
+		onSuccess: () => {
+			toast.success('Promotion updated successfully!')
+			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.promotions] })
+			router.push(routes.seller.promotions)
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+
+export function useDeletePromotion() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: deletePromotion,
+		onSuccess: () => {
+			toast.success('Promotion deleted successfully!')
+			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.promotions] })
 		},
 		onError: error => handleAxiosError(error),
 	})

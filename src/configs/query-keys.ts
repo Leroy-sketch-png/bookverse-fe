@@ -4,6 +4,8 @@ export const queryKeys = {
 		listings: 'seller-listings',
 		listing: 'seller-listing',
 		orders: 'seller-orders',
+		promotions: 'seller-promotions',
+		promotion: 'seller-promotion',
 		analytics: {
 			stats: (period: string) => ['seller-stats', period],
 			topProducts: (period: string) => ['seller-top-products', period],

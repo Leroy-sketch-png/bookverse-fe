@@ -14,6 +14,16 @@ export const apiEndpoints = {
 	},
 	book: {
 		getBooks: '/books',
+		reviews: {
+			list: (bookId: string) => `/books/${bookId}/reviews`,
+			create: (bookId: string) => `/books/${bookId}/reviews`,
+			update: (bookId: string, reviewId: string) =>
+				`/books/${bookId}/reviews/${reviewId}`,
+			delete: (bookId: string, reviewId: string) =>
+				`/books/${bookId}/reviews/${reviewId}`,
+			helpful: (bookId: string, reviewId: string) =>
+				`/books/${bookId}/reviews/${reviewId}/helpful`,
+		},
 	},
 	seller: {
 		register: '/seller/register',
@@ -25,6 +35,13 @@ export const apiEndpoints = {
 		pro: {
 			apply: '/seller/pro/apply',
 			status: '/seller/pro/status',
+		},
+		promotions: {
+			list: '/seller/promotions',
+			create: '/seller/promotions',
+			get: (id: string) => `/seller/promotions/${id}`,
+			update: (id: string) => `/seller/promotions/${id}`,
+			delete: (id: string) => `/seller/promotions/${id}`,
 		},
 		analytics: {
 			stats: (sellerId: number) => `/seller/${sellerId}/stats`,

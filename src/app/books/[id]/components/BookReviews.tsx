@@ -1,0 +1,263 @@
+'use client'
+
+import { Star, ThumbsUp } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useState } from 'react'
+import {
+	useGetBookReviews,
+	useCreateReview,
+	useMarkReviewHelpful,
+} from '@/hooks/use-reviews'
+import { LoadingButton } from '@/components/ui/loading-button'
+import { useUserStore } from '@/store'
+import type { CreateReviewDto } from '@/lib/types'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+
+interface BookReviewsProps {
+	bookId: string
+}
+
+const BookReviews = ({ bookId }: BookReviewsProps) => {
+	const { user } = useUserStore()
+	const { data: reviewsData, isLoading } = useGetBookReviews(bookId)
+	const { mutate: createReview, isPending: isSubmitting } = useCreateReview()
+	const { mutate: markHelpful } = useMarkReviewHelpful()
+
+	const [showReviewForm, setShowReviewForm] = useState(false)
+	const [rating, setRating] = useState(5)
+	const [comment, setComment] = useState('')
+
+	const reviews = reviewsData?.result?.reviews || []
+	const stats = reviewsData?.result?.stats || {
+		averageRating: 0,
+		totalReviews: 0,
+		ratingDistribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
+	}
+
+	const handleSubmitReview = () => {
+		if (!comment.trim()) {
+			return
+		}
+
+		const reviewData: CreateReviewDto = {
+			bookId,
+			rating,
+			comment: comment.trim(),
+		}
+
+		createReview(reviewData, {
+			onSuccess: () => {
+				setComment('')
+				setRating(5)
+				setShowReviewForm(false)
+			},
+		})
+	}
+
+	const renderStars = (
+		rating: number,
+		interactive = false,
+		onRate?: (rate: number) => void,
+	) => {
+		return (
+			<div className='flex gap-1'>
+				{[1, 2, 3, 4, 5].map(star => (
+					<button
+						key={star}
+						type='button'
+						onClick={() => interactive && onRate?.(star)}
+						disabled={!interactive}
+						className={interactive ? 'hover:scale-110 transition' : ''}
+					>
+						<Star
+							className={`h-5 w-5 ${
+								star <= rating
+									? 'fill-yellow-400 text-yellow-400'
+									: 'text-gray-300'
+							}`}
+						/>
+					</button>
+				))}
+			</div>
+		)
+	}
+
+	const renderRatingBar = (stars: number, count: number) => {
+		const percentage =
+			stats.totalReviews > 0 ? (count / stats.totalReviews) * 100 : 0
+
+		return (
+			<div className='flex items-center gap-3 text-sm'>
+				<span className='w-12 text-right'>{stars} star</span>
+				<div className='flex-1 bg-gray-200 rounded-full h-2'>
+					<div
+						className='bg-yellow-400 h-2 rounded-full'
+						style={{ width: `${percentage}%` }}
+					/>
+				</div>
+				<span className='w-12 text-muted-foreground'>{count}</span>
+			</div>
+		)
+	}
+
+	if (isLoading) {
+		return (
+			<div className='flex justify-center py-8'>
+				<LoadingButton text='Loading reviews...' />
+			</div>
+		)
+	}
+
+	return (
+		<div className='space-y-6'>
+			{/* Rating Summary */}
+			<div className='border rounded-lg p-6'>
+				<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+					{/* Average Rating */}
+					<div className='text-center md:text-left'>
+						<div className='text-5xl font-bold mb-2'>
+							{stats.averageRating.toFixed(1)}
+						</div>
+						<div className='flex justify-center md:justify-start mb-2'>
+							{renderStars(Math.round(stats.averageRating))}
+						</div>
+						<p className='text-muted-foreground'>
+							{stats.totalReviews}{' '}
+							{stats.totalReviews === 1 ? 'review' : 'reviews'}
+						</p>
+					</div>
+
+					{/* Rating Distribution */}
+					<div className='space-y-2'>
+						{[5, 4, 3, 2, 1].map(stars => (
+							<div key={stars}>
+								{renderRatingBar(
+									stars,
+									stats.ratingDistribution[
+										stars as keyof typeof stats.ratingDistribution
+									],
+								)}
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+
+			{/* Write Review Button */}
+			{user && !showReviewForm && (
+				<Button
+					onClick={() => setShowReviewForm(true)}
+					className='w-full md:w-auto'
+				>
+					Write a Review
+				</Button>
+			)}
+
+			{/* Review Form */}
+			{showReviewForm && (
+				<div className='border rounded-lg p-6 bg-muted/20'>
+					<h3 className='font-semibold text-lg mb-4'>Write Your Review</h3>
+
+					<div className='space-y-4'>
+						<div>
+							<Label>Your Rating</Label>
+							<div className='mt-2'>{renderStars(rating, true, setRating)}</div>
+						</div>
+
+						<div>
+							<Label htmlFor='comment'>Your Review</Label>
+							<Textarea
+								id='comment'
+								placeholder='Share your thoughts about this book...'
+								value={comment}
+								onChange={e => setComment(e.target.value)}
+								rows={4}
+								className='mt-2'
+							/>
+						</div>
+
+						<div className='flex gap-3'>
+							<Button
+								onClick={handleSubmitReview}
+								disabled={isSubmitting || !comment.trim()}
+							>
+								{isSubmitting ? 'Submitting...' : 'Submit Review'}
+							</Button>
+							<Button
+								variant='outline'
+								onClick={() => {
+									setShowReviewForm(false)
+									setComment('')
+									setRating(5)
+								}}
+							>
+								Cancel
+							</Button>
+						</div>
+					</div>
+				</div>
+			)}
+
+			{/* Reviews List */}
+			<div className='space-y-4'>
+				{reviews.length === 0 ? (
+					<div className='text-center py-12 text-muted-foreground'>
+						<p>No reviews yet. Be the first to review this book!</p>
+					</div>
+				) : (
+					reviews.map(review => (
+						<div key={review.id} className='border rounded-lg p-6'>
+							{/* Review Header */}
+							<div className='flex items-start justify-between mb-3'>
+								<div>
+									<div className='flex items-center gap-3 mb-2'>
+										<div className='w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-semibold'>
+											{review.userName.charAt(0).toUpperCase()}
+										</div>
+										<div>
+											<p className='font-semibold'>{review.userName}</p>
+											<div className='flex items-center gap-2'>
+												{renderStars(review.rating)}
+												{review.verified && (
+													<span className='text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded'>
+														Verified Purchase
+													</span>
+												)}
+											</div>
+										</div>
+									</div>
+								</div>
+								<span className='text-sm text-muted-foreground'>
+									{new Date(review.createdAt).toLocaleDateString('en-US', {
+										month: 'short',
+										day: 'numeric',
+										year: 'numeric',
+									})}
+								</span>
+							</div>
+
+							{/* Review Content */}
+							<p className='text-gray-700 mb-4 leading-relaxed'>
+								{review.comment}
+							</p>
+
+							{/* Helpful Button */}
+							<div className='flex items-center gap-4'>
+								<button
+									onClick={() => markHelpful({ bookId, reviewId: review.id })}
+									className='flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition'
+								>
+									<ThumbsUp className='h-4 w-4' />
+									<span>Helpful ({review.helpful})</span>
+								</button>
+							</div>
+						</div>
+					))
+				)}
+			</div>
+		</div>
+	)
+}
+
+export default BookReviews

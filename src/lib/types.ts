@@ -453,3 +453,95 @@ export type RevenueTrendResponse = {
 	message: string
 	result: RevenueTrend
 }
+
+// Promotion Types
+export type PromotionStatus = 'active' | 'scheduled' | 'expired' | 'paused'
+
+export type Promotion = {
+	id: string
+	name: string
+	discountPercentage: number
+	startDate: string // ISO date string
+	endDate: string // ISO date string
+	status: PromotionStatus
+	appliedBooks: string[] // Book listing IDs
+	createdAt: string
+	updatedAt: string
+	totalRevenue?: number
+	itemsSold?: number
+}
+
+export type CreatePromotionDto = {
+	name: string
+	discountPercentage: number
+	startDate: string
+	endDate: string
+	appliedBooks: string[]
+}
+
+export type UpdatePromotionDto = Partial<CreatePromotionDto> & {
+	status?: PromotionStatus
+}
+
+export type PromotionResponse = {
+	code: number
+	message: string
+	result: Promotion
+}
+
+export type PromotionsListResponse = {
+	code: number
+	message: string
+	result: Promotion[]
+}
+
+// Review Types
+export type Review = {
+	id: string
+	bookId: string
+	userId: number
+	userName: string
+	userAvatar?: string
+	rating: number // 1-5 stars
+	comment: string
+	createdAt: string
+	updatedAt: string
+	helpful: number // helpful count
+	verified: boolean // verified purchase
+}
+
+export type CreateReviewDto = {
+	bookId: string
+	rating: number
+	comment: string
+}
+
+export type UpdateReviewDto = {
+	rating?: number
+	comment?: string
+}
+
+export type ReviewResponse = {
+	code: number
+	message: string
+	result: Review
+}
+
+export type ReviewsListResponse = {
+	code: number
+	message: string
+	result: {
+		reviews: Review[]
+		stats: {
+			averageRating: number
+			totalReviews: number
+			ratingDistribution: {
+				5: number
+				4: number
+				3: number
+				2: number
+				1: number
+			}
+		}
+	}
+}
