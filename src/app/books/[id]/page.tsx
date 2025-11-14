@@ -1,8 +1,12 @@
+'use client'
+
 import { Star, ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import routes from '@/configs/routes'
+import { use, useState } from 'react'
+import BookReviews from './components/BookReviews'
 
 interface BookDetailPageProps {
 	params: Promise<{ id: string }>
@@ -25,8 +29,10 @@ const booksData = [
 	},
 ]
 
-const BookDetailPage = async ({ params }: BookDetailPageProps) => {
-	const { id } = await params
+const BookDetailPage = ({ params }: BookDetailPageProps) => {
+	const { id } = use(params)
+	const [activeTab, setActiveTab] = useState<'description' | 'reviews' | 'seller'>('description')
+	
 	const book = booksData.find(b => b.id === id)
 	if (!book) return notFound()
 
@@ -113,18 +119,60 @@ const BookDetailPage = async ({ params }: BookDetailPageProps) => {
 				</div>
 			</div>
 
-			{/* Tabs + Mô tả */}
+			{/* Tabs + Content */}
 			<div className='mt-12 border-b flex gap-8 text-base font-semibold'>
-				<button className='text-sky-500 border-b-2 border-sky-500 pb-2'>
+				<button
+					onClick={() => setActiveTab('description')}
+					className={`pb-2 ${
+						activeTab === 'description'
+							? 'text-sky-500 border-b-2 border-sky-500'
+							: 'text-gray-500'
+					}`}
+				>
 					Description
 				</button>
-				<button className='text-gray-500 pb-2'>Reviews (23)</button>
-				<button className='text-gray-500 pb-2'>Seller</button>
+				<button
+					onClick={() => setActiveTab('reviews')}
+					className={`pb-2 ${
+						activeTab === 'reviews'
+							? 'text-sky-500 border-b-2 border-sky-500'
+							: 'text-gray-500'
+					}`}
+				>
+					Reviews
+				</button>
+				<button
+					onClick={() => setActiveTab('seller')}
+					className={`pb-2 ${
+						activeTab === 'seller'
+							? 'text-sky-500 border-b-2 border-sky-500'
+							: 'text-gray-500'
+					}`}
+				>
+					Seller
+				</button>
 			</div>
 
-			<p className='text-gray-700 mt-6 leading-relaxed text-justify'>
-				{book.description}
-			</p>
+			{/* Tab Content */}
+			<div className='mt-6'>
+				{activeTab === 'description' && (
+					<p className='text-gray-700 leading-relaxed text-justify'>
+						{book.description}
+					</p>
+				)}
+				{activeTab === 'reviews' && <BookReviews bookId={id} />}
+				{activeTab === 'seller' && (
+					<div className='space-y-4'>
+						<h3 className='font-semibold text-lg'>About the Seller</h3>
+						<div className='border rounded-lg p-6'>
+							<p className='font-medium mb-2'>{book.seller}</p>
+							<p className='text-sm text-muted-foreground'>
+								Seller information and ratings will appear here.
+							</p>
+						</div>
+					</div>
+				)}
+			</div>
 
 			{/* AI Recommendation */}
 			<div className='mt-10'>

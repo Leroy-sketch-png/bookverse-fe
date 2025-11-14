@@ -14,6 +14,16 @@ export const apiEndpoints = {
 	},
 	book: {
 		getBooks: '/books',
+		reviews: {
+			list: (bookId: string) => `/books/${bookId}/reviews`,
+			create: (bookId: string) => `/books/${bookId}/reviews`,
+			update: (bookId: string, reviewId: string) =>
+				`/books/${bookId}/reviews/${reviewId}`,
+			delete: (bookId: string, reviewId: string) =>
+				`/books/${bookId}/reviews/${reviewId}`,
+			helpful: (bookId: string, reviewId: string) =>
+				`/books/${bookId}/reviews/${reviewId}/helpful`,
+		},
 	},
 	seller: {
 		register: '/seller/register',
