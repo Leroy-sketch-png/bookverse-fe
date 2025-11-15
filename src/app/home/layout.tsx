@@ -22,6 +22,7 @@ import { usePathname } from 'next/navigation'
 import { ReactNode } from 'react'
 import Profile from './dashboard/components/Profile'
 import { useUserStore } from '@/store'
+import SearchBar from '@/components/SearchBar'
 
 interface HomeLayoutProps {
 	children: ReactNode
@@ -67,7 +68,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						<Logo />
 					</div>
 
-					<nav className='hidden md:flex items-center gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'>
+					<nav className='flex items-center md:gap-10 gap-8'>
 						{navItems.map(item => {
 							const Icon = item.icon
 							const active = isActive(item.href)
@@ -89,6 +90,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					</nav>
 
 					<div className='items-center gap-4 hidden md:flex'>
+						<SearchBar />
 						<Popover>
 							<PopoverTrigger asChild>
 								<button className='relative p-2 rounded-xl hover:bg-slate-100 transition-colors duration-200'>

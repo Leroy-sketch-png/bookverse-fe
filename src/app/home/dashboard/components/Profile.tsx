@@ -3,7 +3,6 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
-	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
@@ -31,21 +30,26 @@ const Profile = () => {
 		})
 	}
 
+	const handleClick = (href: string) => {
+		router.push(href)
+	}
+
 	return (
 		<DropdownMenu modal={false}>
 			<DropdownMenuTrigger className='select-none border-none'>
-				<Avatar>
-					<AvatarImage src='https://github.com/shadcn.png' />
-					<AvatarFallback>CN</AvatarFallback>
-				</Avatar>
+				<div className='flex relative items-center md:gap-3 gap-2'>
+					<Avatar>
+						<AvatarImage src='https://github.com/shadcn.png' />
+						<AvatarFallback>CN</AvatarFallback>
+					</Avatar>
+
+					<h2>John Doe</h2>
+				</div>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent className='mr-5'>
-				<DropdownMenuLabel>My Account</DropdownMenuLabel>
-				<DropdownMenuSeparator />
-				<DropdownMenuItem>Profile</DropdownMenuItem>
-				<DropdownMenuItem>Billing</DropdownMenuItem>
-				<DropdownMenuItem>Team</DropdownMenuItem>
-				<DropdownMenuItem>Subscription</DropdownMenuItem>
+			<DropdownMenuContent className='mr-5 w-50'>
+				<DropdownMenuItem onClick={() => handleClick('/home/my-account')}>
+					My Account
+				</DropdownMenuItem>
 				<DropdownMenuSeparator />
 				<DropdownMenuItem onClick={handleSignOut}>Log out</DropdownMenuItem>
 			</DropdownMenuContent>
