@@ -122,8 +122,9 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 
 	return (
 		<div className='pb-16'>
+			{/* Cover banner - h-48 matches team's standard for hero images */}
 			<div
-				className='h-48 sm:h-60 w-full bg-cover bg-center'
+				className='h-48 sm:h-64 w-full bg-cover bg-center'
 				style={{
 					backgroundImage: `linear-gradient(180deg, rgba(5,9,30,0.2), rgba(5,9,30,0.7)), url(${coverImage})`,
 				}}
@@ -131,7 +132,7 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 
 			<div className='max-w-6xl mx-auto px-6 -mt-20 relative z-10'>
 				<div className='bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8'>
-					<div className='flex flex-col md:flex-row gap-6 md:gap-8'>
+					<div className='flex flex-col md:flex-row gap-6'>
 						<div className='flex flex-col items-center text-center md:text-left md:items-start'>
 							<Image
 								src={avatarImage}
@@ -141,7 +142,7 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 								className='w-32 h-32 rounded-full border-4 border-white shadow-xl object-cover'
 								priority
 							/>
-							<div className='flex flex-col gap-1 mt-4'>
+							<div className='flex flex-col gap-2 mt-4'>
 								<div className='flex flex-col sm:flex-row sm:items-center gap-2'>
 									<h1 className='text-2xl font-bold text-slate-900'>
 										{profile.displayName}
@@ -180,7 +181,7 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 								</div>
 							</div>
 
-							<div className='flex flex-col sm:flex-row gap-3'>
+							<div className='flex flex-col sm:flex-row gap-2'>
 								<Button size='lg' className='flex-1'>
 									<MessageCircle className='h-4 w-4 mr-2' /> Contact Seller
 								</Button>
@@ -248,37 +249,40 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 										<LoadingButton text='Fetching listings...' />
 									</div>
 								) : listings.length ? (
-									<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
-										{listings.map(listing => (
-											<Link
-												key={listing.id}
-												href={`/books/${listing.id}`}
-												className='border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all group'
-											>
-												<div className='relative h-56 bg-slate-50'>
-													<Image
-														src={listing.image || '/images/logo.png'}
-														alt={listing.title}
-														fill
-														className='object-cover'
-														sizes='(max-width: 768px) 50vw, 33vw'
-													/>
-												</div>
-												<div className='p-4 space-y-2'>
-													<p className='text-sm font-semibold text-slate-900 line-clamp-2'>
-														{listing.title}
-													</p>
-													<p className='text-2xl font-bold text-slate-900'>
-														${listing.price.toFixed(2)}
-													</p>
-													<div className='flex items-center justify-between text-xs text-gray-500'>
-														<span>{listing.condition}</span>
-														<span>{listing.category}</span>
+									<>
+										{/* Listing cards - h-48 matches team's standard for product images */}
+										<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+											{listings.map(listing => (
+												<Link
+													key={listing.id}
+													href={`/books/${listing.id}`}
+													className='border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all group'
+												>
+													<div className='relative h-48 bg-slate-50'>
+														<Image
+															src={listing.image || '/images/logo.png'}
+															alt={listing.title}
+															fill
+															className='object-cover'
+															sizes='(max-width: 768px) 50vw, 33vw'
+														/>
 													</div>
-												</div>
-											</Link>
-										))}
-									</div>
+													<div className='p-4 space-y-2'>
+														<p className='text-sm font-semibold text-slate-900 line-clamp-2'>
+															{listing.title}
+														</p>
+														<p className='text-2xl font-bold text-slate-900'>
+															${listing.price.toFixed(2)}
+														</p>
+														<div className='flex items-center justify-between text-xs text-gray-500'>
+															<span>{listing.condition}</span>
+															<span>{listing.category}</span>
+														</div>
+													</div>
+												</Link>
+											))}
+										</div>
+									</>
 								) : (
 									<div className='text-center py-16 text-sm text-gray-500'>
 										This seller has no active listings yet.
@@ -294,7 +298,7 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 										<LoadingButton text='Fetching reviews...' />
 									</div>
 								) : reviews.length ? (
-									<div className='space-y-8'>
+									<div className='space-y-6'>
 										{reviews.map(review => (
 											<div
 												key={review.id}
