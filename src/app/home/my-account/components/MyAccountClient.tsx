@@ -2,6 +2,7 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 import ProfileTab from './tabs/ProfileTab'
+import OrderHistory from './tabs/OrderTab'
 
 export default function SellerAnalyticsClient() {
 	const searchParams = useSearchParams()
@@ -30,6 +31,7 @@ export default function SellerAnalyticsClient() {
 	return (
 		<div className='sticky top-0'>
 			{activeTab === 'profile' && <ProfileTab />}
+			{activeTab === 'orders' && <OrderHistory />}
 		</div>
 	)
 }
