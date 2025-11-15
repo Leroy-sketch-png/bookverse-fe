@@ -62,7 +62,7 @@ const PopularBooks = () => {
 			stars.push(
 				<Star
 					key={i}
-					size={16}
+					size={14}
 					className={
 						i <= Math.floor(rating)
 							? 'text-yellow-400 fill-yellow-400'
@@ -73,7 +73,14 @@ const PopularBooks = () => {
 				/>,
 			)
 		}
-		return <div className='flex items-center gap-1'>{stars}</div>
+		return (
+			<div className='flex items-center gap-1.5'>
+				<div className='flex'>{stars}</div>
+				<span className='text-xs font-semibold text-slate-700'>
+					{rating.toFixed(1)}
+				</span>
+			</div>
+		)
 	}
 
 	return (

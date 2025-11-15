@@ -7,6 +7,7 @@ import Link from 'next/link'
 import routes from '@/configs/routes'
 import { use, useState } from 'react'
 import BookReviews from './components/BookReviews'
+import { useGetBookReviews } from '@/hooks/use-reviews'
 
 interface BookDetailPageProps {
 	params: Promise<{ id: string }>
@@ -37,6 +38,9 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const [activeTab, setActiveTab] = useState<
 		'description' | 'reviews' | 'seller'
 	>('description')
+
+	const { data: reviewsData } = useGetBookReviews(id)
+	const reviewStats = reviewsData?.result?.stats
 
 	const book = booksData.find(b => b.id === id)
 	if (!book) return notFound()
@@ -88,11 +92,24 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 						<p>
 							<span className='font-semibold'>Condition:</span> {book.condition}
 						</p>
-						<p className='flex items-center gap-1'>
-							<span className='font-semibold'>Rating:</span>
-							<Star size={16} className='text-yellow-400 fill-yellow-400' />
-							<span>({book.rating})</span>
-						</p>
+						{reviewStats && reviewStats.totalReviews > 0 ? (
+							<p className='flex items-center gap-1'>
+								<span className='font-semibold'>Rating:</span>
+								<Star size={16} className='text-yellow-400 fill-yellow-400' />
+								<span className='font-semibold'>
+									{reviewStats.averageRating.toFixed(1)}
+								</span>
+								<span className='text-gray-500'>
+									({reviewStats.totalReviews}{' '}
+									{reviewStats.totalReviews === 1 ? 'review' : 'reviews'})
+								</span>
+							</p>
+						) : (
+							<p className='flex items-center gap-1 text-gray-500'>
+								<span className='font-semibold'>Rating:</span>
+								<span>No reviews yet</span>
+							</p>
+						)}
 					</div>
 
 					<div className='mt-3'>

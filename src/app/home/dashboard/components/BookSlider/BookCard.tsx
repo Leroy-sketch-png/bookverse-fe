@@ -55,7 +55,10 @@ const BookCard = ({ book }: BookCardProps) => {
 							/>
 						))}
 					</div>
-					<span className='text-xs text-gray-500'>({book.rating})</span>
+					<span className='text-xs text-gray-600 font-medium'>
+						{book.rating.toFixed(1)}
+					</span>
+					<span className='text-xs text-gray-400'>(Reviews)</span>
 				</div>
 
 				{/* Price */}

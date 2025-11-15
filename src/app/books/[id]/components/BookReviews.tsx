@@ -1,18 +1,26 @@
 'use client'
 
-import { Star, ThumbsUp } from 'lucide-react'
+import { Star, ThumbsUp, MoreVertical, Pencil, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import {
 	useGetBookReviews,
 	useCreateReview,
 	useMarkReviewHelpful,
+	useUpdateReview,
+	useDeleteReview,
 } from '@/hooks/use-reviews'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { useUserStore } from '@/store'
 import type { CreateReviewDto } from '@/lib/types'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 
 interface BookReviewsProps {
 	bookId: string
@@ -22,11 +30,14 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 	const { user } = useUserStore()
 	const { data: reviewsData, isLoading } = useGetBookReviews(bookId)
 	const { mutate: createReview, isPending: isSubmitting } = useCreateReview()
+	const { mutate: updateReview, isPending: isUpdating } = useUpdateReview()
+	const { mutate: deleteReview, isPending: isDeleting } = useDeleteReview()
 	const { mutate: markHelpful } = useMarkReviewHelpful()
 
 	const [showReviewForm, setShowReviewForm] = useState(false)
 	const [rating, setRating] = useState(5)
 	const [comment, setComment] = useState('')
+	const [editingReviewId, setEditingReviewId] = useState<string | null>(null)
 
 	const reviews = reviewsData?.result?.reviews || []
 	const stats = reviewsData?.result?.stats || {
@@ -35,24 +46,73 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 		ratingDistribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
 	}
 
+	// Check if current user has already reviewed this book
+	const userReview = user
+		? reviews.find(review => review.userId === user.id)
+		: null
+
 	const handleSubmitReview = () => {
 		if (!comment.trim()) {
 			return
 		}
 
-		const reviewData: CreateReviewDto = {
-			bookId,
-			rating,
-			comment: comment.trim(),
-		}
+		if (editingReviewId) {
+			// Update existing review
+			updateReview(
+				{
+					bookId,
+					reviewId: editingReviewId,
+					data: { rating, comment: comment.trim() },
+				},
+				{
+					onSuccess: () => {
+						setComment('')
+						setRating(5)
+						setShowReviewForm(false)
+						setEditingReviewId(null)
+					},
+				},
+			)
+		} else {
+			// Create new review
+			const reviewData: CreateReviewDto = {
+				bookId,
+				rating,
+				comment: comment.trim(),
+			}
 
-		createReview(reviewData, {
-			onSuccess: () => {
-				setComment('')
-				setRating(5)
-				setShowReviewForm(false)
-			},
-		})
+			createReview(reviewData, {
+				onSuccess: () => {
+					setComment('')
+					setRating(5)
+					setShowReviewForm(false)
+				},
+			})
+		}
+	}
+
+	const handleEditReview = (
+		reviewId: string,
+		currentRating: number,
+		currentComment: string,
+	) => {
+		setEditingReviewId(reviewId)
+		setRating(currentRating)
+		setComment(currentComment)
+		setShowReviewForm(true)
+	}
+
+	const handleDeleteReview = (reviewId: string) => {
+		if (confirm('Are you sure you want to delete this review?')) {
+			deleteReview({ bookId, reviewId })
+		}
+	}
+
+	const handleCancelEdit = () => {
+		setShowReviewForm(false)
+		setComment('')
+		setRating(5)
+		setEditingReviewId(null)
 	}
 
 	const renderStars = (
@@ -146,18 +206,31 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 
 			{/* Write Review Button */}
 			{user && !showReviewForm && (
-				<Button
-					onClick={() => setShowReviewForm(true)}
-					className='w-full md:w-auto'
-				>
-					Write a Review
-				</Button>
+				<>
+					{userReview ? (
+						<div className='border rounded-lg p-4 bg-blue-50/50'>
+							<p className='text-sm text-muted-foreground mb-2'>
+								You&apos;ve already reviewed this book. You can edit or delete
+								your review from the list below.
+							</p>
+						</div>
+					) : (
+						<Button
+							onClick={() => setShowReviewForm(true)}
+							className='w-full md:w-auto'
+						>
+							Write a Review
+						</Button>
+					)}
+				</>
 			)}
 
 			{/* Review Form */}
 			{showReviewForm && (
 				<div className='border rounded-lg p-6 bg-muted/20'>
-					<h3 className='font-semibold text-lg mb-4'>Write Your Review</h3>
+					<h3 className='font-semibold text-lg mb-4'>
+						{editingReviewId ? 'Edit Your Review' : 'Write Your Review'}
+					</h3>
 
 					<div className='space-y-4'>
 						<div>
@@ -180,18 +253,17 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 						<div className='flex gap-3'>
 							<Button
 								onClick={handleSubmitReview}
-								disabled={isSubmitting || !comment.trim()}
+								disabled={isSubmitting || isUpdating || !comment.trim()}
 							>
-								{isSubmitting ? 'Submitting...' : 'Submit Review'}
+								{isSubmitting || isUpdating
+									? editingReviewId
+										? 'Updating...'
+										: 'Submitting...'
+									: editingReviewId
+										? 'Update Review'
+										: 'Submit Review'}
 							</Button>
-							<Button
-								variant='outline'
-								onClick={() => {
-									setShowReviewForm(false)
-									setComment('')
-									setRating(5)
-								}}
-							>
+							<Button variant='outline' onClick={handleCancelEdit}>
 								Cancel
 							</Button>
 						</div>
@@ -206,54 +278,91 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 						<p>No reviews yet. Be the first to review this book!</p>
 					</div>
 				) : (
-					reviews.map(review => (
-						<div key={review.id} className='border rounded-lg p-6'>
-							{/* Review Header */}
-							<div className='flex items-start justify-between mb-3'>
-								<div>
-									<div className='flex items-center gap-3 mb-2'>
-										<div className='w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-semibold'>
-											{review.userName.charAt(0).toUpperCase()}
-										</div>
-										<div>
-											<p className='font-semibold'>{review.userName}</p>
-											<div className='flex items-center gap-2'>
-												{renderStars(review.rating)}
-												{review.verified && (
-													<span className='text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded'>
-														Verified Purchase
-													</span>
-												)}
+					reviews.map(review => {
+						const isOwner = user && review.userId === user.id
+						return (
+							<div key={review.id} className='border rounded-lg p-6'>
+								{/* Review Header */}
+								<div className='flex items-start justify-between mb-3'>
+									<div className='flex-1'>
+										<div className='flex items-center gap-3 mb-2'>
+											<div className='w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-semibold'>
+												{review.userName.charAt(0).toUpperCase()}
+											</div>
+											<div>
+												<p className='font-semibold'>{review.userName}</p>
+												<div className='flex items-center gap-2'>
+													{renderStars(review.rating)}
+													{review.verified && (
+														<span className='text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded'>
+															Verified Purchase
+														</span>
+													)}
+												</div>
 											</div>
 										</div>
 									</div>
+									<div className='flex items-center gap-2'>
+										<span className='text-sm text-muted-foreground'>
+											{new Date(review.createdAt).toLocaleDateString('en-US', {
+												month: 'short',
+												day: 'numeric',
+												year: 'numeric',
+											})}
+										</span>
+										{isOwner && (
+											<DropdownMenu>
+												<DropdownMenuTrigger asChild>
+													<button className='p-2 hover:bg-gray-100 rounded-full transition'>
+														<MoreVertical className='h-4 w-4' />
+													</button>
+												</DropdownMenuTrigger>
+												<DropdownMenuContent align='end'>
+													<DropdownMenuItem
+														onClick={() =>
+															handleEditReview(
+																review.id,
+																review.rating,
+																review.comment,
+															)
+														}
+														disabled={isDeleting}
+													>
+														<Pencil className='h-4 w-4 mr-2' />
+														Edit Review
+													</DropdownMenuItem>
+													<DropdownMenuItem
+														onClick={() => handleDeleteReview(review.id)}
+														disabled={isDeleting}
+														className='text-red-600 focus:text-red-600'
+													>
+														<Trash2 className='h-4 w-4 mr-2' />
+														{isDeleting ? 'Deleting...' : 'Delete Review'}
+													</DropdownMenuItem>
+												</DropdownMenuContent>
+											</DropdownMenu>
+										)}
+									</div>
 								</div>
-								<span className='text-sm text-muted-foreground'>
-									{new Date(review.createdAt).toLocaleDateString('en-US', {
-										month: 'short',
-										day: 'numeric',
-										year: 'numeric',
-									})}
-								</span>
-							</div>
 
-							{/* Review Content */}
-							<p className='text-gray-700 mb-4 leading-relaxed'>
-								{review.comment}
-							</p>
+								{/* Review Content */}
+								<p className='text-gray-700 mb-4 leading-relaxed'>
+									{review.comment}
+								</p>
 
-							{/* Helpful Button */}
-							<div className='flex items-center gap-4'>
-								<button
-									onClick={() => markHelpful({ bookId, reviewId: review.id })}
-									className='flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition'
-								>
-									<ThumbsUp className='h-4 w-4' />
-									<span>Helpful ({review.helpful})</span>
-								</button>
+								{/* Helpful Button */}
+								<div className='flex items-center gap-4'>
+									<button
+										onClick={() => markHelpful({ bookId, reviewId: review.id })}
+										className='flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition'
+									>
+										<ThumbsUp className='h-4 w-4' />
+										<span>Helpful ({review.helpful})</span>
+									</button>
+								</div>
 							</div>
-						</div>
-					))
+						)
+					})
 				)}
 			</div>
 		</div>
