@@ -288,6 +288,79 @@ export type UpdateOrderStatusResponse = {
 	result: SellerOrder
 }
 
+// Public Seller Profile Types
+export type SellerProfileListing = {
+	id: string
+	title: string
+	price: number
+	image?: string
+	condition: string
+	rating?: number
+	soldCount?: number
+	category?: string
+}
+
+export type SellerProfileReview = {
+	id: string
+	reviewerName: string
+	reviewerInitials?: string
+	rating: number
+	comment: string
+	createdAt: string
+	verifiedPurchase: boolean
+}
+
+export type SellerProfileStats = {
+	totalSales: number
+	averageRating: number
+	totalReviews: number
+	fulfillmentRate: number
+	responseTime: string
+	repeatBuyerRate?: number
+	membershipDuration?: string
+}
+
+export type SellerProfile = {
+	id: string
+	username: string
+	displayName: string
+	avatarUrl?: string
+	coverImageUrl?: string
+	bio?: string
+	location?: string
+	memberSince: string
+	isVerified: boolean
+	isProSeller: boolean
+	badge?: string
+	stats: SellerProfileStats
+	tags?: string[]
+}
+
+export type SellerProfileResponse = {
+	code: number
+	message: string
+	result: SellerProfile
+}
+
+export type SellerProfileListingsResponse = {
+	code: number
+	message: string
+	result: SellerProfileListing[]
+}
+
+export type SellerProfileReviewsResponse = {
+	code: number
+	message: string
+	result: {
+		reviews: SellerProfileReview[]
+		stats: {
+			averageRating: number
+			totalReviews: number
+			ratingDistribution: Record<'5' | '4' | '3' | '2' | '1', number>
+		}
+	}
+}
+
 // Analytics Types
 export type AnalyticsPeriod = '7d' | '30d' | '90d' | '1y'
 

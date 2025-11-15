@@ -21,6 +21,7 @@ const routes = {
 		promotions: '/seller/promotions',
 		createPromotion: '/seller/promotions/create',
 		editPromotion: (id: string) => `/seller/promotions/${id}/edit`,
+		publicProfile: (slug: string) => `/seller/${slug}`,
 	},
 }
 

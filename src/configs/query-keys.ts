@@ -6,6 +6,15 @@ export const queryKeys = {
 		orders: 'seller-orders',
 		promotions: 'seller-promotions',
 		promotion: 'seller-promotion',
+		profile: (sellerSlug: string) => ['seller-profile', sellerSlug],
+		profileListings: (sellerSlug: string) => [
+			'seller-profile-listings',
+			sellerSlug,
+		],
+		profileReviews: (sellerSlug: string) => [
+			'seller-profile-reviews',
+			sellerSlug,
+		],
 		analytics: {
 			stats: (period: string) => ['seller-stats', period],
 			topProducts: (period: string) => ['seller-top-products', period],
