@@ -23,6 +23,9 @@ import {
 	createPromotion,
 	updatePromotion,
 	deletePromotion,
+	getSellerProfile,
+	getSellerProfileListings,
+	getSellerProfileReviews,
 } from '@/services/seller'
 import { queryKeys } from '@/configs/query-keys'
 import routes from '@/configs/routes'
@@ -282,5 +285,30 @@ export function useDeletePromotion() {
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.promotions] })
 		},
 		onError: error => handleAxiosError(error),
+	})
+}
+
+// Public seller profile hooks
+export function useGetSellerProfile(sellerSlug: string) {
+	return useQuery({
+		queryKey: queryKeys.seller.profile(sellerSlug),
+		queryFn: () => getSellerProfile(sellerSlug),
+		enabled: !!sellerSlug,
+	})
+}
+
+export function useGetSellerProfileListings(sellerSlug: string) {
+	return useQuery({
+		queryKey: queryKeys.seller.profileListings(sellerSlug),
+		queryFn: () => getSellerProfileListings(sellerSlug),
+		enabled: !!sellerSlug,
+	})
+}
+
+export function useGetSellerProfileReviews(sellerSlug: string) {
+	return useQuery({
+		queryKey: queryKeys.seller.profileReviews(sellerSlug),
+		queryFn: () => getSellerProfileReviews(sellerSlug),
+		enabled: !!sellerSlug,
 	})
 }

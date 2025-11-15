@@ -22,7 +22,10 @@ const booksData = [
 		rating: 4.0,
 		category: 'Fiction, Horror',
 		condition: 'Like-new',
-		seller: 'BookLover_VN',
+		seller: {
+			name: 'Book Lover VN',
+			slug: 'booklover-vn',
+		},
 		image: '/images/logo.png',
 		description:
 			'Gunty was born and raised in South Bend, Indiana. She graduated from the University of Notre Dame with a Bachelor of Arts in English and from New York University.',
@@ -74,7 +77,13 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 							<span className='font-semibold'>Categories:</span> {book.category}
 						</p>
 						<p>
-							<span className='font-semibold'>Sold-by:</span> {book.seller}
+							<span className='font-semibold'>Sold-by:</span>{' '}
+							<Link
+								href={routes.seller.publicProfile(book.seller.slug)}
+								className='text-sky-500 hover:text-sky-600 font-semibold'
+							>
+								{book.seller.name}
+							</Link>
 						</p>
 						<p>
 							<span className='font-semibold'>Condition:</span> {book.condition}
@@ -167,10 +176,20 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 					<div className='space-y-4'>
 						<h3 className='font-semibold text-lg'>About the Seller</h3>
 						<div className='border rounded-lg p-6'>
-							<p className='font-medium mb-2'>{book.seller}</p>
-							<p className='text-sm text-muted-foreground'>
-								Seller information and ratings will appear here.
-							</p>
+							<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
+								<div>
+									<p className='font-medium mb-2'>{book.seller.name}</p>
+									<p className='text-sm text-muted-foreground'>
+										Seller information and ratings will appear here.
+									</p>
+								</div>
+								<Link
+									href={routes.seller.publicProfile(book.seller.slug)}
+									className='inline-flex items-center justify-center rounded-full bg-slate-900 text-white text-sm font-semibold px-5 py-2 hover:bg-slate-800 transition'
+								>
+									View full profile
+								</Link>
+							</div>
 						</div>
 					</div>
 				)}

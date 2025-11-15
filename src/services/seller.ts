@@ -24,6 +24,9 @@ import type {
 	UpdatePromotionDto,
 	PromotionResponse,
 	PromotionsListResponse,
+	SellerProfileResponse,
+	SellerProfileListingsResponse,
+	SellerProfileReviewsResponse,
 } from '@/lib/types'
 
 export const registerAsSeller = async (
@@ -314,6 +317,34 @@ export const deletePromotion = async (
 ): Promise<{ code: number; message: string }> => {
 	const response = await api.delete<{ code: number; message: string }>(
 		apiEndpoints.seller.promotions.delete(id),
+	)
+	return response.data
+}
+
+// Public Seller Profile Services
+export const getSellerProfile = async (
+	sellerSlug: string,
+): Promise<SellerProfileResponse> => {
+	const response = await api.get<SellerProfileResponse>(
+		apiEndpoints.seller.profile.info(sellerSlug),
+	)
+	return response.data
+}
+
+export const getSellerProfileListings = async (
+	sellerSlug: string,
+): Promise<SellerProfileListingsResponse> => {
+	const response = await api.get<SellerProfileListingsResponse>(
+		apiEndpoints.seller.profile.listings(sellerSlug),
+	)
+	return response.data
+}
+
+export const getSellerProfileReviews = async (
+	sellerSlug: string,
+): Promise<SellerProfileReviewsResponse> => {
+	const response = await api.get<SellerProfileReviewsResponse>(
+		apiEndpoints.seller.profile.reviews(sellerSlug),
 	)
 	return response.data
 }

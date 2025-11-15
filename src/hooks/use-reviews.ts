@@ -8,7 +8,7 @@ import {
 	markReviewHelpful,
 } from '@/services/books'
 import { handleAxiosError } from '@/lib/utils'
-import type { CreateReviewDto, UpdateReviewDto } from '@/lib/types'
+import type { UpdateReviewDto } from '@/lib/types'
 
 export function useGetBookReviews(bookId: string) {
 	return useQuery({

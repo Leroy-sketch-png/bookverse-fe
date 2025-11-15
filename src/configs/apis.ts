@@ -54,5 +54,11 @@ export const apiEndpoints = {
 				`/seller/${sellerId}/customer-insights`,
 			revenueTrend: (sellerId: number) => `/seller/${sellerId}/revenue-trend`,
 		},
+		profile: {
+			info: (sellerSlug: string) => `/seller/${sellerSlug}/profile`,
+			listings: (sellerSlug: string) =>
+				`/seller/${sellerSlug}/profile/listings`,
+			reviews: (sellerSlug: string) => `/seller/${sellerSlug}/profile/reviews`,
+		},
 	},
 }
