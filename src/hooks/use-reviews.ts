@@ -9,10 +9,11 @@ import {
 } from '@/services/books'
 import { handleAxiosError } from '@/lib/utils'
 import type { UpdateReviewDto } from '@/lib/types'
+import { queryKeys } from '@/configs/query-keys'
 
 export function useGetBookReviews(bookId: string) {
 	return useQuery({
-		queryKey: ['book-reviews', bookId],
+		queryKey: queryKeys.book.reviews(bookId),
 		queryFn: () => getBookReviews(bookId),
 		enabled: !!bookId,
 	})
@@ -26,7 +27,7 @@ export function useCreateReview() {
 		onSuccess: (data, variables) => {
 			toast.success('Review submitted successfully!')
 			queryClient.invalidateQueries({
-				queryKey: ['book-reviews', variables.bookId],
+				queryKey: queryKeys.book.reviews(variables.bookId),
 			})
 		},
 		onError: error => handleAxiosError(error),
@@ -49,7 +50,7 @@ export function useUpdateReview() {
 		onSuccess: (data, variables) => {
 			toast.success('Review updated successfully!')
 			queryClient.invalidateQueries({
-				queryKey: ['book-reviews', variables.bookId],
+				queryKey: queryKeys.book.reviews(variables.bookId),
 			})
 		},
 		onError: error => handleAxiosError(error),
@@ -65,7 +66,7 @@ export function useDeleteReview() {
 		onSuccess: (data, variables) => {
 			toast.success('Review deleted successfully!')
 			queryClient.invalidateQueries({
-				queryKey: ['book-reviews', variables.bookId],
+				queryKey: queryKeys.book.reviews(variables.bookId),
 			})
 		},
 		onError: error => handleAxiosError(error),
@@ -80,7 +81,7 @@ export function useMarkReviewHelpful() {
 			markReviewHelpful(bookId, reviewId),
 		onSuccess: (data, variables) => {
 			queryClient.invalidateQueries({
-				queryKey: ['book-reviews', variables.bookId],
+				queryKey: queryKeys.book.reviews(variables.bookId),
 			})
 		},
 		onError: error => handleAxiosError(error),

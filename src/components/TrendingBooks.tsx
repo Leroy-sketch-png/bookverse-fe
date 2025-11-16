@@ -1,11 +1,13 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import { Star, ShoppingCart } from 'lucide-react'
+import routes from '@/configs/routes'
 
 const TrendingBooks = () => {
 	const books = [
@@ -60,7 +62,7 @@ const TrendingBooks = () => {
 			stars.push(
 				<Star
 					key={i}
-					size={16}
+					size={14}
 					className={
 						i <= Math.floor(rating)
 							? 'text-yellow-400 fill-yellow-400'
@@ -71,7 +73,14 @@ const TrendingBooks = () => {
 				/>,
 			)
 		}
-		return <div className='flex items-center gap-1'>{stars}</div>
+		return (
+			<div className='flex items-center gap-1.5'>
+				<div className='flex'>{stars}</div>
+				<span className='text-xs font-semibold text-slate-700'>
+					{rating.toFixed(1)}
+				</span>
+			</div>
+		)
 	}
 
 	return (
@@ -115,52 +124,52 @@ const TrendingBooks = () => {
 			>
 				{books.map(book => (
 					<SwiperSlide key={book.id} className='pb-4'>
-						<div
-							key={book.id}
-							className='relative bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group cursor-pointer'
-						>
-							<button
-								className='absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow-md hover:bg-blue-50 transition'
-								aria-label='Add to cart'
-							>
-								<ShoppingCart className='w-5 h-5 text-blue-600' />
-							</button>
+						<Link href={routes.books.detail(book.id.toString())}>
+							<div className='relative bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group cursor-pointer'>
+								<button
+									className='absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow-md hover:bg-blue-50 transition'
+									aria-label='Add to cart'
+									onClick={e => e.preventDefault()}
+								>
+									<ShoppingCart className='w-5 h-5 text-blue-600' />
+								</button>
 
-							<div className='relative overflow-hidden rounded-t-2xl'>
-								<div className='w-full h-48 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center'></div>
+								<div className='relative overflow-hidden rounded-t-2xl'>
+									<div className='w-full h-48 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center'></div>
 
-								{book.discount && (
-									<div className='absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold'>
-										-{book.discount}%
-									</div>
-								)}
-							</div>
+									{book.discount && (
+										<div className='absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold'>
+											-{book.discount}%
+										</div>
+									)}
+								</div>
 
-							<div className='p-4'>
-								<h3 className='font-semibold text-slate-800 line-clamp-2 mb-1 group-hover:text-blue-600 transition-colors'>
-									{book.title}
-								</h3>
-								<p className='text-sm text-slate-600 mb-2'>{book.author}</p>
+								<div className='p-4'>
+									<h3 className='font-semibold text-slate-800 line-clamp-2 mb-1 group-hover:text-blue-600 transition-colors'>
+										{book.title}
+									</h3>
+									<p className='text-sm text-slate-600 mb-2'>{book.author}</p>
 
-								{renderStars(book.rating)}
+									{renderStars(book.rating)}
 
-								<div className='flex items-center justify-between mt-3'>
-									<div className='flex items-center gap-2'>
-										<span className='text-lg font-bold text-slate-800'>
-											${book.price.toFixed(2)}
-										</span>
-										{book.discount && (
-											<span className='text-sm text-slate-400 line-through'>
-												${(book.price / (1 - book.discount / 100)).toFixed(2)}
+									<div className='flex items-center justify-between mt-3'>
+										<div className='flex items-center gap-2'>
+											<span className='text-lg font-bold text-slate-800'>
+												${book.price.toFixed(2)}
 											</span>
-										)}
+											{book.discount && (
+												<span className='text-sm text-slate-400 line-through'>
+													${(book.price / (1 - book.discount / 100)).toFixed(2)}
+												</span>
+											)}
+										</div>
+										<span className='text-xs text-slate-500'>
+											{book.reviews.toLocaleString()} reviews
+										</span>
 									</div>
-									<span className='text-xs text-slate-500'>
-										{book.reviews.toLocaleString()} reviews
-									</span>
 								</div>
 							</div>
-						</div>
+						</Link>
 					</SwiperSlide>
 				))}
 			</Swiper>
