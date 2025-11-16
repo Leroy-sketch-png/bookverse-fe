@@ -7,6 +7,9 @@ const routes = {
 	verifyOtp: '/auth/verify-otp',
 	emailVerifiedSuccess: '/auth/verify-email/success',
 	setupProfile: '/onboarding/profile/setup',
+	books: {
+		detail: (id: string) => `/books/${id}`,
+	},
 	seller: {
 		onboarding: '/onboarding/seller',
 		dashboard: '/home/dashboard/seller?tab=analytics',

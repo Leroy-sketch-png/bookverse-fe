@@ -11,7 +11,7 @@ import {
 	useDeleteReview,
 } from '@/hooks/use-reviews'
 import { LoadingButton } from '@/components/ui/loading-button'
-import { useUserStore } from '@/store'
+import { useUserStore, useAuthStore } from '@/store'
 import type { CreateReviewDto } from '@/lib/types'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
@@ -22,12 +22,9 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 
-interface BookReviewsProps {
-	bookId: string
-}
-
-const BookReviews = ({ bookId }: BookReviewsProps) => {
+export default function BookReviews({ bookId }: { bookId: string }) {
 	const { user } = useUserStore()
+	const { hasHydrated } = useAuthStore()
 	const { data: reviewsData, isLoading } = useGetBookReviews(bookId)
 	const { mutate: createReview, isPending: isSubmitting } = useCreateReview()
 	const { mutate: updateReview, isPending: isUpdating } = useUpdateReview()
@@ -47,9 +44,10 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 	}
 
 	// Check if current user has already reviewed this book
-	const userReview = user
-		? reviews.find(review => review.userId === user.id)
-		: null
+	const userReview =
+		user && hasHydrated
+			? reviews.find(review => review.userId === user.id)
+			: null
 
 	const handleSubmitReview = () => {
 		if (!comment.trim()) {
@@ -205,7 +203,7 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 			</div>
 
 			{/* Write Review Button */}
-			{user && !showReviewForm && (
+			{user && hasHydrated && !showReviewForm && (
 				<>
 					{userReview ? (
 						<div className='border rounded-lg p-4 bg-blue-50/50'>
@@ -279,7 +277,7 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 					</div>
 				) : (
 					reviews.map(review => {
-						const isOwner = user && review.userId === user.id
+						const isOwner = user && hasHydrated && review.userId === user.id
 						return (
 							<div key={review.id} className='border rounded-lg p-6'>
 								{/* Review Header */}
@@ -368,5 +366,3 @@ const BookReviews = ({ bookId }: BookReviewsProps) => {
 		</div>
 	)
 }
-
-export default BookReviews
