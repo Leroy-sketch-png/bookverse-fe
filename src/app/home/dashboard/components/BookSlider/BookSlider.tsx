@@ -40,6 +40,21 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				{subtitle && <p className='text-sm text-slate-600'>{subtitle}</p>}
 			</div>
 
+			<div className='absolute bottom-0 right-0 flex items-center gap-2 z-10'>
+				<button
+					ref={prevRef}
+					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+				>
+					<ChevronLeft className='w-5 h-5 text-gray-600' />
+				</button>
+				<button
+					ref={nextRef}
+					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+				>
+					<ChevronRight className='w-5 h-5 text-gray-600' />
+				</button>
+			</div>
+
 			<Swiper
 				modules={[Navigation, Pagination, Autoplay]}
 				spaceBetween={20}
@@ -73,7 +88,7 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				}}
 			>
 				{books.map(book => (
-					<SwiperSlide key={book.id}>
+					<SwiperSlide key={book.id} className='pb-12'>
 						<div
 							className='bg-white rounded-xl shadow-sm border 
 						border-gray-100 hover:shadow-md transition-all duration-300 p-3 flex flex-col'
@@ -103,23 +118,6 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 						</div>
 					</SwiperSlide>
 				))}
-
-				<div className='flex justify-end gap-2 mt-4'>
-					<button
-						ref={prevRef}
-						className='bg-white p-2 rounded-full shadow-sm border border-gray-200 hover:bg-indigo-50 hover:border-indigo-200 text-gray-600 hover:text-indigo-600 transition-all duration-300'
-						aria-label='Previous'
-					>
-						<ChevronLeft className='w-5 h-5' />
-					</button>
-					<button
-						ref={nextRef}
-						className='bg-white p-2 rounded-full shadow-sm border border-gray-200 hover:bg-indigo-50 hover:border-indigo-200 text-gray-600 hover:text-indigo-600 transition-all duration-300'
-						aria-label='Next'
-					>
-						<ChevronRight className='w-5 h-5' />
-					</button>
-				</div>
 			</Swiper>
 		</section>
 	)
