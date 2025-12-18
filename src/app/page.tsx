@@ -1,62 +1,32 @@
 'use client'
 import Profile from '@/app/home/dashboard/components/Profile'
 import LandingButtons from '@/components/buttons/LandingButtons'
+import { BookverseNavbar } from '@/components/header/BookVerseNavBar'
 import { MobileNav } from '@/components/header/MobileNavBar'
-import { NavigationMenuDemo } from '@/components/header/NavigationMenuDemo'
 import Logo from '@/components/Logo'
 import LottieLanding from '@/components/LottieLanding'
-import TypewriterLandingDescription from '@/components/TypewriterLandingDescription'
+import AboutSection from '@/components/sections/AboutSection'
+import BlogSection from '@/components/sections/BlogSection'
+import CategoriesSection from '@/components/sections/CategoriesSection'
+import ContactSection from '@/components/sections/ContactSection'
 import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
 import { useAuthStore } from '@/store'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { Typewriter } from 'react-simple-typewriter'
 
 const LandingPage = () => {
 	const { isLoggedIn } = useAuthStore()
 
-	const [showHeader, setShowHeader] = useState(true)
-	const [lastScrollY, setLastScrollY] = useState(0)
-
-	useEffect(() => {
-		let ticking = false
-
-		const update = () => {
-			const currentScroll = window.scrollY
-
-			if (currentScroll > lastScrollY && currentScroll > 80) {
-				setShowHeader(false)
-			} else if (currentScroll < lastScrollY) {
-				setShowHeader(true)
-			}
-
-			setLastScrollY(currentScroll)
-
-			ticking = false
-		}
-
-		const onScroll = () => {
-			if (!ticking) {
-				window.requestAnimationFrame(update)
-				ticking = true
-			}
-		}
-
-		window.addEventListener('scroll', onScroll)
-		return () => window.removeEventListener('scroll', onScroll)
-	}, [lastScrollY])
-
 	return (
-		<div className='relative flex flex-col md:gap-4 gap-3 md:h-screen'>
+		<div className='relative flex flex-col md:gap-4 gap-3 bg-white' id='home'>
 			<header
-				className={`
+				className='
     sticky top-0 z-50 flex items-center justify-between
-    transition-transform duration-300 ease-in-out
-    bg-white/90 backdrop-blur-sm shadow-sm
+    bg-white border-b border-black/5
     md:px-6 px-4 py-4
-    ${showHeader ? 'translate-y-0' : '-translate-y-full'}
-  `}
+  '
 			>
 				<div className='flex w-full items-center justify-between md:hidden'>
 					<MobileNav />
@@ -64,44 +34,124 @@ const LandingPage = () => {
 
 				<div className='hidden md:flex w-full items-center justify-between gap-3'>
 					<Logo />
-
-					<NavigationMenuDemo />
-
+					<BookverseNavbar />
 					{isLoggedIn ? <Profile /> : <LandingButtons />}
 				</div>
 			</header>
 
-			<div className='flex flex-1 h-full items-stretch justify-center md:gap-3 gap-2 md:p-6 p-4'>
-				<div className='lg:w-6/12 xl:w-5/12 md:w-8/12 w-full px-6 sm:px-8 ml-2 flex flex-col justify-center md:gap-5 gap-4 md:pb-24 pb-14 md:text-left text-center'>
+			<div
+				className='flex flex-1 h-full items-stretch justify-center 
+			md:gap-3 gap-2 md:p-6 p-4'
+			>
+				<div
+					className='lg:w-1/2 xl:w-5/12 w-full px-4 sm:px-6 
+    flex flex-col md:gap-8 gap-6 md:pr-12'
+				>
 					<div className='flex flex-col relative'>
-						<h1 className='md:text-4xl text-2xl font-bold text-[#11DCE8]'>
-							BookVerse Hub
+						<div className='inline-flex items-center gap-2'>
+							<div
+								className='w-3 h-8 bg-gradient-to-b from-cyan-400 
+							to-blue-500 rounded-full'
+							></div>
+							<span
+								className='text-sm font-semibold text-blue-600 
+							uppercase tracking-wider'
+							>
+								Welcome to BookVerse Hub
+							</span>
+						</div>
+
+						<h1 className='md:text-5xl text-3xl font-bold text-gray-900 leading-tight'>
+							<span className='block'>Your Personal</span>
+
+							<span
+								className='block min-h-[1.2em]
+		bg-gradient-to-r from-cyan-500 to-blue-600
+		bg-clip-text text-transparent'
+							>
+								<Typewriter
+									words={['Reading Universe']}
+									loop={true}
+									cursor
+									cursorStyle='|'
+									typeSpeed={80}
+									deleteSpeed={40}
+									delaySpeed={1500}
+								/>
+							</span>
 						</h1>
-						<TypewriterLandingDescription />
 					</div>
 
-					<p className='md:text-base text-sm text-black/50'>
-						BookVerse is a smart e-commerce platform designed to make
-						discovering, buying, and enjoying books easier than ever. It offers
-						personalized recommendations, seamless search, and a smooth shopping
-						experience that connects readers with the stories they love. Whether
-						you&apos;re exploring new genres, building your library, or finding
-						your next favorite author, BookVerse brings the entire book world to
-						your fingertips.
-					</p>
+					<div className='space-y-4'>
+						<p className='md:text-lg text-base text-gray-600 leading-relaxed'>
+							BookVerse is a smart e-commerce platform designed to make
+							discovering, buying, and enjoying books easier than ever.
+							Experience a new way of reading with our intelligent
+							recommendation system and seamless shopping experience.
+						</p>
 
-					<Button className='group md:w-fit' asChild>
-						<Link href={`${isLoggedIn ? routes.dashboard : routes.logIn}`}>
-							Get Started
-							<ArrowRight className='ml-2 h-5 transition-all mr-2 group-hover:ml-4 group-hover:mr-0 ease-out' />
-						</Link>
-					</Button>
+						<div className='w-20 h-[2px] bg-[#11DCE8] my-6 mx-auto md:mx-0 rounded-full' />
+
+						<div className='grid grid-cols-2 gap-3 pt-4'>
+							<div className='flex items-center gap-3'>
+								<div className='w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center'>
+									<span className='text-blue-600 text-lg'>📚</span>
+								</div>
+								<div>
+									<div className='font-semibold text-gray-900'>
+										Curated Library
+									</div>
+									<div className='text-sm text-gray-500'>10K+ books</div>
+								</div>
+							</div>
+
+							<div className='flex items-center gap-3'>
+								<div className='w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center'>
+									<span className='text-purple-600 text-lg'>✨</span>
+								</div>
+								<div>
+									<div className='font-semibold text-gray-900'>Smart AI</div>
+									<div className='text-sm text-gray-500'>
+										Personalized picks
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div className='flex flex-col sm:flex-row gap-4'>
+						<Button
+							className='group h-12 px-8 rounded-xl 
+        bg-gradient-to-r from-blue-600 to-cyan-500
+        hover:from-blue-700 hover:to-cyan-600
+        hover:shadow-xl transform hover:-translate-y-0.5
+        transition-all duration-300'
+							asChild
+						>
+							<Link href={`${isLoggedIn ? routes.dashboard : routes.logIn}`}>
+								<span className='flex items-center gap-2 font-semibold'>
+									{isLoggedIn ? 'Go to Dashboard' : 'Get Started Free'}
+									<ArrowRight className='w-5 h-5 transition-transform group-hover:translate-x-1' />
+								</span>
+							</Link>
+						</Button>
+					</div>
 				</div>
 
-				<div className='flex-1 flex items-center max-lg:hidden overflow-hidden justify-center select-none'>
-					<LottieLanding />
+				<div
+					className='flex-1 flex max-lg:hidden overflow-hidden justify-center
+				 select-none'
+				>
+					<div className='w-full h-[520px] xl:h-[600px]'>
+						<LottieLanding />
+					</div>
 				</div>
 			</div>
+
+			<AboutSection />
+			<CategoriesSection />
+			<BlogSection />
+			<ContactSection />
 		</div>
 	)
 }
