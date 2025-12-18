@@ -1,23 +1,48 @@
 'use client'
-import lottieAnimations from '@/assets/lottie-animations'
-import LottieAnimation from '@/components/LottieAnimation'
-import React from 'react'
 
-const LottieLanding = () => {
-	const sizeOfIllustrator = (width: number) => {
-		if (width <= 1280) {
-			return 400
-		} else {
-			return 500
-		}
-	}
+import Image from 'next/image'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay, Pagination } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
+
+const LandingImageSwiper = () => {
+	const slides = [
+		{ id: 1, image: '/images/image-4.jpg', alt: 'Reading books' },
+		{ id: 2, image: '/images/image-2.jpg', alt: 'Book library' },
+		{ id: 3, image: '/images/image-3.jpg', alt: 'Books stack' },
+		{ id: 4, image: '/images/image-1.jpg', alt: 'Books stack' },
+	]
 
 	return (
-		<LottieAnimation
-			lottie={lottieAnimations.landing}
-			sizeOfIllustrator={sizeOfIllustrator}
-		/>
+		<Swiper
+			modules={[Autoplay, Pagination]}
+			autoplay={{ delay: 4000 }}
+			loop
+			pagination={{
+				clickable: true,
+			}}
+			style={{
+				['--swiper-theme-color' as any]: '#ffffff',
+			}}
+			className='w-full h-[560px] rounded-3xl overflow-hidden'
+		>
+			{slides.map(slide => (
+				<SwiperSlide
+					key={slide.id}
+					className='relative h-full overflow-hidden rounded-3xl'
+				>
+					<Image
+						src={slide.image}
+						alt={slide.alt}
+						fill
+						priority={slide.id === 1}
+						className='object-cover cursor-pointer'
+					/>
+				</SwiperSlide>
+			))}
+		</Swiper>
 	)
 }
 
-export default LottieLanding
+export default LandingImageSwiper
