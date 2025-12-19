@@ -8,6 +8,7 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import { Star, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react'
 import routes from '@/configs/routes'
+import Image from 'next/image'
 
 const PopularBooks = () => {
 	const books = [
@@ -18,6 +19,7 @@ const PopularBooks = () => {
 			price: 15.99,
 			rating: 4.7,
 			reviews: 4500,
+			coverUrl: '/images/clean-code-book.jpg',
 		},
 		{
 			id: 2,
@@ -27,6 +29,7 @@ const PopularBooks = () => {
 			discount: 10,
 			rating: 4.9,
 			reviews: 7200,
+			coverUrl: '/images/clean-code-book.jpg',
 		},
 		{
 			id: 3,
@@ -35,6 +38,7 @@ const PopularBooks = () => {
 			price: 14.99,
 			rating: 4.5,
 			reviews: 3300,
+			coverUrl: '/images/clean-code-book.jpg',
 		},
 		{
 			id: 4,
@@ -44,6 +48,7 @@ const PopularBooks = () => {
 			discount: 15,
 			rating: 4.8,
 			reviews: 6800,
+			coverUrl: '/images/clean-code-book.jpg',
 		},
 		{
 			id: 5,
@@ -52,6 +57,34 @@ const PopularBooks = () => {
 			price: 16.99,
 			rating: 4.4,
 			reviews: 5100,
+			coverUrl: '/images/clean-code-book.jpg',
+		},
+		{
+			id: 6,
+			title: 'The Subtle Art of Not Giving a F*ck',
+			author: 'Mark Manson',
+			price: 16.99,
+			rating: 4.4,
+			reviews: 5100,
+			coverUrl: '/images/clean-code-book.jpg',
+		},
+		{
+			id: 7,
+			title: 'The Subtle Art of Not Giving a F*ck',
+			author: 'Mark Manson',
+			price: 16.99,
+			rating: 4.4,
+			reviews: 5100,
+			coverUrl: '/images/clean-code-book.jpg',
+		},
+		{
+			id: 8,
+			title: 'The Subtle Art of Not Giving a F*ck',
+			author: 'Mark Manson',
+			price: 16.99,
+			rating: 4.4,
+			reviews: 5100,
+			coverUrl: '/images/clean-code-book.jpg',
 		},
 	]
 
@@ -87,49 +120,62 @@ const PopularBooks = () => {
 
 	return (
 		<section className='w-full relative md:mt-12 mt-6 md:mb-5 mb-3'>
-			<div className='flex items-end justify-between md:mb-5 mb-3'>
-				<div className='flex flex-col'>
-					<h2 className='text-xl font-bold text-slate-800'>Popular Picks</h2>
-					<p className='text-sm text-slate-600'>
-						Check out the most loved and highly rated books among our readers.
+			<div className='flex items-end justify-between md:mb-6 mb-4'>
+				<div>
+					<h2 className='text-xl font-bold text-slate-800 tracking-tight'>
+						Popular Picks
+					</h2>
+					<p className='mt-1 text-sm text-slate-500'>
+						Most loved and highly rated by readers
 					</p>
 				</div>
 
 				<button
-					className='text-sm font-medium text-indigo-600 
-	hover:text-indigo-700 cursor-pointer transition-colors 
-	hover:bg-indigo-50 px-3 py-1.5 rounded-md'
+					className='
+      inline-flex items-center gap-1.5
+      text-sm font-medium text-indigo-600
+      px-3 py-1.5 rounded-md
+      hover:bg-indigo-50 hover:text-indigo-700
+      transition
+    '
 				>
-					See all →
+					See all
+					<span>→</span>
 				</button>
 			</div>
 
-			{/* Custom navigation buttons */}
-			<div className='absolute top-1/2 -translate-y-1/2 w-full flex justify-between z-10 px-2'>
+			<div className='absolute -bottom-8 right-0 flex items-center gap-2 z-10'>
 				<button
 					ref={prevRef}
-					className='bg-white shadow-md p-2 rounded-full hover:bg-blue-50 transition'
+					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
-					<ChevronLeft className='w-5 h-5 text-blue-600' />
+					<ChevronLeft className='w-5 h-5 text-gray-600' />
 				</button>
 				<button
 					ref={nextRef}
-					className='bg-white shadow-md p-2 rounded-full hover:bg-blue-50 transition'
+					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
-					<ChevronRight className='w-5 h-5 text-blue-600' />
+					<ChevronRight className='w-5 h-5 text-gray-600' />
 				</button>
 			</div>
 
 			<Swiper
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
-				slidesPerView={4}
-				onInit={swiper => {
-					if (
-						swiper.params.navigation &&
-						typeof swiper.params.navigation !== 'boolean'
-					) {
+				slidesPerView={5}
+				pagination={{
+					clickable: true,
+					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
+					bulletActiveClass: 'bg-blue-500 opacity-100',
+					el: '',
+				}}
+				onBeforeInit={swiper => {
+					if (typeof swiper.params.navigation !== 'boolean') {
+						// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+						// @ts-expect-error
 						swiper.params.navigation.prevEl = prevRef.current
+						// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+						// @ts-expect-error
 						swiper.params.navigation.nextEl = nextRef.current
 					}
 					swiper.navigation.init()
@@ -143,45 +189,59 @@ const PopularBooks = () => {
 					delay: 3500,
 					disableOnInteraction: false,
 				}}
+				loop
 				breakpoints={{
-					1280: { slidesPerView: 4 },
-					1024: { slidesPerView: 3 },
-					768: { slidesPerView: 2 },
-					480: { slidesPerView: 1 },
+					1280: { slidesPerView: 5 },
+					1024: { slidesPerView: 4 },
+					768: { slidesPerView: 3 },
+					480: { slidesPerView: 2 },
 				}}
 				className='w-full'
 			>
 				{books.map(book => (
 					<SwiperSlide key={book.id} className='pb-4'>
 						<Link href={routes.books.detail(book.id.toString())}>
-							<div className='relative bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 group cursor-pointer'>
+							<div className='relative bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition group'>
+								{/* Action */}
 								<button
-									className='absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow-md hover:bg-blue-50 transition'
-									aria-label='Add to cart'
+									className='absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow hover:bg-indigo-50 transition'
 									onClick={e => e.preventDefault()}
 								>
-									<ShoppingCart className='w-5 h-5 text-blue-600' />
+									<ShoppingCart className='w-4 h-4 text-indigo-600' />
 								</button>
 
-								<div className='relative overflow-hidden rounded-t-2xl'>
-									<div className='w-full h-48 bg-gradient-to-br from-orange-100 to-pink-100 flex items-center justify-center'></div>
+								{/* Cover */}
+								<div
+									className='relative h-55 overflow-hidden rounded-t-2xl 
+								bg-slate-100'
+								>
+									<Image
+										src={book.coverUrl}
+										alt={book.title}
+										fill
+										className='group-hover:scale-105 transition-transform duration-300'
+									/>
 
 									{book.discount && (
-										<div className='absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold'>
+										<div className='absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold'>
 											-{book.discount}%
 										</div>
 									)}
 								</div>
 
-								<div className='p-4'>
-									<h3 className='font-semibold text-slate-800 line-clamp-2 mb-1 group-hover:text-blue-600 transition-colors'>
+								{/* Content */}
+								<div className='p-4 flex flex-col h-[150px]'>
+									<h3 className='font-semibold text-slate-800 line-clamp-2 min-h-[3rem] group-hover:text-indigo-600 transition'>
 										{book.title}
 									</h3>
-									<p className='text-sm text-slate-600 mb-2'>{book.author}</p>
 
-									{renderStars(book.rating)}
+									<p className='text-sm text-slate-600 line-clamp-1'>
+										{book.author}
+									</p>
 
-									<div className='flex items-center justify-between mt-3'>
+									<div className='mt-2'>{renderStars(book.rating)}</div>
+
+									<div className='mt-auto flex items-center justify-between'>
 										<div className='flex items-center gap-2'>
 											<span className='text-lg font-bold text-slate-800'>
 												${book.price.toFixed(2)}
@@ -192,6 +252,7 @@ const PopularBooks = () => {
 												</span>
 											)}
 										</div>
+
 										<span className='text-xs text-slate-500'>
 											{book.reviews.toLocaleString()} reviews
 										</span>

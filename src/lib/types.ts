@@ -618,3 +618,10 @@ export type ReviewsListResponse = {
 		}
 	}
 }
+export interface RecommendedBook {
+	id: string
+	title: string
+	author: string
+	coverUrl: string
+	reason?: string // lý do gợi ý (optional)
+}
