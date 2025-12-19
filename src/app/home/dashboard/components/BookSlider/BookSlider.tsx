@@ -1,22 +1,15 @@
 'use client'
 
-import { useRef } from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, Autoplay } from 'swiper/modules'
+import { Book } from '@/hooks/useBooks'
 import { ChevronLeft, ChevronRight, ShoppingCart } from 'lucide-react'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { useRef } from 'react'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
-
-interface Book {
-	id: string
-	title: string
-	author: string
-	cover?: string
-	rating: number
-	price: number
-	category: string
-}
+import { Autoplay, Navigation, Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 interface BookSliderProps {
 	books: Book[]
@@ -27,6 +20,7 @@ interface BookSliderProps {
 const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
+	const router = useRouter()
 
 	return (
 		<section className='relative w-full'>
@@ -40,7 +34,7 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				{subtitle && <p className='text-sm text-slate-600'>{subtitle}</p>}
 			</div>
 
-			<div className='absolute bottom-0 right-0 flex items-center gap-2 z-10'>
+			<div className='absolute -bottom-6 right-0 flex items-center gap-2 z-10'>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -58,12 +52,12 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 			<Swiper
 				modules={[Navigation, Pagination, Autoplay]}
 				spaceBetween={20}
-				slidesPerView={1}
+				slidesPerView={5}
 				breakpoints={{
 					640: { slidesPerView: 2 },
 					768: { slidesPerView: 3 },
 					1024: { slidesPerView: 4 },
-					1280: { slidesPerView: 4 },
+					1280: { slidesPerView: 5 },
 				}}
 				navigation={{
 					prevEl: prevRef.current,
@@ -71,6 +65,7 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				}}
 				pagination={{
 					clickable: true,
+					el: '',
 				}}
 				autoplay={{
 					delay: 4500,
@@ -88,31 +83,77 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				}}
 			>
 				{books.map(book => (
-					<SwiperSlide key={book.id} className='pb-12'>
+					<SwiperSlide key={book.id} className='pb-6'>
 						<div
-							className='bg-white rounded-xl shadow-sm border 
-						border-gray-100 hover:shadow-md transition-all duration-300 p-3 flex flex-col'
+							onClick={() => router.push(`/books/${book.id}`)}
+							className='
+      relative bg-white rounded-2xl border border-slate-100
+      shadow-sm hover:shadow-lg transition
+      group cursor-pointer flex flex-col overflow-hidden
+    '
 						>
-							<div className='relative w-full h-48 bg-gray-100 rounded-lg mb-3 flex items-center justify-center'>
-								<span className='text-gray-400 text-sm'>Book Cover</span>
-								<button className='absolute top-2 right-2 bg-indigo-600 hover:bg-indigo-700 text-white p-2 rounded-full shadow-md transition-all duration-300'>
-									<ShoppingCart className='w-4 h-4' />
-								</button>
+							<button
+								className='absolute top-3 right-3 z-10
+        bg-white p-2 rounded-full shadow
+        hover:bg-indigo-50 transition'
+								onClick={e => e.preventDefault()}
+							>
+								<ShoppingCart className='w-4 h-4 text-indigo-600' />
+							</button>
+
+							{/* Cover */}
+							<div className='relative h-60 bg-slate-100 overflow-hidden'>
+								<Image
+									src={book.cover}
+									alt={book.title}
+									fill
+									className='group-hover:scale-105 
+									transition-transform duration-300'
+								/>
 							</div>
 
-							<div className='flex flex-col flex-grow'>
-								<h3 className='text-base font-semibold text-slate-800 line-clamp-2'>
+							{/* Content */}
+							<div className='p-4 flex flex-col h-[150px]'>
+								{/* Title */}
+								<h3
+									className='
+      font-semibold text-slate-800
+      line-clamp-2 min-h-[3rem]
+      leading-snug
+      group-hover:text-indigo-600 transition
+    '
+								>
 									{book.title}
 								</h3>
-								<p className='text-sm text-slate-500 mt-1'>{book.author}</p>
 
-								<div className='flex items-center justify-between mt-3'>
-									<span className='text-indigo-600 font-bold'>
-										${book.price.toFixed(2)}
-									</span>
-									<span className='text-yellow-500 text-sm'>
-										⭐ {book.rating.toFixed(1)}
-									</span>
+								{/* Author */}
+								<p className='text-sm text-slate-600 line-clamp-1 leading-snug'>
+									{book.author}
+								</p>
+
+								{/* Price + rating */}
+								<div className='mt-auto flex items-end justify-between'>
+									{/* Price */}
+									<div className='flex items-center gap-2'>
+										<span className='text-lg font-bold text-slate-800'>
+											${book.price.toFixed(2)}
+										</span>
+
+										{/* Discount (optional) */}
+										{book.discount && (
+											<span className='text-xs text-slate-400 line-through'>
+												${(book.price / (1 - book.discount / 100)).toFixed(2)}
+											</span>
+										)}
+									</div>
+
+									{/* Rating */}
+									<div className='flex items-center gap-1 text-sm text-yellow-500'>
+										<span>⭐</span>
+										<span className='font-medium'>
+											{book.rating.toFixed(1)}
+										</span>
+									</div>
 								</div>
 							</div>
 						</div>

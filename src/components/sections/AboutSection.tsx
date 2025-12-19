@@ -1,3 +1,5 @@
+import WhyChooseUs from '@/components/WhyChooseUs'
+
 const AboutSection = () => {
 	return (
 		<section id='about' className='bg-gray-50 py-20 px-4 md:px-6 mt-5'>
@@ -45,6 +47,8 @@ const AboutSection = () => {
 						</div>
 					</div>
 				</div>
+
+				<WhyChooseUs />
 			</div>
 		</section>
 	)
