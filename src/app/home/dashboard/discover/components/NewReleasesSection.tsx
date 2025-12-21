@@ -1,0 +1,82 @@
+'use client'
+
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useRef } from 'react'
+import { Navigation } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+
+import 'swiper/css'
+import 'swiper/css/navigation'
+
+import { newReleases } from '@/app/home/dashboard/discover/data/new-releases'
+import NewReleaseCard from './NewReleaseCard'
+
+const NewReleasesSection = () => {
+	const prevRef = useRef<HTMLButtonElement>(null)
+	const nextRef = useRef<HTMLButtonElement>(null)
+
+	return (
+		<section className='relative px-4 md:px-6 flex flex-col gap-4 mb-8'>
+			{/* Header */}
+			<div className='flex items-center justify-between'>
+				<div>
+					<h2 className='text-xl font-semibold'>New Releases</h2>
+					<p className='text-sm text-muted-foreground'>
+						Fresh titles just arrived
+					</p>
+				</div>
+
+				<div className='absolute -bottom-9 right-5 flex items-center gap-2 z-10'>
+					<button
+						ref={prevRef}
+						className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+					>
+						<ChevronLeft className='w-5 h-5 text-gray-600' />
+					</button>
+					<button
+						ref={nextRef}
+						className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+					>
+						<ChevronRight className='w-5 h-5 text-gray-600' />
+					</button>
+				</div>
+			</div>
+
+			{/* Swiper */}
+			<Swiper
+				modules={[Navigation]}
+				spaceBetween={20}
+				slidesPerView={5}
+				breakpoints={{
+					1280: { slidesPerView: 5 },
+					1024: { slidesPerView: 4 },
+					768: { slidesPerView: 3 },
+					480: { slidesPerView: 2 },
+				}}
+				navigation={{
+					prevEl: prevRef.current,
+					nextEl: nextRef.current,
+				}}
+				onBeforeInit={swiper => {
+					if (typeof swiper.params.navigation !== 'boolean') {
+						// @ts-expect-error adad
+						swiper.params.navigation.prevEl = prevRef.current
+						// @ts-expect-error adada
+						swiper.params.navigation.nextEl = nextRef.current
+					}
+					swiper.navigation.init()
+					swiper.navigation.update()
+				}}
+				className='w-full'
+			>
+				{newReleases.map(book => (
+					<SwiperSlide key={book.id} className='pb-4'>
+						<NewReleaseCard book={book} />
+					</SwiperSlide>
+				))}
+			</Swiper>
+		</section>
+	)
+}
+
+export default NewReleasesSection

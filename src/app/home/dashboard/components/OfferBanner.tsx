@@ -60,27 +60,49 @@ const OfferBanner = () => (
 				</button>
 			</div>
 
-			{/* Right image */}
-			<div className='relative'>
+			{/* Right books stack */}
+			<div className='relative w-[260px] h-[200px] flex-shrink-0'>
+				{/* Glow */}
 				<div className='absolute inset-0 bg-white/20 rounded-2xl blur-xl scale-110' />
 
-				<div className='relative'>
+				{/* Book 1 (back) */}
+				<div className='absolute left-0 top-6 rotate-[-12deg] opacity-90'>
 					<Image
-						src='/images/stack-of-books.png'
-						alt='Book collection'
-						width={140}
-						height={180}
-						className='
-              object-contain
-              drop-shadow-2xl
-              rotate-3 hover:rotate-0
-              transition-transform duration-300
-            '
+						src='/images/books/it/clean-coder.jpg'
+						alt='Clean Code'
+						width={120}
+						height={170}
+						className='rounded-lg shadow-lg'
 					/>
+				</div>
 
-					<div className='absolute -top-3 -right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg'>
-						−25%
-					</div>
+				{/* Book 2 (middle) */}
+				<div className='absolute left-16 top-2 rotate-[-2deg] z-10'>
+					<Image
+						src='/images/books/it/pragmatic-programmer.jpg'
+						alt='Pragmatic Programmer'
+						width={130}
+						height={180}
+						className='rounded-lg shadow-xl'
+					/>
+				</div>
+
+				<div className='absolute left-32 top-10 rotate-[10deg]'>
+					<Image
+						src='/images/books/it/refactoring.jpg'
+						alt='Refactoring'
+						width={120}
+						height={170}
+						className='rounded-lg shadow-lg'
+					/>
+				</div>
+
+				{/* Discount badge */}
+				<div
+					className='absolute -top-1 right-11 bg-red-500 text-white 
+				text-xs font-bold px-3 py-1 rounded-full shadow-lg z-10'
+				>
+					−25%
 				</div>
 			</div>
 		</div>
