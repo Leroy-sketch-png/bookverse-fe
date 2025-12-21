@@ -2,27 +2,27 @@
 
 import Logo from '@/components/Logo'
 import { MobileAuthenticatedNavbar } from '@/components/navbar/MobileAuthenticatedNavbar'
+import SearchBar from '@/components/SearchBar'
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
 } from '@/components/ui/popover'
+import { useUserStore } from '@/store'
 import {
 	BellIcon,
 	CompassIcon,
 	GridIcon,
+	HeartIcon,
 	HomeIcon,
-	LibraryIcon,
 	SearchIcon,
-	StoreIcon,
 	ShoppingCartIcon,
+	StoreIcon,
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ReactNode } from 'react'
 import Profile from './dashboard/components/Profile'
-import { useUserStore } from '@/store'
-import SearchBar from '@/components/SearchBar'
 
 interface HomeLayoutProps {
 	children: ReactNode
@@ -45,9 +45,9 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			activeColor: 'text-blue-600',
 		},
 		{ name: 'Search', icon: SearchIcon, href: '/home/dashboard/search' },
-		{ name: 'Library', icon: LibraryIcon, href: '/library' },
-		{ name: 'Categories', icon: GridIcon, href: '/categories' },
-		{ name: 'Discover', icon: CompassIcon, href: '/discover' },
+		{ name: 'Categories', icon: GridIcon, href: '/home/dashboard/categories' },
+		{ name: 'Discover', icon: CompassIcon, href: '/home/dashboard/discover' },
+		{ name: 'Wishlist', icon: HeartIcon, href: '/home/dashboard/wishlist' },
 		...(user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
 					{

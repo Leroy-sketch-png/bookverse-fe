@@ -206,7 +206,7 @@ const FeaturedProducts = () => {
 										)}
 									</div>
 									<span className='text-xs text-slate-500'>
-										{book.reviews.toLocaleString()} reviews
+										{book.reviews.toLocaleString('en-US')} reviews
 									</span>
 								</div>
 							</div>

@@ -8,10 +8,10 @@ import 'swiper/css/pagination'
 
 const LandingImageSwiper = () => {
 	const slides = [
-		{ id: 1, image: '/images/image-4.jpg', alt: 'Reading books' },
-		{ id: 2, image: '/images/image-2.jpg', alt: 'Book library' },
-		{ id: 3, image: '/images/image-3.jpg', alt: 'Books stack' },
-		{ id: 4, image: '/images/image-1.jpg', alt: 'Books stack' },
+		{ id: 1, image: '/images/hero/hero-4.jpg', alt: 'Reading books' },
+		{ id: 2, image: '/images/hero/hero-2.jpg', alt: 'Book library' },
+		{ id: 3, image: '/images/hero/hero-3.jpg', alt: 'Books stack' },
+		{ id: 4, image: '/images/hero/hero-1.jpg', alt: 'Books stack' },
 	]
 
 	return (

@@ -19,7 +19,7 @@ const PopularBooks = () => {
 			price: 15.99,
 			rating: 4.7,
 			reviews: 4500,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 		{
 			id: 2,
@@ -29,7 +29,7 @@ const PopularBooks = () => {
 			discount: 10,
 			rating: 4.9,
 			reviews: 7200,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 		{
 			id: 3,
@@ -38,7 +38,7 @@ const PopularBooks = () => {
 			price: 14.99,
 			rating: 4.5,
 			reviews: 3300,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 		{
 			id: 4,
@@ -48,7 +48,7 @@ const PopularBooks = () => {
 			discount: 15,
 			rating: 4.8,
 			reviews: 6800,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 		{
 			id: 5,
@@ -57,7 +57,7 @@ const PopularBooks = () => {
 			price: 16.99,
 			rating: 4.4,
 			reviews: 5100,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 		{
 			id: 6,
@@ -66,7 +66,7 @@ const PopularBooks = () => {
 			price: 16.99,
 			rating: 4.4,
 			reviews: 5100,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 		{
 			id: 7,
@@ -75,7 +75,7 @@ const PopularBooks = () => {
 			price: 16.99,
 			rating: 4.4,
 			reviews: 5100,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 		{
 			id: 8,
@@ -84,7 +84,7 @@ const PopularBooks = () => {
 			price: 16.99,
 			rating: 4.4,
 			reviews: 5100,
-			coverUrl: '/images/clean-code-book.jpg',
+			coverUrl: '/images/books/it/clean-code.jpg',
 		},
 	]
 
@@ -254,7 +254,7 @@ const PopularBooks = () => {
 										</div>
 
 										<span className='text-xs text-slate-500'>
-											{book.reviews.toLocaleString()} reviews
+											{book.reviews.toLocaleString('en-US')} reviews
 										</span>
 									</div>
 								</div>
