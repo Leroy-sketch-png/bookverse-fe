@@ -196,6 +196,7 @@ export type BookListingDto = {
 	stock: number
 	description: string
 	images: File[]
+	status?: 'active' | 'draft'
 }
 
 export type BulkBookUploadDto = {
@@ -243,6 +244,27 @@ export type BookListingsResponse = {
 	code: number
 	message: string
 	result: BookListing[]
+}
+
+// Paginated seller listings
+export type SellerListingsParams = {
+	page?: number
+	limit?: number
+	search?: string
+	status?: 'all' | 'active' | 'out_of_stock' | 'draft'
+	sortBy?: 'createdAt' | 'price' | 'stock' | 'sold' | 'title'
+	sortOrder?: 'asc' | 'desc'
+}
+
+export type SellerListingsResult = {
+	listings: BookListing[]
+	pagination: Pagination
+}
+
+export type PaginatedBookListingsResponse = {
+	code: number
+	message: string
+	result: SellerListingsResult
 }
 
 export type SellerOrder = {

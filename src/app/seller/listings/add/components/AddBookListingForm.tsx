@@ -15,9 +15,9 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { Textarea } from '@/components/ui/textarea'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Upload, X } from 'lucide-react'
+import { Upload, X, Save } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
@@ -114,6 +114,8 @@ export default function AddBookListingForm() {
 	const { mutate: createListing, isPending } = useCreateBookListing()
 	const [imageFiles, setImageFiles] = useState<File[]>([])
 	const [imagePreviews, setImagePreviews] = useState<string[]>([])
+	const [isSavingDraft, setIsSavingDraft] = useState(false)
+	const pendingStatusRef = useRef<'active' | 'draft'>('active')
 
 	const form = useForm<AddBookListingFormData>({
 		resolver: zodResolver(addBookListingSchema),
@@ -168,12 +170,26 @@ export default function AddBookListingForm() {
 			return
 		}
 
+		const status = pendingStatusRef.current
+		setIsSavingDraft(status === 'draft')
+
 		createListing({
 			...data,
 			publisher: data.publisher || '',
 			publishYear: data.publishYear || new Date().getFullYear(),
 			images: imageFiles,
+			status,
 		})
+	}
+
+	const handlePublish = () => {
+		pendingStatusRef.current = 'active'
+		form.handleSubmit(onSubmit)()
+	}
+
+	const handleSaveAsDraft = () => {
+		pendingStatusRef.current = 'draft'
+		form.handleSubmit(onSubmit)()
 	}
 
 	return (
@@ -484,29 +500,52 @@ export default function AddBookListingForm() {
 				</div>
 
 				{/* Action Buttons */}
-				<div className='flex gap-3 pt-4'>
+				<div className='flex flex-col sm:flex-row gap-3 pt-4'>
 					<Button
 						type='button'
 						variant='outline'
 						onClick={() => router.back()}
-						disabled={form.formState.isSubmitting}
-						className='flex-1 md:flex-initial md:min-w-[120px]'
+						disabled={isPending}
+						className='sm:min-w-[120px]'
 					>
 						Cancel
 					</Button>
-					{isPending ? (
-						<LoadingButton
-							text='Creating...'
-							className='flex-1 md:flex-initial md:min-w-[200px]'
-						/>
-					) : (
-						<Button
-							type='submit'
-							className='flex-1 md:flex-initial md:min-w-[200px]'
-						>
-							Create Listing
-						</Button>
-					)}
+
+					<div className='flex-1 flex flex-col sm:flex-row gap-3 sm:justify-end'>
+						{isPending && isSavingDraft ? (
+							<LoadingButton
+								text='Saving Draft...'
+								className='sm:min-w-[160px]'
+							/>
+						) : (
+							<Button
+								type='button'
+								variant='secondary'
+								onClick={handleSaveAsDraft}
+								disabled={isPending}
+								className='sm:min-w-[160px]'
+							>
+								<Save className='mr-2 h-4 w-4' />
+								Save as Draft
+							</Button>
+						)}
+
+						{isPending && !isSavingDraft ? (
+							<LoadingButton
+								text='Publishing...'
+								className='sm:min-w-[200px]'
+							/>
+						) : (
+							<Button
+								type='button'
+								onClick={handlePublish}
+								disabled={isPending}
+								className='sm:min-w-[200px]'
+							>
+								Publish Listing
+							</Button>
+						)}
+					</div>
 				</div>
 			</form>
 		</Form>

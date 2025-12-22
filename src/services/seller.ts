@@ -6,6 +6,8 @@ import type {
 	BookListingDto,
 	BookListingResponse,
 	BookListingsResponse,
+	PaginatedBookListingsResponse,
+	SellerListingsParams,
 	SellerOrdersResponse,
 	UpdateOrderStatusDto,
 	UpdateOrderStatusResponse,
@@ -46,6 +48,28 @@ export const getSellerListings = async (): Promise<BookListingsResponse> => {
 	return response.data
 }
 
+export const getSellerListingsPaginated = async (
+	params: SellerListingsParams = {},
+): Promise<PaginatedBookListingsResponse> => {
+	const queryParams = new URLSearchParams()
+
+	if (params.page) queryParams.append('page', params.page.toString())
+	if (params.limit) queryParams.append('limit', params.limit.toString())
+	if (params.search) queryParams.append('search', params.search)
+	if (params.status && params.status !== 'all')
+		queryParams.append('status', params.status)
+	if (params.sortBy) queryParams.append('sortBy', params.sortBy)
+	if (params.sortOrder) queryParams.append('sortOrder', params.sortOrder)
+
+	const queryString = queryParams.toString()
+	const url = queryString
+		? `${apiEndpoints.seller.listings}?${queryString}`
+		: apiEndpoints.seller.listings
+
+	const response = await api.get<PaginatedBookListingsResponse>(url)
+	return response.data
+}
+
 export const createBookListing = async (
 	data: BookListingDto,
 ): Promise<BookListingResponse> => {
@@ -61,6 +85,7 @@ export const createBookListing = async (
 	formData.append('price', data.price.toString())
 	formData.append('stock', data.stock.toString())
 	formData.append('description', data.description)
+	formData.append('status', data.status || 'active')
 
 	data.images.forEach(image => {
 		formData.append('images', image)

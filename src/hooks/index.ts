@@ -1,3 +1,4 @@
+export * from './use-debounce'
 export * from './use-device-size'
 export * from './use-get-books'
 export * from './use-get-me'

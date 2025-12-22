@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { z } from 'zod'
 import { useBulkUploadBooks } from '@/hooks/use-seller'
 import type { BulkBookUploadDto } from '@/lib/types'
+import Papa from 'papaparse'
 
 const categories = [
 	'fiction',
@@ -70,74 +71,75 @@ export default function BulkUploadForm() {
 	}
 
 	const parseCSV = (file: File) => {
-		const reader = new FileReader()
+		Papa.parse<string[]>(file, {
+			skipEmptyLines: true,
+			complete: result => {
+				const { data, errors } = result
 
-		reader.onload = e => {
-			const text = e.target?.result as string
-			const lines = text.split('\n').filter(line => line.trim())
-
-			if (lines.length === 0) {
-				alert('CSV file is empty')
-				return
-			}
-
-			// Skip header row
-			const dataLines = lines.slice(1)
-
-			if (dataLines.length === 0) {
-				alert('No data rows found in CSV')
-				return
-			}
-
-			if (dataLines.length > 100) {
-				alert('Maximum 100 rows allowed per upload')
-				return
-			}
-
-			const parsed: ParsedRow[] = dataLines.map((line, index) => {
-				const values = line.split(',').map(v => v.trim())
-
-				const rowData: Partial<BookRow> = {
-					title: values[0],
-					author: values[1],
-					isbn: values[2],
-					publisher: values[3],
-					publishYear: parseInt(values[4]),
-					category: values[5],
-					condition: values[6],
-					price: parseFloat(values[7]),
-					stock: parseInt(values[8]),
-					description: values[9],
+				if (errors.length > 0) {
+					alert(`CSV parsing error: ${errors[0].message}`)
+					return
 				}
 
-				const errors: string[] = []
+				if (data.length === 0) {
+					alert('CSV file is empty')
+					return
+				}
 
-				try {
-					bookRowSchema.parse(rowData)
-				} catch (error) {
-					if (error instanceof z.ZodError) {
-						error.issues.forEach((err: z.ZodIssue) => {
-							errors.push(`${err.path.join('.')}: ${err.message}`)
-						})
+				// Skip header row
+				const dataRows = data.slice(1)
+
+				if (dataRows.length === 0) {
+					alert('No data rows found in CSV')
+					return
+				}
+
+				if (dataRows.length > 100) {
+					alert('Maximum 100 rows allowed per upload')
+					return
+				}
+
+				const parsed: ParsedRow[] = dataRows.map((values, index) => {
+					// Papa Parse properly handles quoted fields with commas
+					const rowData: Partial<BookRow> = {
+						title: values[0]?.trim(),
+						author: values[1]?.trim(),
+						isbn: values[2]?.trim(),
+						publisher: values[3]?.trim(),
+						publishYear: parseInt(values[4]?.trim() || '0'),
+						category: values[5]?.trim(),
+						condition: values[6]?.trim(),
+						price: parseFloat(values[7]?.trim() || '0'),
+						stock: parseInt(values[8]?.trim() || '0'),
+						description: values[9]?.trim(),
 					}
-				}
 
-				return {
-					rowNumber: index + 2, // +2 because header is row 1
-					data: rowData,
-					errors,
-					isValid: errors.length === 0,
-				}
-			})
+					const rowErrors: string[] = []
 
-			setParsedRows(parsed)
-		}
+					try {
+						bookRowSchema.parse(rowData)
+					} catch (error) {
+						if (error instanceof z.ZodError) {
+							error.issues.forEach((err: z.ZodIssue) => {
+								rowErrors.push(`${err.path.join('.')}: ${err.message}`)
+							})
+						}
+					}
 
-		reader.onerror = () => {
-			alert('Error reading file')
-		}
+					return {
+						rowNumber: index + 2, // +2 because header is row 1
+						data: rowData,
+						errors: rowErrors,
+						isValid: rowErrors.length === 0,
+					}
+				})
 
-		reader.readAsText(file)
+				setParsedRows(parsed)
+			},
+			error: (error: Error) => {
+				alert(`Error reading file: ${error.message}`)
+			},
+		})
 	}
 
 	const handleUpload = async () => {
