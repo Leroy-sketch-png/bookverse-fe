@@ -50,7 +50,7 @@ const HeroSection = () => {
                         rounded-xl shadow-xl'
 						>
 							<Image
-								src='/images/book-2.png'
+								src='/images/books/it/design-pattern.jpg'
 								alt='Book cover'
 								fill
 								priority
@@ -64,7 +64,7 @@ const HeroSection = () => {
                         bg-white shadow-2xl'
 						>
 							<Image
-								src='/images/book-1.jpg'
+								src='/images/books/it/pragmatic-programmer.jpg'
 								alt='Book cover'
 								fill
 								className='select-none'
@@ -78,7 +78,7 @@ const HeroSection = () => {
                         bg-white shadow-xl'
 						>
 							<Image
-								src='/images/book-3.jpg'
+								src='/images/books/it/refactoring.jpg'
 								alt='Book cover'
 								fill
 								priority
