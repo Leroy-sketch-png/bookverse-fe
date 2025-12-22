@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
+import { ConditionSelector } from '@/components/ui/condition-selector'
 import {
 	Form,
 	FormControl,
@@ -11,25 +12,19 @@ import {
 	FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { LoadingButton } from '@/components/ui/loading-button'
+import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Upload, X } from 'lucide-react'
+import { Percent, Upload, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useGetBookListing, useUpdateBookListing } from '@/hooks/use-seller'
-
-const bookConditions = [
-	{ value: 'new', label: 'New' },
-	{ value: 'like_new', label: 'Like New' },
-	{ value: 'very_good', label: 'Very Good' },
-	{ value: 'good', label: 'Good' },
-	{ value: 'acceptable', label: 'Acceptable' },
-] as const
 
 const bookCategories = [
 	{ value: 'fiction', label: 'Fiction' },
@@ -64,6 +59,10 @@ const editBookListingSchema = z.object({
 	condition: z.enum(['new', 'like_new', 'very_good', 'good', 'acceptable'], {
 		message: 'Please select the book condition',
 	}),
+	conditionNotes: z
+		.string()
+		.max(500, 'Condition notes must be less than 500 characters')
+		.optional(),
 	category: z.enum(
 		[
 			'fiction',
@@ -85,6 +84,11 @@ const editBookListingSchema = z.object({
 		.number()
 		.min(0.01, 'Price must be at least $0.01')
 		.max(10000, 'Price must be less than $10,000'),
+	originalPrice: z
+		.number()
+		.min(0, 'Original price cannot be negative')
+		.max(10000, 'Original price must be less than $10,000')
+		.optional(),
 	stock: z
 		.number()
 		.int('Stock must be a whole number')
@@ -103,6 +107,9 @@ const editBookListingSchema = z.object({
 		.string()
 		.min(2, 'Publisher name must be at least 2 characters')
 		.max(100, 'Publisher name must be less than 100 characters'),
+	status: z.enum(['active', 'draft'], {
+		message: 'Please select a status',
+	}),
 })
 
 type EditBookListingFormData = z.infer<typeof editBookListingSchema>
@@ -131,14 +138,29 @@ export default function EditBookListingForm({
 			author: '',
 			isbn: '',
 			condition: 'good',
+			conditionNotes: '',
 			category: 'fiction',
 			price: 0,
+			originalPrice: undefined,
 			stock: 0,
 			description: '',
 			publishYear: new Date().getFullYear(),
 			publisher: '',
+			status: 'active',
 		},
 	})
+
+	// Calculate discount percentage
+	const watchedPrice = form.watch('price')
+	const watchedOriginalPrice = form.watch('originalPrice')
+	const discountPercent = useMemo(() => {
+		if (watchedOriginalPrice && watchedOriginalPrice > watchedPrice) {
+			return Math.round(
+				((watchedOriginalPrice - watchedPrice) / watchedOriginalPrice) * 100,
+			)
+		}
+		return 0
+	}, [watchedPrice, watchedOriginalPrice])
 
 	// Load listing data from API
 	useEffect(() => {
@@ -151,12 +173,16 @@ export default function EditBookListingForm({
 				author: listing.author,
 				isbn: listing.isbn,
 				condition: listing.condition as EditBookListingFormData['condition'],
+				conditionNotes: listing.conditionNotes || '',
 				category: listing.category as EditBookListingFormData['category'],
 				price: listing.price,
+				originalPrice: listing.originalPrice || undefined,
 				stock: listing.stock,
 				description: listing.description,
 				publishYear: listing.publishYear,
 				publisher: listing.publisher,
+				status:
+					(listing.status as EditBookListingFormData['status']) || 'active',
 			})
 
 			// Set existing images
@@ -240,6 +266,7 @@ export default function EditBookListingForm({
 	}
 
 	const description = form.watch('description')
+	const conditionNotes = form.watch('conditionNotes')
 
 	return (
 		<Form {...form}>
@@ -405,66 +432,81 @@ export default function EditBookListingForm({
 				<div className='space-y-4'>
 					<h3 className='text-lg font-semibold'>Classification</h3>
 
-					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-						<FormField
-							control={form.control}
-							name='category'
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className='required'>Category</FormLabel>
-									<FormControl>
-										<select
-											{...field}
-											className='w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring'
-										>
-											{bookCategories.map(cat => (
-												<option key={cat.value} value={cat.value}>
-													{cat.label}
-												</option>
-											))}
-										</select>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
+					<FormField
+						control={form.control}
+						name='category'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel className='required'>Category</FormLabel>
+								<FormControl>
+									<select
+										{...field}
+										className='w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring'
+									>
+										{bookCategories.map(cat => (
+											<option key={cat.value} value={cat.value}>
+												{cat.label}
+											</option>
+										))}
+									</select>
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 
-						<FormField
-							control={form.control}
-							name='condition'
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className='required'>Condition</FormLabel>
-									<FormControl>
-										<select
-											{...field}
-											className='w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring'
-										>
-											{bookConditions.map(condition => (
-												<option key={condition.value} value={condition.value}>
-													{condition.label}
-												</option>
-											))}
-										</select>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-					</div>
+					<FormField
+						control={form.control}
+						name='condition'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel className='required'>Book Condition</FormLabel>
+								<FormControl>
+									<ConditionSelector
+										value={field.value}
+										onChange={field.onChange}
+									/>
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+
+					<FormField
+						control={form.control}
+						name='conditionNotes'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>Condition Notes (Optional)</FormLabel>
+								<FormControl>
+									<Textarea
+										placeholder='Describe any wear, markings, or defects...'
+										className='min-h-[80px] resize-none'
+										{...field}
+									/>
+								</FormControl>
+								<FormDescription>
+									{(conditionNotes || '').length}/500 characters
+								</FormDescription>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 				</div>
 
 				{/* Pricing & Stock */}
 				<div className='space-y-4'>
 					<h3 className='text-lg font-semibold'>Pricing & Inventory</h3>
 
-					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+					<div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
 						<FormField
 							control={form.control}
 							name='price'
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel className='required'>Price (USD)</FormLabel>
+									<FormLabel className='required'>
+										Selling Price (USD)
+									</FormLabel>
 									<FormControl>
 										<div className='relative'>
 											<span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
@@ -482,6 +524,47 @@ export default function EditBookListingForm({
 											/>
 										</div>
 									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='originalPrice'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Original Price (Optional)</FormLabel>
+									<FormControl>
+										<div className='relative'>
+											<span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
+												$
+											</span>
+											<Input
+												type='number'
+												step='0.01'
+												placeholder='19.99'
+												className='pl-7'
+												{...field}
+												value={field.value || ''}
+												onChange={e =>
+													field.onChange(
+														e.target.value
+															? parseFloat(e.target.value)
+															: undefined,
+													)
+												}
+											/>
+										</div>
+									</FormControl>
+									<FormDescription>
+										{discountPercent > 0 && (
+											<span className='flex items-center gap-1 text-green-600 font-medium'>
+												<Percent className='h-3 w-3' />
+												{discountPercent}% off
+											</span>
+										)}
+									</FormDescription>
 									<FormMessage />
 								</FormItem>
 							)}
@@ -509,6 +592,35 @@ export default function EditBookListingForm({
 							)}
 						/>
 					</div>
+
+					{/* Status Toggle */}
+					<FormField
+						control={form.control}
+						name='status'
+						render={({ field }) => (
+							<FormItem>
+								<div className='flex items-center justify-between rounded-lg border border-border p-4'>
+									<div className='space-y-0.5'>
+										<Label className='text-base font-medium'>
+											Listing Status
+										</Label>
+										<p className='text-sm text-muted-foreground'>
+											{field.value === 'active'
+												? 'This listing is visible to buyers'
+												: 'This listing is hidden from buyers'}
+										</p>
+									</div>
+									<Switch
+										checked={field.value === 'active'}
+										onCheckedChange={(checked: boolean) =>
+											field.onChange(checked ? 'active' : 'draft')
+										}
+									/>
+								</div>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 				</div>
 
 				{/* Description */}

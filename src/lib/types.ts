@@ -224,7 +224,9 @@ export type BookListing = {
 	publishYear: number
 	category: string
 	condition: string
+	conditionNotes?: string
 	price: number
+	originalPrice?: number
 	stock: number
 	sold: number
 	description: string

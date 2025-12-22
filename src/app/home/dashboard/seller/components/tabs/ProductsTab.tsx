@@ -18,6 +18,11 @@ import {
 	ArrowUpDown,
 	ArrowUp,
 	ArrowDown,
+	AlertTriangle,
+	CheckSquare,
+	Square,
+	MinusSquare,
+	X,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useState, useMemo, useCallback } from 'react'
@@ -50,6 +55,9 @@ const ProductsTab = () => {
 		useState<SellerListingsParams['status']>('all')
 	const [sortBy, setSortBy] = useState<SortField>('createdAt')
 	const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
+
+	// Bulk selection state
+	const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
 
 	// Debounce search input to avoid excessive API calls
 	const debouncedSearch = useDebounce(searchInput, 300)
@@ -106,6 +114,7 @@ const ProductsTab = () => {
 			total: pagination?.total ?? all.length,
 			active: all.filter(l => l.status === 'active').length,
 			outOfStock: all.filter(l => l.status === 'out_of_stock').length,
+			lowStock: all.filter(l => l.stock > 0 && l.stock <= 5).length,
 			totalSold: all.reduce((sum, l) => sum + l.sold, 0),
 		}
 	}, [listings, pagination])
@@ -163,6 +172,57 @@ const ProductsTab = () => {
 		},
 		[],
 	)
+
+	// Bulk selection handlers
+	const toggleSelectAll = useCallback(() => {
+		if (selectedIds.size === listings.length) {
+			setSelectedIds(new Set())
+		} else {
+			setSelectedIds(new Set(listings.map(l => l.id)))
+		}
+	}, [listings, selectedIds.size])
+
+	const toggleSelectOne = useCallback((id: string) => {
+		setSelectedIds(prev => {
+			const newSet = new Set(prev)
+			if (newSet.has(id)) {
+				newSet.delete(id)
+			} else {
+				newSet.add(id)
+			}
+			return newSet
+		})
+	}, [])
+
+	const clearSelection = useCallback(() => {
+		setSelectedIds(new Set())
+	}, [])
+
+	const handleBulkDelete = useCallback(() => {
+		const count = selectedIds.size
+		if (
+			confirm(
+				`Are you sure you want to delete ${count} listing${count > 1 ? 's' : ''}? This action cannot be undone.`,
+			)
+		) {
+			// Delete each selected listing
+			selectedIds.forEach(id => {
+				deleteListing(id)
+			})
+			clearSelection()
+		}
+	}, [selectedIds, deleteListing, clearSelection])
+
+	// Checkbox icon helper
+	const getCheckboxIcon = () => {
+		if (selectedIds.size === 0) {
+			return <Square className='h-5 w-5' />
+		}
+		if (selectedIds.size === listings.length) {
+			return <CheckSquare className='h-5 w-5' />
+		}
+		return <MinusSquare className='h-5 w-5' />
+	}
 
 	const getStatusBadge = (status: BookListing['status']) => {
 		const badges = {
@@ -236,7 +296,7 @@ const ProductsTab = () => {
 			{isLoading ? (
 				<StatsCardsSkeleton />
 			) : (
-				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'>
 					<div className='bg-card border border-border rounded-lg p-4'>
 						<p className='text-sm text-muted-foreground'>Total Listings</p>
 						<p className='text-2xl font-bold mt-1'>{stats.total}</p>
@@ -253,6 +313,17 @@ const ProductsTab = () => {
 							{stats.outOfStock}
 						</p>
 					</div>
+					{stats.lowStock > 0 && (
+						<div className='bg-amber-50 border border-amber-200 rounded-lg p-4'>
+							<p className='text-sm text-amber-700 flex items-center gap-1'>
+								<AlertTriangle className='h-3.5 w-3.5' />
+								Low Stock
+							</p>
+							<p className='text-2xl font-bold mt-1 text-amber-600'>
+								{stats.lowStock}
+							</p>
+						</div>
+					)}
 					<div className='bg-card border border-border rounded-lg p-4'>
 						<p className='text-sm text-muted-foreground'>Total Sold</p>
 						<p className='text-2xl font-bold mt-1'>{stats.totalSold}</p>
@@ -320,6 +391,37 @@ const ProductsTab = () => {
 				</div>
 			)}
 
+			{/* Bulk Action Bar */}
+			{selectedIds.size > 0 && (
+				<div className='bg-primary/10 border border-primary/20 rounded-lg p-4 flex items-center justify-between'>
+					<div className='flex items-center gap-2'>
+						<span className='text-sm font-medium'>
+							{selectedIds.size} item{selectedIds.size > 1 ? 's' : ''} selected
+						</span>
+						<Button
+							variant='ghost'
+							size='sm'
+							onClick={clearSelection}
+							className='h-8 px-2'
+						>
+							<X className='h-4 w-4' />
+						</Button>
+					</div>
+					<div className='flex items-center gap-2'>
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={handleBulkDelete}
+							disabled={isDeleting}
+							className='text-destructive hover:text-destructive'
+						>
+							<Trash2 className='h-4 w-4 mr-2' />
+							Delete Selected
+						</Button>
+					</div>
+				</div>
+			)}
+
 			{/* Listings Table */}
 			{isLoading ? (
 				<ListingsTableSkeleton rows={pageSize} />
@@ -345,6 +447,19 @@ const ProductsTab = () => {
 						<table className='w-full'>
 							<thead className='bg-muted/50 border-b border-border'>
 								<tr>
+									<th className='px-4 py-3 w-10'>
+										<button
+											onClick={toggleSelectAll}
+											className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
+											title={
+												selectedIds.size === listings.length
+													? 'Deselect all'
+													: 'Select all'
+											}
+										>
+											{getCheckboxIcon()}
+										</button>
+									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold'>
 										<button
 											onClick={() => handleSort('title')}
@@ -396,8 +511,20 @@ const ProductsTab = () => {
 								{listings.map(listing => (
 									<tr
 										key={listing.id}
-										className='hover:bg-muted/30 transition-colors'
+										className={`hover:bg-muted/30 transition-colors ${selectedIds.has(listing.id) ? 'bg-primary/5' : ''}`}
 									>
+										<td className='px-4 py-4 w-10'>
+											<button
+												onClick={() => toggleSelectOne(listing.id)}
+												className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
+											>
+												{selectedIds.has(listing.id) ? (
+													<CheckSquare className='h-5 w-5 text-primary' />
+												) : (
+													<Square className='h-5 w-5' />
+												)}
+											</button>
+										</td>
 										<td className='px-4 py-4'>
 											<div className='flex items-center gap-3'>
 												<div className='w-12 h-16 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
@@ -430,17 +557,20 @@ const ProductsTab = () => {
 										</td>
 										<td className='px-4 py-4 text-sm'>
 											<span
-												className={
+												className={`flex items-center gap-1 ${
 													listing.stock === 0
 														? 'text-red-600 font-medium'
 														: listing.stock <= 5
 															? 'text-amber-600 font-medium'
 															: ''
-												}
+												}`}
 											>
-												{listing.stock}
 												{listing.stock <= 5 && listing.stock > 0 && (
-													<span className='ml-1 text-xs'>(Low)</span>
+													<AlertTriangle className='h-3.5 w-3.5' />
+												)}
+												{listing.stock}
+												{listing.stock === 0 && (
+													<span className='ml-1 text-xs'>(None)</span>
 												)}
 											</span>
 										</td>
