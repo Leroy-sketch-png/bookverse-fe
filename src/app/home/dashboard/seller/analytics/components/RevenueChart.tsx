@@ -188,7 +188,7 @@ export default function RevenueChart({
 			</div>
 
 			{/* Chart */}
-			<div className='h-[300px]'>
+			<div className='h-72'>
 				{isLoading ? (
 					<div className='h-full bg-muted rounded-lg flex items-center justify-center'>
 						<div className='text-muted-foreground'>Loading chart data...</div>

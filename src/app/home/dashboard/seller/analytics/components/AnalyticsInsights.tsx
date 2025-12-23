@@ -24,7 +24,7 @@ export default function AnalyticsInsights({
 
 	if (loadingProducts && loadingCustomers) {
 		return (
-			<div className='flex items-center justify-center min-h-[200px]'>
+			<div className='flex items-center justify-center min-h-48'>
 				<LoadingButton text='Loading insights...' />
 			</div>
 		)

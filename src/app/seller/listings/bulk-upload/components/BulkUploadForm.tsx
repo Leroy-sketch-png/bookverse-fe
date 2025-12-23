@@ -178,11 +178,11 @@ export default function BulkUploadForm() {
 	return (
 		<div className='space-y-6'>
 			{/* File Upload */}
-			<div className='bg-white rounded-lg shadow-sm border border-slate-200 p-6'>
+			<div className='bg-card rounded-lg shadow-sm border border-border p-6'>
 				<h2 className='text-lg font-semibold mb-4'>1. Upload CSV File</h2>
 
 				{!file ? (
-					<div className='border-2 border-dashed border-slate-300 rounded-lg p-12 text-center'>
+					<div className='border-2 border-dashed border-border rounded-lg p-12 text-center'>
 						<input
 							type='file'
 							id='csv-upload'
@@ -194,22 +194,22 @@ export default function BulkUploadForm() {
 							htmlFor='csv-upload'
 							className='cursor-pointer flex flex-col items-center gap-3'
 						>
-							<Upload className='h-16 w-16 text-slate-400' />
+							<Upload className='h-16 w-16 text-muted-foreground' />
 							<div>
-								<p className='font-medium text-slate-700'>
+								<p className='font-medium text-foreground'>
 									Click to upload CSV file
 								</p>
-								<p className='text-sm text-slate-500 mt-1'>
+								<p className='text-sm text-muted-foreground mt-1'>
 									Max 100 rows, up to 5MB
 								</p>
 							</div>
 						</label>
 					</div>
 				) : (
-					<div className='flex items-center justify-between bg-slate-100 p-4 rounded-lg'>
+					<div className='flex items-center justify-between bg-muted p-4 rounded-lg'>
 						<div>
-							<p className='font-medium text-slate-800'>{file.name}</p>
-							<p className='text-sm text-slate-500'>
+							<p className='font-medium text-foreground'>{file.name}</p>
+							<p className='text-sm text-muted-foreground'>
 								{(file.size / 1024).toFixed(2)} KB
 							</p>
 						</div>
@@ -229,16 +229,16 @@ export default function BulkUploadForm() {
 
 			{/* Preview & Validation */}
 			{parsedRows.length > 0 && (
-				<div className='bg-white rounded-lg shadow-sm border border-slate-200 p-6'>
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6'>
 					<h2 className='text-lg font-semibold mb-4'>
 						2. Review & Validate ({parsedRows.length} rows)
 					</h2>
 
 					{/* Summary Stats */}
 					<div className='grid grid-cols-3 gap-4 mb-6'>
-						<div className='bg-slate-50 p-4 rounded-lg text-center'>
-							<p className='text-sm text-slate-600'>Total Rows</p>
-							<p className='text-2xl font-bold text-slate-800'>
+						<div className='bg-muted p-4 rounded-lg text-center'>
+							<p className='text-sm text-muted-foreground'>Total Rows</p>
+							<p className='text-2xl font-bold text-foreground'>
 								{parsedRows.length}
 							</p>
 						</div>
@@ -257,7 +257,7 @@ export default function BulkUploadForm() {
 					{/* Table Preview */}
 					<div className='overflow-x-auto max-h-96 border rounded-lg'>
 						<table className='w-full text-sm'>
-							<thead className='bg-slate-100 sticky top-0'>
+							<thead className='bg-muted sticky top-0'>
 								<tr>
 									<th className='px-3 py-2 text-left'>#</th>
 									<th className='px-3 py-2 text-left'>Title</th>
@@ -284,7 +284,7 @@ export default function BulkUploadForm() {
 											) : (
 												<div className='group relative'>
 													<AlertCircle className='h-4 w-4 text-red-600 cursor-help' />
-													<div className='hidden group-hover:block absolute z-10 bg-slate-900 text-white text-xs rounded p-2 -top-2 left-6 w-64'>
+													<div className='hidden group-hover:block absolute z-10 bg-foreground text-background text-xs rounded p-2 -top-2 left-6 w-64'>
 														{row.errors.join(', ')}
 													</div>
 												</div>
@@ -300,7 +300,7 @@ export default function BulkUploadForm() {
 
 			{/* Upload Button */}
 			{parsedRows.length > 0 && (
-				<div className='bg-white rounded-lg shadow-sm border border-slate-200 p-6'>
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6'>
 					<h2 className='text-lg font-semibold mb-4'>3. Create Listings</h2>
 
 					{errorCount > 0 && (
