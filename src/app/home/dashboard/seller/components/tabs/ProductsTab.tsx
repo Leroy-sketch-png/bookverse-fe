@@ -23,6 +23,8 @@ import {
 	Square,
 	MinusSquare,
 	X,
+	Eye,
+	Heart,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useState, useMemo, useCallback } from 'react'
@@ -499,6 +501,18 @@ const ProductsTab = () => {
 											{getSortIcon('sold')}
 										</button>
 									</th>
+									<th className='px-4 py-3 text-left text-sm font-semibold hidden xl:table-cell'>
+										<span className='flex items-center gap-1'>
+											<Eye className='h-4 w-4' />
+											Views
+										</span>
+									</th>
+									<th className='px-4 py-3 text-left text-sm font-semibold hidden xl:table-cell'>
+										<span className='flex items-center gap-1'>
+											<Heart className='h-4 w-4' />
+											Favorites
+										</span>
+									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold'>
 										Status
 									</th>
@@ -576,6 +590,18 @@ const ProductsTab = () => {
 										</td>
 										<td className='px-4 py-4 text-sm hidden lg:table-cell'>
 											{listing.sold}
+										</td>
+										<td className='px-4 py-4 text-sm hidden xl:table-cell'>
+											<span className='flex items-center gap-1 text-muted-foreground'>
+												<Eye className='h-3.5 w-3.5' />
+												{listing.views ?? '-'}
+											</span>
+										</td>
+										<td className='px-4 py-4 text-sm hidden xl:table-cell'>
+											<span className='flex items-center gap-1 text-muted-foreground'>
+												<Heart className='h-3.5 w-3.5' />
+												{listing.favorites ?? '-'}
+											</span>
 										</td>
 										<td className='px-4 py-4'>
 											{getStatusBadge(listing.status)}

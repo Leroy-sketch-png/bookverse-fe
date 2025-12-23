@@ -229,6 +229,8 @@ export type BookListing = {
 	originalPrice?: number
 	stock: number
 	sold: number
+	views?: number // Optional: total page views
+	favorites?: number // Optional: users who added to wishlist
 	description: string
 	images: string[]
 	status: 'active' | 'out_of_stock' | 'draft'

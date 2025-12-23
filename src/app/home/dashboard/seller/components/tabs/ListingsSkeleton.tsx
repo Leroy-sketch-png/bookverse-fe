@@ -24,6 +24,12 @@ export function ListingsTableSkeleton({ rows = 5 }: { rows?: number }) {
 							<th className='px-4 py-3 text-left hidden lg:table-cell'>
 								<Skeleton className='h-4 w-12' />
 							</th>
+							<th className='px-4 py-3 text-left hidden xl:table-cell'>
+								<Skeleton className='h-4 w-12' />
+							</th>
+							<th className='px-4 py-3 text-left hidden xl:table-cell'>
+								<Skeleton className='h-4 w-14' />
+							</th>
 							<th className='px-4 py-3 text-left'>
 								<Skeleton className='h-4 w-16' />
 							</th>
@@ -55,6 +61,12 @@ export function ListingsTableSkeleton({ rows = 5 }: { rows?: number }) {
 								</td>
 								<td className='px-4 py-4 hidden lg:table-cell'>
 									<Skeleton className='h-4 w-8' />
+								</td>
+								<td className='px-4 py-4 hidden xl:table-cell'>
+									<Skeleton className='h-4 w-10' />
+								</td>
+								<td className='px-4 py-4 hidden xl:table-cell'>
+									<Skeleton className='h-4 w-10' />
 								</td>
 								<td className='px-4 py-4'>
 									<Skeleton className='h-6 w-16 rounded-full' />
