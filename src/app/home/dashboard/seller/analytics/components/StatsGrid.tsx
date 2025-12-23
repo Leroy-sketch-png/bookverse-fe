@@ -47,7 +47,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 			? 'text-green-600'
 			: trend < 0
 				? 'text-red-600'
-				: 'text-gray-600'
+				: 'text-muted-foreground'
 	}
 
 	const statCards = [
@@ -56,7 +56,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 			value: formatCurrency(stats?.revenue.total || 0),
 			trend: stats?.revenue.trend || 0,
 			icon: DollarSign,
-			bgColor: 'bg-green-100',
+			bgColor: 'bg-green-100 dark:bg-green-900/30',
 			iconColor: 'text-green-600',
 		},
 		{
@@ -64,7 +64,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 			value: stats?.sales.total || 0,
 			trend: stats?.sales.trend || 0,
 			icon: ShoppingCart,
-			bgColor: 'bg-blue-100',
+			bgColor: 'bg-blue-100 dark:bg-blue-900/30',
 			iconColor: 'text-blue-600',
 		},
 		{
@@ -72,7 +72,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 			value: formatCurrency(stats?.avgOrderValue || 0),
 			trend: 5,
 			icon: TrendingUp,
-			bgColor: 'bg-orange-100',
+			bgColor: 'bg-orange-100 dark:bg-orange-900/30',
 			iconColor: 'text-orange-600',
 		},
 		{
@@ -80,7 +80,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 			value: `${stats?.conversionRate?.toFixed(1) || 0}%`,
 			trend: 1.2,
 			icon: Percent,
-			bgColor: 'bg-purple-100',
+			bgColor: 'bg-purple-100 dark:bg-purple-900/30',
 			iconColor: 'text-purple-600',
 		},
 		{
@@ -88,7 +88,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 			value: stats?.views.total?.toLocaleString() || '0',
 			trend: stats?.views.trend || 0,
 			icon: Eye,
-			bgColor: 'bg-indigo-100',
+			bgColor: 'bg-indigo-100 dark:bg-indigo-900/30',
 			iconColor: 'text-indigo-600',
 		},
 		{
@@ -96,7 +96,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 			value: stats?.wishlistAdds?.total?.toLocaleString() || '0',
 			trend: stats?.wishlistAdds?.trend || 0,
 			icon: Heart,
-			bgColor: 'bg-pink-100',
+			bgColor: 'bg-pink-100 dark:bg-pink-900/30',
 			iconColor: 'text-pink-600',
 		},
 	]
@@ -108,7 +108,7 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 				return (
 					<div
 						key={index}
-						className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'
+						className='bg-card rounded-xl shadow-sm border border-border p-6'
 					>
 						<div className='flex items-start justify-between mb-4'>
 							<div className={`p-3 rounded-lg ${stat.bgColor}`}>
@@ -116,8 +116,8 @@ export default function StatsGrid({ sellerId, period }: StatsGridProps) {
 							</div>
 						</div>
 						<div className='space-y-1'>
-							<p className='text-2xl font-bold text-gray-800'>{stat.value}</p>
-							<p className='text-sm text-gray-500'>{stat.label}</p>
+							<p className='text-2xl font-bold text-foreground'>{stat.value}</p>
+							<p className='text-sm text-muted-foreground'>{stat.label}</p>
 							<p
 								className={`text-sm font-semibold ${getTrendColor(stat.trend)}`}
 							>

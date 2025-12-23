@@ -48,7 +48,7 @@ export default function AnalyticsHeader({ onExport }: AnalyticsHeaderProps) {
 					</div>
 					<Button
 						onClick={handleExport}
-						className='bg-white text-orange-600 hover:bg-gray-100'
+						className='bg-white text-orange-600 hover:bg-white/90'
 					>
 						<Download className='h-4 w-4 mr-2' />
 						Export Reports

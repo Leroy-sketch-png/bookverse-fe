@@ -135,21 +135,23 @@ export default function RevenueChart({
 	}
 
 	return (
-		<div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
+		<div className='bg-card rounded-xl shadow-sm border border-border p-6'>
 			<div className='flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4'>
 				<div>
-					<h2 className='text-xl font-bold text-gray-800'>📈 Revenue Trend</h2>
+					<h2 className='text-xl font-bold text-foreground'>
+						📈 Revenue Trend
+					</h2>
 					{revenueData && (
-						<div className='mt-2 flex flex-wrap gap-4 text-sm text-gray-600'>
+						<div className='mt-2 flex flex-wrap gap-4 text-sm text-muted-foreground'>
 							<span>
-								<strong className='text-gray-800'>
+								<strong className='text-foreground'>
 									{revenueData.summary.totalRevenue.toLocaleString()} đ
 								</strong>{' '}
 								total
 							</span>
 							<span>•</span>
 							<span>
-								<strong className='text-gray-800'>
+								<strong className='text-foreground'>
 									{revenueData.summary.averageRevenue.toLocaleString()} đ
 								</strong>{' '}
 								avg/day
@@ -176,7 +178,7 @@ export default function RevenueChart({
 							className={`px-3 py-1 text-sm rounded-lg border-2 transition-colors ${
 								selectedPeriod === option.value
 									? 'border-orange-500 bg-orange-500 text-white font-semibold'
-									: 'border-gray-200 hover:border-orange-500'
+									: 'border-border hover:border-orange-500'
 							}`}
 						>
 							{option.label}
@@ -188,14 +190,14 @@ export default function RevenueChart({
 			{/* Chart */}
 			<div className='h-[300px]'>
 				{isLoading ? (
-					<div className='h-full bg-gray-50 rounded-lg flex items-center justify-center'>
-						<div className='text-gray-500'>Loading chart data...</div>
+					<div className='h-full bg-muted rounded-lg flex items-center justify-center'>
+						<div className='text-muted-foreground'>Loading chart data...</div>
 					</div>
 				) : revenueData ? (
 					<Line data={chartData} options={options} />
 				) : (
-					<div className='h-full bg-gray-50 rounded-lg flex items-center justify-center'>
-						<div className='text-gray-500'>No data available</div>
+					<div className='h-full bg-muted rounded-lg flex items-center justify-center'>
+						<div className='text-muted-foreground'>No data available</div>
 					</div>
 				)}
 			</div>

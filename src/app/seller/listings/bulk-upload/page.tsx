@@ -30,7 +30,7 @@ export default function BulkUploadPage() {
 	}
 
 	return (
-		<div className='min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8'>
+		<div className='min-h-screen bg-muted/30 py-8 px-4 sm:px-6 lg:px-8'>
 			<div className='max-w-7xl mx-auto'>
 				{/* Header */}
 				<div className='mb-8'>
@@ -39,7 +39,7 @@ export default function BulkUploadPage() {
 						className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-4'
 					>
 						<ArrowLeft className='w-4 h-4' />
-						<span className='text-sm font-medium'>Back to Listings</span>
+						<span className='text-sm font-medium'>Back to Products</span>
 					</Link>
 
 					<div className='flex items-center gap-3 mb-2'>
