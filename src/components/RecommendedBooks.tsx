@@ -25,10 +25,10 @@ const RecommendedBooks = () => {
 	if (!books || books.length === 0) return null
 
 	return (
-		<section className='relative space-y-4 mt-12'>
+		<section className='relative space-y-4 mt-12 md:mb-4 mb-10'>
 			{/* Header */}
-			<div className='flex items-end justify-between gap-4'>
-				<div>
+			<div className='flex md:items-end md:justify-between gap-4 md:flex-row flex-col'>
+				<div className='relative'>
 					<h2 className='text-xl font-bold text-slate-800 tracking-tight'>
 						Recommended for You
 					</h2>
@@ -40,6 +40,7 @@ const RecommendedBooks = () => {
 				<button
 					onClick={() => router.push('/discover')}
 					className='
+					w-fit
       inline-flex items-center gap-1.5
       text-sm font-medium text-indigo-600
       px-3 py-1.5 rounded-md
@@ -53,13 +54,20 @@ const RecommendedBooks = () => {
 			</div>
 
 			{/* Navigation */}
-			<div className='absolute -bottom-12 right-0 flex items-center gap-2 z-10'>
+			<div
+				className='
+		absolute -bottom-12 z-10 flex items-center gap-2
+		left-1/2 -translate-x-1/2
+		md:left-auto md:right-0 md:translate-x-0
+	'
+			>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
 					<ChevronLeft className='w-5 h-5 text-gray-600' />
 				</button>
+
 				<button
 					ref={nextRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -72,12 +80,13 @@ const RecommendedBooks = () => {
 			<Swiper
 				modules={[Navigation]}
 				spaceBetween={16}
-				slidesPerView={5}
+				slidesPerView={1}
 				breakpoints={{
-					1280: { slidesPerView: 5 },
-					1024: { slidesPerView: 4 },
-					768: { slidesPerView: 4 },
+					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },
+					768: { slidesPerView: 3 },
+					1024: { slidesPerView: 4 },
+					1280: { slidesPerView: 5 },
 				}}
 				navigation={{
 					prevEl: prevRef.current,

@@ -119,8 +119,8 @@ const PopularBooks = () => {
 	}
 
 	return (
-		<section className='w-full relative md:mt-12 mt-6 md:mb-5 mb-3'>
-			<div className='flex items-end justify-between md:mb-6 mb-4'>
+		<section className='w-full relative md:mt-12 mt-6 md:mb-5 mb-16'>
+			<div className='flex md:items-end md:justify-between md:mb-6 mb-4 gap-4 md:flex-row flex-col'>
 				<div>
 					<h2 className='text-xl font-bold text-slate-800 tracking-tight'>
 						Popular Picks
@@ -132,6 +132,7 @@ const PopularBooks = () => {
 
 				<button
 					className='
+					w-fit
       inline-flex items-center gap-1.5
       text-sm font-medium text-indigo-600
       px-3 py-1.5 rounded-md
@@ -144,13 +145,20 @@ const PopularBooks = () => {
 				</button>
 			</div>
 
-			<div className='absolute -bottom-8 right-0 flex items-center gap-2 z-10'>
+			<div
+				className='
+					absolute -bottom-10 z-10 flex items-center gap-2
+					left-1/2 -translate-x-1/2
+					md:left-auto md:right-0 md:translate-x-0
+				'
+			>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
 					<ChevronLeft className='w-5 h-5 text-gray-600' />
 				</button>
+
 				<button
 					ref={nextRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -162,7 +170,7 @@ const PopularBooks = () => {
 			<Swiper
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
-				slidesPerView={5}
+				slidesPerView={1}
 				pagination={{
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
@@ -191,10 +199,11 @@ const PopularBooks = () => {
 				}}
 				loop
 				breakpoints={{
-					1280: { slidesPerView: 5 },
-					1024: { slidesPerView: 4 },
-					768: { slidesPerView: 3 },
+					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },
+					768: { slidesPerView: 3 },
+					1024: { slidesPerView: 4 },
+					1280: { slidesPerView: 5 },
 				}}
 				className='w-full'
 			>

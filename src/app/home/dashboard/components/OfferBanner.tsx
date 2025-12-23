@@ -61,7 +61,7 @@ const OfferBanner = () => (
 			</div>
 
 			{/* Right books stack */}
-			<div className='relative w-[260px] h-[200px] flex-shrink-0'>
+			<div className='relative w-[260px] h-[200px] flex-shrink-0 md:block hidden'>
 				{/* Glow */}
 				<div className='absolute inset-0 bg-white/20 rounded-2xl blur-xl scale-110' />
 

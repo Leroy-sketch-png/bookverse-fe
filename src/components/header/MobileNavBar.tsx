@@ -17,6 +17,17 @@ import { Menu } from 'lucide-react'
 import Link from 'next/link'
 
 export function MobileNav() {
+	const tabs = [
+		{ title: 'Home', id: 'home' },
+		{ title: 'About', id: 'about' },
+		{ title: 'Categories', id: 'categories' },
+		{ title: 'Blog', id: 'blog' },
+		{ title: 'Contact', id: 'contact' },
+	]
+
+	const scrollTo = (id: string) => {
+		document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+	}
 	const { isLoggedIn } = useAuthStore()
 	return (
 		<Sheet>
@@ -39,41 +50,24 @@ export function MobileNav() {
 				</SheetHeader>
 
 				<nav className='mt-6 flex flex-col items-center justify-center gap-4'>
-					<SheetClose asChild>
-						<Link
-							href='/'
-							className='text-base font-medium text-slate-700 hover:text-[#11DCE8]'
-						>
-							Home
-						</Link>
-					</SheetClose>
-
-					<SheetClose asChild>
-						<Link
-							href='/books'
-							className='text-base font-medium text-slate-700 hover:text-[#11DCE8]'
-						>
-							Books
-						</Link>
-					</SheetClose>
-
-					<SheetClose asChild>
-						<Link
-							href='/about'
-							className='text-base font-medium text-slate-700 hover:text-[#11DCE8]'
-						>
-							About
-						</Link>
-					</SheetClose>
-
-					<SheetClose asChild>
-						<Link
-							href='/contact'
-							className='text-base font-medium text-slate-700 hover:text-[#11DCE8]'
-						>
-							Contact
-						</Link>
-					</SheetClose>
+					{tabs.map(tab => (
+						<SheetClose asChild key={tab.id}>
+							<button
+								onClick={() => scrollTo(tab.id)}
+								className='
+			relative text-base font-medium text-slate-700
+			hover:text-[#11DCE8]
+			after:absolute after:left-1/2 after:-bottom-1
+			after:h-[2px] after:w-0 after:bg-[#11DCE8]
+			after:transition-all after:duration-300
+			after:-translate-x-1/2
+			hover:after:w-full
+		'
+							>
+								{tab.title}
+							</button>
+						</SheetClose>
+					))}
 				</nav>
 
 				{isLoggedIn ? (

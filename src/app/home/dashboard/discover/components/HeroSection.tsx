@@ -43,7 +43,7 @@ const HeroSection = () => {
 				</div>
 
 				{/* Visual */}
-				<div className='flex justify-center md:justify-end'>
+				<div className='md:flex hidden justify-center md:justify-end'>
 					<div className='relative flex gap-4'>
 						<div
 							className='relative h-48 w-32 rotate-[-6deg] overflow-hidden 
