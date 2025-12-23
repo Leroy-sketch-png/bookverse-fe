@@ -563,200 +563,319 @@ const ProductsTab = () => {
 					)}
 				</div>
 			) : (
-				<div className='bg-card border border-border rounded-lg overflow-hidden'>
-					<div className='overflow-x-auto'>
-						<table className='w-full'>
-							<thead className='bg-muted/50 border-b border-border'>
-								<tr>
-									<th className='px-4 py-3 w-10'>
-										<button
-											onClick={toggleSelectAll}
-											className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
-											title={
-												selectedIds.size === listings.length
-													? 'Deselect all'
-													: 'Select all'
-											}
-										>
-											{getCheckboxIcon()}
-										</button>
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold'>
-										<button
-											onClick={() => handleSort('title')}
-											className='flex items-center gap-1 hover:text-foreground transition-colors'
-										>
-											Book
-											{getSortIcon('title')}
-										</button>
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold hidden md:table-cell'>
-										Condition
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold'>
-										<button
-											onClick={() => handleSort('price')}
-											className='flex items-center gap-1 hover:text-foreground transition-colors'
-										>
-											Price
-											{getSortIcon('price')}
-										</button>
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold'>
-										<button
-											onClick={() => handleSort('stock')}
-											className='flex items-center gap-1 hover:text-foreground transition-colors'
-										>
-											Stock
-											{getSortIcon('stock')}
-										</button>
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold hidden lg:table-cell'>
-										<button
-											onClick={() => handleSort('sold')}
-											className='flex items-center gap-1 hover:text-foreground transition-colors'
-										>
-											Sold
-											{getSortIcon('sold')}
-										</button>
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold hidden xl:table-cell'>
-										<span className='flex items-center gap-1'>
-											<Eye className='h-4 w-4' />
-											Views
-										</span>
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold hidden xl:table-cell'>
-										<span className='flex items-center gap-1'>
-											<Heart className='h-4 w-4' />
-											Favorites
-										</span>
-									</th>
-									<th className='px-4 py-3 text-left text-sm font-semibold'>
-										Status
-									</th>
-									<th className='px-4 py-3 text-right text-sm font-semibold'>
-										Actions
-									</th>
-								</tr>
-							</thead>
-							<tbody className='divide-y divide-border'>
-								{listings.map(listing => (
-									<tr
-										key={listing.id}
-										className={`hover:bg-muted/30 transition-colors ${selectedIds.has(listing.id) ? 'bg-primary/5' : ''}`}
+				<>
+					{/* Mobile Card View */}
+					<div className='md:hidden space-y-3'>
+						{listings.map(listing => (
+							<div
+								key={listing.id}
+								className={`bg-card border border-border rounded-lg p-4 ${selectedIds.has(listing.id) ? 'ring-2 ring-primary' : ''}`}
+							>
+								<div className='flex gap-3'>
+									{/* Selection Checkbox */}
+									<button
+										onClick={() => toggleSelectOne(listing.id)}
+										className='flex-shrink-0 self-start mt-1'
 									>
-										<td className='px-4 py-4 w-10'>
-											<button
-												onClick={() => toggleSelectOne(listing.id)}
-												className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
-											>
-												{selectedIds.has(listing.id) ? (
-													<CheckSquare className='h-5 w-5 text-primary' />
-												) : (
-													<Square className='h-5 w-5' />
-												)}
-											</button>
-										</td>
-										<td className='px-4 py-4'>
-											<div className='flex items-center gap-3'>
-												<div className='w-12 h-16 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
-													<Image
-														src={
-															listing.images?.[0] ||
-															'/images/placeholder-book.jpg'
-														}
-														alt={listing.title}
-														fill
-														className='object-cover'
-														sizes='48px'
-													/>
-												</div>
-												<div className='min-w-0'>
-													<p className='font-medium text-sm truncate max-w-[200px]'>
-														{listing.title}
-													</p>
-													<p className='text-sm text-muted-foreground truncate max-w-[200px]'>
-														{listing.author}
-													</p>
-												</div>
+										{selectedIds.has(listing.id) ? (
+											<CheckSquare className='h-5 w-5 text-primary' />
+										) : (
+											<Square className='h-5 w-5 text-muted-foreground' />
+										)}
+									</button>
+
+									{/* Book Image */}
+									<div className='w-16 h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
+										<Image
+											src={
+												listing.images?.[0] || '/images/placeholder-book.jpg'
+											}
+											alt={listing.title}
+											fill
+											className='object-cover'
+											sizes='64px'
+										/>
+									</div>
+
+									{/* Book Info */}
+									<div className='flex-1 min-w-0'>
+										<div className='flex items-start justify-between gap-2'>
+											<div>
+												<h3 className='font-medium text-sm line-clamp-2'>
+													{listing.title}
+												</h3>
+												<p className='text-sm text-muted-foreground truncate'>
+													{listing.author}
+												</p>
 											</div>
-										</td>
-										<td className='px-4 py-4 text-sm hidden md:table-cell capitalize'>
-											{listing.condition.replace('_', ' ')}
-										</td>
-										<td className='px-4 py-4 text-sm font-medium'>
-											${listing.price.toFixed(2)}
-										</td>
-										<td className='px-4 py-4 text-sm'>
+											{getStatusBadge(listing.status)}
+										</div>
+
+										{/* Price and Stock Row */}
+										<div className='flex items-center gap-4 mt-2'>
+											<span className='text-lg font-bold text-primary'>
+												${listing.price.toFixed(2)}
+											</span>
 											<span
-												className={`flex items-center gap-1 ${
+												className={`text-sm flex items-center gap-1 ${
 													listing.stock === 0
-														? 'text-red-600 font-medium'
+														? 'text-red-600'
 														: listing.stock <= 5
-															? 'text-amber-600 font-medium'
-															: ''
+															? 'text-amber-600'
+															: 'text-muted-foreground'
 												}`}
 											>
 												{listing.stock <= 5 && listing.stock > 0 && (
-													<AlertTriangle className='h-3.5 w-3.5' />
+													<AlertTriangle className='h-3 w-3' />
 												)}
-												{listing.stock}
-												{listing.stock === 0 && (
-													<span className='ml-1 text-xs'>(None)</span>
-												)}
+												Stock: {listing.stock}
 											</span>
-										</td>
-										<td className='px-4 py-4 text-sm hidden lg:table-cell'>
-											{listing.sold}
-										</td>
-										<td className='px-4 py-4 text-sm hidden xl:table-cell'>
-											<span className='flex items-center gap-1 text-muted-foreground'>
-												<Eye className='h-3.5 w-3.5' />
-												{listing.views ?? '-'}
+										</div>
+
+										{/* Stats Row */}
+										<div className='flex items-center gap-4 mt-2 text-xs text-muted-foreground'>
+											<span className='capitalize'>
+												{listing.condition.replace('_', ' ')}
 											</span>
-										</td>
-										<td className='px-4 py-4 text-sm hidden xl:table-cell'>
-											<span className='flex items-center gap-1 text-muted-foreground'>
-												<Heart className='h-3.5 w-3.5' />
-												{listing.favorites ?? '-'}
+											<span className='flex items-center gap-1'>
+												<Tag className='h-3 w-3' />
+												{listing.sold} sold
 											</span>
-										</td>
-										<td className='px-4 py-4'>
-											{getStatusBadge(listing.status)}
-										</td>
-										<td className='px-4 py-4'>
-											<div className='flex items-center justify-end gap-2'>
-												<Link href={routes.seller.editListing(listing.id)}>
+											{listing.views !== undefined && (
+												<span className='flex items-center gap-1'>
+													<Eye className='h-3 w-3' />
+													{listing.views}
+												</span>
+											)}
+										</div>
+
+										{/* Action Buttons */}
+										<div className='flex items-center gap-2 mt-3 pt-3 border-t border-border'>
+											<Link
+												href={routes.seller.editListing(listing.id)}
+												className='flex-1'
+											>
+												<Button
+													variant='outline'
+													size='sm'
+													className='w-full h-8'
+												>
+													<Edit className='h-3.5 w-3.5 mr-1' />
+													Edit
+												</Button>
+											</Link>
+											<Button
+												variant='outline'
+												size='sm'
+												className='h-8 px-3 text-destructive hover:text-destructive border-destructive/30 hover:bg-destructive/10'
+												onClick={() => handleDelete(listing.id, listing.title)}
+												disabled={isDeleting}
+											>
+												<Trash2 className='h-3.5 w-3.5' />
+											</Button>
+										</div>
+									</div>
+								</div>
+							</div>
+						))}
+					</div>
+
+					{/* Desktop Table View */}
+					<div className='hidden md:block bg-card border border-border rounded-lg overflow-hidden'>
+						<div className='overflow-x-auto'>
+							<table className='w-full'>
+								<thead className='bg-muted/50 border-b border-border'>
+									<tr>
+										<th className='px-4 py-3 w-10'>
+											<button
+												onClick={toggleSelectAll}
+												className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
+												title={
+													selectedIds.size === listings.length
+														? 'Deselect all'
+														: 'Select all'
+												}
+											>
+												{getCheckboxIcon()}
+											</button>
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold'>
+											<button
+												onClick={() => handleSort('title')}
+												className='flex items-center gap-1 hover:text-foreground transition-colors'
+											>
+												Book
+												{getSortIcon('title')}
+											</button>
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold hidden md:table-cell'>
+											Condition
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold'>
+											<button
+												onClick={() => handleSort('price')}
+												className='flex items-center gap-1 hover:text-foreground transition-colors'
+											>
+												Price
+												{getSortIcon('price')}
+											</button>
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold'>
+											<button
+												onClick={() => handleSort('stock')}
+												className='flex items-center gap-1 hover:text-foreground transition-colors'
+											>
+												Stock
+												{getSortIcon('stock')}
+											</button>
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold hidden lg:table-cell'>
+											<button
+												onClick={() => handleSort('sold')}
+												className='flex items-center gap-1 hover:text-foreground transition-colors'
+											>
+												Sold
+												{getSortIcon('sold')}
+											</button>
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold hidden xl:table-cell'>
+											<span className='flex items-center gap-1'>
+												<Eye className='h-4 w-4' />
+												Views
+											</span>
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold hidden xl:table-cell'>
+											<span className='flex items-center gap-1'>
+												<Heart className='h-4 w-4' />
+												Favorites
+											</span>
+										</th>
+										<th className='px-4 py-3 text-left text-sm font-semibold'>
+											Status
+										</th>
+										<th className='px-4 py-3 text-right text-sm font-semibold'>
+											Actions
+										</th>
+									</tr>
+								</thead>
+								<tbody className='divide-y divide-border'>
+									{listings.map(listing => (
+										<tr
+											key={listing.id}
+											className={`hover:bg-muted/30 transition-colors ${selectedIds.has(listing.id) ? 'bg-primary/5' : ''}`}
+										>
+											<td className='px-4 py-4 w-10'>
+												<button
+													onClick={() => toggleSelectOne(listing.id)}
+													className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
+												>
+													{selectedIds.has(listing.id) ? (
+														<CheckSquare className='h-5 w-5 text-primary' />
+													) : (
+														<Square className='h-5 w-5' />
+													)}
+												</button>
+											</td>
+											<td className='px-4 py-4'>
+												<div className='flex items-center gap-3'>
+													<div className='w-12 h-16 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
+														<Image
+															src={
+																listing.images?.[0] ||
+																'/images/placeholder-book.jpg'
+															}
+															alt={listing.title}
+															fill
+															className='object-cover'
+															sizes='48px'
+														/>
+													</div>
+													<div className='min-w-0'>
+														<p className='font-medium text-sm truncate max-w-[200px]'>
+															{listing.title}
+														</p>
+														<p className='text-sm text-muted-foreground truncate max-w-[200px]'>
+															{listing.author}
+														</p>
+													</div>
+												</div>
+											</td>
+											<td className='px-4 py-4 text-sm hidden md:table-cell capitalize'>
+												{listing.condition.replace('_', ' ')}
+											</td>
+											<td className='px-4 py-4 text-sm font-medium'>
+												${listing.price.toFixed(2)}
+											</td>
+											<td className='px-4 py-4 text-sm'>
+												<span
+													className={`flex items-center gap-1 ${
+														listing.stock === 0
+															? 'text-red-600 font-medium'
+															: listing.stock <= 5
+																? 'text-amber-600 font-medium'
+																: ''
+													}`}
+												>
+													{listing.stock <= 5 && listing.stock > 0 && (
+														<AlertTriangle className='h-3.5 w-3.5' />
+													)}
+													{listing.stock}
+													{listing.stock === 0 && (
+														<span className='ml-1 text-xs'>(None)</span>
+													)}
+												</span>
+											</td>
+											<td className='px-4 py-4 text-sm hidden lg:table-cell'>
+												{listing.sold}
+											</td>
+											<td className='px-4 py-4 text-sm hidden xl:table-cell'>
+												<span className='flex items-center gap-1 text-muted-foreground'>
+													<Eye className='h-3.5 w-3.5' />
+													{listing.views ?? '-'}
+												</span>
+											</td>
+											<td className='px-4 py-4 text-sm hidden xl:table-cell'>
+												<span className='flex items-center gap-1 text-muted-foreground'>
+													<Heart className='h-3.5 w-3.5' />
+													{listing.favorites ?? '-'}
+												</span>
+											</td>
+											<td className='px-4 py-4'>
+												{getStatusBadge(listing.status)}
+											</td>
+											<td className='px-4 py-4'>
+												<div className='flex items-center justify-end gap-2'>
+													<Link href={routes.seller.editListing(listing.id)}>
+														<Button
+															variant='ghost'
+															size='sm'
+															className='h-8 w-8 p-0'
+															title='Edit listing'
+														>
+															<Edit className='h-4 w-4' />
+														</Button>
+													</Link>
 													<Button
 														variant='ghost'
 														size='sm'
-														className='h-8 w-8 p-0'
-														title='Edit listing'
+														className='h-8 w-8 p-0 text-destructive hover:text-destructive'
+														onClick={() =>
+															handleDelete(listing.id, listing.title)
+														}
+														disabled={isDeleting}
+														title='Delete listing'
 													>
-														<Edit className='h-4 w-4' />
+														<Trash2 className='h-4 w-4' />
 													</Button>
-												</Link>
-												<Button
-													variant='ghost'
-													size='sm'
-													className='h-8 w-8 p-0 text-destructive hover:text-destructive'
-													onClick={() =>
-														handleDelete(listing.id, listing.title)
-													}
-													disabled={isDeleting}
-													title='Delete listing'
-												>
-													<Trash2 className='h-4 w-4' />
-												</Button>
-											</div>
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
+												</div>
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
 					</div>
-				</div>
+				</>
 			)}
 
 			{/* Pagination Footer */}
