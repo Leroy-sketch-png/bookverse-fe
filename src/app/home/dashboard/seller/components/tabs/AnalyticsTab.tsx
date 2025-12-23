@@ -80,10 +80,8 @@ const AnalyticsTab = () => {
 		<div className='space-y-6'>
 			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
 				<div>
-					<h1 className='text-2xl font-semibold text-gray-800'>
-						Seller Analytics
-					</h1>
-					<p className='text-sm text-gray-500 mt-1'>Updated just now</p>
+					<h1 className='text-2xl font-semibold'>Seller Analytics</h1>
+					<p className='text-sm text-muted-foreground mt-1'>Updated just now</p>
 				</div>
 				<Link href={routes.seller.analytics}>
 					<Button
@@ -98,7 +96,7 @@ const AnalyticsTab = () => {
 
 			{/* PRO Upgrade Banner - Only for regular sellers */}
 			{!isPro && (
-				<div className='bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl shadow-lg p-6 text-white'>
+				<div className='bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg shadow-lg p-6 text-white'>
 					<div className='flex items-start justify-between gap-4'>
 						<div className='flex-1'>
 							<div className='flex items-center gap-2 mb-2'>
@@ -112,7 +110,7 @@ const AnalyticsTab = () => {
 							<Link href={routes.seller.upgradeToPro}>
 								<Button
 									variant='secondary'
-									className='bg-white text-orange-600 hover:bg-gray-100'
+									className='bg-white text-orange-600 hover:bg-white/90'
 								>
 									Learn More & Apply
 									<ArrowRight size={16} className='ml-2' />
@@ -130,63 +128,61 @@ const AnalyticsTab = () => {
 				</div>
 			) : (
 				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+					<div className='bg-card p-4 rounded-lg shadow-sm border border-border flex items-center justify-between'>
 						<div>
-							<p className='text-sm text-gray-500'>Total Revenue</p>
-							<h3 className='text-xl font-semibold text-gray-800'>
+							<p className='text-sm text-muted-foreground'>Total Revenue</p>
+							<h3 className='text-xl font-semibold'>
 								${stats?.revenue?.total?.toLocaleString() || '0'}
 							</h3>
 						</div>
-						<div className='p-3 bg-green-100 rounded-lg'>
+						<div className='p-3 bg-green-100 dark:bg-green-900/30 rounded-lg'>
 							<DollarSign className='text-green-600' size={20} />
 						</div>
 					</div>
 
-					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+					<div className='bg-card p-4 rounded-lg shadow-sm border border-border flex items-center justify-between'>
 						<div>
-							<p className='text-sm text-gray-500'>Orders</p>
-							<h3 className='text-xl font-semibold text-gray-800'>
+							<p className='text-sm text-muted-foreground'>Orders</p>
+							<h3 className='text-xl font-semibold'>
 								{stats?.sales?.total?.toLocaleString() || '0'}
 							</h3>
 						</div>
-						<div className='p-3 bg-blue-100 rounded-lg'>
+						<div className='p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg'>
 							<ShoppingBag className='text-blue-600' size={20} />
 						</div>
 					</div>
 
-					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+					<div className='bg-card p-4 rounded-lg shadow-sm border border-border flex items-center justify-between'>
 						<div>
-							<p className='text-sm text-gray-500'>Active Listings</p>
-							<h3 className='text-xl font-semibold text-gray-800'>
+							<p className='text-sm text-muted-foreground'>Active Listings</p>
+							<h3 className='text-xl font-semibold'>
 								{stats?.listings?.active?.toLocaleString() || '0'}
 							</h3>
 						</div>
-						<div className='p-3 bg-yellow-100 rounded-lg'>
+						<div className='p-3 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg'>
 							<Users className='text-yellow-600' size={20} />
 						</div>
 					</div>
 
-					<div className='bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between'>
+					<div className='bg-card p-4 rounded-lg shadow-sm border border-border flex items-center justify-between'>
 						<div>
-							<p className='text-sm text-gray-500'>Conversion Rate</p>
-							<h3 className='text-xl font-semibold text-gray-800'>
+							<p className='text-sm text-muted-foreground'>Conversion Rate</p>
+							<h3 className='text-xl font-semibold'>
 								{stats?.conversionRate
 									? `${stats.conversionRate.toFixed(1)}%`
 									: '0%'}
 							</h3>
 						</div>
-						<div className='p-3 bg-purple-100 rounded-lg'>
+						<div className='p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg'>
 							<BarChart3 className='text-purple-600' size={20} />
 						</div>
 					</div>
 				</div>
 			)}
 
-			<div className='bg-white border border-gray-100 rounded-xl shadow-sm p-5'>
-				<h2 className='text-lg font-semibold text-gray-800 mb-3'>
-					Sales Overview
-				</h2>
-				<div className='text-sm text-gray-500 md:mb-3 mb-2'>
+			<div className='bg-card border border-border rounded-lg shadow-sm p-5'>
+				<h2 className='text-lg font-semibold mb-3'>Sales Overview</h2>
+				<div className='text-sm text-muted-foreground md:mb-3 mb-2'>
 					<p>
 						This week&apos;s sales increased by{' '}
 						<span className='text-green-600'>12%</span> compared to last week.
@@ -202,11 +198,9 @@ const AnalyticsTab = () => {
 			{/* Recent Orders + Top Products */}
 			<div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
 				{/* Recent Orders */}
-				<div className='bg-white border border-gray-100 rounded-xl shadow-sm p-5'>
+				<div className='bg-card border border-border rounded-lg shadow-sm p-5'>
 					<div className='flex items-center justify-between mb-4'>
-						<h2 className='text-lg font-semibold text-gray-800'>
-							Recent Orders
-						</h2>
+						<h2 className='text-lg font-semibold'>Recent Orders</h2>
 						<Link
 							href='?tab=orders'
 							className='text-sm text-orange-600 hover:text-orange-700 font-medium'
@@ -220,7 +214,7 @@ const AnalyticsTab = () => {
 								{[1, 2, 3].map(i => (
 									<div
 										key={i}
-										className='flex items-center justify-between p-3 rounded-lg border border-gray-100'
+										className='flex items-center justify-between p-3 rounded-lg border border-border'
 									>
 										<div className='space-y-2'>
 											<Skeleton className='h-4 w-20' />
@@ -234,26 +228,24 @@ const AnalyticsTab = () => {
 								))}
 							</>
 						) : recentOrders.length === 0 ? (
-							<div className='text-center py-8 text-gray-500'>
-								<Package className='h-8 w-8 mx-auto mb-2 text-gray-400' />
+							<div className='text-center py-8 text-muted-foreground'>
+								<Package className='h-8 w-8 mx-auto mb-2' />
 								<p className='text-sm'>No orders yet</p>
 							</div>
 						) : (
 							recentOrders.map(order => (
 								<div
 									key={order.id}
-									className='flex items-center justify-between p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors'
+									className='flex items-center justify-between p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'
 								>
 									<div>
-										<p className='text-sm font-medium text-gray-800'>
-											{order.orderNumber}
-										</p>
-										<p className='text-xs text-gray-500'>
+										<p className='text-sm font-medium'>{order.orderNumber}</p>
+										<p className='text-xs text-muted-foreground'>
 											{order.buyerName} • {getTimeAgo(order.createdAt)}
 										</p>
 									</div>
 									<div className='text-right'>
-										<p className='text-sm font-semibold text-gray-700'>
+										<p className='text-sm font-semibold'>
 											${order.totalPrice.toFixed(2)}
 										</p>
 										<p
@@ -269,11 +261,9 @@ const AnalyticsTab = () => {
 				</div>
 
 				{/* Top Products */}
-				<div className='bg-white border border-gray-100 rounded-xl shadow-sm p-5'>
+				<div className='bg-card border border-border rounded-lg shadow-sm p-5'>
 					<div className='flex items-center justify-between mb-4'>
-						<h2 className='text-lg font-semibold text-gray-800'>
-							Top Products
-						</h2>
+						<h2 className='text-lg font-semibold'>Top Products</h2>
 						<Link
 							href='?tab=products'
 							className='text-sm text-orange-600 hover:text-orange-700 font-medium'
@@ -287,7 +277,7 @@ const AnalyticsTab = () => {
 								{[1, 2, 3].map(i => (
 									<div
 										key={i}
-										className='flex items-center gap-3 p-3 rounded-lg border border-gray-100'
+										className='flex items-center gap-3 p-3 rounded-lg border border-border'
 									>
 										<Skeleton className='h-12 w-10 rounded' />
 										<div className='flex-1 space-y-2'>
@@ -299,17 +289,17 @@ const AnalyticsTab = () => {
 								))}
 							</>
 						) : topProducts.length === 0 ? (
-							<div className='text-center py-8 text-gray-500'>
-								<ShoppingBag className='h-8 w-8 mx-auto mb-2 text-gray-400' />
+							<div className='text-center py-8 text-muted-foreground'>
+								<ShoppingBag className='h-8 w-8 mx-auto mb-2' />
 								<p className='text-sm'>No products sold yet</p>
 							</div>
 						) : (
 							topProducts.map(product => (
 								<div
 									key={product.productId}
-									className='flex items-center gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors'
+									className='flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'
 								>
-									<div className='w-10 h-12 bg-gray-100 rounded overflow-hidden relative flex-shrink-0'>
+									<div className='w-10 h-12 bg-muted rounded overflow-hidden relative flex-shrink-0'>
 										<Image
 											src={product.imageUrl || '/images/placeholder-book.jpg'}
 											alt={product.title}
@@ -319,14 +309,14 @@ const AnalyticsTab = () => {
 										/>
 									</div>
 									<div className='flex-1 min-w-0'>
-										<p className='text-sm font-medium text-gray-800 truncate'>
+										<p className='text-sm font-medium truncate'>
 											{product.title}
 										</p>
-										<p className='text-xs text-gray-500'>
+										<p className='text-xs text-muted-foreground'>
 											{product.sales} sold
 										</p>
 									</div>
-									<p className='text-sm font-semibold text-gray-700'>
+									<p className='text-sm font-semibold'>
 										${product.revenue.toLocaleString()}
 									</p>
 								</div>
