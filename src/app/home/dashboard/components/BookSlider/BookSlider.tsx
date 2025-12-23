@@ -34,13 +34,20 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				{subtitle && <p className='text-sm text-slate-600'>{subtitle}</p>}
 			</div>
 
-			<div className='absolute -bottom-6 right-0 flex items-center gap-2 z-10'>
+			<div
+				className='
+							absolute -bottom-8 z-10 flex items-center gap-2
+							left-1/2 -translate-x-1/2
+							md:left-auto md:right-0 md:translate-x-0
+						'
+			>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
 					<ChevronLeft className='w-5 h-5 text-gray-600' />
 				</button>
+
 				<button
 					ref={nextRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -52,9 +59,10 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 			<Swiper
 				modules={[Navigation, Pagination, Autoplay]}
 				spaceBetween={20}
-				slidesPerView={5}
+				slidesPerView={1}
 				breakpoints={{
-					640: { slidesPerView: 2 },
+					0: { slidesPerView: 1 },
+					480: { slidesPerView: 2 },
 					768: { slidesPerView: 3 },
 					1024: { slidesPerView: 4 },
 					1280: { slidesPerView: 5 },

@@ -17,13 +17,20 @@ const CuratedCollectionsSwiper = () => {
 
 	return (
 		<section className='relative w-full'>
-			<div className='absolute -bottom-9 right-0 flex items-center gap-2 z-10'>
+			<div
+				className='
+		absolute -bottom-9 z-10 flex items-center gap-2
+		left-1/2 -translate-x-1/2
+		md:left-auto md:right-0 md:translate-x-0
+	'
+			>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
 					<ChevronLeft className='w-5 h-5 text-gray-600' />
 				</button>
+
 				<button
 					ref={nextRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -35,17 +42,18 @@ const CuratedCollectionsSwiper = () => {
 			<Swiper
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
-				slidesPerView={3}
+				slidesPerView={1}
 				autoplay={{
 					delay: 3000,
 					disableOnInteraction: false,
 					pauseOnMouseEnter: true,
 				}}
 				breakpoints={{
-					1280: { slidesPerView: 3 },
-					1024: { slidesPerView: 2.5 },
-					768: { slidesPerView: 2 },
-					480: { slidesPerView: 1.2 },
+					0: { slidesPerView: 1 },
+					480: { slidesPerView: 2 },
+					768: { slidesPerView: 3 },
+					1024: { slidesPerView: 4 },
+					1280: { slidesPerView: 5 },
 				}}
 				navigation={{
 					prevEl: prevRef.current,

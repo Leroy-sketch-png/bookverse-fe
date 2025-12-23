@@ -97,13 +97,20 @@ const AuthorsSlider: React.FC = () => {
 
 	return (
 		<div className='relative px-2 pb-6'>
-			<div className='absolute bottom-2 right-0 flex items-center gap-2 z-10'>
+			<div
+				className='
+		absolute bottom-1 z-10 flex items-center gap-2
+		left-1/2 -translate-x-1/2
+		md:left-auto md:right-0 md:translate-x-0
+	'
+			>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
 					<ChevronLeft className='w-5 h-5 text-gray-600' />
 				</button>
+
 				<button
 					ref={nextRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -115,7 +122,6 @@ const AuthorsSlider: React.FC = () => {
 			<Swiper
 				modules={[Pagination, Navigation]}
 				spaceBetween={20}
-				slidesPerView={2}
 				pagination={{
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
@@ -138,8 +144,10 @@ const AuthorsSlider: React.FC = () => {
 					swiper.navigation.init()
 					swiper.navigation.update()
 				}}
+				slidesPerView={1}
 				breakpoints={{
-					640: { slidesPerView: 2 },
+					0: { slidesPerView: 1 },
+					480: { slidesPerView: 2 },
 					768: { slidesPerView: 3 },
 					1024: { slidesPerView: 4 },
 					1280: { slidesPerView: 5 },

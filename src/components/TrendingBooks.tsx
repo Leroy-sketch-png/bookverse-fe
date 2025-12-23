@@ -111,13 +111,20 @@ const TrendingBooks = () => {
 
 	return (
 		<section className='relative w-full mb-3'>
-			<div className='absolute -bottom-9 right-0 flex items-center gap-2 z-10'>
+			<div
+				className='
+					absolute -bottom-9 z-10 flex items-center gap-2
+					left-1/2 -translate-x-1/2
+					md:left-auto md:right-0 md:translate-x-0
+				'
+			>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
 					<ChevronLeft className='w-5 h-5 text-gray-600' />
 				</button>
+
 				<button
 					ref={nextRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -130,7 +137,7 @@ const TrendingBooks = () => {
 			<Swiper
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
-				slidesPerView={5}
+				slidesPerView={1}
 				pagination={{
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
@@ -142,10 +149,11 @@ const TrendingBooks = () => {
 					disableOnInteraction: false,
 				}}
 				breakpoints={{
-					1280: { slidesPerView: 5 },
-					1024: { slidesPerView: 4 },
-					768: { slidesPerView: 3 },
+					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },
+					768: { slidesPerView: 3 },
+					1024: { slidesPerView: 4 },
+					1280: { slidesPerView: 5 },
 				}}
 				navigation={{
 					prevEl: prevRef.current,
@@ -167,7 +175,10 @@ const TrendingBooks = () => {
 				{books.map(book => (
 					<SwiperSlide key={book.id} className='pb-4'>
 						<Link href={routes.books.detail(book.id.toString())}>
-							<div className='relative bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition group'>
+							<div
+								className='relative bg-white rounded-2xl border
+							 border-slate-100 shadow-sm hover:shadow-lg transition group'
+							>
 								{/* Action */}
 								<button
 									className='absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow hover:bg-indigo-50 transition'
