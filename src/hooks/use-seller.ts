@@ -10,6 +10,7 @@ import {
 	updateBookListing,
 	deleteBookListing,
 	getSellerOrders,
+	getSellerOrdersPaginated,
 	updateOrderStatus,
 	getSellerStats,
 	getTopProducts,
@@ -37,6 +38,7 @@ import type {
 	AnalyticsPeriod,
 	UpdatePromotionDto,
 	SellerListingsParams,
+	SellerOrdersParams,
 } from '@/lib/types'
 
 export function useRegisterSeller() {
@@ -123,6 +125,14 @@ export function useGetSellerOrders() {
 	return useQuery({
 		queryKey: [queryKeys.seller.orders],
 		queryFn: getSellerOrders,
+	})
+}
+
+export function useGetSellerOrdersPaginated(params: SellerOrdersParams) {
+	return useQuery({
+		queryKey: [queryKeys.seller.orders, 'paginated', params],
+		queryFn: () => getSellerOrdersPaginated(params),
+		placeholderData: previousData => previousData,
 	})
 }
 

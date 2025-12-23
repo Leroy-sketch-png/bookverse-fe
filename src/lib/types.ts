@@ -312,6 +312,37 @@ export type UpdateOrderStatusResponse = {
 	result: SellerOrder
 }
 
+// Paginated Orders Types
+export type SellerOrdersParams = {
+	page?: number
+	limit?: number
+	search?: string
+	status?:
+		| 'all'
+		| 'pending'
+		| 'processing'
+		| 'shipped'
+		| 'delivered'
+		| 'cancelled'
+	sortBy?: 'createdAt' | 'totalPrice' | 'orderNumber'
+	sortOrder?: 'asc' | 'desc'
+	dateRange?: '7d' | '30d' | '3mo' | 'all'
+}
+
+export type PaginatedSellerOrdersResponse = {
+	code: number
+	message: string
+	result: {
+		orders: SellerOrder[]
+		pagination: {
+			total: number
+			page: number
+			limit: number
+			has_next: boolean
+		}
+	}
+}
+
 // Public Seller Profile Types
 export type SellerProfileListing = {
 	id: string

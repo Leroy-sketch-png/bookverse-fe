@@ -9,6 +9,8 @@ import type {
 	PaginatedBookListingsResponse,
 	SellerListingsParams,
 	SellerOrdersResponse,
+	SellerOrdersParams,
+	PaginatedSellerOrdersResponse,
 	UpdateOrderStatusDto,
 	UpdateOrderStatusResponse,
 	SellerStatsResponse,
@@ -158,6 +160,30 @@ export const getSellerOrders = async (): Promise<SellerOrdersResponse> => {
 	const response = await api.get<SellerOrdersResponse>(
 		apiEndpoints.seller.orders,
 	)
+	return response.data
+}
+
+export const getSellerOrdersPaginated = async (
+	params: SellerOrdersParams = {},
+): Promise<PaginatedSellerOrdersResponse> => {
+	const queryParams = new URLSearchParams()
+
+	if (params.page) queryParams.append('page', params.page.toString())
+	if (params.limit) queryParams.append('limit', params.limit.toString())
+	if (params.search) queryParams.append('search', params.search)
+	if (params.status && params.status !== 'all')
+		queryParams.append('status', params.status)
+	if (params.sortBy) queryParams.append('sortBy', params.sortBy)
+	if (params.sortOrder) queryParams.append('sortOrder', params.sortOrder)
+	if (params.dateRange && params.dateRange !== 'all')
+		queryParams.append('dateRange', params.dateRange)
+
+	const queryString = queryParams.toString()
+	const url = queryString
+		? `${apiEndpoints.seller.orders}?${queryString}`
+		: apiEndpoints.seller.orders
+
+	const response = await api.get<PaginatedSellerOrdersResponse>(url)
 	return response.data
 }
 
