@@ -25,8 +25,12 @@ import {
 	X,
 	Eye,
 	Heart,
+	Download,
+	Filter,
 } from 'lucide-react'
 import Link from 'next/link'
+import { toast } from 'react-toastify'
+import Papa from 'papaparse'
 import { useState, useMemo, useCallback } from 'react'
 import {
 	useGetSellerListingsPaginated,
@@ -215,6 +219,64 @@ const ProductsTab = () => {
 		}
 	}, [selectedIds, deleteListing, clearSelection])
 
+	// Export listings to CSV
+	const handleExportCSV = useCallback(() => {
+		if (listings.length === 0) {
+			toast.error('No listings to export')
+			return
+		}
+
+		const csvData = listings.map(listing => ({
+			Title: listing.title,
+			Author: listing.author,
+			ISBN: listing.isbn || '',
+			Category: listing.category,
+			Condition: listing.condition.replace('_', ' '),
+			'Selling Price': `$${listing.price.toFixed(2)}`,
+			'Original Price': listing.originalPrice
+				? `$${listing.originalPrice.toFixed(2)}`
+				: '',
+			Stock: listing.stock,
+			Sold: listing.sold,
+			Views: listing.views ?? 0,
+			Favorites: listing.favorites ?? 0,
+			Status: listing.status.replace('_', ' '),
+			'Created At': new Date(listing.createdAt).toLocaleDateString('en-US'),
+			Publisher: listing.publisher || '',
+			'Publish Year': listing.publishYear || '',
+		}))
+
+		const csv = Papa.unparse(csvData)
+		const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+		const link = document.createElement('a')
+		const url = URL.createObjectURL(blob)
+		link.setAttribute('href', url)
+		link.setAttribute(
+			'download',
+			`listings-export-${new Date().toISOString().split('T')[0]}.csv`,
+		)
+		link.style.visibility = 'hidden'
+		document.body.appendChild(link)
+		link.click()
+		document.body.removeChild(link)
+
+		toast.success(`Exported ${listings.length} listing(s) to CSV`)
+	}, [listings])
+
+	// Check if any filters are active
+	const hasActiveFilters = useMemo(() => {
+		return searchInput !== '' || filterStatus !== 'all'
+	}, [searchInput, filterStatus])
+
+	// Clear all filters
+	const clearAllFilters = useCallback(() => {
+		setSearchInput('')
+		setFilterStatus('all')
+		setSortBy('createdAt')
+		setSortOrder('desc')
+		setPage(1)
+	}, [])
+
 	// Checkbox icon helper
 	const getCheckboxIcon = () => {
 		if (selectedIds.size === 0) {
@@ -285,6 +347,15 @@ const ProductsTab = () => {
 							</Link>
 						</>
 					)}
+					<Button
+						variant='outline'
+						onClick={handleExportCSV}
+						disabled={listings.length === 0}
+						className='w-full sm:w-auto'
+					>
+						<Download className='mr-2 h-4 w-4' />
+						Export CSV
+					</Button>
 					<Link href={routes.seller.addListing}>
 						<Button className='w-full sm:w-auto'>
 							<Plus className='mr-2 h-4 w-4' />
@@ -383,6 +454,54 @@ const ProductsTab = () => {
 						<option value='title-desc'>Title: Z-A</option>
 					</select>
 				</div>
+
+				{/* Active Filter Chips */}
+				{hasActiveFilters && (
+					<div className='flex items-center gap-2 mt-3 flex-wrap'>
+						<Filter className='h-4 w-4 text-muted-foreground' />
+						<span className='text-sm text-muted-foreground'>
+							Active filters:
+						</span>
+
+						{searchInput && (
+							<span className='inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium'>
+								Search: &quot;{searchInput.slice(0, 20)}
+								{searchInput.length > 20 ? '...' : ''}&quot;
+								<button
+									onClick={() => setSearchInput('')}
+									className='ml-1 hover:text-primary/70'
+									aria-label='Clear search filter'
+								>
+									<X className='h-3 w-3' />
+								</button>
+							</span>
+						)}
+
+						{filterStatus && filterStatus !== 'all' && (
+							<span className='inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium'>
+								Status:{' '}
+								{filterStatus === 'out_of_stock'
+									? 'Out of Stock'
+									: filterStatus.charAt(0).toUpperCase() +
+										filterStatus.slice(1)}
+								<button
+									onClick={() => setFilterStatus('all')}
+									className='ml-1 hover:text-primary/70'
+									aria-label='Clear status filter'
+								>
+									<X className='h-3 w-3' />
+								</button>
+							</span>
+						)}
+
+						<button
+							onClick={clearAllFilters}
+							className='text-xs text-muted-foreground hover:text-foreground underline underline-offset-2'
+						>
+							Clear all
+						</button>
+					</div>
+				)}
 			</div>
 
 			{/* Loading Overlay */}

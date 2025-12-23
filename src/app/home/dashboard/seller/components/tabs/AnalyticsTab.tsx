@@ -6,14 +6,21 @@ import {
 	Users,
 	ArrowRight,
 	Star,
+	Package,
 } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import SalesChart from '../SalesChart'
 import routes from '@/configs/routes'
 import { Button } from '@/components/ui/button'
 import { useUserStore } from '@/store'
-import { useGetSellerStats } from '@/hooks/use-seller'
+import {
+	useGetSellerStats,
+	useGetTopProducts,
+	useGetSellerOrdersPaginated,
+} from '@/hooks/use-seller'
 import { LoadingButton } from '@/components/ui/loading-button'
+import { Skeleton } from '@/components/ui/skeleton'
 
 const AnalyticsTab = () => {
 	const { user } = useUserStore()
@@ -22,6 +29,52 @@ const AnalyticsTab = () => {
 	// Fetch real seller stats
 	const { data: statsData, isLoading } = useGetSellerStats(user?.id || 0, '30d')
 	const stats = statsData?.result
+
+	// Fetch top products (real data from API)
+	const { data: topProductsData, isLoading: isLoadingProducts } =
+		useGetTopProducts(user?.id || 0, '30d')
+	const topProducts = topProductsData?.result?.slice(0, 3) || []
+
+	// Fetch recent orders (real data from API) - limit to 4 most recent
+	const { data: ordersData, isLoading: isLoadingOrders } =
+		useGetSellerOrdersPaginated({
+			page: 1,
+			limit: 4,
+			sortBy: 'createdAt',
+			sortOrder: 'desc',
+		})
+	const recentOrders =
+		ordersData?.result && 'orders' in ordersData.result
+			? ordersData.result.orders.slice(0, 4)
+			: []
+
+	// Helper to format time ago
+	const getTimeAgo = (date: Date | string) => {
+		const now = new Date()
+		const orderDate = typeof date === 'string' ? new Date(date) : date
+		const diffMs = now.getTime() - orderDate.getTime()
+		const diffMins = Math.floor(diffMs / (1000 * 60))
+		const diffHours = Math.floor(diffMs / (1000 * 60 * 60))
+		const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+
+		if (diffMins < 60) return `${diffMins}m ago`
+		if (diffHours < 24) return `${diffHours}h ago`
+		return `${diffDays}d ago`
+	}
+
+	// Helper to get status styling
+	const getStatusClass = (
+		status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled',
+	) => {
+		const classes = {
+			pending: 'text-yellow-600',
+			processing: 'text-blue-600',
+			shipped: 'text-purple-600',
+			delivered: 'text-green-600',
+			cancelled: 'text-red-600',
+		}
+		return classes[status]
+	}
 
 	return (
 		<div className='space-y-6'>
@@ -150,87 +203,135 @@ const AnalyticsTab = () => {
 			<div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
 				{/* Recent Orders */}
 				<div className='bg-white border border-gray-100 rounded-xl shadow-sm p-5'>
-					<h2 className='text-lg font-semibold text-gray-800 mb-4'>
-						Recent Orders
-					</h2>
+					<div className='flex items-center justify-between mb-4'>
+						<h2 className='text-lg font-semibold text-gray-800'>
+							Recent Orders
+						</h2>
+						<Link
+							href='?tab=orders'
+							className='text-sm text-orange-600 hover:text-orange-700 font-medium'
+						>
+							View all →
+						</Link>
+					</div>
 					<div className='space-y-3'>
-						{[
-							{
-								id: '#1024',
-								customer: 'John Doe',
-								total: '$120.00',
-								status: 'Completed',
-							},
-							{
-								id: '#1023',
-								customer: 'Jane Smith',
-								total: '$85.50',
-								status: 'Pending',
-							},
-							{
-								id: '#1022',
-								customer: 'David Nguyen',
-								total: '$45.00',
-								status: 'Cancelled',
-							},
-						].map(order => (
-							<div
-								key={order.id}
-								className='flex items-center justify-between p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors'
-							>
-								<div>
-									<p className='text-sm font-medium text-gray-800'>
-										{order.id}
-									</p>
-									<p className='text-xs text-gray-500'>{order.customer}</p>
-								</div>
-								<div className='text-right'>
-									<p className='text-sm font-semibold text-gray-700'>
-										{order.total}
-									</p>
-									<p
-										className={`text-xs font-medium ${
-											order.status === 'Completed'
-												? 'text-green-600'
-												: order.status === 'Pending'
-													? 'text-yellow-600'
-													: 'text-red-600'
-										}`}
+						{isLoadingOrders ? (
+							<>
+								{[1, 2, 3].map(i => (
+									<div
+										key={i}
+										className='flex items-center justify-between p-3 rounded-lg border border-gray-100'
 									>
-										{order.status}
-									</p>
-								</div>
+										<div className='space-y-2'>
+											<Skeleton className='h-4 w-20' />
+											<Skeleton className='h-3 w-24' />
+										</div>
+										<div className='space-y-2 text-right'>
+											<Skeleton className='h-4 w-16 ml-auto' />
+											<Skeleton className='h-3 w-12 ml-auto' />
+										</div>
+									</div>
+								))}
+							</>
+						) : recentOrders.length === 0 ? (
+							<div className='text-center py-8 text-gray-500'>
+								<Package className='h-8 w-8 mx-auto mb-2 text-gray-400' />
+								<p className='text-sm'>No orders yet</p>
 							</div>
-						))}
+						) : (
+							recentOrders.map(order => (
+								<div
+									key={order.id}
+									className='flex items-center justify-between p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors'
+								>
+									<div>
+										<p className='text-sm font-medium text-gray-800'>
+											{order.orderNumber}
+										</p>
+										<p className='text-xs text-gray-500'>
+											{order.buyerName} • {getTimeAgo(order.createdAt)}
+										</p>
+									</div>
+									<div className='text-right'>
+										<p className='text-sm font-semibold text-gray-700'>
+											${order.totalPrice.toFixed(2)}
+										</p>
+										<p
+											className={`text-xs font-medium capitalize ${getStatusClass(order.status)}`}
+										>
+											{order.status}
+										</p>
+									</div>
+								</div>
+							))
+						)}
 					</div>
 				</div>
 
 				{/* Top Products */}
 				<div className='bg-white border border-gray-100 rounded-xl shadow-sm p-5'>
-					<h2 className='text-lg font-semibold text-gray-800 mb-4'>
-						Top Products
-					</h2>
+					<div className='flex items-center justify-between mb-4'>
+						<h2 className='text-lg font-semibold text-gray-800'>
+							Top Products
+						</h2>
+						<Link
+							href='?tab=products'
+							className='text-sm text-orange-600 hover:text-orange-700 font-medium'
+						>
+							View all →
+						</Link>
+					</div>
 					<div className='space-y-3'>
-						{[
-							{ name: 'Wireless Headphones', sold: 124, revenue: '$3,720' },
-							{ name: 'Smart Watch', sold: 98, revenue: '$2,940' },
-							{ name: 'Bluetooth Speaker', sold: 76, revenue: '$1,520' },
-						].map(product => (
-							<div
-								key={product.name}
-								className='flex items-center justify-between p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors'
-							>
-								<div>
-									<p className='text-sm font-medium text-gray-800'>
-										{product.name}
-									</p>
-									<p className='text-xs text-gray-500'>{product.sold} sold</p>
-								</div>
-								<p className='text-sm font-semibold text-gray-700'>
-									{product.revenue}
-								</p>
+						{isLoadingProducts ? (
+							<>
+								{[1, 2, 3].map(i => (
+									<div
+										key={i}
+										className='flex items-center gap-3 p-3 rounded-lg border border-gray-100'
+									>
+										<Skeleton className='h-12 w-10 rounded' />
+										<div className='flex-1 space-y-2'>
+											<Skeleton className='h-4 w-32' />
+											<Skeleton className='h-3 w-20' />
+										</div>
+										<Skeleton className='h-4 w-16' />
+									</div>
+								))}
+							</>
+						) : topProducts.length === 0 ? (
+							<div className='text-center py-8 text-gray-500'>
+								<ShoppingBag className='h-8 w-8 mx-auto mb-2 text-gray-400' />
+								<p className='text-sm'>No products sold yet</p>
 							</div>
-						))}
+						) : (
+							topProducts.map(product => (
+								<div
+									key={product.productId}
+									className='flex items-center gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors'
+								>
+									<div className='w-10 h-12 bg-gray-100 rounded overflow-hidden relative flex-shrink-0'>
+										<Image
+											src={product.imageUrl || '/images/placeholder-book.jpg'}
+											alt={product.title}
+											fill
+											className='object-cover'
+											sizes='40px'
+										/>
+									</div>
+									<div className='flex-1 min-w-0'>
+										<p className='text-sm font-medium text-gray-800 truncate'>
+											{product.title}
+										</p>
+										<p className='text-xs text-gray-500'>
+											{product.sales} sold
+										</p>
+									</div>
+									<p className='text-sm font-semibold text-gray-700'>
+										${product.revenue.toLocaleString()}
+									</p>
+								</div>
+							))
+						)}
 					</div>
 				</div>
 			</div>
