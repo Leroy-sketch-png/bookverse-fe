@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import {
 	registerAsSeller,
 	getSellerListings,
+	getSellerListingsPaginated,
 	createBookListing,
 	getBookListing,
 	updateBookListing,
@@ -35,6 +36,7 @@ import type {
 	UpdateOrderStatusDto,
 	AnalyticsPeriod,
 	UpdatePromotionDto,
+	SellerListingsParams,
 } from '@/lib/types'
 
 export function useRegisterSeller() {
@@ -54,6 +56,14 @@ export function useGetSellerListings() {
 	return useQuery({
 		queryKey: [queryKeys.seller.listings],
 		queryFn: getSellerListings,
+	})
+}
+
+export function useGetSellerListingsPaginated(params: SellerListingsParams) {
+	return useQuery({
+		queryKey: [queryKeys.seller.listings, 'paginated', params],
+		queryFn: () => getSellerListingsPaginated(params),
+		placeholderData: previousData => previousData,
 	})
 }
 

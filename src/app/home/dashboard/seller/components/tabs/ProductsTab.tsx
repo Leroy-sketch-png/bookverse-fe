@@ -2,42 +2,226 @@
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import {
+	Pagination,
+	PaginationInfo,
+	PageSizeSelector,
+} from '@/components/ui/pagination'
 import routes from '@/configs/routes'
-import { Edit, Plus, Search, Trash2, Upload, Tag } from 'lucide-react'
+import {
+	Edit,
+	Plus,
+	Search,
+	Trash2,
+	Upload,
+	Tag,
+	ArrowUpDown,
+	ArrowUp,
+	ArrowDown,
+	AlertTriangle,
+	CheckSquare,
+	Square,
+	MinusSquare,
+	X,
+} from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
-import { LoadingButton } from '@/components/ui/loading-button'
-import { useGetSellerListings, useDeleteBookListing } from '@/hooks/use-seller'
-import type { BookListing } from '@/lib/types'
+import { useState, useMemo, useCallback } from 'react'
+import {
+	useGetSellerListingsPaginated,
+	useDeleteBookListing,
+} from '@/hooks/use-seller'
+import type { BookListing, SellerListingsParams } from '@/lib/types'
 import Image from 'next/image'
 import { useUserStore } from '@/store'
+import { ListingsTableSkeleton, StatsCardsSkeleton } from './ListingsSkeleton'
+import { useDebounce } from '@/hooks/use-debounce'
+
+type SortField = SellerListingsParams['sortBy']
+type SortOrder = SellerListingsParams['sortOrder']
+
+const ITEMS_PER_PAGE_OPTIONS = [10, 20, 50]
+const DEFAULT_PAGE_SIZE = 10
 
 const ProductsTab = () => {
 	const user = useUserStore(state => state.user)
-	const { data: listingsData, isLoading } = useGetSellerListings()
-	const { mutate: deleteListing } = useDeleteBookListing()
-	const [searchQuery, setSearchQuery] = useState('')
-	const [filterStatus, setFilterStatus] = useState<string>('all')
+	const { mutate: deleteListing, isPending: isDeleting } =
+		useDeleteBookListing()
 
-	const listings = listingsData?.result || []
+	// Pagination and filtering state
+	const [page, setPage] = useState(1)
+	const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
+	const [searchInput, setSearchInput] = useState('')
+	const [filterStatus, setFilterStatus] =
+		useState<SellerListingsParams['status']>('all')
+	const [sortBy, setSortBy] = useState<SortField>('createdAt')
+	const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
 
-	const filteredListings = listings.filter(listing => {
-		const matchesSearch =
-			listing.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-			listing.author.toLowerCase().includes(searchQuery.toLowerCase())
-		const matchesFilter =
-			filterStatus === 'all' || listing.status === filterStatus
-		return matchesSearch && matchesFilter
-	})
+	// Bulk selection state
+	const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
 
-	const handleDelete = (id: string, title: string) => {
+	// Debounce search input to avoid excessive API calls
+	const debouncedSearch = useDebounce(searchInput, 300)
+
+	// Build query params
+	const queryParams: SellerListingsParams = useMemo(
+		() => ({
+			page,
+			limit: pageSize,
+			search: debouncedSearch || undefined,
+			status: filterStatus,
+			sortBy,
+			sortOrder,
+		}),
+		[page, pageSize, debouncedSearch, filterStatus, sortBy, sortOrder],
+	)
+
+	const { data, isLoading, isFetching } =
+		useGetSellerListingsPaginated(queryParams)
+
+	// Extract listings from paginated response
+	const listings = useMemo((): BookListing[] => {
+		if (!data?.result) return []
+		// Paginated response has listings array
+		if ('listings' in data.result && Array.isArray(data.result.listings)) {
+			return data.result.listings
+		}
+		return []
+	}, [data])
+
+	// Extract pagination info
+	const pagination = useMemo(() => {
+		if (!data?.result) return null
+		if ('pagination' in data.result && data.result.pagination) {
+			return data.result.pagination
+		}
+		// Fallback pagination when backend doesn't support it yet
+		return {
+			total: listings.length,
+			limit: pageSize,
+			page: 1,
+			has_next: false,
+		}
+	}, [data, listings.length, pageSize])
+
+	const totalPages = pagination
+		? Math.ceil(pagination.total / pagination.limit)
+		: 1
+
+	// Stats calculation
+	const stats = useMemo(() => {
+		const all = listings
+		return {
+			total: pagination?.total ?? all.length,
+			active: all.filter(l => l.status === 'active').length,
+			outOfStock: all.filter(l => l.status === 'out_of_stock').length,
+			lowStock: all.filter(l => l.stock > 0 && l.stock <= 5).length,
+			totalSold: all.reduce((sum, l) => sum + l.sold, 0),
+		}
+	}, [listings, pagination])
+
+	// Handlers
+	const handleDelete = useCallback(
+		(id: string, title: string) => {
+			if (
+				confirm(
+					`Are you sure you want to delete "${title}"? This action cannot be undone.`,
+				)
+			) {
+				deleteListing(id)
+			}
+		},
+		[deleteListing],
+	)
+
+	const handleSort = useCallback(
+		(field: SortField) => {
+			if (sortBy === field) {
+				setSortOrder(prev => (prev === 'asc' ? 'desc' : 'asc'))
+			} else {
+				setSortBy(field)
+				setSortOrder('desc')
+			}
+			setPage(1) // Reset to first page on sort change
+		},
+		[sortBy],
+	)
+
+	const handlePageChange = useCallback((newPage: number) => {
+		setPage(newPage)
+		// Scroll to top of table
+		window.scrollTo({ top: 0, behavior: 'smooth' })
+	}, [])
+
+	const handlePageSizeChange = useCallback((newSize: number) => {
+		setPageSize(newSize)
+		setPage(1) // Reset to first page
+	}, [])
+
+	const handleSearchChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement>) => {
+			setSearchInput(e.target.value)
+			setPage(1) // Reset to first page on search
+		},
+		[],
+	)
+
+	const handleStatusChange = useCallback(
+		(e: React.ChangeEvent<HTMLSelectElement>) => {
+			setFilterStatus(e.target.value as SellerListingsParams['status'])
+			setPage(1) // Reset to first page on filter change
+		},
+		[],
+	)
+
+	// Bulk selection handlers
+	const toggleSelectAll = useCallback(() => {
+		if (selectedIds.size === listings.length) {
+			setSelectedIds(new Set())
+		} else {
+			setSelectedIds(new Set(listings.map(l => l.id)))
+		}
+	}, [listings, selectedIds.size])
+
+	const toggleSelectOne = useCallback((id: string) => {
+		setSelectedIds(prev => {
+			const newSet = new Set(prev)
+			if (newSet.has(id)) {
+				newSet.delete(id)
+			} else {
+				newSet.add(id)
+			}
+			return newSet
+		})
+	}, [])
+
+	const clearSelection = useCallback(() => {
+		setSelectedIds(new Set())
+	}, [])
+
+	const handleBulkDelete = useCallback(() => {
+		const count = selectedIds.size
 		if (
 			confirm(
-				`Are you sure you want to delete "${title}"? This action cannot be undone.`,
+				`Are you sure you want to delete ${count} listing${count > 1 ? 's' : ''}? This action cannot be undone.`,
 			)
 		) {
-			deleteListing(id)
+			// Delete each selected listing
+			selectedIds.forEach(id => {
+				deleteListing(id)
+			})
+			clearSelection()
 		}
+	}, [selectedIds, deleteListing, clearSelection])
+
+	// Checkbox icon helper
+	const getCheckboxIcon = () => {
+		if (selectedIds.size === 0) {
+			return <Square className='h-5 w-5' />
+		}
+		if (selectedIds.size === listings.length) {
+			return <CheckSquare className='h-5 w-5' />
+		}
+		return <MinusSquare className='h-5 w-5' />
 	}
 
 	const getStatusBadge = (status: BookListing['status']) => {
@@ -60,11 +244,13 @@ const ProductsTab = () => {
 		)
 	}
 
-	if (isLoading) {
-		return (
-			<div className='flex items-center justify-center min-h-[400px]'>
-				<LoadingButton text='Loading listings...' />
-			</div>
+	const getSortIcon = (field: SortField) => {
+		if (sortBy !== field)
+			return <ArrowUpDown className='h-4 w-4 text-muted-foreground' />
+		return sortOrder === 'asc' ? (
+			<ArrowUp className='h-4 w-4' />
+		) : (
+			<ArrowDown className='h-4 w-4' />
 		)
 	}
 
@@ -107,30 +293,43 @@ const ProductsTab = () => {
 			</div>
 
 			{/* Stats Cards */}
-			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
-				<div className='bg-card border border-border rounded-lg p-4'>
-					<p className='text-sm text-muted-foreground'>Total Listings</p>
-					<p className='text-2xl font-bold mt-1'>{listings.length}</p>
+			{isLoading ? (
+				<StatsCardsSkeleton />
+			) : (
+				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'>
+					<div className='bg-card border border-border rounded-lg p-4'>
+						<p className='text-sm text-muted-foreground'>Total Listings</p>
+						<p className='text-2xl font-bold mt-1'>{stats.total}</p>
+					</div>
+					<div className='bg-card border border-border rounded-lg p-4'>
+						<p className='text-sm text-muted-foreground'>Active</p>
+						<p className='text-2xl font-bold mt-1 text-green-600'>
+							{stats.active}
+						</p>
+					</div>
+					<div className='bg-card border border-border rounded-lg p-4'>
+						<p className='text-sm text-muted-foreground'>Out of Stock</p>
+						<p className='text-2xl font-bold mt-1 text-red-600'>
+							{stats.outOfStock}
+						</p>
+					</div>
+					{stats.lowStock > 0 && (
+						<div className='bg-amber-50 border border-amber-200 rounded-lg p-4'>
+							<p className='text-sm text-amber-700 flex items-center gap-1'>
+								<AlertTriangle className='h-3.5 w-3.5' />
+								Low Stock
+							</p>
+							<p className='text-2xl font-bold mt-1 text-amber-600'>
+								{stats.lowStock}
+							</p>
+						</div>
+					)}
+					<div className='bg-card border border-border rounded-lg p-4'>
+						<p className='text-sm text-muted-foreground'>Total Sold</p>
+						<p className='text-2xl font-bold mt-1'>{stats.totalSold}</p>
+					</div>
 				</div>
-				<div className='bg-card border border-border rounded-lg p-4'>
-					<p className='text-sm text-muted-foreground'>Active</p>
-					<p className='text-2xl font-bold mt-1 text-green-600'>
-						{listings.filter(l => l.status === 'active').length}
-					</p>
-				</div>
-				<div className='bg-card border border-border rounded-lg p-4'>
-					<p className='text-sm text-muted-foreground'>Out of Stock</p>
-					<p className='text-2xl font-bold mt-1 text-red-600'>
-						{listings.filter(l => l.status === 'out_of_stock').length}
-					</p>
-				</div>
-				<div className='bg-card border border-border rounded-lg p-4'>
-					<p className='text-sm text-muted-foreground'>Total Sold</p>
-					<p className='text-2xl font-bold mt-1'>
-						{listings.reduce((sum, l) => sum + l.sold, 0)}
-					</p>
-				</div>
-			</div>
+			)}
 
 			{/* Filters */}
 			<div className='bg-card border border-border rounded-lg p-4'>
@@ -140,8 +339,8 @@ const ProductsTab = () => {
 						<Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground' />
 						<Input
 							placeholder='Search by title or author...'
-							value={searchQuery}
-							onChange={e => setSearchQuery(e.target.value)}
+							value={searchInput}
+							onChange={handleSearchChange}
 							className='pl-10'
 						/>
 					</div>
@@ -149,7 +348,7 @@ const ProductsTab = () => {
 					{/* Status Filter */}
 					<select
 						value={filterStatus}
-						onChange={e => setFilterStatus(e.target.value)}
+						onChange={handleStatusChange}
 						className='px-4 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring min-w-[150px]'
 					>
 						<option value='all'>All Status</option>
@@ -157,46 +356,148 @@ const ProductsTab = () => {
 						<option value='out_of_stock'>Out of Stock</option>
 						<option value='draft'>Draft</option>
 					</select>
+
+					{/* Sort Dropdown */}
+					<select
+						value={`${sortBy}-${sortOrder}`}
+						onChange={e => {
+							const [field, order] = e.target.value.split('-') as [
+								SortField,
+								SortOrder,
+							]
+							setSortBy(field)
+							setSortOrder(order)
+							setPage(1)
+						}}
+						className='px-4 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring min-w-[180px]'
+					>
+						<option value='createdAt-desc'>Newest First</option>
+						<option value='createdAt-asc'>Oldest First</option>
+						<option value='price-desc'>Price: High to Low</option>
+						<option value='price-asc'>Price: Low to High</option>
+						<option value='sold-desc'>Best Selling</option>
+						<option value='stock-asc'>Low Stock First</option>
+						<option value='title-asc'>Title: A-Z</option>
+						<option value='title-desc'>Title: Z-A</option>
+					</select>
 				</div>
 			</div>
 
-			{/* Listings Table */}
-			<div className='bg-card border border-border rounded-lg overflow-hidden'>
-				{filteredListings.length === 0 ? (
-					<div className='p-12 text-center'>
-						<p className='text-muted-foreground mb-4'>
-							{searchQuery || filterStatus !== 'all'
-								? 'No listings match your filters'
-								: 'You have no listings yet'}
-						</p>
-						{!searchQuery && filterStatus === 'all' && (
-							<Link href={routes.seller.addListing}>
-								<Button>
-									<Plus className='h-4 w-4 mr-2' />
-									Create Your First Listing
-								</Button>
-							</Link>
-						)}
+			{/* Loading Overlay */}
+			{isFetching && !isLoading && (
+				<div className='fixed top-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-lg shadow-lg z-50 flex items-center gap-2'>
+					<div className='w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin' />
+					<span className='text-sm font-medium'>Updating...</span>
+				</div>
+			)}
+
+			{/* Bulk Action Bar */}
+			{selectedIds.size > 0 && (
+				<div className='bg-primary/10 border border-primary/20 rounded-lg p-4 flex items-center justify-between'>
+					<div className='flex items-center gap-2'>
+						<span className='text-sm font-medium'>
+							{selectedIds.size} item{selectedIds.size > 1 ? 's' : ''} selected
+						</span>
+						<Button
+							variant='ghost'
+							size='sm'
+							onClick={clearSelection}
+							className='h-8 px-2'
+						>
+							<X className='h-4 w-4' />
+						</Button>
 					</div>
-				) : (
+					<div className='flex items-center gap-2'>
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={handleBulkDelete}
+							disabled={isDeleting}
+							className='text-destructive hover:text-destructive'
+						>
+							<Trash2 className='h-4 w-4 mr-2' />
+							Delete Selected
+						</Button>
+					</div>
+				</div>
+			)}
+
+			{/* Listings Table */}
+			{isLoading ? (
+				<ListingsTableSkeleton rows={pageSize} />
+			) : listings.length === 0 ? (
+				<div className='bg-card border border-border rounded-lg p-12 text-center'>
+					<p className='text-muted-foreground mb-4'>
+						{searchInput || filterStatus !== 'all'
+							? 'No listings match your filters'
+							: 'You have no listings yet'}
+					</p>
+					{!searchInput && filterStatus === 'all' && (
+						<Link href={routes.seller.addListing}>
+							<Button>
+								<Plus className='h-4 w-4 mr-2' />
+								Create Your First Listing
+							</Button>
+						</Link>
+					)}
+				</div>
+			) : (
+				<div className='bg-card border border-border rounded-lg overflow-hidden'>
 					<div className='overflow-x-auto'>
 						<table className='w-full'>
 							<thead className='bg-muted/50 border-b border-border'>
 								<tr>
+									<th className='px-4 py-3 w-10'>
+										<button
+											onClick={toggleSelectAll}
+											className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
+											title={
+												selectedIds.size === listings.length
+													? 'Deselect all'
+													: 'Select all'
+											}
+										>
+											{getCheckboxIcon()}
+										</button>
+									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold'>
-										Book
+										<button
+											onClick={() => handleSort('title')}
+											className='flex items-center gap-1 hover:text-foreground transition-colors'
+										>
+											Book
+											{getSortIcon('title')}
+										</button>
 									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold hidden md:table-cell'>
 										Condition
 									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold'>
-										Price
+										<button
+											onClick={() => handleSort('price')}
+											className='flex items-center gap-1 hover:text-foreground transition-colors'
+										>
+											Price
+											{getSortIcon('price')}
+										</button>
 									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold'>
-										Stock
+										<button
+											onClick={() => handleSort('stock')}
+											className='flex items-center gap-1 hover:text-foreground transition-colors'
+										>
+											Stock
+											{getSortIcon('stock')}
+										</button>
 									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold hidden lg:table-cell'>
-										Sold
+										<button
+											onClick={() => handleSort('sold')}
+											className='flex items-center gap-1 hover:text-foreground transition-colors'
+										>
+											Sold
+											{getSortIcon('sold')}
+										</button>
 									</th>
 									<th className='px-4 py-3 text-left text-sm font-semibold'>
 										Status
@@ -207,11 +508,23 @@ const ProductsTab = () => {
 								</tr>
 							</thead>
 							<tbody className='divide-y divide-border'>
-								{filteredListings.map(listing => (
+								{listings.map(listing => (
 									<tr
 										key={listing.id}
-										className='hover:bg-muted/30 transition-colors'
+										className={`hover:bg-muted/30 transition-colors ${selectedIds.has(listing.id) ? 'bg-primary/5' : ''}`}
 									>
+										<td className='px-4 py-4 w-10'>
+											<button
+												onClick={() => toggleSelectOne(listing.id)}
+												className='flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors'
+											>
+												{selectedIds.has(listing.id) ? (
+													<CheckSquare className='h-5 w-5 text-primary' />
+												) : (
+													<Square className='h-5 w-5' />
+												)}
+											</button>
+										</td>
 										<td className='px-4 py-4'>
 											<div className='flex items-center gap-3'>
 												<div className='w-12 h-16 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
@@ -227,28 +540,38 @@ const ProductsTab = () => {
 													/>
 												</div>
 												<div className='min-w-0'>
-													<p className='font-medium text-sm truncate'>
+													<p className='font-medium text-sm truncate max-w-[200px]'>
 														{listing.title}
 													</p>
-													<p className='text-sm text-muted-foreground truncate'>
+													<p className='text-sm text-muted-foreground truncate max-w-[200px]'>
 														{listing.author}
 													</p>
 												</div>
 											</div>
 										</td>
-										<td className='px-4 py-4 text-sm hidden md:table-cell'>
-											{listing.condition}
+										<td className='px-4 py-4 text-sm hidden md:table-cell capitalize'>
+											{listing.condition.replace('_', ' ')}
 										</td>
 										<td className='px-4 py-4 text-sm font-medium'>
 											${listing.price.toFixed(2)}
 										</td>
 										<td className='px-4 py-4 text-sm'>
 											<span
-												className={
-													listing.stock === 0 ? 'text-red-600 font-medium' : ''
-												}
+												className={`flex items-center gap-1 ${
+													listing.stock === 0
+														? 'text-red-600 font-medium'
+														: listing.stock <= 5
+															? 'text-amber-600 font-medium'
+															: ''
+												}`}
 											>
+												{listing.stock <= 5 && listing.stock > 0 && (
+													<AlertTriangle className='h-3.5 w-3.5' />
+												)}
 												{listing.stock}
+												{listing.stock === 0 && (
+													<span className='ml-1 text-xs'>(None)</span>
+												)}
 											</span>
 										</td>
 										<td className='px-4 py-4 text-sm hidden lg:table-cell'>
@@ -264,6 +587,7 @@ const ProductsTab = () => {
 														variant='ghost'
 														size='sm'
 														className='h-8 w-8 p-0'
+														title='Edit listing'
 													>
 														<Edit className='h-4 w-4' />
 													</Button>
@@ -275,6 +599,8 @@ const ProductsTab = () => {
 													onClick={() =>
 														handleDelete(listing.id, listing.title)
 													}
+													disabled={isDeleting}
+													title='Delete listing'
 												>
 													<Trash2 className='h-4 w-4' />
 												</Button>
@@ -285,14 +611,30 @@ const ProductsTab = () => {
 							</tbody>
 						</table>
 					</div>
-				)}
-			</div>
+				</div>
+			)}
 
-			{/* Results Summary */}
-			{filteredListings.length > 0 && (
-				<p className='text-sm text-muted-foreground text-center'>
-					Showing {filteredListings.length} of {listings.length} listing(s)
-				</p>
+			{/* Pagination Footer */}
+			{!isLoading && listings.length > 0 && pagination && (
+				<div className='flex flex-col sm:flex-row items-center justify-between gap-4 pt-4'>
+					<div className='flex items-center gap-4'>
+						<PaginationInfo
+							currentPage={page}
+							pageSize={pageSize}
+							totalItems={pagination.total}
+						/>
+						<PageSizeSelector
+							pageSize={pageSize}
+							onPageSizeChange={handlePageSizeChange}
+							options={ITEMS_PER_PAGE_OPTIONS}
+						/>
+					</div>
+					<Pagination
+						currentPage={page}
+						totalPages={totalPages}
+						onPageChange={handlePageChange}
+					/>
+				</div>
 			)}
 		</div>
 	)

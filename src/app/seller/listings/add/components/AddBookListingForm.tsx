@@ -13,23 +13,16 @@ import {
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { Textarea } from '@/components/ui/textarea'
+import { ConditionSelector } from '@/components/ui/condition-selector'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Upload, X } from 'lucide-react'
+import { Upload, X, Save, Percent } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useState, useRef, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useCreateBookListing } from '@/hooks/use-seller'
-
-const bookConditions = [
-	{ value: 'new', label: 'New' },
-	{ value: 'like_new', label: 'Like New' },
-	{ value: 'very_good', label: 'Very Good' },
-	{ value: 'good', label: 'Good' },
-	{ value: 'acceptable', label: 'Acceptable' },
-] as const
 
 const bookCategories = [
 	{ value: 'fiction', label: 'Fiction' },
@@ -85,6 +78,11 @@ const addBookListingSchema = z.object({
 		.number()
 		.min(0.01, 'Price must be at least $0.01')
 		.max(10000, 'Price must be less than $10,000'),
+	originalPrice: z
+		.number()
+		.min(0, 'Original price cannot be negative')
+		.max(10000, 'Original price must be less than $10,000')
+		.optional(),
 	stock: z
 		.number()
 		.int('Stock must be a whole number')
@@ -94,6 +92,11 @@ const addBookListingSchema = z.object({
 		.string()
 		.min(50, 'Description must be at least 50 characters')
 		.max(2000, 'Description must be less than 2000 characters'),
+	conditionNotes: z
+		.string()
+		.max(500, 'Condition notes must be less than 500 characters')
+		.optional()
+		.or(z.literal('')),
 	publishYear: z
 		.number()
 		.int('Year must be a whole number')
@@ -114,6 +117,8 @@ export default function AddBookListingForm() {
 	const { mutate: createListing, isPending } = useCreateBookListing()
 	const [imageFiles, setImageFiles] = useState<File[]>([])
 	const [imagePreviews, setImagePreviews] = useState<string[]>([])
+	const [isSavingDraft, setIsSavingDraft] = useState(false)
+	const pendingStatusRef = useRef<'active' | 'draft'>('active')
 
 	const form = useForm<AddBookListingFormData>({
 		resolver: zodResolver(addBookListingSchema),
@@ -124,12 +129,31 @@ export default function AddBookListingForm() {
 			condition: 'good',
 			category: 'fiction',
 			price: 0,
+			originalPrice: undefined,
 			stock: 1,
 			description: '',
+			conditionNotes: '',
 			publishYear: undefined,
 			publisher: '',
 		},
 	})
+
+	// Calculate discount percentage
+	const watchedPrice = form.watch('price')
+	const watchedOriginalPrice = form.watch('originalPrice')
+	const discountPercent = useMemo(() => {
+		if (
+			watchedOriginalPrice &&
+			watchedOriginalPrice > 0 &&
+			watchedPrice > 0 &&
+			watchedOriginalPrice > watchedPrice
+		) {
+			return Math.round(
+				((watchedOriginalPrice - watchedPrice) / watchedOriginalPrice) * 100,
+			)
+		}
+		return 0
+	}, [watchedPrice, watchedOriginalPrice])
 
 	const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const files = Array.from(e.target.files || [])
@@ -168,12 +192,26 @@ export default function AddBookListingForm() {
 			return
 		}
 
+		const status = pendingStatusRef.current
+		setIsSavingDraft(status === 'draft')
+
 		createListing({
 			...data,
 			publisher: data.publisher || '',
 			publishYear: data.publishYear || new Date().getFullYear(),
 			images: imageFiles,
+			status,
 		})
+	}
+
+	const handlePublish = () => {
+		pendingStatusRef.current = 'active'
+		form.handleSubmit(onSubmit)()
+	}
+
+	const handleSaveAsDraft = () => {
+		pendingStatusRef.current = 'draft'
+		form.handleSubmit(onSubmit)()
 	}
 
 	return (
@@ -340,58 +378,79 @@ export default function AddBookListingForm() {
 				</div>
 
 				{/* Category & Condition */}
-				<div className='bg-card rounded-lg shadow-sm border border-border p-6 space-y-4'>
+				<div className='bg-card rounded-lg shadow-sm border border-border p-6 space-y-6'>
 					<h2 className='text-xl font-semibold border-b border-border pb-2'>
 						Classification
 					</h2>
 
-					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-						<FormField
-							control={form.control}
-							name='category'
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className='required'>Category</FormLabel>
-									<FormControl>
-										<select
-											{...field}
-											className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring'
-										>
-											{bookCategories.map(cat => (
-												<option key={cat.value} value={cat.value}>
-													{cat.label}
-												</option>
-											))}
-										</select>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
+					{/* Category Dropdown */}
+					<FormField
+						control={form.control}
+						name='category'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel className='required'>Category</FormLabel>
+								<FormControl>
+									<select
+										{...field}
+										className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring max-w-md'
+									>
+										{bookCategories.map(cat => (
+											<option key={cat.value} value={cat.value}>
+												{cat.label}
+											</option>
+										))}
+									</select>
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 
-						<FormField
-							control={form.control}
-							name='condition'
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className='required'>Condition</FormLabel>
-									<FormControl>
-										<select
-											{...field}
-											className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring'
-										>
-											{bookConditions.map(cond => (
-												<option key={cond.value} value={cond.value}>
-													{cond.label}
-												</option>
-											))}
-										</select>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-					</div>
+					{/* Condition Radio Cards */}
+					<FormField
+						control={form.control}
+						name='condition'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel className='required'>Book Condition</FormLabel>
+								<FormDescription>
+									Select the condition that best describes your book
+								</FormDescription>
+								<FormControl>
+									<ConditionSelector
+										value={field.value}
+										onChange={field.onChange}
+										disabled={isPending}
+									/>
+								</FormControl>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
+
+					{/* Condition Notes */}
+					<FormField
+						control={form.control}
+						name='conditionNotes'
+						render={({ field }) => (
+							<FormItem>
+								<FormLabel>Condition Notes (Optional)</FormLabel>
+								<FormControl>
+									<Textarea
+										placeholder='Describe any specific defects, markings, or issues (e.g., "Small tear on page 42", "Previous owner name on first page", "Slight yellowing on edges")'
+										className='resize-y min-h-[80px]'
+										{...field}
+									/>
+								</FormControl>
+								<FormDescription>
+									{field.value?.length || 0}/500 characters - Be honest about
+									any imperfections to avoid disputes
+								</FormDescription>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 				</div>
 
 				{/* Pricing & Stock */}
@@ -400,13 +459,15 @@ export default function AddBookListingForm() {
 						Pricing & Inventory
 					</h2>
 
-					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+					<div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
 						<FormField
 							control={form.control}
 							name='price'
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel className='required'>Price (USD)</FormLabel>
+									<FormLabel className='required'>
+										Selling Price (USD)
+									</FormLabel>
 									<FormControl>
 										<div className='relative'>
 											<span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
@@ -424,6 +485,47 @@ export default function AddBookListingForm() {
 											/>
 										</div>
 									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name='originalPrice'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Original Price (Optional)</FormLabel>
+									<FormControl>
+										<div className='relative'>
+											<span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
+												$
+											</span>
+											<Input
+												type='number'
+												step='0.01'
+												placeholder='19.99'
+												{...field}
+												value={field.value || ''}
+												onChange={e =>
+													field.onChange(
+														e.target.value
+															? parseFloat(e.target.value)
+															: undefined,
+													)
+												}
+												className='pl-7'
+											/>
+										</div>
+									</FormControl>
+									<FormDescription>
+										{discountPercent > 0 && (
+											<span className='flex items-center gap-1 text-green-600 font-medium'>
+												<Percent className='h-3 w-3' />
+												{discountPercent}% off
+											</span>
+										)}
+									</FormDescription>
 									<FormMessage />
 								</FormItem>
 							)}
@@ -484,29 +586,52 @@ export default function AddBookListingForm() {
 				</div>
 
 				{/* Action Buttons */}
-				<div className='flex gap-3 pt-4'>
+				<div className='flex flex-col sm:flex-row gap-3 pt-4'>
 					<Button
 						type='button'
 						variant='outline'
 						onClick={() => router.back()}
-						disabled={form.formState.isSubmitting}
-						className='flex-1 md:flex-initial md:min-w-[120px]'
+						disabled={isPending}
+						className='sm:min-w-[120px]'
 					>
 						Cancel
 					</Button>
-					{isPending ? (
-						<LoadingButton
-							text='Creating...'
-							className='flex-1 md:flex-initial md:min-w-[200px]'
-						/>
-					) : (
-						<Button
-							type='submit'
-							className='flex-1 md:flex-initial md:min-w-[200px]'
-						>
-							Create Listing
-						</Button>
-					)}
+
+					<div className='flex-1 flex flex-col sm:flex-row gap-3 sm:justify-end'>
+						{isPending && isSavingDraft ? (
+							<LoadingButton
+								text='Saving Draft...'
+								className='sm:min-w-[160px]'
+							/>
+						) : (
+							<Button
+								type='button'
+								variant='secondary'
+								onClick={handleSaveAsDraft}
+								disabled={isPending}
+								className='sm:min-w-[160px]'
+							>
+								<Save className='mr-2 h-4 w-4' />
+								Save as Draft
+							</Button>
+						)}
+
+						{isPending && !isSavingDraft ? (
+							<LoadingButton
+								text='Publishing...'
+								className='sm:min-w-[200px]'
+							/>
+						) : (
+							<Button
+								type='button'
+								onClick={handlePublish}
+								disabled={isPending}
+								className='sm:min-w-[200px]'
+							>
+								Publish Listing
+							</Button>
+						)}
+					</div>
 				</div>
 			</form>
 		</Form>
