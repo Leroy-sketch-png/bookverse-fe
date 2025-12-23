@@ -1,71 +1,619 @@
 'use client'
 
-import { Settings, Bell, Lock, CreditCard, Store } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import {
+	Bell,
+	Lock,
+	Store,
+	Save,
+	User,
+	MapPin,
+	Phone,
+	Mail,
+	Truck,
+	Eye,
+	MessageSquare,
+	BarChart3,
+	Check,
+} from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
+import { useUserStore } from '@/store'
+import { toast } from 'react-toastify'
+
+// Settings storage key
+const SELLER_SETTINGS_KEY = 'bookverse-seller-settings'
+
+// Types for settings
+interface ShopSettings {
+	shopName: string
+	shopDescription: string
+	location: string
+	pickupAddress: string
+	contactPhone: string
+	contactEmail: string
+}
+
+interface ShippingSettings {
+	standardShipping: boolean
+	expressShipping: boolean
+	localPickup: boolean
+	freeShippingThreshold: number
+	freeShippingEnabled: boolean
+}
+
+interface NotificationSettings {
+	emailNewOrder: boolean
+	emailOrderShipped: boolean
+	emailLowStock: boolean
+	emailWeeklyReport: boolean
+	pushNewOrder: boolean
+	pushMessages: boolean
+}
+
+interface PrivacySettings {
+	showPhone: boolean
+	allowMessages: boolean
+	showStats: boolean
+}
+
+interface SellerSettings {
+	shop: ShopSettings
+	shipping: ShippingSettings
+	notifications: NotificationSettings
+	privacy: PrivacySettings
+}
+
+const defaultSettings: SellerSettings = {
+	shop: {
+		shopName: '',
+		shopDescription: '',
+		location: '',
+		pickupAddress: '',
+		contactPhone: '',
+		contactEmail: '',
+	},
+	shipping: {
+		standardShipping: true,
+		expressShipping: false,
+		localPickup: false,
+		freeShippingThreshold: 200000,
+		freeShippingEnabled: false,
+	},
+	notifications: {
+		emailNewOrder: true,
+		emailOrderShipped: true,
+		emailLowStock: true,
+		emailWeeklyReport: false,
+		pushNewOrder: true,
+		pushMessages: true,
+	},
+	privacy: {
+		showPhone: true,
+		allowMessages: true,
+		showStats: true,
+	},
+}
 
 const SettingsTab = () => {
+	const { user } = useUserStore()
+	const [settings, setSettings] = useState<SellerSettings>(defaultSettings)
+	const [isSaving, setIsSaving] = useState(false)
+	const [hasChanges, setHasChanges] = useState(false)
+
+	// Load settings from localStorage on mount
+	useEffect(() => {
+		const saved = localStorage.getItem(SELLER_SETTINGS_KEY)
+		if (saved) {
+			try {
+				const parsed = JSON.parse(saved)
+				setSettings(prev => ({
+					...prev,
+					...parsed,
+					shop: { ...prev.shop, ...parsed.shop },
+					shipping: { ...prev.shipping, ...parsed.shipping },
+					notifications: { ...prev.notifications, ...parsed.notifications },
+					privacy: { ...prev.privacy, ...parsed.privacy },
+				}))
+			} catch (e) {
+				console.error('Failed to parse settings:', e)
+			}
+		} else if (user) {
+			// Initialize with user data if available
+			setSettings(prev => ({
+				...prev,
+				shop: {
+					...prev.shop,
+					shopName: user.fullName || '',
+					location: user.location || '',
+				},
+			}))
+		}
+	}, [user])
+
+	// Track changes
+	const updateSettings = <K extends keyof SellerSettings>(
+		section: K,
+		updates: Partial<SellerSettings[K]>,
+	) => {
+		setSettings(prev => ({
+			...prev,
+			[section]: { ...prev[section], ...updates },
+		}))
+		setHasChanges(true)
+	}
+
+	// Save settings
+	const handleSave = async () => {
+		setIsSaving(true)
+		try {
+			// Save to localStorage (would be API call in production)
+			localStorage.setItem(SELLER_SETTINGS_KEY, JSON.stringify(settings))
+
+			// TODO: When backend is ready, call API here
+			// await updateSellerSettings(settings)
+
+			await new Promise(resolve => setTimeout(resolve, 500)) // Simulate API delay
+			toast.success('Settings saved successfully!')
+			setHasChanges(false)
+		} catch (error) {
+			toast.error('Failed to save settings')
+			console.error(error)
+		} finally {
+			setIsSaving(false)
+		}
+	}
+
 	return (
-		<div className='p-6 sm:p-8'>
-			<div className='mb-6'>
-				<h1 className='text-2xl font-bold'>Settings</h1>
-				<p className='text-sm text-muted-foreground mt-1'>
-					Manage your seller account preferences
-				</p>
+		<div className='space-y-6'>
+			{/* Header */}
+			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
+				<div>
+					<h1 className='text-2xl font-semibold'>Settings</h1>
+					<p className='text-sm text-muted-foreground mt-1'>
+						Manage your seller account preferences
+					</p>
+				</div>
+				<Button
+					onClick={handleSave}
+					disabled={!hasChanges || isSaving}
+					className='bg-orange-600 hover:bg-orange-700 text-white'
+				>
+					{isSaving ? (
+						<>
+							<span className='animate-spin mr-2'>⏳</span>
+							Saving...
+						</>
+					) : (
+						<>
+							<Save className='h-4 w-4 mr-2' />
+							Save Changes
+						</>
+					)}
+				</Button>
 			</div>
 
-			{/* Coming Soon Card */}
-			<div className='max-w-2xl mx-auto mt-12'>
-				<div className='bg-gradient-to-br from-orange-50 to-background dark:from-orange-950/30 rounded-lg shadow-lg border border-orange-100 dark:border-orange-900/50 p-8 sm:p-12 text-center'>
-					<div className='flex justify-center mb-6'>
-						<div className='p-4 bg-orange-100 dark:bg-orange-900/30 rounded-full'>
-							<Settings className='w-12 h-12 text-orange-600' />
-						</div>
+			{/* Shop Profile Section */}
+			<div className='bg-card border border-border rounded-lg p-6'>
+				<div className='flex items-center gap-3 mb-6 pb-4 border-b border-border'>
+					<div className='p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg'>
+						<Store className='h-5 w-5 text-orange-600' />
 					</div>
-					<h2 className='text-2xl font-bold mb-3'>
-						Advanced Settings Coming Soon
-					</h2>
-					<p className='text-muted-foreground mb-6 max-w-md mx-auto'>
-						We&apos;re developing a comprehensive settings dashboard where you
-						can customize your seller experience, manage notifications, payment
-						methods, and more.
-					</p>
+					<div>
+						<h2 className='text-lg font-semibold'>Shop Profile</h2>
+						<p className='text-sm text-muted-foreground'>
+							Information displayed on your public seller page
+						</p>
+					</div>
+				</div>
 
-					{/* Feature Preview Grid */}
-					<div className='grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 text-left'>
-						<div className='bg-card rounded-lg p-4 border border-border'>
-							<Store className='w-6 h-6 text-orange-500 mb-2' />
-							<h3 className='font-semibold mb-1'>Shop Preferences</h3>
-							<p className='text-sm text-muted-foreground'>
-								Customize your shop name, description, and branding
-							</p>
+				<div className='grid gap-4'>
+					<div className='grid sm:grid-cols-2 gap-4'>
+						<div>
+							<label className='block text-sm font-medium mb-2'>
+								<User className='h-4 w-4 inline mr-1' />
+								Shop Name <span className='text-red-500'>*</span>
+							</label>
+							<Input
+								value={settings.shop.shopName}
+								onChange={e =>
+									updateSettings('shop', { shopName: e.target.value })
+								}
+								placeholder='Your shop name'
+							/>
 						</div>
-						<div className='bg-card rounded-lg p-4 border border-border'>
-							<Bell className='w-6 h-6 text-orange-500 mb-2' />
-							<h3 className='font-semibold mb-1'>Notification Settings</h3>
-							<p className='text-sm text-muted-foreground'>
-								Control email and push notifications for orders and messages
-							</p>
-						</div>
-						<div className='bg-card rounded-lg p-4 border border-border'>
-							<CreditCard className='w-6 h-6 text-orange-500 mb-2' />
-							<h3 className='font-semibold mb-1'>Payment Methods</h3>
-							<p className='text-sm text-muted-foreground'>
-								Add and manage your payout bank accounts and methods
-							</p>
-						</div>
-						<div className='bg-card rounded-lg p-4 border border-border'>
-							<Lock className='w-6 h-6 text-orange-500 mb-2' />
-							<h3 className='font-semibold mb-1'>Security & Privacy</h3>
-							<p className='text-sm text-muted-foreground'>
-								Update password, enable 2FA, and manage privacy settings
-							</p>
+						<div>
+							<label className='block text-sm font-medium mb-2'>
+								<MapPin className='h-4 w-4 inline mr-1' />
+								Location
+							</label>
+							<Input
+								value={settings.shop.location}
+								onChange={e =>
+									updateSettings('shop', { location: e.target.value })
+								}
+								placeholder='City, Country'
+							/>
 						</div>
 					</div>
 
-					<div className='mt-8 inline-block px-4 py-2 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 rounded-full text-sm font-medium'>
-						📅 Estimated Launch: Q1 2026
+					<div>
+						<label className='block text-sm font-medium mb-2'>
+							Shop Description
+						</label>
+						<textarea
+							value={settings.shop.shopDescription}
+							onChange={e =>
+								updateSettings('shop', { shopDescription: e.target.value })
+							}
+							placeholder='Tell customers about your shop and what makes it special...'
+							rows={3}
+							className='w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none'
+						/>
+						<p className='text-xs text-muted-foreground mt-1'>
+							{settings.shop.shopDescription.length}/500 characters
+						</p>
+					</div>
+
+					<div className='grid sm:grid-cols-2 gap-4'>
+						<div>
+							<label className='block text-sm font-medium mb-2'>
+								<Phone className='h-4 w-4 inline mr-1' />
+								Contact Phone
+							</label>
+							<Input
+								value={settings.shop.contactPhone}
+								onChange={e =>
+									updateSettings('shop', { contactPhone: e.target.value })
+								}
+								placeholder='+84 xxx xxx xxx'
+							/>
+						</div>
+						<div>
+							<label className='block text-sm font-medium mb-2'>
+								<Mail className='h-4 w-4 inline mr-1' />
+								Contact Email
+							</label>
+							<Input
+								value={settings.shop.contactEmail}
+								onChange={e =>
+									updateSettings('shop', { contactEmail: e.target.value })
+								}
+								placeholder='shop@example.com'
+							/>
+						</div>
+					</div>
+
+					<div>
+						<label className='block text-sm font-medium mb-2'>
+							<Truck className='h-4 w-4 inline mr-1' />
+							Pickup Address
+						</label>
+						<Input
+							value={settings.shop.pickupAddress}
+							onChange={e =>
+								updateSettings('shop', { pickupAddress: e.target.value })
+							}
+							placeholder='Address for shipping pickup'
+						/>
+						<p className='text-xs text-muted-foreground mt-1'>
+							This address is used for shipping carriers to pick up orders
+						</p>
 					</div>
 				</div>
 			</div>
+
+			{/* Shipping Settings */}
+			<div className='bg-card border border-border rounded-lg p-6'>
+				<div className='flex items-center gap-3 mb-6 pb-4 border-b border-border'>
+					<div className='p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg'>
+						<Truck className='h-5 w-5 text-blue-600' />
+					</div>
+					<div>
+						<h2 className='text-lg font-semibold'>Shipping Options</h2>
+						<p className='text-sm text-muted-foreground'>
+							Configure how you ship orders to customers
+						</p>
+					</div>
+				</div>
+
+				<div className='space-y-4'>
+					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
+						<div>
+							<p className='font-medium'>Standard Shipping</p>
+							<p className='text-sm text-muted-foreground'>
+								3-5 business days delivery
+							</p>
+						</div>
+						<Switch
+							checked={settings.shipping.standardShipping}
+							onCheckedChange={checked =>
+								updateSettings('shipping', { standardShipping: checked })
+							}
+						/>
+					</div>
+
+					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
+						<div>
+							<p className='font-medium'>Express Shipping</p>
+							<p className='text-sm text-muted-foreground'>
+								1-2 business days (higher cost)
+							</p>
+						</div>
+						<Switch
+							checked={settings.shipping.expressShipping}
+							onCheckedChange={checked =>
+								updateSettings('shipping', { expressShipping: checked })
+							}
+						/>
+					</div>
+
+					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
+						<div>
+							<p className='font-medium'>Local Pickup</p>
+							<p className='text-sm text-muted-foreground'>
+								Customer picks up at your location
+							</p>
+						</div>
+						<Switch
+							checked={settings.shipping.localPickup}
+							onCheckedChange={checked =>
+								updateSettings('shipping', { localPickup: checked })
+							}
+						/>
+					</div>
+
+					<div className='p-4 rounded-lg border border-border'>
+						<div className='flex items-center justify-between mb-3'>
+							<div>
+								<p className='font-medium'>Free Shipping Threshold</p>
+								<p className='text-sm text-muted-foreground'>
+									Offer free shipping for orders above a certain amount
+								</p>
+							</div>
+							<Switch
+								checked={settings.shipping.freeShippingEnabled}
+								onCheckedChange={checked =>
+									updateSettings('shipping', { freeShippingEnabled: checked })
+								}
+							/>
+						</div>
+						{settings.shipping.freeShippingEnabled && (
+							<div className='mt-3 pt-3 border-t border-border'>
+								<label className='block text-sm font-medium mb-2'>
+									Minimum order amount for free shipping
+								</label>
+								<div className='flex items-center gap-2'>
+									<span className='text-muted-foreground'>$</span>
+									<Input
+										type='number'
+										value={settings.shipping.freeShippingThreshold}
+										onChange={e =>
+											updateSettings('shipping', {
+												freeShippingThreshold: Number(e.target.value),
+											})
+										}
+										className='max-w-[150px]'
+									/>
+								</div>
+							</div>
+						)}
+					</div>
+				</div>
+			</div>
+
+			{/* Notification Settings */}
+			<div className='bg-card border border-border rounded-lg p-6'>
+				<div className='flex items-center gap-3 mb-6 pb-4 border-b border-border'>
+					<div className='p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg'>
+						<Bell className='h-5 w-5 text-purple-600' />
+					</div>
+					<div>
+						<h2 className='text-lg font-semibold'>Notifications</h2>
+						<p className='text-sm text-muted-foreground'>
+							Choose what notifications you receive
+						</p>
+					</div>
+				</div>
+
+				<div className='space-y-6'>
+					{/* Email Notifications */}
+					<div>
+						<h3 className='text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3'>
+							Email Notifications
+						</h3>
+						<div className='space-y-3'>
+							<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
+								<div>
+									<p className='font-medium'>New Order</p>
+									<p className='text-sm text-muted-foreground'>
+										Get notified when you receive a new order
+									</p>
+								</div>
+								<Switch
+									checked={settings.notifications.emailNewOrder}
+									onCheckedChange={checked =>
+										updateSettings('notifications', { emailNewOrder: checked })
+									}
+								/>
+							</div>
+							<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
+								<div>
+									<p className='font-medium'>Order Shipped</p>
+									<p className='text-sm text-muted-foreground'>
+										Confirmation when order is marked as shipped
+									</p>
+								</div>
+								<Switch
+									checked={settings.notifications.emailOrderShipped}
+									onCheckedChange={checked =>
+										updateSettings('notifications', {
+											emailOrderShipped: checked,
+										})
+									}
+								/>
+							</div>
+							<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
+								<div>
+									<p className='font-medium'>Low Stock Alert</p>
+									<p className='text-sm text-muted-foreground'>
+										Get alerted when product stock is running low
+									</p>
+								</div>
+								<Switch
+									checked={settings.notifications.emailLowStock}
+									onCheckedChange={checked =>
+										updateSettings('notifications', { emailLowStock: checked })
+									}
+								/>
+							</div>
+							<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
+								<div>
+									<p className='font-medium'>Weekly Sales Report</p>
+									<p className='text-sm text-muted-foreground'>
+										Receive a weekly summary of your sales performance
+									</p>
+								</div>
+								<Switch
+									checked={settings.notifications.emailWeeklyReport}
+									onCheckedChange={checked =>
+										updateSettings('notifications', {
+											emailWeeklyReport: checked,
+										})
+									}
+								/>
+							</div>
+						</div>
+					</div>
+
+					{/* Push Notifications */}
+					<div>
+						<h3 className='text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3'>
+							Push Notifications
+						</h3>
+						<div className='space-y-3'>
+							<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
+								<div>
+									<p className='font-medium'>New Order Alert</p>
+									<p className='text-sm text-muted-foreground'>
+										Instant notification for new orders
+									</p>
+								</div>
+								<Switch
+									checked={settings.notifications.pushNewOrder}
+									onCheckedChange={checked =>
+										updateSettings('notifications', { pushNewOrder: checked })
+									}
+								/>
+							</div>
+							<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
+								<div>
+									<p className='font-medium'>Customer Messages</p>
+									<p className='text-sm text-muted-foreground'>
+										Get notified when customers send messages
+									</p>
+								</div>
+								<Switch
+									checked={settings.notifications.pushMessages}
+									onCheckedChange={checked =>
+										updateSettings('notifications', { pushMessages: checked })
+									}
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{/* Privacy Settings */}
+			<div className='bg-card border border-border rounded-lg p-6'>
+				<div className='flex items-center gap-3 mb-6 pb-4 border-b border-border'>
+					<div className='p-2 bg-green-100 dark:bg-green-900/30 rounded-lg'>
+						<Lock className='h-5 w-5 text-green-600' />
+					</div>
+					<div>
+						<h2 className='text-lg font-semibold'>Privacy</h2>
+						<p className='text-sm text-muted-foreground'>
+							Control what information is visible to customers
+						</p>
+					</div>
+				</div>
+
+				<div className='space-y-3'>
+					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
+						<div className='flex items-start gap-3'>
+							<Eye className='h-5 w-5 text-muted-foreground mt-0.5' />
+							<div>
+								<p className='font-medium'>Show Phone Number</p>
+								<p className='text-sm text-muted-foreground'>
+									Display your contact phone on your seller profile
+								</p>
+							</div>
+						</div>
+						<Switch
+							checked={settings.privacy.showPhone}
+							onCheckedChange={checked =>
+								updateSettings('privacy', { showPhone: checked })
+							}
+						/>
+					</div>
+
+					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
+						<div className='flex items-start gap-3'>
+							<MessageSquare className='h-5 w-5 text-muted-foreground mt-0.5' />
+							<div>
+								<p className='font-medium'>Allow Customer Messages</p>
+								<p className='text-sm text-muted-foreground'>
+									Let customers send you direct messages
+								</p>
+							</div>
+						</div>
+						<Switch
+							checked={settings.privacy.allowMessages}
+							onCheckedChange={checked =>
+								updateSettings('privacy', { allowMessages: checked })
+							}
+						/>
+					</div>
+
+					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
+						<div className='flex items-start gap-3'>
+							<BarChart3 className='h-5 w-5 text-muted-foreground mt-0.5' />
+							<div>
+								<p className='font-medium'>Show Sales Statistics</p>
+								<p className='text-sm text-muted-foreground'>
+									Display your sales count and ratings publicly
+								</p>
+							</div>
+						</div>
+						<Switch
+							checked={settings.privacy.showStats}
+							onCheckedChange={checked =>
+								updateSettings('privacy', { showStats: checked })
+							}
+						/>
+					</div>
+				</div>
+			</div>
+
+			{/* Save Indicator */}
+			{hasChanges && (
+				<div className='fixed bottom-6 left-1/2 -translate-x-1/2 bg-card border border-border shadow-lg rounded-full px-6 py-3 flex items-center gap-3 animate-in slide-in-from-bottom-4'>
+					<span className='text-sm text-muted-foreground'>
+						You have unsaved changes
+					</span>
+					<Button
+						size='sm'
+						onClick={handleSave}
+						disabled={isSaving}
+						className='bg-orange-600 hover:bg-orange-700 text-white'
+					>
+						<Check className='h-4 w-4 mr-1' />
+						Save
+					</Button>
+				</div>
+			)}
 		</div>
 	)
 }
