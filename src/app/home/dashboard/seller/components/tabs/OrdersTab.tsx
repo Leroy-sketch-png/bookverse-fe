@@ -21,6 +21,7 @@ import {
 	X,
 	Clock,
 	Download,
+	Filter,
 } from 'lucide-react'
 import { useState, useMemo, useCallback } from 'react'
 import { toast } from 'react-toastify'
@@ -336,6 +337,36 @@ const OrdersTab = () => {
 		toast.success(`Exported ${orders.length} order(s) to CSV`)
 	}, [orders])
 
+	// Check if any filters are active
+	const hasActiveFilters = useMemo(() => {
+		return (
+			searchInput !== '' ||
+			(filterStatus && filterStatus !== 'all') ||
+			(dateRange && dateRange !== 'all')
+		)
+	}, [searchInput, filterStatus, dateRange])
+
+	// Clear all filters
+	const clearAllFilters = useCallback(() => {
+		setSearchInput('')
+		setFilterStatus('all')
+		setDateRange('all')
+		setSortBy('createdAt')
+		setSortOrder('desc')
+		setPage(1)
+	}, [])
+
+	// Get date range label
+	const getDateRangeLabel = useCallback((range: DateRange) => {
+		const labels: Record<string, string> = {
+			'7d': 'Last 7 Days',
+			'30d': 'Last 30 Days',
+			'3mo': 'Last 3 Months',
+			all: 'All Time',
+		}
+		return labels[range || 'all'] || 'All Time'
+	}, [])
+
 	// Checkbox icon helper
 	const getCheckboxIcon = () => {
 		if (selectedIds.size === 0) {
@@ -569,6 +600,64 @@ const OrdersTab = () => {
 							Order # {getSortIcon('orderNumber')}
 						</Button>
 					</div>
+
+					{/* Active Filter Chips */}
+					{hasActiveFilters && (
+						<div className='flex items-center gap-2 flex-wrap pt-2 border-t border-border'>
+							<Filter className='h-4 w-4 text-muted-foreground' />
+							<span className='text-sm text-muted-foreground'>
+								Active filters:
+							</span>
+
+							{searchInput && (
+								<span className='inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium'>
+									Search: &quot;{searchInput.slice(0, 20)}
+									{searchInput.length > 20 ? '...' : ''}&quot;
+									<button
+										onClick={() => setSearchInput('')}
+										className='ml-1 hover:text-primary/70'
+										aria-label='Clear search filter'
+									>
+										<X className='h-3 w-3' />
+									</button>
+								</span>
+							)}
+
+							{filterStatus && filterStatus !== 'all' && (
+								<span className='inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium'>
+									Status:{' '}
+									{filterStatus.charAt(0).toUpperCase() + filterStatus.slice(1)}
+									<button
+										onClick={() => setFilterStatus('all')}
+										className='ml-1 hover:text-primary/70'
+										aria-label='Clear status filter'
+									>
+										<X className='h-3 w-3' />
+									</button>
+								</span>
+							)}
+
+							{dateRange && dateRange !== 'all' && (
+								<span className='inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium'>
+									Date: {getDateRangeLabel(dateRange)}
+									<button
+										onClick={() => setDateRange('all')}
+										className='ml-1 hover:text-primary/70'
+										aria-label='Clear date filter'
+									>
+										<X className='h-3 w-3' />
+									</button>
+								</span>
+							)}
+
+							<button
+								onClick={clearAllFilters}
+								className='text-xs text-muted-foreground hover:text-foreground underline underline-offset-2'
+							>
+								Clear all
+							</button>
+						</div>
+					)}
 				</div>
 			</div>
 
