@@ -13,7 +13,10 @@ export default function SellerAnalyticsLayout({
 		<Suspense fallback={<Loading />}>
 			<main className='flex md:py-8 py-4'>
 				<SideBar />
-				<section className='relative flex-1 md:p-4 p-2'>{children}</section>
+				{/* Add bottom padding on mobile for the fixed bottom nav */}
+				<section className='relative flex-1 md:p-4 p-2 pb-20 md:pb-4'>
+					{children}
+				</section>
 			</main>
 		</Suspense>
 	)

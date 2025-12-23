@@ -169,10 +169,10 @@ export default function AnalyticsDashboardClient({
 	}
 
 	return (
-		<div className='min-h-screen bg-gray-50'>
+		<div className='min-h-screen bg-muted/30'>
 			<AnalyticsHeader onExport={handleExportCSV} />
 
-			<div className='max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6'>
+			<div className='max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6'>
 				<AnalyticsFilters
 					period={period}
 					onPeriodChange={setPeriod}

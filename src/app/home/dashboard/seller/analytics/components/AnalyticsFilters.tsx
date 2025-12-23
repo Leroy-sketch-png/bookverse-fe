@@ -16,16 +16,16 @@ export default function AnalyticsFilters({
 	onCategoryChange,
 }: AnalyticsFiltersProps) {
 	return (
-		<div className='bg-white rounded-xl shadow-sm border border-gray-100 p-4'>
+		<div className='bg-card rounded-xl shadow-sm border border-border p-4'>
 			<div className='flex flex-wrap gap-4 items-center'>
 				<div className='flex items-center gap-2'>
-					<span className='text-sm font-semibold text-gray-700'>
+					<span className='text-sm font-semibold text-foreground'>
 						📅 Time Period:
 					</span>
 					<select
 						value={period}
 						onChange={e => onPeriodChange(e.target.value as AnalyticsPeriod)}
-						className='px-3 py-2 border-2 border-gray-200 rounded-lg text-sm font-medium focus:outline-none focus:border-orange-500 transition-colors'
+						className='px-3 py-2 border-2 border-border rounded-lg text-sm font-medium bg-background text-foreground focus:outline-none focus:border-orange-500 transition-colors'
 					>
 						<option value='7d'>Last 7 Days</option>
 						<option value='30d'>Last 30 Days</option>
@@ -35,13 +35,13 @@ export default function AnalyticsFilters({
 				</div>
 
 				<div className='flex items-center gap-2'>
-					<span className='text-sm font-semibold text-gray-700'>
+					<span className='text-sm font-semibold text-foreground'>
 						📚 Category:
 					</span>
 					<select
 						value={category}
 						onChange={e => onCategoryChange(e.target.value)}
-						className='px-3 py-2 border-2 border-gray-200 rounded-lg text-sm font-medium focus:outline-none focus:border-orange-500 transition-colors'
+						className='px-3 py-2 border-2 border-border rounded-lg text-sm font-medium bg-background text-foreground focus:outline-none focus:border-orange-500 transition-colors'
 					>
 						<option value='all'>All Categories</option>
 						<option value='van-hoc'>Văn học</option>
@@ -52,11 +52,11 @@ export default function AnalyticsFilters({
 				</div>
 
 				<div className='flex items-center gap-2'>
-					<span className='text-sm font-semibold text-gray-700'>
+					<span className='text-sm font-semibold text-foreground'>
 						📊 Compare:
 					</span>
 					<select
-						className='px-3 py-2 border-2 border-gray-200 rounded-lg text-sm font-medium focus:outline-none focus:border-orange-500 transition-colors'
+						className='px-3 py-2 border-2 border-border rounded-lg text-sm font-medium bg-background text-foreground focus:outline-none focus:border-orange-500 transition-colors'
 						defaultValue='previous'
 					>
 						<option value='previous'>Previous Period</option>
