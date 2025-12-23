@@ -20,9 +20,11 @@ import {
 	MinusSquare,
 	X,
 	Clock,
+	Download,
 } from 'lucide-react'
 import { useState, useMemo, useCallback } from 'react'
 import { toast } from 'react-toastify'
+import Papa from 'papaparse'
 import {
 	useGetSellerOrdersPaginated,
 	useUpdateOrderStatus,
@@ -291,6 +293,49 @@ const OrdersTab = () => {
 		clearSelection,
 	])
 
+	// Export orders to CSV
+	const handleExportCSV = useCallback(() => {
+		if (orders.length === 0) {
+			toast.error('No orders to export')
+			return
+		}
+
+		// Prepare data for CSV
+		const csvData = orders.map(order => ({
+			'Order Number': order.orderNumber,
+			Status: order.status.charAt(0).toUpperCase() + order.status.slice(1),
+			'Order Date': new Date(order.createdAt).toLocaleDateString('en-US'),
+			'Buyer Name': order.buyerName,
+			'Buyer Email': order.buyerEmail,
+			'Shipping Address': `${order.shippingAddress.street}, ${order.shippingAddress.city}, ${order.shippingAddress.state} ${order.shippingAddress.zipCode}`,
+			'Total Amount': `$${order.totalPrice.toFixed(2)}`,
+			'Items Count': order.books.reduce((sum, b) => sum + b.quantity, 0),
+			Books: order.books.map(b => `${b.title} (x${b.quantity})`).join('; '),
+			'Tracking Number': order.trackingNumber || '',
+			'Shipped Date': order.shippedAt
+				? new Date(order.shippedAt).toLocaleDateString('en-US')
+				: '',
+		}))
+
+		const csv = Papa.unparse(csvData)
+
+		// Create and download file
+		const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+		const link = document.createElement('a')
+		const url = URL.createObjectURL(blob)
+		link.setAttribute('href', url)
+		link.setAttribute(
+			'download',
+			`orders-export-${new Date().toISOString().split('T')[0]}.csv`,
+		)
+		link.style.visibility = 'hidden'
+		document.body.appendChild(link)
+		link.click()
+		document.body.removeChild(link)
+
+		toast.success(`Exported ${orders.length} order(s) to CSV`)
+	}, [orders])
+
 	// Checkbox icon helper
 	const getCheckboxIcon = () => {
 		if (selectedIds.size === 0) {
@@ -367,11 +412,21 @@ const OrdersTab = () => {
 	return (
 		<div className='space-y-6'>
 			{/* Header */}
-			<div>
-				<h2 className='text-2xl font-bold'>Orders</h2>
-				<p className='text-muted-foreground mt-1'>
-					Manage your incoming orders
-				</p>
+			<div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4'>
+				<div>
+					<h2 className='text-2xl font-bold'>Orders</h2>
+					<p className='text-muted-foreground mt-1'>
+						Manage your incoming orders
+					</p>
+				</div>
+				<Button
+					variant='outline'
+					onClick={handleExportCSV}
+					disabled={orders.length === 0}
+				>
+					<Download className='h-4 w-4 mr-2' />
+					Export CSV
+				</Button>
 			</div>
 
 			{/* Stats Cards - 5 columns on large screens */}
