@@ -62,7 +62,7 @@ export const shippingAddressHandlers = [
         const body = await request.json() as any
 
         const newAddress = {
-            id: mutableState.addresses.length + 1,
+            id: Math.max(...mutableState.addresses.map((a) => a.id), 0) + 1,
             userId: 1,
             fullName: body.fullName,
             phoneNumber: body.phoneNumber,
