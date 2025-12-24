@@ -8,44 +8,48 @@ import {
 } from '../utils'
 import { mutableState } from '../data/mockData'
 
-const BASE_URL = 'http://localhost:8080/api'
-
 export const shippingAddressHandlers = [
 	// Get All Addresses
-	http.get(`${BASE_URL}/v1/shipping-addresses`, async ({ request }) => {
-		await delay()
+	http.get(
+		`${process.env.NEXT_PUBLIC_API_URL}/v1/shipping-addresses`,
+		async ({ request }) => {
+			await delay()
 
-		if (!isAuthenticated(request)) {
-			return HttpResponse.json(unauthorizedResponse(), { status: 401 })
-		}
+			if (!isAuthenticated(request)) {
+				return HttpResponse.json(unauthorizedResponse(), { status: 401 })
+			}
 
-		return HttpResponse.json(wrapResponse(mutableState.addresses))
-	}),
+			return HttpResponse.json(wrapResponse(mutableState.addresses))
+		},
+	),
 
 	// Get Default Address
-	http.get(`${BASE_URL}/v1/shipping-addresses/default`, async ({ request }) => {
-		await delay()
+	http.get(
+		`${process.env.NEXT_PUBLIC_API_URL}/v1/shipping-addresses/default`,
+		async ({ request }) => {
+			await delay()
 
-		if (!isAuthenticated(request)) {
-			return HttpResponse.json(unauthorizedResponse(), { status: 401 })
-		}
+			if (!isAuthenticated(request)) {
+				return HttpResponse.json(unauthorizedResponse(), { status: 401 })
+			}
 
-		const defaultAddress = mutableState.addresses.find(
-			(a: { isDefault: any }) => a.isDefault,
-		)
+			const defaultAddress = mutableState.addresses.find(
+				(a: { isDefault: any }) => a.isDefault,
+			)
 
-		if (!defaultAddress) {
-			return HttpResponse.json(notFoundResponse('No default address set'), {
-				status: 404,
-			})
-		}
+			if (!defaultAddress) {
+				return HttpResponse.json(notFoundResponse('No default address set'), {
+					status: 404,
+				})
+			}
 
-		return HttpResponse.json(wrapResponse(defaultAddress))
-	}),
+			return HttpResponse.json(wrapResponse(defaultAddress))
+		},
+	),
 
 	// Get Address by ID
 	http.get(
-		`${BASE_URL}/v1/shipping-addresses/:addressId`,
+		`${process.env.NEXT_PUBLIC_API_URL}/v1/shipping-addresses/:addressId`,
 		async ({ params, request }) => {
 			await delay()
 
@@ -69,47 +73,50 @@ export const shippingAddressHandlers = [
 	),
 
 	// Create Address
-	http.post(`${BASE_URL}/v1/shipping-addresses`, async ({ request }) => {
-		await delay()
+	http.post(
+		`${process.env.NEXT_PUBLIC_API_URL}/v1/shipping-addresses`,
+		async ({ request }) => {
+			await delay()
 
-		if (!isAuthenticated(request)) {
-			return HttpResponse.json(unauthorizedResponse(), { status: 401 })
-		}
+			if (!isAuthenticated(request)) {
+				return HttpResponse.json(unauthorizedResponse(), { status: 401 })
+			}
 
-		const body = (await request.json()) as any
+			const body = (await request.json()) as any
 
-		const newAddress = {
-			id:
-				Math.max(...mutableState.addresses.map((a: { id: any }) => a.id), 0) +
-				1,
-			userId: 1,
-			fullName: body.fullName,
-			phoneNumber: body.phoneNumber,
-			addressLine1: body.addressLine1,
-			addressLine2: body.addressLine2 || null,
-			city: body.city,
-			postalCode: body.postalCode,
-			country: body.country,
-			isDefault: body.isDefault || false,
-			createdAt: new Date().toISOString(),
-			updatedAt: new Date().toISOString(),
-		}
+			const newAddress = {
+				id:
+					Math.max(...mutableState.addresses.map((a: { id: any }) => a.id), 0) +
+					1,
+				userId: 1,
+				fullName: body.fullName,
+				phoneNumber: body.phoneNumber,
+				addressLine1: body.addressLine1,
+				addressLine2: body.addressLine2 || null,
+				city: body.city,
+				postalCode: body.postalCode,
+				country: body.country,
+				isDefault: body.isDefault || false,
+				createdAt: new Date().toISOString(),
+				updatedAt: new Date().toISOString(),
+			}
 
-		// If setting as default, unset others
-		if (newAddress.isDefault) {
-			mutableState.addresses.forEach(
-				(a: { isDefault: boolean }) => (a.isDefault = false),
-			)
-		}
+			// If setting as default, unset others
+			if (newAddress.isDefault) {
+				mutableState.addresses.forEach(
+					(a: { isDefault: boolean }) => (a.isDefault = false),
+				)
+			}
 
-		mutableState.addresses.push(newAddress)
+			mutableState.addresses.push(newAddress)
 
-		return HttpResponse.json(wrapResponse(newAddress), { status: 201 })
-	}),
+			return HttpResponse.json(wrapResponse(newAddress), { status: 201 })
+		},
+	),
 
 	// Update Address
 	http.put(
-		`${BASE_URL}/v1/shipping-addresses/:addressId`,
+		`${process.env.NEXT_PUBLIC_API_URL}/v1/shipping-addresses/:addressId`,
 		async ({ params, request }) => {
 			await delay()
 
@@ -143,7 +150,7 @@ export const shippingAddressHandlers = [
 
 	// Set Default Address
 	http.patch(
-		`${BASE_URL}/v1/shipping-addresses/:addressId/default`,
+		`${process.env.NEXT_PUBLIC_API_URL}/v1/shipping-addresses/:addressId/default`,
 		async ({ params, request }) => {
 			await delay()
 
@@ -177,7 +184,7 @@ export const shippingAddressHandlers = [
 
 	// Delete Address
 	http.delete(
-		`${BASE_URL}/v1/shipping-addresses/:addressId`,
+		`${process.env.NEXT_PUBLIC_API_URL}/v1/shipping-addresses/:addressId`,
 		async ({ params, request }) => {
 			await delay()
 

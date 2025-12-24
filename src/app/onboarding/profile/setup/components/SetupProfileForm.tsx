@@ -22,7 +22,6 @@ import patterns from '@/configs/patterns'
 import routes from '@/configs/routes'
 import { useSetupProfile } from '@/hooks'
 import { AccountTypeEnum } from '@/lib/enums'
-import { SetupProfileResponse } from '@/lib/types'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { omit } from 'lodash'
 import { useRouter } from 'next/navigation'
@@ -80,19 +79,17 @@ const SetupProfileForm = () => {
 				...(values?.bio?.trim() ? { bio: values.bio.trim() } : {}),
 			},
 			{
-				onSuccess: (data: SetupProfileResponse) => {
-					if (!data.code) {
-						toast.success('Profile setup successful!', {
-							position: 'bottom-right',
-						})
-						setIsClickedSubmitButton(false)
+				onSuccess: () => {
+					toast.success('Profile setup successful!', {
+						position: 'bottom-right',
+					})
+					setIsClickedSubmitButton(false)
 
-						// Redirect based on account type
-						if (values.accountType === AccountTypeEnum.SELLER) {
-							router.push(routes.seller.onboarding)
-						} else {
-							router.push(routes.dashboard)
-						}
+					// Redirect based on account type
+					if (values.accountType === AccountTypeEnum.SELLER) {
+						router.push(routes.seller.onboarding)
+					} else {
+						router.push(routes.dashboard)
 					}
 				},
 			},

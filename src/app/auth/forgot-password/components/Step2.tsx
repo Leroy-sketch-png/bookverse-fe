@@ -69,24 +69,20 @@ export default function Step2({
 	const { mutate, isPending } = useMutation({
 		mutationFn: changePassword,
 		onError: error => handleAxiosError(error),
-		onSuccess: (data: ChangePasswordResponse) => {
-			if (!data.code) {
-				toast.success('Password reset successfully', {
-					position: 'bottom-right',
-				})
-				router.push(routes.logIn)
-			}
+		onSuccess: () => {
+			toast.success('Password reset successfully', {
+				position: 'bottom-right',
+			})
+			router.push(routes.logIn)
 		},
 	})
 
 	const { mutate: resendCode } = useMutation({
 		mutationFn: sendOtp,
-		onSuccess: (data: SendOtpResponse) => {
-			if (!data.code) {
-				toast.success('Please check your email to enter the OTP code.', {
-					position: 'bottom-right',
-				})
-			}
+		onSuccess: () => {
+			toast.success('Please check your email to enter the OTP code.', {
+				position: 'bottom-right',
+			})
 		},
 		onError: error => handleAxiosError(error),
 	})

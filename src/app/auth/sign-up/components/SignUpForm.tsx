@@ -57,13 +57,11 @@ const SignUpForm = () => {
 		setEmailOtpVerified(values.email)
 		mutate(omit(values, ['confirmPassword']), {
 			onSuccess: (data, variables) => {
-				if (!data.code) {
-					const token = encryptPayload({
-						email: variables.email,
-						username: variables.username,
-					})
-					router.push(`${routes.verifyOtp}?token=${encodeURIComponent(token)}`)
-				}
+				const token = encryptPayload({
+					email: variables.email,
+					username: variables.username,
+				})
+				router.push(`${routes.verifyOtp}?token=${encodeURIComponent(token)}`)
 			},
 		})
 	}

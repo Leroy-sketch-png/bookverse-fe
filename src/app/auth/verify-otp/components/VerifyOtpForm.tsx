@@ -52,9 +52,7 @@ const VerifyOtpForm = () => {
 			{ email: emailOtpVerified },
 			{
 				onSuccess: (data: SendOtpResponse) => {
-					if (!data.code) {
-						toast.success(data.message)
-					}
+					toast.success(data.message)
 				},
 			},
 		)
@@ -68,15 +66,13 @@ const VerifyOtpForm = () => {
 		}
 		mutate(verifyOtpDto, {
 			onSuccess: (data, variables) => {
-				if (!data.code) {
-					const secretKey = encryptPayload({
-						email: variables.email,
-						is_verified: true,
-					})
-					router.push(
-						`${routes.emailVerifiedSuccess}?token=${encodeURIComponent(secretKey)}`,
-					)
-				}
+				const secretKey = encryptPayload({
+					email: variables.email,
+					is_verified: true,
+				})
+				router.push(
+					`${routes.emailVerifiedSuccess}?token=${encodeURIComponent(secretKey)}`,
+				)
 			},
 		})
 	}

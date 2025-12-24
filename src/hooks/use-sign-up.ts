@@ -9,9 +9,7 @@ export function useSignUp() {
 	return useMutation({
 		mutationFn: signUp,
 		onSuccess: (data: SignUpResponse, variables) => {
-			if (!data.code) {
-				setEmailOtpVerified(variables.email)
-			}
+			setEmailOtpVerified(variables.email)
 		},
 		onError: (error: any) => handleAxiosError(error),
 	})
