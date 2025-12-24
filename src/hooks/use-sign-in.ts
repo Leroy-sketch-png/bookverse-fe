@@ -10,10 +10,8 @@ export function useSignIn() {
 	return useMutation({
 		mutationFn: signIn,
 		onSuccess: (data: SignInResponse) => {
-			if (!data.code) {
-				setIsLoggedIn(true)
-				localStorage.setItem('accessToken', data.result.token)
-			}
+			setIsLoggedIn(true)
+			localStorage.setItem('accessToken', data.result.token)
 		},
 		onError: (error: any) => handleAxiosError(error),
 	})

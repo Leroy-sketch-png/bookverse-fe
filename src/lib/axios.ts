@@ -43,7 +43,7 @@ api.interceptors.response.use(
 				}
 
 				const data = await refreshToken({ token: accessToken })
-				if (!data.code && data.result?.token) {
+				if (data.result?.token) {
 					localStorage.setItem('accessToken', data.result.token)
 					originalRequest.headers['Authorization'] =
 						`Bearer ${data.result.token}`

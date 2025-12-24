@@ -41,13 +41,11 @@ const LoginForm = () => {
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		mutate(values, {
 			onSuccess: data => {
-				if (!data.code) {
-					toast.success('Login successful!', {
-						position: 'bottom-right',
-					})
-					console.log(decodeJWT(data.result.token))
-					router.push(routes.dashboard)
-				}
+				toast.success('Login successful!', {
+					position: 'bottom-right',
+				})
+				console.log(decodeJWT(data.result.token))
+				router.push(routes.dashboard)
 			},
 		})
 	}

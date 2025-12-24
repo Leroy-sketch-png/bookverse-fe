@@ -7,11 +7,9 @@ import {
 } from '../utils'
 import { mutableState } from '../data/mockData'
 
-const BASE_URL = 'http://localhost:8080/api'
-
 export const profileHandlers = [
 	// Get My Profile
-	http.get(`${BASE_URL}/me`, async ({ request }) => {
+	http.get(`${process.env.NEXT_PUBLIC_API_URL}/me`, async ({ request }) => {
 		await delay()
 
 		if (!isAuthenticated(request)) {
@@ -23,7 +21,7 @@ export const profileHandlers = [
 	}),
 
 	// Create Profile
-	http.post(`${BASE_URL}/me`, async ({ request }) => {
+	http.post(`${process.env.NEXT_PUBLIC_API_URL}/me`, async ({ request }) => {
 		await delay()
 
 		if (!isAuthenticated(request)) {
@@ -57,7 +55,7 @@ export const profileHandlers = [
 	}),
 
 	// Update My Profile
-	http.put(`${BASE_URL}/me`, async ({ request }) => {
+	http.put(`${process.env.NEXT_PUBLIC_API_URL}/me`, async ({ request }) => {
 		await delay()
 
 		if (!isAuthenticated(request)) {
@@ -78,42 +76,48 @@ export const profileHandlers = [
 	}),
 
 	// Update Avatar
-	http.patch(`${BASE_URL}/me/avatar`, async ({ request }) => {
-		await delay()
+	http.patch(
+		`${process.env.NEXT_PUBLIC_API_URL}/me/avatar`,
+		async ({ request }) => {
+			await delay()
 
-		if (!isAuthenticated(request)) {
-			return HttpResponse.json(unauthorizedResponse(), { status: 401 })
-		}
+			if (!isAuthenticated(request)) {
+				return HttpResponse.json(unauthorizedResponse(), { status: 401 })
+			}
 
-		// Mock avatar upload - in reality this would handle multipart/form-data
-		const profile = mutableState.profiles[0]
-		mutableState.profiles[0] = {
-			...profile,
-			avatarUrl: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 70)}`,
-			updatedAt: new Date().toISOString(),
-		}
+			// Mock avatar upload - in reality this would handle multipart/form-data
+			const profile = mutableState.profiles[0]
+			mutableState.profiles[0] = {
+				...profile,
+				avatarUrl: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 70)}`,
+				updatedAt: new Date().toISOString(),
+			}
 
-		return HttpResponse.json(
-			wrapResponse({ avatarUrl: mutableState.profiles[0].avatarUrl }),
-		)
-	}),
+			return HttpResponse.json(
+				wrapResponse({ avatarUrl: mutableState.profiles[0].avatarUrl }),
+			)
+		},
+	),
 
 	// Upgrade to Seller
-	http.patch(`${BASE_URL}/me/upgrade-to-seller`, async ({ request }) => {
-		await delay()
+	http.patch(
+		`${process.env.NEXT_PUBLIC_API_URL}/me/upgrade-to-seller`,
+		async ({ request }) => {
+			await delay()
 
-		if (!isAuthenticated(request)) {
-			return HttpResponse.json(unauthorizedResponse(), { status: 401 })
-		}
+			if (!isAuthenticated(request)) {
+				return HttpResponse.json(unauthorizedResponse(), { status: 401 })
+			}
 
-		const profile = mutableState.profiles[0]
-		mutableState.profiles[0] = {
-			...profile,
-			accountType: 'SELLER',
-			sellerSince: new Date().toISOString().split('T')[0],
-			updatedAt: new Date().toISOString(),
-		}
+			const profile = mutableState.profiles[0]
+			mutableState.profiles[0] = {
+				...profile,
+				accountType: 'SELLER',
+				sellerSince: new Date().toISOString().split('T')[0],
+				updatedAt: new Date().toISOString(),
+			}
 
-		return HttpResponse.json(wrapResponse(mutableState.profiles[0]))
-	}),
+			return HttpResponse.json(wrapResponse(mutableState.profiles[0]))
+		},
+	),
 ]

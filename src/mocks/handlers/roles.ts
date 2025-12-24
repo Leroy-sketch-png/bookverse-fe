@@ -2,19 +2,17 @@ import { http, HttpResponse } from 'msw'
 import { wrapResponse, delay } from '../utils'
 import { mockRoles } from '../data/mockData'
 
-const BASE_URL = 'http://localhost:8080/api'
-
 const mutableRoles = [...mockRoles]
 
 export const roleHandlers = [
 	// Get All Roles
-	http.get(`${BASE_URL}/roles`, async () => {
+	http.get(`${process.env.NEXT_PUBLIC_API_URL}/roles`, async () => {
 		await delay()
 		return HttpResponse.json(wrapResponse(mutableRoles))
 	}),
 
 	// Create Role
-	http.post(`${BASE_URL}/roles`, async ({ request }) => {
+	http.post(`${process.env.NEXT_PUBLIC_API_URL}/roles`, async ({ request }) => {
 		await delay()
 		const body = (await request.json()) as any
 

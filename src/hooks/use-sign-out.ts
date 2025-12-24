@@ -9,15 +9,13 @@ export const useSignOut = () => {
 	const { setUser } = useUserStore()
 	return useMutation({
 		mutationFn: signOut,
-		onSuccess: (data: { code: number; message: string; result: object }) => {
-			if (!data.code) {
-				toast.success('Logout successful!', {
-					position: 'bottom-right',
-				})
-				setIsLoggedIn(false)
-				localStorage.removeItem('accessToken')
-				setUser(null)
-			}
+		onSuccess: () => {
+			toast.success('Logout successful!', {
+				position: 'bottom-right',
+			})
+			setIsLoggedIn(false)
+			localStorage.removeItem('accessToken')
+			setUser(null)
 		},
 		onError: error => handleAxiosError(error),
 	})

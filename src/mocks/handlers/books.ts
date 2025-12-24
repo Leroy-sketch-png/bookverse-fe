@@ -2,11 +2,9 @@ import { http, HttpResponse } from 'msw'
 import { wrapResponse, delay, notFoundResponse } from '../utils'
 import { mockBooks } from '../data/mockData'
 
-const BASE_URL = 'http://localhost:8080/api'
-
 export const bookHandlers = [
 	// Get All Books with filters
-	http.get(`${BASE_URL}/books`, async ({ request }) => {
+	http.get(`${process.env.NEXT_PUBLIC_API_URL}/books`, async ({ request }) => {
 		await delay()
 		const url = new URL(request.url)
 		const q = url.searchParams.get('q')
@@ -70,42 +68,48 @@ export const bookHandlers = [
 	}),
 
 	// Get Book by ID
-	http.get(`${BASE_URL}/books/:bookId`, async ({ params }) => {
-		await delay()
-		const { bookId } = params
-		const book = mockBooks.find(
-			(b: { id: number }) => b.id === parseInt(bookId as string),
-		)
+	http.get(
+		`${process.env.NEXT_PUBLIC_API_URL}/books/:bookId`,
+		async ({ params }) => {
+			await delay()
+			const { bookId } = params
+			const book = mockBooks.find(
+				(b: { id: number }) => b.id === parseInt(bookId as string),
+			)
 
-		if (!book) {
-			return HttpResponse.json(notFoundResponse('Book not found'), {
-				status: 404,
-			})
-		}
+			if (!book) {
+				return HttpResponse.json(notFoundResponse('Book not found'), {
+					status: 404,
+				})
+			}
 
-		return HttpResponse.json(wrapResponse(book))
-	}),
+			return HttpResponse.json(wrapResponse(book))
+		},
+	),
 
 	// Create Book from Open Library ISBN
-	http.post(`${BASE_URL}/books/from-open-library`, async ({ request }) => {
-		await delay()
-		const body = (await request.json()) as { isbn: string }
+	http.post(
+		`${process.env.NEXT_PUBLIC_API_URL}/books/from-open-library`,
+		async ({ request }) => {
+			await delay()
+			const body = (await request.json()) as { isbn: string }
 
-		// Mock response - in reality this would fetch from Open Library API
-		const newBook = {
-			id: mockBooks.length + 1,
-			title: 'New Book from ISBN',
-			isbn: body.isbn,
-			publisher: 'Mock Publisher',
-			publicationDate: '2024-01-01',
-			pageCount: 300,
-			language: 'English',
-			description: 'A book created from ISBN lookup',
-			coverImageUrl: `https://covers.openlibrary.org/b/isbn/${body.isbn}-L.jpg`,
-			authors: [],
-			categories: [],
-		}
+			// Mock response - in reality this would fetch from Open Library API
+			const newBook = {
+				id: mockBooks.length + 1,
+				title: 'New Book from ISBN',
+				isbn: body.isbn,
+				publisher: 'Mock Publisher',
+				publicationDate: '2024-01-01',
+				pageCount: 300,
+				language: 'English',
+				description: 'A book created from ISBN lookup',
+				coverImageUrl: `https://covers.openlibrary.org/b/isbn/${body.isbn}-L.jpg`,
+				authors: [],
+				categories: [],
+			}
 
-		return HttpResponse.json(wrapResponse(newBook), { status: 201 })
-	}),
+			return HttpResponse.json(wrapResponse(newBook), { status: 201 })
+		},
+	),
 ]

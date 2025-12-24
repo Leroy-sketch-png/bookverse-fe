@@ -8,6 +8,7 @@ export const apiEndpoints = {
 		refreshToken: '/auth/refresh',
 		logOut: '/auth/logout',
 		changePassword: '/auth/change-forgot-password',
+		introspect: '/auth/introspect',
 	},
 	user: {
 		me: '/me',

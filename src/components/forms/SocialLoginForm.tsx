@@ -38,14 +38,12 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 				if (response.code) {
 					mutate(response.code, {
 						onSuccess: async (data: SignInGoogleResponse) => {
-							if (!data.code) {
-								toast.success('Login successful!', {
-									position: 'bottom-right',
-								})
-								localStorage.setItem('accessToken', data.result.token)
-								setIsLoggedIn(true)
-								router.push(routes.dashboard)
-							}
+							toast.success('Login successful!', {
+								position: 'bottom-right',
+							})
+							localStorage.setItem('accessToken', data.result.token)
+							setIsLoggedIn(true)
+							router.push(routes.dashboard)
 						},
 					})
 				}

@@ -29,11 +29,9 @@ export default function PollingClient() {
 					{ token },
 					{
 						onSuccess: (data: RefreshTokenResponse) => {
-							if (!data.code) {
-								localStorage.setItem('accessToken', data.result.token)
-								setAccessToken(data.result.token)
-								scheduleRefresh(data.result.token)
-							}
+							localStorage.setItem('accessToken', data.result.token)
+							setAccessToken(data.result.token)
+							scheduleRefresh(data.result.token)
 						},
 						onSettled: () => {
 							isFetching.current = false

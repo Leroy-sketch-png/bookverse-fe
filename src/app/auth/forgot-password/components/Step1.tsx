@@ -11,7 +11,6 @@ import {
 import { Input } from '@/components/ui/input'
 import Loader from '@/components/ui/loader'
 import routes from '@/configs/routes'
-import { SendOtpResponse } from '@/lib/types'
 import { handleAxiosError } from '@/lib/utils'
 import { sendOtp } from '@/services'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -40,13 +39,11 @@ export default function Step1({
 
 	const { mutate, isPending } = useMutation({
 		mutationFn: sendOtp,
-		onSuccess: (data: SendOtpResponse) => {
-			if (!data.code) {
-				toast.success('Please check your email to enter the OTP code.', {
-					position: 'bottom-right',
-				})
-				onNextStep(form.getValues('email'))
-			}
+		onSuccess: () => {
+			toast.success('Please check your email to enter the OTP code.', {
+				position: 'bottom-right',
+			})
+			onNextStep(form.getValues('email'))
 		},
 		onError(error) {
 			handleAxiosError(error)
