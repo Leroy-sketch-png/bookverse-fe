@@ -16,6 +16,23 @@ export const shippingAddressHandlers = [
         return HttpResponse.json(wrapResponse(mutableState.addresses))
     }),
 
+    // Get Default Address
+    http.get(`${BASE_URL}/v1/shipping-addresses/default`, async ({ request }) => {
+        await delay()
+
+        if (!isAuthenticated(request)) {
+            return HttpResponse.json(unauthorizedResponse(), { status: 401 })
+        }
+
+        const defaultAddress = mutableState.addresses.find((a) => a.isDefault)
+
+        if (!defaultAddress) {
+            return HttpResponse.json(notFoundResponse('No default address set'), { status: 404 })
+        }
+
+        return HttpResponse.json(wrapResponse(defaultAddress))
+    }),
+
     // Get Address by ID
     http.get(`${BASE_URL}/v1/shipping-addresses/:addressId`, async ({ params, request }) => {
         await delay()
@@ -25,30 +42,13 @@ export const shippingAddressHandlers = [
         }
 
         const { addressId } = params
-        const address = mutableState.addresses.find((a: { id: number }) => a.id === parseInt(addressId as string))
+        const address = mutableState.addresses.find((a) => a.id === parseInt(addressId as string))
 
         if (!address) {
             return HttpResponse.json(notFoundResponse('Address not found'), { status: 404 })
         }
 
         return HttpResponse.json(wrapResponse(address))
-    }),
-
-    // Get Default Address
-    http.get(`${BASE_URL}/v1/shipping-addresses/default`, async ({ request }) => {
-        await delay()
-
-        if (!isAuthenticated(request)) {
-            return HttpResponse.json(unauthorizedResponse(), { status: 401 })
-        }
-
-        const defaultAddress = mutableState.addresses.find((a: { isDefault: boolean }) => a.isDefault)
-
-        if (!defaultAddress) {
-            return HttpResponse.json(notFoundResponse('No default address set'), { status: 404 })
-        }
-
-        return HttpResponse.json(wrapResponse(defaultAddress))
     }),
 
     // Create Address
