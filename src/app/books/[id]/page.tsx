@@ -1,13 +1,14 @@
 'use client'
 
-import { Star, ArrowLeft } from 'lucide-react'
-import Image from 'next/image'
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import RecommendedBooks from '@/app/books/[id]/components/RecommendedBooks'
 import routes from '@/configs/routes'
+import { useGetBookReviews } from '@/hooks/use-reviews'
+import { ArrowLeft, Heart, Star, Store } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { use, useState } from 'react'
 import BookReviews from './components/BookReviews'
-import { useGetBookReviews } from '@/hooks/use-reviews'
 
 interface BookDetailPageProps {
 	params: Promise<{ id: string }>
@@ -20,14 +21,16 @@ const booksData = [
 		author: 'Khaled Hosseini',
 		price: 39.99,
 		oldPrice: 59.99,
-		rating: 4.0,
-		category: 'Fiction, Horror',
+		category: 'Fiction',
 		condition: 'Like-new',
 		seller: {
 			name: 'Book Lover VN',
 			slug: 'booklover-vn',
+			rating: 4.8,
+			reviews: 1234,
+			booksSold: 3200,
 		},
-		image: '/images/logo.png',
+		image: '/images/books/it/clean-code.jpg',
 		description:
 			'Gunty was born and raised in South Bend, Indiana. She graduated from the University of Notre Dame with a Bachelor of Arts in English and from New York University.',
 	},
@@ -35,9 +38,10 @@ const booksData = [
 
 const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { id } = use(params)
-	const [activeTab, setActiveTab] = useState<
-		'description' | 'reviews' | 'seller'
-	>('description')
+	const [quantity, setQuantity] = useState(1)
+	const [activeTab, setActiveTab] = useState<'description' | 'reviews'>(
+		'description',
+	)
 
 	const { data: reviewsData } = useGetBookReviews(id)
 	const reviewStats = reviewsData?.result?.stats
@@ -46,200 +50,207 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	if (!book) return notFound()
 
 	return (
-		<div className='min-h-screen bg-white px-6 sm:px-12 py-10'>
-			<Link
-				href={routes.dashboard}
-				className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6'
-			>
-				<ArrowLeft className='w-4 h-4' />
-				<span className='text-sm font-medium'>Back to Shop</span>
-			</Link>
+		<div className='min-h-screen bg-slate-50'>
+			<div className='mx-auto max-w-7xl px-4 sm:px-8 py-10'>
+				{/* Back */}
+				<Link
+					href={routes.dashboard}
+					className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-8'
+				>
+					<ArrowLeft className='w-4 h-4' />
+					Back to shop
+				</Link>
 
-			<div className='flex flex-col sm:flex-row gap-8'>
-				<Image
-					src={book.image || '/images/logo.png'}
-					alt={book.title}
-					width={320}
-					height={480}
-					sizes='(max-width: 640px) 100vw, 320px'
-					className='w-full sm:w-[320px] h-[480px] object-cover rounded-2xl shadow-lg'
-					priority
-				/>
-
-				<div className='flex-1 space-y-3'>
-					<div className='flex items-start justify-between'>
-						<h1 className='text-3xl font-bold'>{book.title}</h1>
-						<button className='p-2 rounded-full text-sky-500 border border-sky-400 hover:bg-sky-50 transition'>
-							💙
-						</button>
+				{/* ================= TOP ================= */}
+				<div className='grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12'>
+					{/* Image */}
+					<div className='flex justify-center self-start'>
+						<Image
+							src={book.image}
+							alt={book.title}
+							width={380}
+							height={560}
+							className='rounded-3xl shadow-xl object-cover'
+							priority
+						/>
 					</div>
 
-					<p className='text-gray-500 italic text-lg'>by {book.author}</p>
+					{/* Info */}
+					<div className='space-y-8'>
+						{/* MAIN INFO */}
+						<div className='rounded-3xl bg-white p-8 shadow-sm space-y-6'>
+							{/* Title */}
+							<div className='flex justify-between items-start gap-4'>
+								<div>
+									<h1 className='text-3xl font-bold leading-tight'>
+										{book.title}
+									</h1>
+									<p className='text-gray-500 italic mt-1'>by {book.author}</p>
+								</div>
 
-					<div className='grid grid-cols-2 gap-y-1 text-sm mt-4'>
-						<p>
-							<span className='font-semibold'>Categories:</span> {book.category}
-						</p>
-						<p>
-							<span className='font-semibold'>Sold-by:</span>{' '}
-							<Link
-								href={routes.seller.publicProfile(book.seller.slug)}
-								className='text-sky-500 hover:text-sky-600 font-semibold'
-							>
-								{book.seller.name}
-							</Link>
-						</p>
-						<p>
-							<span className='font-semibold'>Condition:</span> {book.condition}
-						</p>
-						{reviewStats && reviewStats.totalReviews > 0 ? (
-							<p className='flex items-center gap-1'>
-								<span className='font-semibold'>Rating:</span>
-								<Star size={16} className='text-yellow-400 fill-yellow-400' />
-								<span className='font-semibold'>
-									{reviewStats.averageRating.toFixed(1)}
+								<button className='p-2 rounded-full border hover:bg-slate-100'>
+									<Heart className='text-red-500' />
+								</button>
+							</div>
+
+							{/* Meta */}
+							<div className='flex flex-wrap gap-2 text-sm'>
+								<span className='rounded-full bg-slate-100 px-3 py-1'>
+									📂 {book.category}
 								</span>
-								<span className='text-gray-500'>
-									({reviewStats.totalReviews}{' '}
-									{reviewStats.totalReviews === 1 ? 'review' : 'reviews'})
+								<span className='rounded-full bg-slate-100 px-3 py-1'>
+									📘 {book.condition}
 								</span>
-							</p>
-						) : (
-							<p className='flex items-center gap-1 text-gray-500'>
-								<span className='font-semibold'>Rating:</span>
-								<span>No reviews yet</span>
-							</p>
-						)}
-					</div>
 
-					<div className='mt-3'>
-						<p className='text-red-500 text-2xl font-semibold'>
-							${book.price.toFixed(2)}
-						</p>
-						<p className='line-through text-gray-400 text-sm'>
-							${book.oldPrice}
-						</p>
-					</div>
+								{reviewStats?.totalReviews ? (
+									<span className='flex items-center gap-1 rounded-full bg-yellow-50 px-3 py-1 font-semibold text-yellow-600'>
+										<Star className='w-4 h-4 fill-yellow-400' />
+										{reviewStats.averageRating.toFixed(1)}
+										<span className='text-yellow-500'>
+											({reviewStats.totalReviews})
+										</span>
+									</span>
+								) : (
+									<span className='rounded-full bg-slate-100 px-3 py-1 text-gray-500'>
+										No reviews yet
+									</span>
+								)}
+							</div>
 
-					{/* Nút hành động */}
-					<div className='flex items-center gap-3 mt-6'>
-						<div className='flex items-center border rounded-lg'>
-							<button className='px-3 py-1 text-xl'>-</button>
-							<span className='px-3'>1</span>
-							<button className='px-3 py-1 text-xl'>+</button>
+							{/* Price */}
+							<div className='flex items-end gap-3'>
+								<p className='text-3xl font-bold text-red-500'>
+									${book.price.toFixed(2)}
+								</p>
+								<p className='line-through text-gray-400'>${book.oldPrice}</p>
+							</div>
+
+							{/* CTA */}
+							<div className='space-y-4 pt-2'>
+								<div className='flex items-center gap-4'>
+									<div className='flex items-center border rounded-full overflow-hidden'>
+										<button
+											onClick={() => setQuantity(q => Math.max(1, q - 1))}
+											className='px-4 py-2 hover:bg-slate-100'
+										>
+											-
+										</button>
+										<span className='px-4 font-semibold'>{quantity}</span>
+										<button
+											onClick={() => setQuantity(q => q + 1)}
+											className='px-4 py-2 hover:bg-slate-100'
+										>
+											+
+										</button>
+									</div>
+
+									<button className='flex-1 rounded-full bg-slate-900 text-white py-3 font-semibold hover:bg-slate-800'>
+										Add to Cart
+									</button>
+								</div>
+
+								<button className='w-full rounded-full bg-sky-500 text-white py-3 font-semibold hover:bg-sky-600'>
+									Buy Now
+								</button>
+							</div>
 						</div>
 
-						<button className='px-5 py-2 rounded-lg bg-gray-800 text-white hover:bg-gray-700 transition'>
-							Add to Cart
-						</button>
-						<button className='px-5 py-2 rounded-lg bg-sky-500 text-white hover:bg-sky-600 transition'>
-							Buy Now
-						</button>
-					</div>
+						{/* ================= SELLER ================= */}
+						<div className='rounded-3xl bg-white p-6 shadow-sm border'>
+							<p className='text-sm text-gray-500 mb-4 flex items-center gap-2'>
+								<Store className='w-4 h-4' />
+								Sold by
+							</p>
 
-					{/* Delivery info */}
-					<div className='mt-8 bg-gray-50 border rounded-lg p-5 text-sm'>
-						<p className='font-semibold mb-1'>🚚 Delivery Info</p>
-						<p>Ships from Ho Chi Minh City</p>
-						<p>Estimated days: 2–3 days</p>
-						<p>Free shipping on orders over $20</p>
-					</div>
-				</div>
-			</div>
+							<div className='flex items-center justify-between gap-6'>
+								<div className='flex items-center gap-4'>
+									<div className='w-14 h-14 rounded-full bg-sky-100 flex items-center justify-center text-sky-600 font-bold text-lg'>
+										{book.seller.name.charAt(0)}
+									</div>
 
-			{/* Tabs + Content */}
-			<div className='mt-12 border-b flex gap-8 text-base font-semibold'>
-				<button
-					onClick={() => setActiveTab('description')}
-					className={`pb-2 ${
-						activeTab === 'description'
-							? 'text-sky-500 border-b-2 border-sky-500'
-							: 'text-gray-500'
-					}`}
-				>
-					Description
-				</button>
-				<button
-					onClick={() => setActiveTab('reviews')}
-					className={`pb-2 ${
-						activeTab === 'reviews'
-							? 'text-sky-500 border-b-2 border-sky-500'
-							: 'text-gray-500'
-					}`}
-				>
-					Reviews
-				</button>
-				<button
-					onClick={() => setActiveTab('seller')}
-					className={`pb-2 ${
-						activeTab === 'seller'
-							? 'text-sky-500 border-b-2 border-sky-500'
-							: 'text-gray-500'
-					}`}
-				>
-					Seller
-				</button>
-			</div>
+									<div>
+										<Link
+											href={routes.seller.publicProfile(book.seller.slug)}
+											className='font-semibold hover:text-sky-600'
+										>
+											{book.seller.name}
+										</Link>
 
-			{/* Tab Content */}
-			<div className='mt-6'>
-				{activeTab === 'description' && (
-					<p className='text-gray-700 leading-relaxed text-justify'>
-						{book.description}
-					</p>
-				)}
-				{activeTab === 'reviews' && <BookReviews bookId={id} />}
-				{activeTab === 'seller' && (
-					<div className='space-y-4'>
-						<h3 className='font-semibold text-lg'>About the Seller</h3>
-						<div className='border rounded-lg p-6'>
-							<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
-								<div>
-									<p className='font-medium mb-2'>{book.seller.name}</p>
-									<p className='text-sm text-muted-foreground'>
-										Seller information and ratings will appear here.
-									</p>
+										<p className='text-xs text-gray-500'>
+											{book.seller.booksSold.toLocaleString()} books sold
+										</p>
+										<p className='text-xs text-yellow-500'>
+											⭐ {book.seller.rating} (
+											{book.seller.reviews.toLocaleString()})
+										</p>
+									</div>
 								</div>
-								<Link
-									href={routes.seller.publicProfile(book.seller.slug)}
-									className='inline-flex items-center justify-center rounded-full bg-slate-900 text-white text-sm font-semibold px-5 py-2 hover:bg-slate-800 transition'
-								>
-									View full profile
-								</Link>
+
+								<div className='flex gap-2'>
+									<Link
+										href={routes.seller.publicProfile(book.seller.slug)}
+										className='rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-slate-50'
+									>
+										View shop
+									</Link>
+									<button className='rounded-full bg-sky-500 px-4 py-1.5 text-sm font-semibold text-white hover:bg-sky-600'>
+										Follow
+									</button>
+								</div>
 							</div>
 						</div>
 					</div>
-				)}
-			</div>
-
-			{/* AI Recommendation */}
-			<div className='mt-10'>
-				<h3 className='font-semibold text-lg flex items-center gap-1'>
-					⭐ AI Recommendation
-				</h3>
-
-				<div className='flex gap-4 overflow-x-auto mt-4 pb-4'>
-					{[1, 2, 3, 4].map(i => (
-						<div
-							key={i}
-							className='min-w-[160px] flex-shrink-0 space-y-1 hover:scale-105 transition'
-						>
-							<Image
-								src={`https://picsum.photos/200/300?random=${i}`}
-								alt='recommend'
-								width={200}
-								height={300}
-								className='w-full h-48 object-cover rounded-xl'
-							/>
-							<p className='text-sm font-medium truncate'>The Kite Runner</p>
-							<p className='text-red-500 text-sm font-semibold'>
-								${14.99 + i * 2}
-							</p>
-						</div>
-					))}
 				</div>
+
+				{/* ================= TABS ================= */}
+				<div className='mt-20 rounded-3xl bg-white p-8 shadow-sm'>
+					<div className='flex gap-10 border-b font-semibold'>
+						{['description', 'reviews'].map(tab => (
+							<button
+								key={tab}
+								onClick={() => setActiveTab(tab as any)}
+								className={`pb-3 capitalize transition ${
+									activeTab === tab
+										? 'border-b-2 border-sky-500 text-sky-500'
+										: 'text-gray-500 hover:text-gray-700'
+								}`}
+							>
+								{tab}
+							</button>
+						))}
+					</div>
+
+					<div className='mt-6'>
+						{activeTab === 'description' && (
+							<p className='text-gray-700 leading-relaxed max-w-3xl'>
+								{book.description}
+							</p>
+						)}
+						{activeTab === 'reviews' && <BookReviews bookId={id} />}
+					</div>
+				</div>
+
+				<RecommendedBooks
+					books={[
+						{
+							id: '11',
+							title: 'Kafka on the Shore',
+							image: 'https://picsum.photos/300/400?11',
+							price: 21,
+							rating: 4.7,
+						},
+						{
+							id: '12',
+							title: 'Norwegian Wood',
+							image: 'https://picsum.photos/300/400?12',
+							price: 17.5,
+							rating: 4.6,
+						},
+					]}
+				/>
 			</div>
 		</div>
 	)
 }
+
 export default BookDetailPage
