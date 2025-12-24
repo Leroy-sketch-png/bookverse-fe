@@ -13,16 +13,16 @@ import { roleHandlers } from './roles'
 
 // Combine all handlers from different domains
 export const handlers = [
-    ...authHandlers,
-    ...bookHandlers,
-    ...authorHandlers,
-    ...categoryHandlers,
-    ...listingHandlers,
-    ...cartHandlers,
-    ...cartItemHandlers,
-    ...voucherHandlers,
-    ...shippingAddressHandlers,
-    ...profileHandlers,
-    ...userHandlers,
-    ...roleHandlers,
+	...authHandlers,
+	...bookHandlers,
+	...authorHandlers,
+	...categoryHandlers,
+	...listingHandlers,
+	...cartHandlers,
+	...cartItemHandlers,
+	...voucherHandlers,
+	...shippingAddressHandlers,
+	...profileHandlers,
+	...userHandlers,
+	...roleHandlers,
 ]
