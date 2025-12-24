@@ -11,19 +11,6 @@ export const userHandlers = [
         return HttpResponse.json(wrapResponse(mutableState.users))
     }),
 
-    // Get User by ID
-    http.get(`${BASE_URL}/users/:userId`, async ({ params }) => {
-        await delay()
-        const { userId } = params
-        const user = mutableState.users.find((u: { id: number }) => u.id === parseInt(userId as string))
-
-        if (!user) {
-            return HttpResponse.json(notFoundResponse('User not found'), { status: 404 })
-        }
-
-        return HttpResponse.json(wrapResponse(user))
-    }),
-
     // Get My Info
     http.get(`${BASE_URL}/users/my-info`, async ({ request }) => {
         await delay()
@@ -33,6 +20,18 @@ export const userHandlers = [
         }
 
         const user = mutableState.users[0]
+        return HttpResponse.json(wrapResponse(user))
+    }),
+
+    // Get User by ID
+    http.get(`${BASE_URL}/users/:userId`, async ({ params }) => {
+        await delay()
+        const { userId } = params
+        const user = mutableState.users.find((u) => u.id === parseInt(userId as string))
+
+        if (!user) {
+            return HttpResponse.json(notFoundResponse('User not found'), { status: 404 })
+        }
         return HttpResponse.json(wrapResponse(user))
     }),
 
