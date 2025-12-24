@@ -31,7 +31,7 @@ export const voucherHandlers = [
         const body = await request.json() as any
 
         const newVoucher = {
-            id: mutableVouchers.length + 1,
+            id: Math.max(...mutableVouchers.map((v) => v.id), 0) + 1,
             code: body.code,
             discountType: body.discountType,
             discountValue: body.discountValue,
