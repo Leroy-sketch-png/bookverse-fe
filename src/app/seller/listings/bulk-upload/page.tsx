@@ -30,25 +30,25 @@ export default function BulkUploadPage() {
 	}
 
 	return (
-		<div className='min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8'>
+		<div className='min-h-screen bg-muted/30 py-8 px-4 sm:px-6 lg:px-8'>
 			<div className='max-w-7xl mx-auto'>
 				{/* Header */}
 				<div className='mb-8'>
 					<Link
 						href={routes.seller.listings}
-						className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-4'
+						className='inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-4'
 					>
 						<ArrowLeft className='w-4 h-4' />
-						<span className='text-sm font-medium'>Back to Listings</span>
+						<span className='text-sm font-medium'>Back to Products</span>
 					</Link>
 
 					<div className='flex items-center gap-3 mb-2'>
-						<h1 className='text-3xl font-bold text-slate-800'>
+						<h1 className='text-3xl font-bold text-foreground'>
 							Bulk Upload Books
 						</h1>
 						<ProBadge variant='compact' />
 					</div>
-					<p className='text-slate-600'>
+					<p className='text-muted-foreground'>
 						Upload multiple book listings at once using a CSV file (up to 100
 						books per upload)
 					</p>

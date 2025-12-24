@@ -10,7 +10,7 @@ const AppLayout = ({ children }: AppLayoutProps) => {
 	return (
 		<div className='flex flex-col min-h-screen'>
 			<main className='flex-1'>
-				<div className='mx-auto px-6'>{children}</div>
+				<div className='mx-auto md:px-6'>{children}</div>
 			</main>
 		</div>
 	)

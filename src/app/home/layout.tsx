@@ -64,11 +64,8 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 		<div className='flex flex-col min-h-screen'>
 			<header className='sticky top-0 z-50 bg-white backdrop-blur-md border-b border-slate-200'>
 				<div className='flex items-center justify-between px-6 py-4 relative'>
-					<div className='hidden md:block'>
-						<Logo />
-					</div>
-
-					<nav className='flex items-center md:gap-10 gap-8'>
+					<Logo />
+					<nav className='items-center md:gap-10 gap-8 md:flex hidden'>
 						{navItems.map(item => {
 							const Icon = item.icon
 							const active = isActive(item.href)
