@@ -1,7 +1,7 @@
 'use client'
 
-import { Search, Library, Sparkles } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { HeartIcon, Search, Sparkles } from 'lucide-react'
 
 interface WelcomeSectionProps {
 	user: { fullName: string } | null
@@ -83,8 +83,8 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
               active:scale-[0.98]
             '
 					>
-						<Library className='h-4 w-4' />
-						My Library
+						<HeartIcon className='h-4 w-4' />
+						My Wishlist
 					</button>
 				</div>
 			</div>
