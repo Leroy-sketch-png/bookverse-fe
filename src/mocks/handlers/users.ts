@@ -15,7 +15,7 @@ export const userHandlers = [
     http.get(`${BASE_URL}/users/:userId`, async ({ params }) => {
         await delay()
         const { userId } = params
-        const user = mutableState.users.find((u) => u.id === parseInt(userId as string))
+        const user = mutableState.users.find((u: { id: number }) => u.id === parseInt(userId as string))
 
         if (!user) {
             return HttpResponse.json(notFoundResponse('User not found'), { status: 404 })
@@ -41,7 +41,7 @@ export const userHandlers = [
         await delay()
         const { userId } = params
         const body = await request.json() as any
-        const userIndex = mutableState.users.findIndex((u) => u.id === parseInt(userId as string))
+        const userIndex = mutableState.users.findIndex((u: { id: number }) => u.id === parseInt(userId as string))
 
         if (userIndex === -1) {
             return HttpResponse.json(notFoundResponse('User not found'), { status: 404 })
@@ -60,7 +60,7 @@ export const userHandlers = [
     http.delete(`${BASE_URL}/users/:userId`, async ({ params }) => {
         await delay()
         const { userId } = params
-        const userIndex = mutableState.users.findIndex((u) => u.id === parseInt(userId as string))
+        const userIndex = mutableState.users.findIndex((u: { id: number }) => u.id === parseInt(userId as string))
 
         if (userIndex === -1) {
             return HttpResponse.json(notFoundResponse('User not found'), { status: 404 })

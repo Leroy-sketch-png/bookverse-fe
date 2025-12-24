@@ -16,7 +16,7 @@ export const authorHandlers = [
     http.get(`${BASE_URL}/author/:id`, async ({ params }) => {
         await delay()
         const { id } = params
-        const author = mutableState.authors.find((a) => a.olid === id)
+        const author = mutableState.authors.find((a: { olid: string }) => a.olid === id)
 
         if (!author) {
             return HttpResponse.json(notFoundResponse('Author not found'), { status: 404 })
@@ -30,7 +30,7 @@ export const authorHandlers = [
         await delay()
         const { name } = params
         const searchName = (name as string).toLowerCase()
-        const authors = mutableState.authors.filter((a) =>
+        const authors = mutableState.authors.filter((a: { name: string }) =>
             a.name.toLowerCase().includes(searchName)
         )
 
@@ -42,7 +42,7 @@ export const authorHandlers = [
         await delay()
         const { national } = params
         const authors = mutableState.authors.filter(
-            (a) => a.nationality.toLowerCase() === (national as string).toLowerCase()
+            (a: { nationality: string }) => a.nationality.toLowerCase() === (national as string).toLowerCase()
         )
 
         return HttpResponse.json(wrapResponse(authors))
@@ -72,7 +72,7 @@ export const authorHandlers = [
         await delay()
         const { id } = params
         const body = await request.json() as any
-        const authorIndex = mutableState.authors.findIndex((a) => a.olid === id)
+        const authorIndex = mutableState.authors.findIndex((a: { olid: string }) => a.olid === id)
 
         if (authorIndex === -1) {
             return HttpResponse.json(notFoundResponse('Author not found'), { status: 404 })
@@ -90,7 +90,7 @@ export const authorHandlers = [
     http.delete(`${BASE_URL}/author/:id`, async ({ params }) => {
         await delay()
         const { id } = params
-        const authorIndex = mutableState.authors.findIndex((a) => a.olid === id)
+        const authorIndex = mutableState.authors.findIndex((a: { olid: string }) => a.olid === id)
 
         if (authorIndex === -1) {
             return HttpResponse.json(notFoundResponse('Author not found'), { status: 404 })

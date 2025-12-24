@@ -25,7 +25,7 @@ export const shippingAddressHandlers = [
         }
 
         const { addressId } = params
-        const address = mutableState.addresses.find((a) => a.id === parseInt(addressId as string))
+        const address = mutableState.addresses.find((a: { id: number }) => a.id === parseInt(addressId as string))
 
         if (!address) {
             return HttpResponse.json(notFoundResponse('Address not found'), { status: 404 })
@@ -42,7 +42,7 @@ export const shippingAddressHandlers = [
             return HttpResponse.json(unauthorizedResponse(), { status: 401 })
         }
 
-        const defaultAddress = mutableState.addresses.find((a) => a.isDefault)
+        const defaultAddress = mutableState.addresses.find((a: { isDefault: boolean }) => a.isDefault)
 
         if (!defaultAddress) {
             return HttpResponse.json(notFoundResponse('No default address set'), { status: 404 })
@@ -78,7 +78,7 @@ export const shippingAddressHandlers = [
 
         // If setting as default, unset others
         if (newAddress.isDefault) {
-            mutableState.addresses.forEach((a) => (a.isDefault = false))
+            mutableState.addresses.forEach((a: { isDefault: boolean }) => (a.isDefault = false))
         }
 
         mutableState.addresses.push(newAddress)
@@ -97,7 +97,7 @@ export const shippingAddressHandlers = [
         const { addressId } = params
         const body = await request.json() as any
         const addressIndex = mutableState.addresses.findIndex(
-            (a) => a.id === parseInt(addressId as string)
+            (a: { id: number }) => a.id === parseInt(addressId as string)
         )
 
         if (addressIndex === -1) {
@@ -123,7 +123,7 @@ export const shippingAddressHandlers = [
 
         const { addressId } = params
         const addressIndex = mutableState.addresses.findIndex(
-            (a) => a.id === parseInt(addressId as string)
+            (a: { id: number }) => a.id === parseInt(addressId as string)
         )
 
         if (addressIndex === -1) {
@@ -131,7 +131,7 @@ export const shippingAddressHandlers = [
         }
 
         // Unset all defaults
-        mutableState.addresses.forEach((a) => (a.isDefault = false))
+        mutableState.addresses.forEach((a: { isDefault: boolean }) => (a.isDefault = false))
         // Set this one as default
         mutableState.addresses[addressIndex].isDefault = true
 
@@ -148,7 +148,7 @@ export const shippingAddressHandlers = [
 
         const { addressId } = params
         const addressIndex = mutableState.addresses.findIndex(
-            (a) => a.id === parseInt(addressId as string)
+            (a: { id: number }) => a.id === parseInt(addressId as string)
         )
 
         if (addressIndex === -1) {

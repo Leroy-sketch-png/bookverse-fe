@@ -11,7 +11,7 @@ export const voucherHandlers = [
     http.get(`${BASE_URL}/vouchers/:code`, async ({ params }) => {
         await delay()
         const { code } = params
-        const voucher = mutableVouchers.find((v) => v.code === code)
+        const voucher = mutableVouchers.find((v: { code: string }) => v.code === code)
 
         if (!voucher) {
             return HttpResponse.json(notFoundResponse('Voucher not found'), { status: 404 })
@@ -58,7 +58,7 @@ export const voucherHandlers = [
         }
 
         const { id } = params
-        const voucherIndex = mutableVouchers.findIndex((v) => v.id === parseInt(id as string))
+        const voucherIndex = mutableVouchers.findIndex((v: { id: number }) => v.id === parseInt(id as string))
 
         if (voucherIndex === -1) {
             return HttpResponse.json(notFoundResponse('Voucher not found'), { status: 404 })

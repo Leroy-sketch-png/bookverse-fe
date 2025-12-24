@@ -15,7 +15,7 @@ export const listingHandlers = [
     http.get(`${BASE_URL}/listing/:id`, async ({ params }) => {
         await delay()
         const { id } = params
-        const listing = mutableState.listings.find((l) => l.id === parseInt(id as string))
+        const listing = mutableState.listings.find((l: { id: number }) => l.id === parseInt(id as string))
 
         if (!listing) {
             return HttpResponse.json(notFoundResponse('Listing not found'), { status: 404 })
@@ -80,7 +80,7 @@ export const listingHandlers = [
             return HttpResponse.json(notFoundResponse('Listing ID required'), { status: 400 })
         }
 
-        const listingIndex = mutableState.listings.findIndex((l) => l.id === parseInt(id))
+        const listingIndex = mutableState.listings.findIndex((l: { id: number }) => l.id === parseInt(id))
 
         if (listingIndex === -1) {
             return HttpResponse.json(notFoundResponse('Listing not found'), { status: 404 })
@@ -111,7 +111,7 @@ export const listingHandlers = [
             return HttpResponse.json(notFoundResponse('Listing ID required'), { status: 400 })
         }
 
-        const listingIndex = mutableState.listings.findIndex((l) => l.id === parseInt(id))
+        const listingIndex = mutableState.listings.findIndex((l: { id: number }) => l.id === parseInt(id))
 
         if (listingIndex === -1) {
             return HttpResponse.json(notFoundResponse('Listing not found'), { status: 404 })
@@ -139,7 +139,7 @@ export const listingHandlers = [
             return HttpResponse.json(notFoundResponse('Listing ID required'), { status: 400 })
         }
 
-        const listingIndex = mutableState.listings.findIndex((l) => l.id === parseInt(id))
+        const listingIndex = mutableState.listings.findIndex((l: { id: number }) => l.id === parseInt(id))
 
         if (listingIndex === -1) {
             return HttpResponse.json(notFoundResponse('Listing not found'), { status: 404 })
@@ -168,7 +168,7 @@ export const listingHandlers = [
             return HttpResponse.json(notFoundResponse('Listing ID required'), { status: 400 })
         }
 
-        const listingIndex = mutableState.listings.findIndex((l) => l.id === parseInt(id))
+        const listingIndex = mutableState.listings.findIndex((l: { id: number }) => l.id === parseInt(id))
 
         if (listingIndex === -1) {
             return HttpResponse.json(notFoundResponse('Listing not found'), { status: 404 })
@@ -194,7 +194,7 @@ export const listingHandlers = [
             return HttpResponse.json(notFoundResponse('Listing ID required'), { status: 400 })
         }
 
-        const listingIndex = mutableState.listings.findIndex((l) => l.id === parseInt(id))
+        const listingIndex = mutableState.listings.findIndex((l: { id: number }) => l.id === parseInt(id))
 
         if (listingIndex === -1) {
             return HttpResponse.json(notFoundResponse('Listing not found'), { status: 404 })

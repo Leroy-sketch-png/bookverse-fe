@@ -57,7 +57,7 @@ export const cartHandlers = [
             )
         }
 
-        const voucher = mockVouchers.find((v) => v.code === voucherCode)
+        const voucher = mockVouchers.find((v: { code: string }) => v.code === voucherCode)
 
         if (!voucher) {
             return HttpResponse.json(

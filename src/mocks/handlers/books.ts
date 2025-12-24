@@ -21,25 +21,25 @@ export const bookHandlers = [
         if (q) {
             const query = q.toLowerCase()
             filteredBooks = filteredBooks.filter(
-                (book) =>
+                (book: { title: string; description: string; authors: Array<{ name: string }> }) =>
                     book.title.toLowerCase().includes(query) ||
                     book.description.toLowerCase().includes(query) ||
-                    book.authors.some((author) => author.name.toLowerCase().includes(query))
+                    book.authors.some((author: { name: string }) => author.name.toLowerCase().includes(query))
             )
         }
 
         // Filter by author
         if (authorId) {
-            filteredBooks = filteredBooks.filter((book) =>
-                book.authors.some((author) => author.olid === authorId)
+            filteredBooks = filteredBooks.filter((book: { authors: Array<{ olid: string }> }) =>
+                book.authors.some((author: { olid: string }) => author.olid === authorId)
             )
         }
 
         // Filter by category
         if (categoryId) {
             const catId = parseInt(categoryId)
-            filteredBooks = filteredBooks.filter((book) =>
-                book.categories.some((cat) => cat.id === catId)
+            filteredBooks = filteredBooks.filter((book: { categories: Array<{ id: number }> }) =>
+                book.categories.some((cat: { id: number }) => cat.id === catId)
             )
         }
 
@@ -63,7 +63,7 @@ export const bookHandlers = [
     http.get(`${BASE_URL}/books/:bookId`, async ({ params }) => {
         await delay()
         const { bookId } = params
-        const book = mockBooks.find((b) => b.id === parseInt(bookId as string))
+        const book = mockBooks.find((b: { id: number }) => b.id === parseInt(bookId as string))
 
         if (!book) {
             return HttpResponse.json(notFoundResponse('Book not found'), { status: 404 })

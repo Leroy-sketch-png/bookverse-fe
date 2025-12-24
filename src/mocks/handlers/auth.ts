@@ -30,7 +30,7 @@ export const authHandlers = [
 
         // Find user by email or username
         const user = mockUsers.find(
-            (u) => u.email === body.emailOrUsername || u.username === body.emailOrUsername
+            (u: { email: string; username: string }) => u.email === body.emailOrUsername || u.username === body.emailOrUsername
         )
 
         if (!user) {
