@@ -52,8 +52,9 @@ export const cartItemHandlers = [
             cart.cartItems[existingItemIndex].quantity += body.quantity
         } else {
             // Add new item
+            const newId = Math.max(...cart.cartItems.map((item: any) => item.id), 0) + 1
             const newItem = {
-                id: cart.cartItems.length + 1,
+                id: newId,
                 listingId: body.listingId,
                 quantity: body.quantity,
                 price: listing.price,
