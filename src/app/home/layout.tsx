@@ -62,7 +62,10 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 
 	return (
 		<div className='flex flex-col min-h-screen'>
-			<header className='sticky top-0 z-50 bg-white backdrop-blur-md border-b border-slate-200'>
+			<header
+				className='sticky top-0 z-50 bg-white backdrop-blur-md border-b border-slate-200'
+				style={{ height: 'var(--header-height)' }}
+			>
 				<div className='flex items-center justify-between px-6 py-4 relative'>
 					<Logo />
 					<nav className='items-center md:gap-10 gap-8 md:flex hidden'>

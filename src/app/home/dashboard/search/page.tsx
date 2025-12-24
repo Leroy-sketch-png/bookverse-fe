@@ -1,30 +1,26 @@
 'use client'
 
-import { useState } from 'react'
-import { Search, Filter, X, Camera, Barcode } from 'lucide-react'
-import Image from 'next/image'
+import { Filter } from 'lucide-react'
+import { useEffect, useState } from 'react'
+
+import ActiveFilters from '@/app/home/dashboard/search/components/ActiveFilters'
+import BookGrid from '@/app/home/dashboard/search/components/BookGrid'
+import FilterSidebar from '@/app/home/dashboard/search/components/FilterSidebar'
+import HeroSection from '@/app/home/dashboard/search/components/HeroSection'
+import SearchBar from '@/app/home/dashboard/search/components/SearchBar'
+import SectionIntro from '@/app/home/dashboard/search/components/SectionIntro'
+import SortSelect from '@/app/home/dashboard/search/components/SortSelect'
+
+import { booksData } from '@/app/home/dashboard/search/data/books'
+import { useSearchFilters } from '@/hooks/useSearchFilters'
+
+/* -------------------- MOCK DATA -------------------- */
 
 const quickCategories = [
-	{
-		name: 'Fiction',
-		count: '2,847 books',
-		color: 'from-indigo-400 to-indigo-200',
-	},
-	{
-		name: 'Non-fiction',
-		count: '1,932 books',
-		color: 'from-amber-400 to-amber-200',
-	},
-	{
-		name: 'Textbooks',
-		count: '856 books',
-		color: 'from-emerald-400 to-emerald-200',
-	},
-	{
-		name: 'Vietnamese',
-		count: '1,268 books',
-		color: 'from-cyan-400 to-cyan-200',
-	},
+	{ name: 'Fiction', count: 124 },
+	{ name: 'Business', count: 58 },
+	{ name: 'Science', count: 92 },
+	{ name: 'Kids', count: 41 },
 ]
 
 const filters = {
@@ -40,208 +36,95 @@ const sortOptions = [
 	'Newest Listings',
 ]
 
-const aiSuggestions = [
-	{
-		title: 'The Kite Runner',
-		price: '$14.99',
-		img: 'https://m.media-amazon.com/images/I/81WcnNQ-TBL._AC_UF894,1000_QL80_.jpg',
-	},
-	{
-		title: 'Atomic Habits',
-		price: '$19.99',
-		img: 'https://m.media-amazon.com/images/I/91bYsX41DVL.jpg',
-	},
-	{
-		title: 'Sapiens',
-		price: '$22.99',
-		img: 'https://m.media-amazon.com/images/I/713jIoMO3UL.jpg',
-	},
-	{
-		title: 'The Art of War',
-		price: '$11.99',
-		img: 'https://m.media-amazon.com/images/I/81WcnNQ-TBL._AC_UF894,1000_QL80_.jpg',
-	},
-]
+/* -------------------- PAGE -------------------- */
 
 export default function SearchPage() {
-	const [searchQuery, setSearchQuery] = useState('')
-	const [activeFilters, setActiveFilters] = useState<string[]>([])
-	const [sortBy, setSortBy] = useState(sortOptions[0])
 	const [showFilters, setShowFilters] = useState(false)
+	const [activeCategory, setActiveCategory] = useState<string | null>(null)
+	const PAGE_SIZE = 8
 
-	const toggleFilter = (filter: string) => {
-		setActiveFilters(prev =>
-			prev.includes(filter)
-				? prev.filter(f => f !== filter)
-				: [...prev, filter],
-		)
-	}
+	/* -------- SEARCH LOGIC -------- */
+	const {
+		searchInput,
+		setSearchInput,
+		result,
+		total,
+		activeFilters,
+		toggleFilter,
+		clearFilter,
+		clearAllFilters,
+		sortBy,
+		setSortBy,
+	} = useSearchFilters({
+		data: booksData,
+		debounceMs: 500,
+	})
 
-	const clearFilter = (filter: string) => {
-		setActiveFilters(prev => prev.filter(f => f !== filter))
-	}
+	/* -------- RESET PAGE WHEN SEARCH / FILTER CHANGE -------- */
+	useEffect(() => {
+		setActiveCategory(null)
+	}, [searchInput, activeFilters, sortBy])
 
 	return (
-		<div className='min-h-screen bg-gradient-to-b from-cyan-50 to-white pb-24 px-4 md:px-8'>
-			<div className='pt-10 text-center'>
-				<h1 className='text-3xl font-extrabold text-gray-900'>
-					Find Your Next Great Read
-				</h1>
-				<p className='text-gray-600 mt-2 text-sm md:text-base'>
-					Explore books, authors, and genres you’ll love 📚✨
-				</p>
-			</div>
+		<div className='min-h-screen px-4 md:py-6 md:mb-10 mb-4'>
+			{/* HERO */}
+			<HeroSection />
 
-			<div className='flex justify-center gap-3 mt-5'>
-				<button className='flex items-center gap-2 px-4 py-2 border border-cyan-200 rounded-xl bg-cyan-100 hover:bg-cyan-200 transition shadow-sm'>
-					<Camera className='w-4 h-4 text-gray-700' />
-					<span className='text-gray-700 text-sm font-medium'>
-						Photo Search
-					</span>
-				</button>
-				<button className='flex items-center gap-2 px-4 py-2 border border-cyan-200 rounded-xl bg-cyan-100 hover:bg-cyan-200 transition shadow-sm'>
-					<Barcode className='w-4 h-4 text-gray-700' />
-					<span className='text-gray-700 text-sm font-medium'>
-						Scan Barcode
-					</span>
-				</button>
-			</div>
+			<SectionIntro />
 
-			<div className='grid grid-cols-1 lg:grid-cols-4 gap-6 mt-10'>
-				<aside
-					className={`bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-5 h-fit sticky top-20 border border-gray-100 z-30 transition-all ${
-						showFilters ? 'block' : 'hidden lg:block'
-					}`}
-				>
-					<div className='flex justify-between items-center mb-4'>
-						<h2 className='text-lg font-semibold text-gray-800 flex items-center gap-2'>
-							<Filter className='w-4 h-4 text-gray-600' /> Filters
-						</h2>
-						<button
-							className='lg:hidden text-sm text-cyan-600 font-semibold'
-							onClick={() => setShowFilters(false)}
-						>
-							Close
-						</button>
-					</div>
+			{/* MAIN LAYOUT */}
+			<div className='grid grid-cols-1 lg:grid-cols-4 gap-6 mt-6'>
+				{/* FILTER SIDEBAR */}
+				<FilterSidebar
+					filters={filters}
+					activeFilters={activeFilters}
+					toggleFilter={toggleFilter}
+					show={showFilters}
+					onClose={() => setShowFilters(false)}
+				/>
 
-					{Object.entries(filters).map(([group, options]) => (
-						<div key={group} className='mb-5'>
-							<h3 className='text-sm font-bold text-gray-700 mb-2 border-b border-gray-100 pb-1'>
-								{group}
-							</h3>
-							<div className='space-y-2'>
-								{options.map(option => (
-									<label
-										key={option}
-										className='flex items-center gap-2 cursor-pointer text-sm text-gray-700 hover:text-cyan-600 transition'
-									>
-										<input
-											type='checkbox'
-											checked={activeFilters.includes(option)}
-											onChange={() => toggleFilter(option)}
-											className='accent-cyan-500'
-										/>
-										{option}
-									</label>
-								))}
-							</div>
-						</div>
-					))}
-				</aside>
-
+				{/* CONTENT */}
 				<section className='lg:col-span-3'>
-					<div className='flex justify-between items-center mb-4'>
-						<h2 className='text-lg font-semibold text-gray-900'>
-							{aiSuggestions.length} results found
+					{/* HEADER */}
+					<div className='flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3 mb-5'>
+						<h2 className='inline-flex items-baseline gap-2 text-2xl font-semibold text-gray-900'>
+							{total}
+							<span className='text-lg font-normal text-gray-500'>
+								results found
+							</span>
 						</h2>
-						<div className='flex items-center gap-3'>
+
+						<div className='flex flex-wrap items-center gap-3'>
 							<button
-								className='lg:hidden flex items-center gap-1 text-cyan-600 font-semibold'
 								onClick={() => setShowFilters(true)}
+								className='lg:hidden inline-flex items-center gap-1.5 rounded-xl
+        bg-cyan-50 text-cyan-700 px-3 py-1.5 text-sm font-semibold
+        hover:bg-cyan-100 transition'
 							>
-								<Filter className='w-4 h-4' /> Filter
+								<Filter className='w-4 h-4' />
+								Filter
 							</button>
-							<div className='flex items-center gap-2'>
-								<span className='text-sm text-gray-600'>Sort by:</span>
-								<select
-									value={sortBy}
-									onChange={e => setSortBy(e.target.value)}
-									className='border border-gray-200 rounded-lg text-sm py-1.5 px-2.5 bg-white/80 backdrop-blur-sm focus:outline-none'
-								>
-									{sortOptions.map(opt => (
-										<option key={opt}>{opt}</option>
-									))}
-								</select>
-							</div>
+
+							<SortSelect
+								value={sortBy}
+								options={sortOptions}
+								onChange={setSortBy}
+							/>
 						</div>
 					</div>
 
-					<div className='mt-3 mb-6 relative'>
-						<Search className='absolute left-4 top-3.5 text-gray-400 w-5 h-5' />
-						<input
-							type='text'
-							placeholder='Search books, authors, ISBN...'
-							value={searchQuery}
-							onChange={e => setSearchQuery(e.target.value)}
-							className='w-full pl-12 pr-4 py-3 text-base bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-cyan-400 shadow-sm'
-						/>
-					</div>
+					{/* SEARCH */}
+					<SearchBar value={searchInput} onChange={setSearchInput} />
 
-					<div className='grid grid-cols-2 md:grid-cols-4 gap-4 mb-8'>
-						{quickCategories.map((cat, i) => (
-							<div
-								key={i}
-								className={`bg-gradient-to-br ${cat.color} p-4 rounded-2xl text-center shadow-md cursor-pointer hover:scale-[1.03] transition transform`}
-							>
-								<p className='font-semibold text-gray-800'>{cat.name}</p>
-								<p className='text-xs text-gray-600 mt-1'>{cat.count}</p>
-							</div>
-						))}
-					</div>
+					{/* ACTIVE FILTERS */}
+					<ActiveFilters
+						filters={activeFilters}
+						onRemove={clearFilter}
+						onClear={clearAllFilters}
+					/>
 
-					{activeFilters.length > 0 && (
-						<div className='bg-white/80 p-3 rounded-xl shadow-sm mb-4 flex flex-wrap gap-2 border border-gray-100'>
-							{activeFilters.map(f => (
-								<div
-									key={f}
-									className='bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full flex items-center gap-2 text-sm'
-								>
-									{f}
-									<button onClick={() => clearFilter(f)}>
-										<X className='w-3 h-3' />
-									</button>
-								</div>
-							))}
-							<button
-								onClick={() => setActiveFilters([])}
-								className='ml-auto text-sm text-blue-600 font-medium hover:underline'
-							>
-								Clear all
-							</button>
-						</div>
-					)}
-
-					<div className='grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4'>
-						{aiSuggestions.map((book, index) => (
-							<div
-								key={index}
-								className='bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-3 hover:shadow-lg hover:-translate-y-1 transition cursor-pointer'
-							>
-								<Image
-									src={book.img}
-									alt={book.title}
-									className='w-full h-44 object-cover rounded-xl mb-3'
-									width={200}
-									height={200}
-								/>
-								<h3 className='text-sm font-semibold text-gray-900 line-clamp-2 mb-1'>
-									{book.title}
-								</h3>
-								<p className='text-cyan-600 font-bold text-sm'>{book.price}</p>
-							</div>
-						))}
-					</div>
+					{/* RESULTS */}
+					<BookGrid books={result} pageSize={PAGE_SIZE} />
 				</section>
 			</div>
 		</div>
