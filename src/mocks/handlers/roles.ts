@@ -18,8 +18,10 @@ export const roleHandlers = [
         await delay()
         const body = await request.json() as any
 
+        const newId = Math.max(...mutableRoles.map(r => r.id), 0) + 1
+
         const newRole = {
-            id: mutableRoles.length + 1,
+            id: newId,
             name: body.name,
             description: body.description || '',
         }
