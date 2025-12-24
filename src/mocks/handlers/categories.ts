@@ -16,8 +16,13 @@ export const categoryHandlers = [
         await delay()
         const body = await request.json() as any
 
+        const nextId =
+            mutableState.categories.length > 0
+                ? Math.max(...mutableState.categories.map((c: { id: number }) => c.id)) + 1
+                : 1
+
         const newCategory = {
-            id: mutableState.categories.length + 1,
+            id: nextId,
             name: body.name,
             slug: body.slug || body.name.toLowerCase().replace(/\s+/g, '-'),
             description: body.description || '',
