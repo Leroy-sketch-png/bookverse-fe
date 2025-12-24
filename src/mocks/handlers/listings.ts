@@ -44,7 +44,8 @@ export const listingHandlers = [
 
 		const body = (await request.json()) as any
 
-		const newId = Math.max(...mutableState.listings.map((l: { id: any }) => l.id), 0) + 1
+		const newId =
+			Math.max(...mutableState.listings.map((l: { id: any }) => l.id), 0) + 1
 
 		const newListing = {
 			id: newId,

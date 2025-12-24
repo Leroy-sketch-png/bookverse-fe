@@ -30,7 +30,9 @@ export const shippingAddressHandlers = [
 			return HttpResponse.json(unauthorizedResponse(), { status: 401 })
 		}
 
-		const defaultAddress = mutableState.addresses.find((a: { isDefault: any }) => a.isDefault)
+		const defaultAddress = mutableState.addresses.find(
+			(a: { isDefault: any }) => a.isDefault,
+		)
 
 		if (!defaultAddress) {
 			return HttpResponse.json(notFoundResponse('No default address set'), {
@@ -77,7 +79,9 @@ export const shippingAddressHandlers = [
 		const body = (await request.json()) as any
 
 		const newAddress = {
-			id: Math.max(...mutableState.addresses.map((a: { id: any }) => a.id), 0) + 1,
+			id:
+				Math.max(...mutableState.addresses.map((a: { id: any }) => a.id), 0) +
+				1,
 			userId: 1,
 			fullName: body.fullName,
 			phoneNumber: body.phoneNumber,
