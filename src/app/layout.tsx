@@ -1,4 +1,5 @@
 import AppProviders from '@/components/providers/AppProviders'
+import { MSWProvider } from '@/components/providers/MSWProvider'
 import fonts from '@/configs/fonts'
 import { cn } from '@/lib/utils'
 import type { Metadata } from 'next'
@@ -23,25 +24,27 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className={cn(fonts.sans.className, 'text-[0.9375rem]')}>
-				<NextTopLoader
-					color='#11DCE8'
-					crawlSpeed={200}
-					height={3}
-					showSpinner={false}
-					shadow={false}
-				/>
-				<AppProviders>{children}</AppProviders>
-				<Footer />
-				<ToastContainer
-					position='bottom-right'
-					autoClose={4000}
-					hideProgressBar={false}
-					newestOnTop={false}
-					closeOnClick
-					pauseOnHover
-					draggable
-					theme='colored'
-				/>
+				<MSWProvider>
+					<NextTopLoader
+						color='#11DCE8'
+						crawlSpeed={200}
+						height={3}
+						showSpinner={false}
+						shadow={false}
+					/>
+					<AppProviders>{children}</AppProviders>
+					<Footer />
+					<ToastContainer
+						position='bottom-right'
+						autoClose={4000}
+						hideProgressBar={false}
+						newestOnTop={false}
+						closeOnClick
+						pauseOnHover
+						draggable
+						theme='colored'
+					/>
+				</MSWProvider>
 			</body>
 		</html>
 	)
