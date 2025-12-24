@@ -34,8 +34,10 @@ export const listingHandlers = [
 
         const body = await request.json() as any
 
+        const newId = Math.max(...mutableState.listings.map((l) => l.id), 0) + 1
+
         const newListing = {
-            id: mutableState.listings.length + 1,
+            id: newId,
             bookMetaId: body.bookMetaId,
             bookTitle: body.listing.titleOverride || 'New Book Listing',
             sellerId: 2, // Mock seller ID
