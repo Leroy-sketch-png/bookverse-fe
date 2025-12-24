@@ -34,7 +34,7 @@ export const userHandlers = [
 		await delay()
 		const { userId } = params
 		const user = mutableState.users.find(
-			u => u.id === parseInt(userId as string),
+			(u: { id: number }) => u.id === parseInt(userId as string),
 		)
 
 		if (!user) {
