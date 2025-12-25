@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { HeartIcon, Search, Sparkles } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 interface WelcomeSectionProps {
 	user: { fullName: string } | null
@@ -15,6 +16,8 @@ const getGreeting = () => {
 }
 
 const WelcomeSection = ({ user }: WelcomeSectionProps) => {
+	const router = useRouter()
+
 	return (
 		<motion.div
 			initial={{ opacity: 0, y: 16 }}
@@ -64,8 +67,9 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
               text-sm font-medium text-white
               transition
               hover:bg-indigo-700
-              active:scale-[0.98]
+              active:scale-[0.98] cursor-pointer
             '
+						onClick={() => router.push('/home/dashboard/search')}
 					>
 						<Search className='h-4 w-4' />
 						Search books
@@ -80,8 +84,9 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
               text-sm font-medium text-slate-700
               transition
               hover:bg-slate-50
-              active:scale-[0.98]
+              active:scale-[0.98] cursor-pointer
             '
+						onClick={() => router.push('/home/dashboard/wishlist')}
 					>
 						<HeartIcon className='h-4 w-4' />
 						My Wishlist

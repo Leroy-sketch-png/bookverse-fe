@@ -29,7 +29,7 @@ export default function BookGrid({ books, pageSize = 8 }: Props) {
 	return (
 		<div className='space-y-8'>
 			{/* GRID */}
-			<div className='grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4'>
+			<div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4'>
 				{paginatedBooks.map((book, i) => (
 					<BookCard key={i} book={book} />
 				))}

@@ -129,20 +129,6 @@ const PopularBooks = () => {
 						Most loved and highly rated by readers
 					</p>
 				</div>
-
-				<button
-					className='
-					w-fit
-      inline-flex items-center gap-1.5
-      text-sm font-medium text-indigo-600
-      px-3 py-1.5 rounded-md
-      hover:bg-indigo-50 hover:text-indigo-700
-      transition
-    '
-				>
-					See all
-					<span>→</span>
-				</button>
 			</div>
 
 			<div
