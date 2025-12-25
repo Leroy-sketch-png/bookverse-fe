@@ -10,7 +10,7 @@ export default function SectionIntro({
 	description = 'Explore a wide collection of books and refine your search to find the perfect match.',
 }: Props) {
 	return (
-		<section className='mt-10'>
+		<section className='mt-10' id='intro-section'>
 			<div className='flex flex-col gap-1'>
 				<h2 className='text-xl font-semibold text-slate-800 tracking-tight'>
 					{title}

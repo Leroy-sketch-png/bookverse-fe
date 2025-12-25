@@ -75,11 +75,13 @@ export default function OrderHistory() {
 	}
 
 	return (
-		<div className='p-6 max-w-7xl mx-auto space-y-6'>
+		<div className='md:p-6 md:max-w-7xl md:mx-auto space-y-6'>
 			{/* Header */}
-			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
+			<div className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
 				<div>
-					<h1 className='text-3xl font-bold tracking-tight'>Order History</h1>
+					<h1 className='text-2xl md:text-3xl font-bold tracking-tight'>
+						Order History
+					</h1>
 					<p className='text-muted-foreground mt-1'>
 						View and manage your order history
 					</p>
@@ -116,53 +118,57 @@ export default function OrderHistory() {
 			<Card className='border shadow-sm'>
 				<CardContent className='p-0'>
 					<div className='overflow-x-auto'>
-						<table className='w-full text-sm'>
+						<table className='w-full text-sm min-w-[600px] md:min-w-full'>
 							<thead>
 								<tr className='border-b bg-muted/50'>
-									<th className='px-6 py-4 text-left font-semibold text-foreground'>
+									<th className='px-4 md:px-6 py-3 text-left font-semibold text-foreground'>
 										Order ID
 									</th>
-									<th className='px-6 py-4 text-left font-semibold text-foreground'>
+									<th className='px-4 md:px-6 py-3 text-left font-semibold text-foreground'>
 										Date
 									</th>
-									<th className='px-6 py-4 text-left font-semibold text-foreground'>
+									<th className='px-4 md:px-6 py-3 text-left font-semibold text-foreground'>
 										Total
 									</th>
-									<th className='px-6 py-4 text-left font-semibold text-foreground'>
+									<th className='px-4 md:px-6 py-3 text-left font-semibold text-foreground'>
 										Status
 									</th>
-									<th className='px-6 py-4 text-left font-semibold text-foreground'>
+									<th className='px-4 md:px-6 py-3 text-left font-semibold text-foreground'>
 										Actions
 									</th>
 								</tr>
 							</thead>
 							<tbody>
-								{filteredOrders.map((order, index) => (
+								{filteredOrders.map((order, idx) => (
 									<tr
 										key={order.id}
 										className={`border-b transition-colors hover:bg-muted/30 ${
-											index === filteredOrders.length - 1 ? 'border-b-0' : ''
+											idx === filteredOrders.length - 1 ? 'border-b-0' : ''
 										}`}
 									>
-										<td className='px-6 py-4 font-medium'>{order.id}</td>
-										<td className='px-6 py-4 text-muted-foreground'>
+										<td className='px-4 md:px-6 py-3 font-medium'>
+											{order.id}
+										</td>
+										<td className='px-4 md:px-6 py-3 text-muted-foreground'>
 											{order.date}
 										</td>
-										<td className='px-6 py-4 font-semibold'>{order.total}</td>
-										<td className='px-6 py-4'>
+										<td className='px-4 md:px-6 py-3 font-semibold'>
+											{order.total}
+										</td>
+										<td className='px-4 md:px-6 py-3'>
 											<Badge variant={getStatusVariant(order.status)}>
 												{order.status}
 											</Badge>
 										</td>
-										<td className='px-6 py-4'>
-											<div className='flex gap-2'>
+										<td className='px-4 md:px-6 py-3'>
+											<div className='flex flex-col sm:flex-row gap-2'>
 												<Button
 													size='sm'
 													variant={
 														order.status === 'Cancelled' ? 'outline' : 'default'
 													}
 													disabled={order.status === 'Cancelled'}
-													className='min-w-24'
+													className='min-w-[100px]'
 												>
 													{order.status === 'Cancelled'
 														? 'Cancelled'
@@ -171,7 +177,7 @@ export default function OrderHistory() {
 												<Button
 													size='sm'
 													variant='outline'
-													className='min-w-20'
+													className='min-w-[80px]'
 												>
 													Reorder
 												</Button>
@@ -195,7 +201,7 @@ export default function OrderHistory() {
 			</Card>
 
 			{/* Pagination */}
-			<div className='flex justify-center items-center gap-2'>
+			<div className='flex flex-col sm:flex-row justify-center items-center gap-2'>
 				<Button size='sm' variant='outline' disabled>
 					Previous
 				</Button>

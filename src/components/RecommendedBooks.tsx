@@ -36,21 +36,6 @@ const RecommendedBooks = () => {
 						Hand-picked books based on your reading taste
 					</p>
 				</div>
-
-				<button
-					onClick={() => router.push('/discover')}
-					className='
-					w-fit
-      inline-flex items-center gap-1.5
-      text-sm font-medium text-indigo-600
-      px-3 py-1.5 rounded-md
-      hover:bg-indigo-50 hover:text-indigo-700
-      transition
-    '
-				>
-					Explore more
-					<span className='text-base leading-none'>→</span>
-				</button>
 			</div>
 
 			{/* Navigation */}

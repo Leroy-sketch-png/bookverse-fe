@@ -1,7 +1,7 @@
 'use client'
 
 import { Filter } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import ActiveFilters from '@/app/home/dashboard/search/components/ActiveFilters'
 import BookGrid from '@/app/home/dashboard/search/components/BookGrid'
@@ -12,16 +12,10 @@ import SectionIntro from '@/app/home/dashboard/search/components/SectionIntro'
 import SortSelect from '@/app/home/dashboard/search/components/SortSelect'
 
 import { booksData } from '@/app/home/dashboard/search/data/books'
+import { useDeviceSize } from '@/hooks'
 import { useSearchFilters } from '@/hooks/useSearchFilters'
 
 /* -------------------- MOCK DATA -------------------- */
-
-const quickCategories = [
-	{ name: 'Fiction', count: 124 },
-	{ name: 'Business', count: 58 },
-	{ name: 'Science', count: 92 },
-	{ name: 'Kids', count: 41 },
-]
 
 const filters = {
 	Category: ['Fiction', 'Non-fiction', 'Textbooks', 'Vietnamese'],
@@ -40,8 +34,8 @@ const sortOptions = [
 
 export default function SearchPage() {
 	const [showFilters, setShowFilters] = useState(false)
-	const [activeCategory, setActiveCategory] = useState<string | null>(null)
-	const PAGE_SIZE = 8
+	const [width] = useDeviceSize()
+	const pageSize = width < 640 ? 2 : width < 1024 ? 4 : 8
 
 	/* -------- SEARCH LOGIC -------- */
 	const {
@@ -59,11 +53,6 @@ export default function SearchPage() {
 		data: booksData,
 		debounceMs: 500,
 	})
-
-	/* -------- RESET PAGE WHEN SEARCH / FILTER CHANGE -------- */
-	useEffect(() => {
-		setActiveCategory(null)
-	}, [searchInput, activeFilters, sortBy])
 
 	return (
 		<div className='min-h-screen px-4 md:py-6 md:mb-10 mb-4'>
@@ -94,7 +83,7 @@ export default function SearchPage() {
 							</span>
 						</h2>
 
-						<div className='flex flex-wrap items-center gap-3'>
+						<div className='flex flex-wrap items-center justify-between gap-3'>
 							<button
 								onClick={() => setShowFilters(true)}
 								className='lg:hidden inline-flex items-center gap-1.5 rounded-xl
@@ -124,7 +113,7 @@ export default function SearchPage() {
 					/>
 
 					{/* RESULTS */}
-					<BookGrid books={result} pageSize={PAGE_SIZE} />
+					<BookGrid books={result} pageSize={pageSize} />
 				</section>
 			</div>
 		</div>

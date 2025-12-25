@@ -1,6 +1,6 @@
 'use client'
 
-import { CreditCardIcon, ArrowLeftIcon } from 'lucide-react'
+import { ArrowLeftIcon, CreditCardIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import CheckoutSteps from '../components/CheckoutSteps'
@@ -36,6 +36,7 @@ const sampleCartItems = [
 export default function PaymentPage() {
 	const [cartItems, setCartItems] = useState<typeof sampleCartItems>([])
 	const [isMounted, setIsMounted] = useState(false)
+	const [loading, setLoading] = useState(false)
 
 	useEffect(() => {
 		setIsMounted(true)
@@ -50,8 +51,30 @@ export default function PaymentPage() {
 		)
 	}
 
+	const handleStripeCheckout = async () => {
+		try {
+			setLoading(true)
+
+			// Mock API call
+			const res = await new Promise<{ checkoutUrl: string }>(resolve =>
+				setTimeout(
+					() => resolve({ checkoutUrl: '/mock-stripe-checkout' }),
+					1000,
+				),
+			)
+
+			// Redirect
+			window.location.href = res.checkoutUrl
+		} catch (error) {
+			console.error('Stripe checkout failed', error)
+		} finally {
+			setLoading(false)
+		}
+	}
+
 	return (
 		<>
+			{/* Back link mobile */}
 			<div className='md:hidden mb-4'>
 				<Link
 					href='/checkout/shipping'
@@ -65,100 +88,38 @@ export default function PaymentPage() {
 			<CheckoutSteps currentStep={2} />
 
 			<div className='grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8'>
+				{/* Payment Section */}
 				<div className='lg:col-span-2'>
 					<div className='bg-white rounded-lg sm:rounded-xl shadow-sm'>
 						<div className='p-4 sm:p-6'>
 							<div className='flex items-center gap-2 mb-4'>
 								<CreditCardIcon className='w-5 h-5 text-indigo-600' />
 								<h2 className='text-lg sm:text-xl font-semibold text-slate-800'>
-									Payment Method
+									Payment Method (Stripe)
 								</h2>
 							</div>
 
-							<div className='space-y-4'>
-								<div className='grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4'>
-									<div className='border-2 border-indigo-600 bg-indigo-50 rounded-lg p-3 text-center cursor-pointer'>
-										<div className='font-semibold text-indigo-600 text-sm'>
-											Credit Card
-										</div>
-									</div>
-									<div className='border border-slate-300 rounded-lg p-3 text-center cursor-pointer hover:border-slate-400'>
-										<div className='font-semibold text-slate-700 text-sm'>
-											PayPal
-										</div>
-									</div>
-									<div className='border border-slate-300 rounded-lg p-3 text-center cursor-pointer hover:border-slate-400'>
-										<div className='font-semibold text-slate-700 text-sm'>
-											Apple Pay
-										</div>
-									</div>
-								</div>
+							<p className='text-sm text-slate-600 mb-4'>
+								Click the button below to pay with Stripe. No card details
+								required.
+							</p>
 
-								<div>
-									<label className='block text-sm font-medium text-slate-700 mb-2'>
-										Card Number
-									</label>
-									<input
-										type='text'
-										placeholder='XXXX XXXX XXXX XXXX'
-										className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
-									/>
-								</div>
-
-								<div className='grid grid-cols-2 gap-4'>
-									<div>
-										<label className='block text-sm font-medium text-slate-700 mb-2'>
-											Expiration Date
-										</label>
-										<input
-											type='text'
-											placeholder='MM/YY'
-											className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
-										/>
-									</div>
-									<div>
-										<label className='block text-sm font-medium text-slate-700 mb-2'>
-											CVV
-										</label>
-										<input
-											type='text'
-											placeholder='XXX'
-											className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
-										/>
-									</div>
-								</div>
-
-								<div className='pt-4 border-t border-slate-200'>
-									<h3 className='text-md font-semibold text-slate-800 mb-3'>
-										Billing Address
-									</h3>
-									<label className='flex items-center gap-2 text-sm text-slate-700'>
-										<input type='checkbox' defaultChecked className='rounded' />
-										Same as shipping address
-									</label>
-								</div>
-							</div>
-						</div>
-
-						<div className='p-4 sm:p-6 border-t border-slate-200 bg-slate-50'>
-							<div className='flex flex-col sm:flex-row gap-3 justify-between'>
-								<Link
-									href='../checkout/shipping'
-									className='px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors text-center text-sm sm:text-base'
-								>
-									Back to Shipping
-								</Link>
-								<Link
-									href='../checkout/confirmation'
-									className='px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors text-center text-sm sm:text-base'
-								>
-									Place Order & Pay
-								</Link>
-							</div>
+							<button
+								onClick={handleStripeCheckout}
+								disabled={loading}
+								className={`w-full sm:w-auto px-6 py-3 cursor-pointer rounded-lg font-semibold text-white transition-colors ${
+									loading
+										? 'bg-indigo-400 cursor-not-allowed'
+										: 'bg-indigo-600 hover:bg-indigo-700'
+								}`}
+							>
+								{loading ? 'Redirecting...' : 'Pay with Stripe'}
+							</button>
 						</div>
 					</div>
 				</div>
 
+				{/* Order Summary */}
 				<div className='lg:col-span-1'>
 					<OrderSummary cartItems={cartItems} />
 				</div>

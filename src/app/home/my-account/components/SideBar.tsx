@@ -1,4 +1,5 @@
 'use client'
+
 import { useGetSellerStats } from '@/hooks/use-seller'
 import { useUserStore } from '@/store'
 import { CreditCard, MapPin, Shield, ShoppingCart, User } from 'lucide-react'
@@ -33,32 +34,33 @@ const SideBar = () => {
 	}
 
 	return (
-		<aside className='w-75 bg-white border-r'>
-			<nav className='flex flex-col space-y-1 px-3 py-2 md:gap-2 gap-1'>
-				{tabs.map(t => {
-					const Icon = t.icon
-					const isActive = activeTab === t.value
-					const showNotificationBadge = t.showBadge && pendingOrdersCount > 0
+		<nav
+			className='flex flex-col space-y-1 md:gap-2 gap-1 px-3 py-2 md:pt-4 pt-10 
+		md:border-r border-gray-200'
+		>
+			{tabs.map(t => {
+				const Icon = t.icon
+				const isActive = activeTab === t.value
+				const showNotificationBadge = t.showBadge && pendingOrdersCount > 0
 
-					return (
-						<button
-							key={t.value}
-							onClick={() => handleTabClick(t.value)}
-							className={`flex items-center gap-3 px-4 py-3 cursor-pointer rounded-md text-sm font-medium transition-colors duration-150 relative
-								${isActive ? 'bg-gray-200 text-black' : 'text-gray-700 hover:bg-gray-100'}`}
-						>
-							<Icon className='w-5 h-5' />
-							{t.name}
-							{showNotificationBadge && (
-								<span className='ml-auto bg-orange-500 text-white text-xs font-bold rounded-full h-5 min-w-5 px-1.5 flex items-center justify-center'>
-									{pendingOrdersCount}
-								</span>
-							)}
-						</button>
-					)
-				})}
-			</nav>
-		</aside>
+				return (
+					<button
+						key={t.value}
+						onClick={() => handleTabClick(t.value)}
+						className={`flex items-center gap-3 px-4 py-3 cursor-pointer rounded-md text-sm font-medium transition-colors duration-150 relative
+					${isActive ? 'bg-gray-200 text-black' : 'text-gray-700 hover:bg-gray-100'}`}
+					>
+						<Icon className='w-5 h-5' />
+						{t.name}
+						{showNotificationBadge && (
+							<span className='ml-auto bg-orange-500 text-white text-xs font-bold rounded-full h-5 min-w-5 px-1.5 flex items-center justify-center'>
+								{pendingOrdersCount}
+							</span>
+						)}
+					</button>
+				)
+			})}
+		</nav>
 	)
 }
 

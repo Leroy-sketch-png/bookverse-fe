@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useLayoutEffect } from 'react'
 
-export const useDeviceSize = () => {
+export const useDeviceSize = (): [number, number] => {
 	const [width, setWidth] = useState(0)
 	const [height, setHeight] = useState(0)
 
@@ -9,7 +9,7 @@ export const useDeviceSize = () => {
 		setHeight(window.innerHeight)
 	}
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		handleWindowResize()
 		window.addEventListener('resize', handleWindowResize)
 		return () => window.removeEventListener('resize', handleWindowResize)

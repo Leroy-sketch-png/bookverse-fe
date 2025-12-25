@@ -6,7 +6,11 @@ import Image from 'next/image'
 
 const HeroSection = () => {
 	return (
-		<section className='relative overflow-hidden rounded-3xl bg-gradient-to-r from-green-500 via-teal-500 to-blue-500 px-6 py-10 md:px-10 md:py-14 text-white'>
+		<section
+			className='relative overflow-hidden rounded-3xl bg-gradient-to-r 
+		from-green-500 via-teal-500 to-blue-500 px-6 py-10 md:px-10 md:py-14 text-white
+		md:mt-0 mt-4'
+		>
 			{/* Background decoration */}
 			<div className='absolute -top-16 -right-16 w-64 h-64 bg-white/10 rounded-full blur-3xl' />
 			<div className='absolute -bottom-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl' />
@@ -47,12 +51,24 @@ const HeroSection = () => {
 							Discover books
 						</Link>
 
-						<Link
-							href='/home/dashboard/search'
-							className='inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-2.5 font-semibold hover:bg-white/10 transition'
+						<button
+							className='inline-flex items-center gap-2 rounded-xl 
+	border border-white/30 px-5 py-2.5 font-semibold 
+	hover:bg-white/10 transition cursor-pointer'
+							onClick={() => {
+								const section = document.getElementById('intro-section')
+								if (section) {
+									const yOffset = -80 // khoảng trống trên cùng, tùy header cao bao nhiêu
+									const y =
+										section.getBoundingClientRect().top +
+										window.pageYOffset +
+										yOffset
+									window.scrollTo({ top: y, behavior: 'smooth' })
+								}
+							}}
 						>
 							Search now
-						</Link>
+						</button>
 					</div>
 				</div>
 

@@ -35,7 +35,7 @@ export default function BookCard({ book }: { book: Book }) {
 			hover:shadow-lg transition-all cursor-pointer'
 		>
 			{/* Cover */}
-			<div className='relative h-56 overflow-hidden rounded-t-2xl bg-slate-100'>
+			<div className='relative md:h-56 h-65 overflow-hidden rounded-t-2xl bg-slate-100'>
 				<Image
 					src={book.coverUrl}
 					alt={book.title}
@@ -44,7 +44,10 @@ export default function BookCard({ book }: { book: Book }) {
 				/>
 
 				{hasDiscount && (
-					<span className='absolute top-3 left-3 rounded-full bg-red-500 px-2 py-1 text-xs font-semibold text-white'>
+					<span
+						className='absolute top-3 left-3 rounded-full bg-red-500 px-2 
+					py-1 text-xs font-semibold text-white'
+					>
 						-{book.discount}%
 					</span>
 				)}
@@ -52,7 +55,10 @@ export default function BookCard({ book }: { book: Book }) {
 
 			{/* Content */}
 			<div className='flex flex-col gap-2 p-4 flex-1'>
-				<h3 className='line-clamp-2 min-h-[3rem] font-semibold text-slate-800 group-hover:text-indigo-600 transition'>
+				<h3
+					className='line-clamp-2 min-h-[3rem] font-semibold text-slate-800 
+				group-hover:text-indigo-600 transition'
+				>
 					{book.title}
 				</h3>
 
