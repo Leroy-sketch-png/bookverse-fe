@@ -1,45 +1,45 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { toast } from 'react-toastify'
-import { useRouter } from 'next/navigation'
+import { queryKeys } from '@/configs/query-keys'
+import routes from '@/configs/routes'
 import {
-	registerAsSeller,
-	getSellerListings,
-	getSellerListingsPaginated,
-	createBookListing,
-	getBookListing,
-	updateBookListing,
-	deleteBookListing,
-	getSellerOrders,
-	getSellerOrdersPaginated,
-	updateOrderStatus,
-	getSellerStats,
-	getTopProducts,
-	getTrafficSources,
-	getConversionFunnel,
-	getCustomerInsights,
-	getRevenueTrend,
+	AnalyticsPeriod,
+	BookListingDto,
+	SellerListingsParams,
+	SellerOrdersParams,
+	UpdateOrderStatusDto,
+	UpdatePromotionDto,
+} from '@/lib/@types'
+import { handleAxiosError } from '@/lib/utils'
+import {
 	applyForProSeller,
 	bulkUploadBooks,
-	getPromotions,
-	getPromotion,
+	createBookListing,
 	createPromotion,
-	updatePromotion,
+	deleteBookListing,
 	deletePromotion,
+	getBookListing,
+	getConversionFunnel,
+	getCustomerInsights,
+	getPromotion,
+	getPromotions,
+	getRevenueTrend,
+	getSellerListings,
+	getSellerListingsPaginated,
+	getSellerOrders,
+	getSellerOrdersPaginated,
 	getSellerProfile,
 	getSellerProfileListings,
 	getSellerProfileReviews,
+	getSellerStats,
+	getTopProducts,
+	getTrafficSources,
+	registerAsSeller,
+	updateBookListing,
+	updateOrderStatus,
+	updatePromotion,
 } from '@/services/seller'
-import { queryKeys } from '@/configs/query-keys'
-import routes from '@/configs/routes'
-import { handleAxiosError } from '@/lib/utils'
-import type {
-	BookListingDto,
-	UpdateOrderStatusDto,
-	AnalyticsPeriod,
-	UpdatePromotionDto,
-	SellerListingsParams,
-	SellerOrdersParams,
-} from '@/lib/types'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useRouter } from 'next/navigation'
+import { toast } from 'react-toastify'
 
 export function useRegisterSeller() {
 	const router = useRouter()

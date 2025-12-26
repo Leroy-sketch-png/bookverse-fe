@@ -13,8 +13,8 @@ import {
 	Legend,
 	Filler,
 } from 'chart.js'
-import { AnalyticsPeriod } from '@/lib/types'
 import { useGetRevenueTrend } from '@/hooks/use-seller'
+import { AnalyticsPeriod } from '@/lib/@types'
 
 // Register Chart.js components
 ChartJS.register(
@@ -52,7 +52,7 @@ export default function RevenueChart({
 
 	// Prepare chart data
 	const chartData = {
-		labels: revenueData?.data.map(d => {
+		labels: revenueData?.data.map((d: any) => {
 			const date = new Date(d.date)
 			return date.toLocaleDateString('en-US', {
 				month: 'short',
@@ -62,7 +62,7 @@ export default function RevenueChart({
 		datasets: [
 			{
 				label: 'Revenue',
-				data: revenueData?.data.map(d => d.revenue),
+				data: revenueData?.data.map((d: any) => d.revenue),
 				borderColor: 'rgb(249, 115, 22)', // Orange-500
 				backgroundColor: 'rgba(249, 115, 22, 0.1)',
 				fill: true,

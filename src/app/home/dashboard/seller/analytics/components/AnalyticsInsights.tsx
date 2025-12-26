@@ -1,8 +1,8 @@
 'use client'
 
-import { useGetTopProducts, useGetCustomerInsights } from '@/hooks/use-seller'
-import { AnalyticsPeriod } from '@/lib/types'
 import { LoadingButton } from '@/components/ui/loading-button'
+import { useGetCustomerInsights, useGetTopProducts } from '@/hooks/use-seller'
+import { AnalyticsPeriod } from '@/lib/@types'
 import Image from 'next/image'
 
 interface AnalyticsInsightsProps {
@@ -48,7 +48,7 @@ export default function AnalyticsInsights({
 					<LoadingButton text='Loading...' />
 				) : (
 					<div className='space-y-3'>
-						{topProducts.slice(0, 5).map(product => (
+						{topProducts.slice(0, 5).map((product: any) => (
 							<div
 								key={product.productId}
 								className='flex items-center gap-4 p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'

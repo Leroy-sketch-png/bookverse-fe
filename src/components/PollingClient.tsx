@@ -1,9 +1,9 @@
 'use client'
 
 import { useRefreshToken } from '@/hooks'
-import { RefreshTokenResponse } from '@/lib/types'
+import { RefreshTokenResponse } from '@/lib/@types'
 import { decodeJWT } from '@/lib/utils'
-import { useEffect, useState, useRef, useCallback } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export default function PollingClient() {
 	const [accessToken, setAccessToken] = useState<string>('')

@@ -1,26 +1,26 @@
 'use client'
 
-import { Star, ThumbsUp, MoreVertical, Pencil, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useState } from 'react'
-import {
-	useGetBookReviews,
-	useCreateReview,
-	useMarkReviewHelpful,
-	useUpdateReview,
-	useDeleteReview,
-} from '@/hooks/use-reviews'
-import { LoadingButton } from '@/components/ui/loading-button'
-import { useUserStore, useAuthStore } from '@/store'
-import type { CreateReviewDto } from '@/lib/types'
-import { Textarea } from '@/components/ui/textarea'
-import { Label } from '@/components/ui/label'
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Label } from '@/components/ui/label'
+import { LoadingButton } from '@/components/ui/loading-button'
+import { Textarea } from '@/components/ui/textarea'
+import {
+	useCreateReview,
+	useDeleteReview,
+	useGetBookReviews,
+	useMarkReviewHelpful,
+	useUpdateReview,
+} from '@/hooks/use-reviews'
+import { CreateReviewDto } from '@/lib/@types'
+import { useAuthStore, useUserStore } from '@/store'
+import { MoreVertical, Pencil, Star, ThumbsUp, Trash2 } from 'lucide-react'
+import { useState } from 'react'
 
 export default function BookReviews({ bookId }: { bookId: string }) {
 	const { user } = useUserStore()
@@ -46,7 +46,7 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 	// Check if current user has already reviewed this book
 	const userReview =
 		user && hasHydrated
-			? reviews.find(review => review.userId === user.id)
+			? reviews.find((review: any) => review.userId === user.id)
 			: null
 
 	const handleSubmitReview = () => {
@@ -276,7 +276,7 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 						<p>No reviews yet. Be the first to review this book!</p>
 					</div>
 				) : (
-					reviews.map(review => {
+					reviews.map((review: any) => {
 						const isOwner = user && hasHydrated && review.userId === user.id
 						return (
 							<div key={review.id} className='border rounded-lg p-6'>

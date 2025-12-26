@@ -18,8 +18,8 @@ import {
 	useDeletePromotion,
 	useUpdatePromotion,
 } from '@/hooks/use-seller'
-import type { Promotion } from '@/lib/types'
 import { useUserStore } from '@/store'
+import { Promotion } from '@/lib/@types'
 
 const PromotionsPage = () => {
 	const user = useUserStore(state => state.user)

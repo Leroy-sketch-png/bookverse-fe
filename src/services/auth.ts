@@ -1,5 +1,4 @@
 import { apiEndpoints } from '@/configs/apis'
-import { api } from '@/lib/axios'
 import {
 	ChangePasswordDto,
 	RefreshTokenDto,
@@ -7,7 +6,8 @@ import {
 	SignInDto,
 	SignUpDto,
 	VerifyOtpDto,
-} from '@/lib/types'
+} from '@/lib/@types'
+import { api } from '@/lib/axios'
 
 export const signIn = async (data: SignInDto) => {
 	const res = await api.post(apiEndpoints.auth.signIn, data)

@@ -1,6 +1,6 @@
 'use client'
 
-import { AnalyticsPeriod } from '@/lib/types'
+import { AnalyticsPeriod } from '@/lib/@types'
 
 interface AnalyticsFiltersProps {
 	period: AnalyticsPeriod

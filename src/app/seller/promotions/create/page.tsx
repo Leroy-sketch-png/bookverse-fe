@@ -8,9 +8,9 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { useCreatePromotion, useGetSellerListings } from '@/hooks/use-seller'
-import type { CreatePromotionDto } from '@/lib/types'
 import MultiSelect from '@/components/ui/multi-select'
 import { LoadingButton } from '@/components/ui/loading-button'
+import { CreatePromotionDto } from '@/lib/@types'
 
 const CreatePromotionPage = () => {
 	const { mutate: createPromotion, isPending } = useCreatePromotion()

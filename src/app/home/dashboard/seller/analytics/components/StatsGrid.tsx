@@ -9,8 +9,8 @@ import {
 	Percent,
 } from 'lucide-react'
 import { useGetSellerStats } from '@/hooks/use-seller'
-import { AnalyticsPeriod } from '@/lib/types'
 import { LoadingButton } from '@/components/ui/loading-button'
+import { AnalyticsPeriod } from '@/lib/@types'
 
 interface StatsGridProps {
 	sellerId: number

@@ -233,7 +233,7 @@ const AnalyticsTab = () => {
 								<p className='text-sm'>No orders yet</p>
 							</div>
 						) : (
-							recentOrders.map(order => (
+							recentOrders.map((order: any) => (
 								<div
 									key={order.id}
 									className='flex items-center justify-between p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'
@@ -294,7 +294,7 @@ const AnalyticsTab = () => {
 								<p className='text-sm'>No products sold yet</p>
 							</div>
 						) : (
-							topProducts.map(product => (
+							topProducts.map((product: any) => (
 								<div
 									key={product.productId}
 									className='flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'

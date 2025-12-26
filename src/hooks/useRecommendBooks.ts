@@ -1,4 +1,4 @@
-import { RecommendedBook } from '@/lib/types'
+import { RecommendedBook } from '@/lib/@types'
 import { useEffect, useState } from 'react'
 
 export const useRecommendedBooks = (enabled: boolean) => {
