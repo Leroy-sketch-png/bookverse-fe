@@ -1,4 +1,4 @@
-import { SignInResponse } from '@/lib/types'
+import { SignInResponse } from '@/lib/@types'
 import { handleAxiosError } from '@/lib/utils'
 import { signIn } from '@/services/auth'
 import { useAuthStore } from '@/store'

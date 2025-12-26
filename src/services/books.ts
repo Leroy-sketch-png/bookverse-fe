@@ -1,17 +1,17 @@
 import { apiEndpoints } from '@/configs/apis'
-import { api } from '@/lib/axios'
-import type {
-	BooksResponse,
-	GetBooksParams,
-	ReviewsListResponse,
+import {
+	BooksResult,
 	CreateReviewDto,
+	GetBooksParams,
 	ReviewResponse,
+	ReviewsListResponse,
 	UpdateReviewDto,
-} from '@/lib/types'
+} from '@/lib/@types'
+import { api } from '@/lib/axios'
 
 export const getBooks = async (
 	params?: GetBooksParams,
-): Promise<BooksResponse> => {
+): Promise<BooksResult> => {
 	try {
 		const requestParams = {
 			page: 0,
@@ -19,7 +19,7 @@ export const getBooks = async (
 			...params,
 		}
 
-		const { data } = await api.get<BooksResponse>(apiEndpoints.book.getBooks, {
+		const { data } = await api.get<BooksResult>(apiEndpoints.book.getBooks, {
 			params: requestParams,
 		})
 		return data
@@ -29,11 +29,11 @@ export const getBooks = async (
 	}
 }
 
-export const getTrendingBooks = async (): Promise<BooksResponse> => {
+export const getTrendingBooks = async (): Promise<BooksResult> => {
 	return getBooks({ page: 0, limit: 6 })
 }
 
-export const getAIPicks = async (): Promise<BooksResponse> => {
+export const getAIPicks = async (): Promise<BooksResult> => {
 	return getBooks({ page: 0, limit: 6 })
 }
 

@@ -1,14 +1,14 @@
 'use client'
 
-import React, { useRef } from 'react'
+import routes from '@/configs/routes'
+import { ChevronLeft, ChevronRight, ShoppingCart, Star } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Autoplay } from 'swiper/modules'
+import { useRef } from 'react'
 import 'swiper/css'
 import 'swiper/css/navigation'
-import { Star, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react'
-import routes from '@/configs/routes'
-import Image from 'next/image'
+import { Autoplay, Navigation } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 const PopularBooks = () => {
 	const books = [
@@ -92,7 +92,7 @@ const PopularBooks = () => {
 	const nextRef = useRef<HTMLButtonElement | null>(null)
 
 	const renderStars = (rating: number) => {
-		const stars = []
+		const stars: any[] = []
 		for (let i = 1; i <= 5; i++) {
 			stars.push(
 				<Star

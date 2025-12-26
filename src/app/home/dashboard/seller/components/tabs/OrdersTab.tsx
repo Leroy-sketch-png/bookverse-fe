@@ -3,41 +3,41 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
+	PageSizeSelector,
 	Pagination,
 	PaginationInfo,
-	PageSizeSelector,
 } from '@/components/ui/pagination'
-import {
-	Package,
-	Search,
-	Truck,
-	ArrowUpDown,
-	ArrowUp,
-	ArrowDown,
-	AlertTriangle,
-	CheckSquare,
-	Square,
-	MinusSquare,
-	X,
-	Clock,
-	Download,
-	Filter,
-} from 'lucide-react'
-import { useState, useMemo, useCallback } from 'react'
-import { toast } from 'react-toastify'
-import Papa from 'papaparse'
+import { useDebounce } from '@/hooks/use-debounce'
 import {
 	useGetSellerOrdersPaginated,
 	useUpdateOrderStatus,
 } from '@/hooks/use-seller'
-import Image from 'next/image'
-import type { SellerOrder, SellerOrdersParams } from '@/lib/types'
+import { SellerOrder, SellerOrdersParams } from '@/lib/@types'
 import {
-	OrdersStatsSkeleton,
+	AlertTriangle,
+	ArrowDown,
+	ArrowUp,
+	ArrowUpDown,
+	CheckSquare,
+	Clock,
+	Download,
+	Filter,
+	MinusSquare,
+	Package,
+	Search,
+	Square,
+	Truck,
+	X,
+} from 'lucide-react'
+import Image from 'next/image'
+import Papa from 'papaparse'
+import { useCallback, useMemo, useState } from 'react'
+import { toast } from 'react-toastify'
+import {
 	OrdersCardsSkeleton,
 	OrdersFiltersSkeleton,
+	OrdersStatsSkeleton,
 } from './OrdersSkeleton'
-import { useDebounce } from '@/hooks/use-debounce'
 
 type SortField = SellerOrdersParams['sortBy']
 type SortOrder = SellerOrdersParams['sortOrder']

@@ -1,7 +1,7 @@
 'use client'
 import { apiEndpoints } from '@/configs/apis'
+import { SetupProfileDto } from '@/lib/@types'
 import { api } from '@/lib/axios'
-import { SetupProfileDto } from '@/lib/types'
 
 export const getMe = async () => {
 	const response = await api.get(apiEndpoints.user.me)

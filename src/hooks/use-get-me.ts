@@ -1,5 +1,5 @@
 import queryKeys from '@/configs/query-keys'
-import { GetMeResponse } from '@/lib/types'
+import { GetMeResponse } from '@/lib/@types'
 import { getMe } from '@/services'
 import { useQuery } from '@tanstack/react-query'
 

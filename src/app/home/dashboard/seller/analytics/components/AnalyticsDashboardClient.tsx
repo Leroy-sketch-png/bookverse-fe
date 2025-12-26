@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { AnalyticsPeriod } from '@/lib/types'
 import AnalyticsHeader from './AnalyticsHeader'
 import AnalyticsFilters from './AnalyticsFilters'
 import StatsGrid from './StatsGrid'
@@ -16,6 +15,7 @@ import {
 	useGetRevenueTrend,
 } from '@/hooks/use-seller'
 import { toast } from 'react-toastify'
+import { AnalyticsPeriod } from '@/lib/@types'
 
 interface AnalyticsDashboardClientProps {
 	sellerId: number
@@ -73,7 +73,7 @@ export default function AnalyticsDashboardClient({
 			if (revenueData?.result) {
 				csvContent.push('=== REVENUE TREND ===')
 				csvContent.push('Date,Revenue,Orders')
-				revenueData.result.data.forEach(item => {
+				revenueData.result.data.forEach((item: any) => {
 					csvContent.push(`${item.date},${item.revenue},${item.orders}`)
 				})
 				csvContent.push('')
@@ -83,7 +83,7 @@ export default function AnalyticsDashboardClient({
 			if (topProductsData?.result) {
 				csvContent.push('=== TOP PRODUCTS ===')
 				csvContent.push('Product ID,Title,Price,Sales,Revenue')
-				topProductsData.result.forEach(product => {
+				topProductsData.result.forEach((product: any) => {
 					csvContent.push(
 						`${product.productId},"${product.title}",${product.price},${product.sales},${product.revenue}`,
 					)
@@ -101,7 +101,7 @@ export default function AnalyticsDashboardClient({
 				csvContent.push(
 					`Bounce Rate,${trafficData.result.bounceRate.toFixed(1)}%,-`,
 				)
-				trafficData.result.sources.forEach(source => {
+				trafficData.result.sources.forEach((source: any) => {
 					csvContent.push(
 						`${source.source},${source.visits.toLocaleString()},${source.percentage}%`,
 					)
@@ -116,7 +116,7 @@ export default function AnalyticsDashboardClient({
 				csvContent.push(
 					`Overall Conversion Rate,${conversionData.result.overallConversionRate.toFixed(2)}%,-`,
 				)
-				conversionData.result.steps.forEach(step => {
+				conversionData.result.steps.forEach((step: any) => {
 					csvContent.push(
 						`${step.stage.charAt(0).toUpperCase() + step.stage.slice(1)},${step.count.toLocaleString()},${step.conversionRate.toFixed(2)}%`,
 					)
@@ -144,7 +144,7 @@ export default function AnalyticsDashboardClient({
 				csvContent.push('')
 				csvContent.push('Top Regions:')
 				csvContent.push('Region,Customers')
-				insights.topRegions.forEach(region => {
+				insights.topRegions.forEach((region: any) => {
 					csvContent.push(`${region.region},${region.orders.toLocaleString()}`)
 				})
 				csvContent.push('')

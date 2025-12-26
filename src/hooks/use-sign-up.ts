@@ -1,4 +1,4 @@
-import { SignUpResponse } from '@/lib/types'
+import { SignUpResponse } from '@/lib/@types'
 import { handleAxiosError } from '@/lib/utils'
 import { signUp } from '@/services/auth'
 import { useAppStore } from '@/store'
