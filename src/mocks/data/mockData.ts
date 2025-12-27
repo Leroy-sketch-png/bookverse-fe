@@ -595,7 +595,6 @@ export const mockCollections: Collection[] = [
 		title: 'Must-read for Developers',
 		description: 'Essential books every developer should read',
 		totalBooks: mockBooks.length,
-		coverImageUrl: mockBooks[0].coverImageUrl,
 		books: mockBooks,
 	},
 	{
@@ -603,7 +602,6 @@ export const mockCollections: Collection[] = [
 		title: 'Think Smarter',
 		description: 'Books that sharpen your thinking',
 		totalBooks: mockBooks.length,
-		coverImageUrl: mockBooks[0].coverImageUrl,
 		books: mockBooks,
 	},
 	{
@@ -611,7 +609,6 @@ export const mockCollections: Collection[] = [
 		title: 'Science for Everyone',
 		description: 'Understand the world through science',
 		totalBooks: mockBooks.length,
-		coverImageUrl: mockBooks[0].coverImageUrl,
 		books: mockBooks,
 	},
 	{
@@ -619,7 +616,6 @@ export const mockCollections: Collection[] = [
 		title: 'AI & The Future',
 		description: 'Exploring artificial intelligence and what comes next',
 		totalBooks: mockBooks.length,
-		coverImageUrl: mockBooks[0].coverImageUrl,
 		books: mockBooks,
 	},
 	{
@@ -627,7 +623,6 @@ export const mockCollections: Collection[] = [
 		title: 'Mind & Human Behavior',
 		description: 'Understanding how humans think, feel, and act',
 		totalBooks: mockBooks.length,
-		coverImageUrl: mockBooks[0].coverImageUrl,
 		books: mockBooks,
 	},
 ]

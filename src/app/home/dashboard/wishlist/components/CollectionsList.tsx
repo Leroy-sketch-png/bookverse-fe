@@ -1,8 +1,7 @@
 'use client'
 
 import Modal from '@/components/Modal'
-import { Collection } from '@/lib/@types'
-import { mockCollections } from '@/mocks/data/mockData'
+import { useCollectionStore } from '@/store'
 import { BookOpen, ChevronRight, Trash2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import React, { useMemo, useState } from 'react'
@@ -15,7 +14,7 @@ const CollectionsList = () => {
 	const [selectedCollectionId, setSelectedCollectionId] = useState<
 		string | null
 	>(null)
-	const [collections, setCollections] = useState<Collection[]>(mockCollections)
+	const { collections, removeCollection } = useCollectionStore()
 
 	const pageSize = 4
 
@@ -44,7 +43,7 @@ const CollectionsList = () => {
 
 	const handleConfirmDelete = () => {
 		if (selectedCollectionId) {
-			setCollections(prev => prev.filter(c => c.id !== selectedCollectionId))
+			removeCollection(selectedCollectionId)
 		}
 		setModalOpen(false)
 		setSelectedCollectionId(null)
