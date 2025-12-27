@@ -1,18 +1,11 @@
 'use client'
 import WishlistCard from '@/app/home/dashboard/wishlist/components/WishlistCard'
 import { Button } from '@/components/ui/button'
+import { Book } from '@/lib/@types'
 import { useState } from 'react'
 
-export interface WishlistBook {
-	id: string
-	title: string
-	author: string
-	image: string
-	price?: number
-}
-
 interface WishlistGridProps {
-	books: WishlistBook[]
+	books: Book[]
 	onRemove?: (id: string) => void
 	itemsPerPage?: number
 }
@@ -30,13 +23,12 @@ const WishlistGrid = ({
 
 	return (
 		<section>
-			<div className='grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
+			<div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
 				{currentBooks.map(book => (
 					<WishlistCard key={book.id} book={book} onRemove={onRemove} />
 				))}
 			</div>
 
-			{/* Pagination */}
 			{totalPages > 1 && (
 				<div className='mt-8 flex items-center justify-center gap-4'>
 					<Button

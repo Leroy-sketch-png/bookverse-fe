@@ -8,12 +8,13 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import 'swiper/css/navigation'
 
-import { newReleases } from '@/app/home/dashboard/discover/data/new-releases'
+import { useNewRelease } from '@/hooks/use-new-release'
 import NewReleaseCard from './NewReleaseCard'
 
 const NewReleasesSection = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
+	const { books } = useNewRelease(true)
 
 	return (
 		<section className='relative px-4 md:px-6 flex flex-col gap-4 mb-8'>
@@ -77,7 +78,7 @@ const NewReleasesSection = () => {
 				}}
 				className='w-full'
 			>
-				{newReleases.map(book => (
+				{books.map(book => (
 					<SwiperSlide key={book.id} className='pb-4'>
 						<NewReleaseCard book={book} />
 					</SwiperSlide>
