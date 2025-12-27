@@ -1,13 +1,13 @@
 'use client'
 
-import { curatedCollections } from '@/app/home/dashboard/discover/data/collections'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useRef } from 'react'
+import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Autoplay } from 'swiper/modules'
 
+import { mockCollections } from '@/mocks/data/mockData'
 import 'swiper/css'
 import 'swiper/css/navigation'
 
@@ -68,18 +68,20 @@ const CuratedCollectionsSwiper = () => {
 					swiper.navigation.update()
 				}}
 			>
-				{curatedCollections.map(collection => (
+				{mockCollections.map(collection => (
 					<SwiperSlide key={collection.id} className='pb-4'>
-						<Link href={`/collections/${collection.id}`}>
+						<Link
+							href={`/home/dashboard/discover/collections/${collection.id}`}
+						>
 							<div className='group bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition p-4 h-full'>
 								<div className='flex gap-3 mb-4'>
-									{collection.books.slice(0, 3).map((cover, idx) => (
+									{collection.books.slice(0, 3).map((book, idx) => (
 										<div
 											key={idx}
 											className='relative h-32 w-24 overflow-hidden rounded-lg bg-slate-100'
 										>
 											<Image
-												src={cover}
+												src={book.coverImageUrl}
 												alt={collection.title}
 												fill
 												className='object-cover group-hover:scale-105 transition-transform'

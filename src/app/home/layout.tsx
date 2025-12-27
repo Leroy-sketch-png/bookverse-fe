@@ -32,9 +32,16 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	const pathname = usePathname()
 	const { user } = useUserStore()
 
-	const isActive = (path: string) => {
-		const cleanPath = path.split('?')[0]
-		return pathname === cleanPath
+	const cleanPathname = (pathname || '/').split('?')[0]
+
+	// Hàm kiểm tra active menu
+	const isActive = (menuPath: string, exact = false) => {
+		if (!cleanPathname) return false
+		if (exact) return cleanPathname === menuPath
+		// active nếu menuPath là prefix của URL
+		return (
+			cleanPathname === menuPath || cleanPathname.startsWith(menuPath + '/')
+		)
 	}
 
 	const navItems = [
@@ -43,11 +50,28 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			icon: HomeIcon,
 			href: '/home/dashboard',
 			activeColor: 'text-blue-600',
+			exact: true, // chỉ active khi đúng /home/dashboard
 		},
-		{ name: 'Search', icon: SearchIcon, href: '/home/dashboard/search' },
-		{ name: 'Categories', icon: GridIcon, href: '/home/dashboard/categories' },
-		{ name: 'Discover', icon: CompassIcon, href: '/home/dashboard/discover' },
-		{ name: 'Wishlist', icon: HeartIcon, href: '/home/dashboard/wishlist' },
+		{
+			name: 'Search',
+			icon: SearchIcon,
+			href: '/home/dashboard/search',
+		},
+		{
+			name: 'Categories',
+			icon: GridIcon,
+			href: '/home/dashboard/categories',
+		},
+		{
+			name: 'Discover',
+			icon: CompassIcon,
+			href: '/home/dashboard/discover',
+		},
+		{
+			name: 'Wishlist',
+			icon: HeartIcon,
+			href: '/home/dashboard/wishlist',
+		},
 		...(user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
 					{
@@ -68,17 +92,19 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			>
 				<div className='flex items-center justify-between px-6 py-4 relative'>
 					<Logo />
+
+					{/* Desktop Nav */}
 					<nav className='items-center md:gap-10 gap-8 md:flex hidden'>
 						{navItems.map(item => {
 							const Icon = item.icon
-							const active = isActive(item.href)
+							const active = isActive(item.href, item.exact)
 							return (
 								<Link
 									key={item.name}
 									href={item.href}
 									className={`flex flex-col items-center gap-1 transition-colors ${
 										active
-											? 'text-blue-600'
+											? item.activeColor || 'text-blue-600'
 											: 'text-slate-600 hover:text-slate-800'
 									}`}
 								>
@@ -89,6 +115,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						})}
 					</nav>
 
+					{/* Right-side actions */}
 					<div className='items-center gap-4 hidden md:flex'>
 						<SearchBar />
 						<Popover>
@@ -127,6 +154,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 								</div>
 							</PopoverContent>
 						</Popover>
+
 						<Link
 							href='/home/cart'
 							className='relative p-2 rounded-xl hover:bg-slate-100 transition-colors duration-200'
@@ -138,11 +166,13 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						<Profile />
 					</div>
 
+					{/* Mobile Nav */}
 					<div className='block md:hidden'>
 						<MobileAuthenticatedNavbar />
 					</div>
 				</div>
 			</header>
+
 			<main className='flex-1'>
 				<div className='mx-auto px-6'>{children}</div>
 			</main>

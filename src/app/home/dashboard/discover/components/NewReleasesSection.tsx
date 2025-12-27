@@ -10,6 +10,7 @@ import 'swiper/css/navigation'
 
 import { useNewRelease } from '@/hooks/use-new-release'
 import NewReleaseCard from './NewReleaseCard'
+import BookSlide from '@/components/BookSlide'
 
 const NewReleasesSection = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
@@ -80,7 +81,7 @@ const NewReleasesSection = () => {
 			>
 				{books.map(book => (
 					<SwiperSlide key={book.id} className='pb-4'>
-						<NewReleaseCard book={book} />
+						<BookSlide book={book} />
 					</SwiperSlide>
 				))}
 			</Swiper>
