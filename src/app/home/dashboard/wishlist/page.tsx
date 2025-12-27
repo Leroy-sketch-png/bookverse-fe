@@ -1,34 +1,32 @@
 'use client'
 
+import CollectionsList from '@/app/home/dashboard/wishlist/components/CollectionsList'
 import HeroSections from '@/app/home/dashboard/wishlist/components/HeroSections'
+import CollectionsEmptyState from '@/app/home/dashboard/wishlist/components/WishlistEmptyState'
 import WishlistSummary from '@/app/home/dashboard/wishlist/components/WishlistSummary'
-import WishlistGrid from '@/app/home/dashboard/wishlist/components/WishlistGrid'
-import WishlistEmptyState from '@/app/home/dashboard/wishlist/components/WishlistEmptyState'
 import { useWishlist } from '@/hooks/use-wishlist'
+import { mockCollections } from '@/mocks/data/mockData'
 
 const WishlistPage = () => {
 	const { books } = useWishlist(true)
 
-	const totalPrice = books.reduce((sum, book) => sum + (book.price || 0), 0)
+	const totalPrice = 10
 
 	return (
-		<main className='space-y-10 md:py-6 py-4'>
+		<main className='flex flex-col md:gap-8 gap-4 md:py-6 py-4 md:mb-10 mb-4'>
 			<HeroSections />
 
 			<WishlistSummary
 				totalItems={books.length}
-				totalPrice={totalPrice}
-				onAddAllToCart={() => console.log('Add all to cart')}
+				totalCollections={totalPrice}
+				onAddNewCollection={() => console.log('Add all to cart')}
 				onClearWishlist={() => console.log('Clear wishlist')}
 			/>
 
-			{books.length === 0 ? (
-				<WishlistEmptyState />
+			{mockCollections.length === 0 ? (
+				<CollectionsEmptyState />
 			) : (
-				<WishlistGrid
-					books={books}
-					onRemove={id => console.log('Remove book:', id)}
-				/>
+				<CollectionsList />
 			)}
 		</main>
 	)

@@ -5,4 +5,6 @@ export type Collection = {
 	title: string
 	description: string
 	books: Book[]
+	coverImageUrl: string
+	totalBooks: number
 }
