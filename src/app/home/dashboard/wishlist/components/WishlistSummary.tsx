@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-import { Trash2, Heart, Plus } from 'lucide-react'
 import Modal from '@/components/Modal'
+import { Heart, Plus, Trash2 } from 'lucide-react'
+import { useState } from 'react'
 import { toast } from 'react-toastify'
 
 interface WishlistSummaryProps {
@@ -21,6 +21,13 @@ const WishlistSummary = ({
 	const [modalOpen, setModalOpen] = useState(false)
 	const [newCollectionTitle, setNewCollectionTitle] = useState('')
 	const [newCollectionDescription, setNewCollectionDescription] = useState('')
+	const [modalClearCollectionsOpen, setModalClearCollectionsOpen] =
+		useState<boolean>(false)
+
+	const handleConfirm = () => {
+		setModalClearCollectionsOpen(false)
+		onClearWishlist()
+	}
 
 	const handleAddCollection = () => {
 		if (newCollectionTitle.trim() === '') {
@@ -67,7 +74,7 @@ const WishlistSummary = ({
 					</button>
 
 					<button
-						onClick={onClearWishlist}
+						onClick={() => setModalClearCollectionsOpen(true)}
 						disabled={totalItems === 0}
 						className='inline-flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
 					>
@@ -76,6 +83,29 @@ const WishlistSummary = ({
 					</button>
 				</div>
 			</section>
+
+			<Modal
+				isOpen={modalClearCollectionsOpen}
+				onClose={() => setModalClearCollectionsOpen(false)}
+				title='Clear All Collections'
+			>
+				<p>Are you sure you want to clear all your collections?</p>
+				<div className='mt-4 flex justify-end gap-2'>
+					<button
+						onClick={() => setModalClearCollectionsOpen(false)}
+						className='px-4 py-2 rounded-lg border hover:bg-gray-100 transition cursor-pointer'
+					>
+						Cancel
+					</button>
+					<button
+						onClick={handleConfirm}
+						className='px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 
+						transition cursor-pointer'
+					>
+						Confirm
+					</button>
+				</div>
+			</Modal>
 
 			<Modal
 				isOpen={modalOpen}
