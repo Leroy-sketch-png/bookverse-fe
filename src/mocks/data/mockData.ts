@@ -1,6 +1,6 @@
 // Mock data for BookVerse API
 
-import { Book, SellerProfile } from '@/lib/@types'
+import { Book, Collection, SellerProfile } from '@/lib/@types'
 
 export const mockRoles = [
 	{ id: 1, name: 'USER', description: 'Regular user' },
@@ -586,6 +586,39 @@ export const mockCarts = [
 				listing: mockListings[1],
 			},
 		],
+	},
+]
+
+export const mockCollections: Collection[] = [
+	{
+		id: 'dev-must-read',
+		title: 'Must-read for Developers',
+		description: 'Essential books every developer should read',
+		books: mockBooks,
+	},
+	{
+		id: 'think-smarter',
+		title: 'Think Smarter',
+		description: 'Books that sharpen your thinking',
+		books: mockBooks,
+	},
+	{
+		id: 'science-for-everyone',
+		title: 'Science for Everyone',
+		description: 'Understand the world through science',
+		books: mockBooks,
+	},
+	{
+		id: 'ai-and-the-future',
+		title: 'AI & The Future',
+		description: 'Exploring artificial intelligence and what comes next',
+		books: mockBooks,
+	},
+	{
+		id: 'mind-and-behavior',
+		title: 'Mind & Human Behavior',
+		description: 'Understanding how humans think, feel, and act',
+		books: mockBooks,
 	},
 ]
 

@@ -3,7 +3,7 @@
 import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
-import { Navigation } from 'swiper/modules'
+import { Navigation, Autoplay } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
 import BookSlide from '@/components/BookSlide'
@@ -59,9 +59,8 @@ const RecommendedBooks = () => {
 				</button>
 			</div>
 
-			{/* Swiper */}
 			<Swiper
-				modules={[Navigation]}
+				modules={[Navigation, Autoplay]}
 				spaceBetween={16}
 				slidesPerView={1}
 				breakpoints={{
@@ -74,6 +73,10 @@ const RecommendedBooks = () => {
 				navigation={{
 					prevEl: prevRef.current,
 					nextEl: nextRef.current,
+				}}
+				autoplay={{
+					delay: 4000,
+					disableOnInteraction: false,
 				}}
 				onBeforeInit={swiper => {
 					if (typeof swiper.params.navigation !== 'boolean') {

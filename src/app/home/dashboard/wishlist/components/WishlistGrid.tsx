@@ -22,7 +22,7 @@ const WishlistGrid = ({
 	const currentBooks = books.slice(startIndex, startIndex + itemsPerPage)
 
 	return (
-		<section>
+		<section className='relative'>
 			<div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
 				{currentBooks.map(book => (
 					<WishlistCard key={book.id} book={book} onRemove={onRemove} />

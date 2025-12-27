@@ -1,6 +1,7 @@
 export * from './analytic.type'
 export * from './auth.type'
 export * from './book.type'
+export * from './collection.type'
 export * from './common.type'
 export * from './order.type'
 export * from './promotion.type'
