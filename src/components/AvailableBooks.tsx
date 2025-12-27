@@ -3,12 +3,10 @@
 import BookSlider from '@/app/home/dashboard/components/BookSlider'
 import CategoryTabs from '@/app/home/dashboard/components/CategoryTabs'
 import SearchBar from '@/components/SearchBar'
-import { useBooks } from '@/hooks/useBooks'
+import { mockBooks } from '@/mocks/data/mockData'
 import React from 'react'
 
 const AvailableBooks = () => {
-	const { books } = useBooks()
-
 	return (
 		<section className='relative w-full md:mt-14 mt-8 mb-10'>
 			<div
@@ -49,7 +47,7 @@ const AvailableBooks = () => {
 				<SearchBar />
 			</div>
 
-			<BookSlider books={books} />
+			<BookSlider books={mockBooks} />
 		</section>
 	)
 }

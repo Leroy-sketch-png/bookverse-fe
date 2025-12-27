@@ -1,25 +1,17 @@
 'use client'
 
+import BookSlide from '@/components/BookSlide'
+import { Book } from '@/lib/@types'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
-import Image from 'next/image'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination } from 'swiper/modules'
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
-
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
-
-interface RecommendedBook {
-	id: string
-	title: string
-	image: string
-	price: number
-	rating?: number
-}
+import { Navigation, Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 interface RecommendedBooksProps {
-	books: RecommendedBook[]
+	books: Book[]
 }
 
 const RecommendedBooks = ({ books }: RecommendedBooksProps) => {
@@ -28,7 +20,6 @@ const RecommendedBooks = ({ books }: RecommendedBooksProps) => {
 
 	return (
 		<div className='mt-16 rounded-2xl bg-white p-8 shadow-sm'>
-			{/* Header */}
 			<div className='flex items-center justify-between mb-6'>
 				<h3 className='text-xl font-bold flex items-center gap-2'>
 					⭐ Recommended for you
@@ -58,6 +49,7 @@ const RecommendedBooks = ({ books }: RecommendedBooksProps) => {
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
 					bulletActiveClass: 'bg-blue-500 opacity-100',
+					el: '',
 				}}
 				navigation={{
 					prevEl: prevRef.current,
@@ -84,36 +76,7 @@ const RecommendedBooks = ({ books }: RecommendedBooksProps) => {
 			>
 				{books.map(book => (
 					<SwiperSlide key={book.id}>
-						<div
-							className='bg-white rounded-2xl border border-gray-100 p-4 
-							hover:shadow-lg transition-all duration-300 h-full'
-						>
-							{/* Image */}
-							<div className='relative h-48 mb-3'>
-								<Image
-									src={book.image}
-									alt={book.title}
-									fill
-									className='rounded-xl object-cover'
-								/>
-							</div>
-
-							{/* Info */}
-							<p className='text-sm font-semibold truncate'>{book.title}</p>
-
-							{/* Rating */}
-							{book.rating && (
-								<div className='flex items-center gap-1 text-xs text-yellow-500 mt-1'>
-									<Star size={14} className='fill-yellow-400' />
-									<span>{book.rating}</span>
-								</div>
-							)}
-
-							{/* Price */}
-							<p className='text-red-500 font-semibold text-sm mt-1'>
-								${book.price.toFixed(2)}
-							</p>
-						</div>
+						<BookSlide book={book} />
 					</SwiperSlide>
 				))}
 			</Swiper>

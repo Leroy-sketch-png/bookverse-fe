@@ -2,8 +2,10 @@
 
 import RecommendedBooks from '@/app/books/[id]/components/RecommendedBooks'
 import routes from '@/configs/routes'
+import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { useGetBookReviews } from '@/hooks/use-reviews'
-import { ArrowLeft, Heart, Star, Store } from 'lucide-react'
+import { mockBooks } from '@/mocks/data/mockData'
+import { ArrowLeft, BadgeCheck, Crown, Heart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -14,28 +16,6 @@ interface BookDetailPageProps {
 	params: Promise<{ id: string }>
 }
 
-const booksData = [
-	{
-		id: '1',
-		title: 'The Kite Runner',
-		author: 'Khaled Hosseini',
-		price: 39.99,
-		oldPrice: 59.99,
-		category: 'Fiction',
-		condition: 'Like-new',
-		seller: {
-			name: 'Book Lover VN',
-			slug: 'booklover-vn',
-			rating: 4.8,
-			reviews: 1234,
-			booksSold: 3200,
-		},
-		image: '/images/books/it/clean-code.jpg',
-		description:
-			'Gunty was born and raised in South Bend, Indiana. She graduated from the University of Notre Dame with a Bachelor of Arts in English and from New York University.',
-	},
-]
-
 const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { id } = use(params)
 	const [quantity, setQuantity] = useState(1)
@@ -43,16 +23,20 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 		'description',
 	)
 
+	const { books: recommendedBooks } = useRecommendedBooks(true)
 	const { data: reviewsData } = useGetBookReviews(id)
-	const reviewStats = reviewsData?.result?.stats
 
-	const book = booksData.find(b => b.id === id)
+	const reviewStats = reviewsData?.result?.stats
+	const book = mockBooks.find(b => b.id === Number(id))
+
 	if (!book) return notFound()
+
+	const { discount } = book
 
 	return (
 		<div className='min-h-screen bg-slate-50'>
 			<div className='mx-auto max-w-7xl px-4 sm:px-8 py-10'>
-				{/* Back */}
+				{/* BACK */}
 				<Link
 					href={routes.dashboard}
 					className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-8'
@@ -63,10 +47,10 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 				{/* ================= TOP ================= */}
 				<div className='grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12'>
-					{/* Image */}
+					{/* COVER */}
 					<div className='flex justify-center self-start'>
 						<Image
-							src={book.image}
+							src={book.coverImageUrl}
 							alt={book.title}
 							width={380}
 							height={560}
@@ -75,17 +59,19 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 						/>
 					</div>
 
-					{/* Info */}
+					{/* INFO */}
 					<div className='space-y-8'>
 						{/* MAIN INFO */}
 						<div className='rounded-3xl bg-white p-8 shadow-sm space-y-6'>
-							{/* Title */}
+							{/* TITLE */}
 							<div className='flex justify-between items-start gap-4'>
 								<div>
 									<h1 className='text-3xl font-bold leading-tight'>
 										{book.title}
 									</h1>
-									<p className='text-gray-500 italic mt-1'>by {book.author}</p>
+									<p className='text-gray-500 italic mt-1'>
+										by {book.authors.map(a => a.name).join(', ')}
+									</p>
 								</div>
 
 								<button className='p-2 rounded-full border hover:bg-slate-100'>
@@ -93,14 +79,16 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 								</button>
 							</div>
 
-							{/* Meta */}
+							{/* CATEGORIES */}
 							<div className='flex flex-wrap gap-2 text-sm'>
-								<span className='rounded-full bg-slate-100 px-3 py-1'>
-									📂 {book.category}
-								</span>
-								<span className='rounded-full bg-slate-100 px-3 py-1'>
-									📘 {book.condition}
-								</span>
+								{book.categories.map(cat => (
+									<span
+										key={cat.id}
+										className='rounded-full bg-slate-100 px-3 py-1'
+									>
+										📚 {cat.name}
+									</span>
+								))}
 
 								{reviewStats?.totalReviews ? (
 									<span className='flex items-center gap-1 rounded-full bg-yellow-50 px-3 py-1 font-semibold text-yellow-600'>
@@ -117,12 +105,27 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 								)}
 							</div>
 
-							{/* Price */}
+							{/* PRICE */}
 							<div className='flex items-end gap-3'>
 								<p className='text-3xl font-bold text-red-500'>
-									${book.price.toFixed(2)}
+									{book.finalPrice.toLocaleString()} {book.currency}
 								</p>
-								<p className='line-through text-gray-400'>${book.oldPrice}</p>
+
+								{discount && (
+									<>
+										<p className='line-through text-gray-400'>
+											{book.price.toLocaleString()} {book.currency}
+										</p>
+
+										<span className='rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-600'>
+											{discount.type === 'PERCENT'
+												? `-${discount.value}%`
+												: `-${discount.value.toLocaleString()} ${
+														book.currency
+													}`}
+										</span>
+									</>
+								)}
 							</div>
 
 							{/* CTA */}
@@ -164,35 +167,48 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 							<div className='flex items-center justify-between gap-6'>
 								<div className='flex items-center gap-4'>
-									<div className='w-14 h-14 rounded-full bg-sky-100 flex items-center justify-center text-sky-600 font-bold text-lg'>
-										{book.seller.name.charAt(0)}
-									</div>
+									<Image
+										src={book.seller.avatarUrl ?? '/avatar-placeholder.png'}
+										alt={book.seller.displayName}
+										width={56}
+										height={56}
+										className='rounded-full object-cover'
+									/>
 
 									<div>
 										<Link
-											href={routes.seller.publicProfile(book.seller.slug)}
-											className='font-semibold hover:text-sky-600'
+											href={routes.seller.publicProfile(book.seller.username)}
+											className='font-semibold hover:text-sky-600 flex items-center gap-1'
 										>
-											{book.seller.name}
+											{book.seller.displayName}
+											{book.seller.isVerified && (
+												<BadgeCheck className='w-4 h-4 text-sky-500' />
+											)}
+											{book.seller.isProSeller && (
+												<Crown className='w-4 h-4 text-yellow-500' />
+											)}
 										</Link>
 
 										<p className='text-xs text-gray-500'>
-											{book.seller.booksSold.toLocaleString()} books sold
+											{book.seller.stats.totalSales.toLocaleString()} sales · ⭐{' '}
+											{book.seller.stats.averageRating.toFixed(1)} (
+											{book.seller.stats.totalReviews})
 										</p>
-										<p className='text-xs text-yellow-500'>
-											⭐ {book.seller.rating} (
-											{book.seller.reviews.toLocaleString()})
+
+										<p className='text-xs text-gray-400'>
+											Response time: {book.seller.stats.responseTime}
 										</p>
 									</div>
 								</div>
 
 								<div className='flex gap-2'>
 									<Link
-										href={routes.seller.publicProfile(book.seller.slug)}
+										href={routes.seller.publicProfile(book.seller.username)}
 										className='rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-slate-50'
 									>
 										View shop
 									</Link>
+
 									<button className='rounded-full bg-sky-500 px-4 py-1.5 text-sm font-semibold text-white hover:bg-sky-600'>
 										Follow
 									</button>
@@ -230,24 +246,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 					</div>
 				</div>
 
-				<RecommendedBooks
-					books={[
-						{
-							id: '11',
-							title: 'Kafka on the Shore',
-							image: 'https://picsum.photos/300/400?11',
-							price: 21,
-							rating: 4.7,
-						},
-						{
-							id: '12',
-							title: 'Norwegian Wood',
-							image: 'https://picsum.photos/300/400?12',
-							price: 17.5,
-							rating: 4.6,
-						},
-					]}
-				/>
+				<RecommendedBooks books={recommendedBooks} />
 			</div>
 		</div>
 	)

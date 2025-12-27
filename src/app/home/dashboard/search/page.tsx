@@ -11,9 +11,9 @@ import SearchBar from '@/app/home/dashboard/search/components/SearchBar'
 import SectionIntro from '@/app/home/dashboard/search/components/SectionIntro'
 import SortSelect from '@/app/home/dashboard/search/components/SortSelect'
 
-import { booksData } from '@/app/home/dashboard/search/data/books'
 import { useDeviceSize } from '@/hooks'
-import { useSearchFilters } from '@/hooks/useSearchFilters'
+import { useBooks } from '@/hooks/use-books'
+import { useSearchFilters } from '@/hooks/use-search-filters'
 
 /* -------------------- MOCK DATA -------------------- */
 
@@ -35,6 +35,7 @@ const sortOptions = [
 export default function SearchPage() {
 	const [showFilters, setShowFilters] = useState(false)
 	const [width] = useDeviceSize()
+	const { books } = useBooks()
 	const pageSize = width < 640 ? 2 : width < 1024 ? 4 : 8
 
 	/* -------- SEARCH LOGIC -------- */
@@ -50,7 +51,7 @@ export default function SearchPage() {
 		sortBy,
 		setSortBy,
 	} = useSearchFilters({
-		data: booksData,
+		data: books,
 		debounceMs: 500,
 	})
 

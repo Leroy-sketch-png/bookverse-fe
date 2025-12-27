@@ -1,12 +1,37 @@
-import { Pagination, SellerListingsResult } from '@/lib/@types'
+import { Pagination, SellerListingsResult, SellerProfile } from '@/lib/@types'
 
 export type Book = {
-	id: string
+	id: number
 	title: string
+	isbn: string
+	publisher: string
+	publicationDate: string
+	pageCount: number
+	language: string
+	description: string
+	coverImageUrl: string
+	authors: {
+		olid: string
+		name: string
+		bio: string
+		birthDate: string
+		nationality: string
+		photoUrl: string
+	}[]
+	categories: {
+		id: number
+		name: string
+		slug: string
+		description: string
+	}[]
 	price: number
-	coverImage?: string
-	author: string
-	category?: string
+	finalPrice: number
+	discount?: {
+		type: 'PERCENT' | 'FIXED'
+		value: number
+	}
+	currency: string
+	seller: SellerProfile
 }
 
 export interface BooksResult {
@@ -67,8 +92,8 @@ export type BookListing = {
 	originalPrice?: number
 	stock: number
 	sold: number
-	views?: number // Optional: total page views
-	favorites?: number // Optional: users who added to wishlist
+	views?: number
+	favorites?: number
 	description: string
 	images: string[]
 	status: 'active' | 'out_of_stock' | 'draft'
