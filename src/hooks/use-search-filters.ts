@@ -1,6 +1,6 @@
 'use client'
 
-import { Book } from '@/app/home/dashboard/search/data/books'
+import { Book } from '@/lib/@types'
 import debounce from 'lodash/debounce'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
@@ -63,40 +63,59 @@ export function useSearchFilters({ data, debounceMs = 400 }: UseSearchParams) {
 	const result = useMemo(() => {
 		let books = [...data]
 
-		/* 🔍 Search */
+		/* 🔍 SEARCH */
 		if (keyword.trim()) {
 			const q = keyword.toLowerCase()
-			books = books.filter(
-				b =>
-					b.title.toLowerCase().includes(q) ||
-					b.author.toLowerCase().includes(q),
+
+			books = books.filter(b =>
+				[
+					b.title,
+					b.seller.displayName,
+					...b.authors.map(a => a.name),
+					...b.categories.map(c => c.name),
+				].some(field => field.toLowerCase().includes(q)),
 			)
 		}
 
-		/* 🏷 Filters */
+		/* 🏷 FILTERS */
 		if (activeFilters.includes('On Sale')) {
-			books = books.filter(b => b.discount)
+			books = books.filter(b => Boolean(b.discount))
 		}
 
 		if (activeFilters.includes('Top Rated')) {
-			books = books.filter(b => b.rating >= 4.5)
+			books = books.filter(b => b.seller.stats.averageRating >= 4.5)
 		}
 
-		/* 🔀 Sort */
+		if (activeFilters.includes('Pro Seller')) {
+			books = books.filter(b => b.seller.isProSeller)
+		}
+
+		/* 🔀 SORT */
 		switch (sortBy) {
 			case 'Price: Low to High':
-				books.sort((a, b) => a.price - b.price)
+				books.sort((a, b) => a.finalPrice - b.finalPrice)
 				break
 
 			case 'Price: High to Low':
-				books.sort((a, b) => b.price - a.price)
+				books.sort((a, b) => b.finalPrice - a.finalPrice)
 				break
 
-			case 'Newest Listings':
-				books.reverse()
+			case 'Highest Rated':
+				books.sort(
+					(a, b) => b.seller.stats.averageRating - a.seller.stats.averageRating,
+				)
+				break
+
+			case 'Newest':
+				books.sort(
+					(a, b) =>
+						new Date(b.publicationDate).getTime() -
+						new Date(a.publicationDate).getTime(),
+				)
 				break
 
 			default:
+				// Best Match → giữ nguyên thứ tự backend / mock
 				break
 		}
 
@@ -104,17 +123,21 @@ export function useSearchFilters({ data, debounceMs = 400 }: UseSearchParams) {
 	}, [data, keyword, activeFilters, sortBy])
 
 	return {
+		/* Search */
 		searchInput,
 		setSearchInput,
 
+		/* Result */
 		result,
 		total: result.length,
 
+		/* Filters */
 		activeFilters,
 		toggleFilter,
 		clearFilter,
 		clearAllFilters,
 
+		/* Sort */
 		sortBy,
 		setSortBy,
 	}

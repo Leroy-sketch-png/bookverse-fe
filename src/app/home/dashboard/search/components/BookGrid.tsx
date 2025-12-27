@@ -1,9 +1,9 @@
 'use client'
 
+import BookSlide from '@/components/BookSlide'
+import { Book } from '@/lib/@types'
 import { useMemo, useState } from 'react'
-import BookCard from './BookCard'
 import Pagination from './Pagination'
-import { Book } from '@/app/home/dashboard/search/data/books'
 
 type Props = {
 	books: Book[]
@@ -28,10 +28,9 @@ export default function BookGrid({ books, pageSize = 8 }: Props) {
 
 	return (
 		<div className='space-y-8'>
-			{/* GRID */}
 			<div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4'>
 				{paginatedBooks.map((book, i) => (
-					<BookCard key={i} book={book} />
+					<BookSlide key={i} book={book} />
 				))}
 			</div>
 

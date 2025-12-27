@@ -1,18 +1,16 @@
 'use client'
 
-import { useRecommendedBooks } from '@/hooks/useRecommendBooks'
-import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import { ChevronLeft, ChevronRight, ShoppingCart } from 'lucide-react'
+import { useRecommendedBooks } from '@/hooks/use-recommend-books'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
+import BookSlide from '@/components/BookSlide'
 import 'swiper/css'
 import 'swiper/css/navigation'
 
 const RecommendedBooks = () => {
-	const router = useRouter()
 	const { loading, books } = useRecommendedBooks(true)
 
 	const prevRef = useRef<HTMLButtonElement>(null)
@@ -92,55 +90,7 @@ const RecommendedBooks = () => {
 			>
 				{books.map(book => (
 					<SwiperSlide key={book.id} className='pb-4'>
-						<div
-							onClick={() => router.push(`/books/${book.id}`)}
-							className='relative bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition group cursor-pointer'
-						>
-							{/* Action */}
-							<button
-								className='absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow hover:bg-indigo-50 transition'
-								onClick={e => e.preventDefault()}
-							>
-								<ShoppingCart className='w-4 h-4 text-indigo-600' />
-							</button>
-
-							{/* Cover */}
-							<div className='relative h-60 rounded-t-2xl overflow-hidden bg-slate-100'>
-								<Image
-									src={book.coverUrl}
-									alt={book.title}
-									fill
-									className='group-hover:scale-105 transition-transform duration-300'
-								/>
-							</div>
-
-							{/* Content */}
-							<div className='p-4 flex flex-col h-[140px]'>
-								{/* Title */}
-								<h3
-									className='
-      font-semibold text-slate-800
-      line-clamp-2 min-h-[3rem]
-      group-hover:text-indigo-600 transition
-      leading-snug
-    '
-								>
-									{book.title}
-								</h3>
-
-								{/* Author – sát ngay dưới title */}
-								<p className='text-sm text-slate-600 line-clamp-1 min-h-[1.25rem] leading-snug'>
-									{book.author}
-								</p>
-
-								{/* Meta nằm đáy */}
-								<div className='mt-auto'>
-									<span className='text-xs text-slate-500'>
-										Based on your interests
-									</span>
-								</div>
-							</div>
-						</div>
+						<BookSlide book={book} />
 					</SwiperSlide>
 				))}
 			</Swiper>

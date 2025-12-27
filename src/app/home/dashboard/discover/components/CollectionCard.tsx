@@ -30,7 +30,6 @@ const CollectionCard = ({ id, title, description, books }: Props) => {
 				))}
 			</div>
 
-			{/* Text */}
 			<div>
 				<h3 className='text-base font-semibold'>{title}</h3>
 				<p className='mt-1 text-sm text-muted-foreground'>{description}</p>

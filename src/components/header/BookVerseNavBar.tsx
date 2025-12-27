@@ -5,7 +5,7 @@ import {
 	NavigationMenuItem,
 	NavigationMenuList,
 } from '@/components/ui/navigation-menu'
-import { useScrollSpy } from '@/hooks/useScrollSpy'
+import { useScrollSpy } from '@/hooks/use-scroll-spy'
 import { useEffect, useRef } from 'react'
 
 export function BookverseNavbar() {
