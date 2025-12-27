@@ -4,10 +4,10 @@ import HeroSections from '@/app/home/dashboard/wishlist/components/HeroSections'
 import WishlistSummary from '@/app/home/dashboard/wishlist/components/WishlistSummary'
 import WishlistGrid from '@/app/home/dashboard/wishlist/components/WishlistGrid'
 import WishlistEmptyState from '@/app/home/dashboard/wishlist/components/WishlistEmptyState'
-import { wishList } from '@/app/home/dashboard/wishlist/data/wishlist'
+import { useWishlist } from '@/hooks/use-wishlist'
 
 const WishlistPage = () => {
-	const books = wishList
+	const { books } = useWishlist(true)
 
 	const totalPrice = books.reduce((sum, book) => sum + (book.price || 0), 0)
 

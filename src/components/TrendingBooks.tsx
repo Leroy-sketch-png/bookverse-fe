@@ -1,113 +1,19 @@
 'use client'
 
-import routes from '@/configs/routes'
-import { ChevronLeft, ChevronRight, ShoppingCart, Star } from 'lucide-react'
-import Link from 'next/link'
+import BookSlide from '@/components/BookSlide'
+import { useTrendingBooks } from '@/hooks/use-trending-books'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import 'swiper/css'
-import 'swiper/css/pagination'
-import 'swiper/css/navigation'
-import Image from 'next/image'
 
 const TrendingBooks = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
-
-	const books = [
-		{
-			id: 1,
-			title: 'The Art of Thinking Clearly',
-			author: 'Rolf Dobelli',
-			price: 14.99,
-			discount: 20,
-			rating: 4.5,
-			reviews: 1320,
-			url: '/images/books/it/clean-code.jpg',
-		},
-		{
-			id: 2,
-			title: 'Atomic Habits',
-			author: 'James Clear',
-			price: 18.5,
-			discount: 10,
-			rating: 4.8,
-			reviews: 5600,
-			url: '/images/books/it/clean-code.jpg',
-		},
-		{
-			id: 3,
-			title: 'Deep Work',
-			author: 'Cal Newport',
-			price: 16.99,
-			rating: 4.3,
-			reviews: 980,
-			url: '/images/books/it/clean-code.jpg',
-		},
-		{
-			id: 4,
-			title: 'Thinking, Fast and Slow',
-			author: 'Daniel Kahneman',
-			price: 19.5,
-			rating: 4.6,
-			reviews: 4100,
-			url: '/images/books/it/clean-code.jpg',
-		},
-		{
-			id: 5,
-			title: 'The Psychology of Money',
-			author: 'Morgan Housel',
-			price: 17.99,
-			discount: 15,
-			rating: 4.7,
-			reviews: 2900,
-			url: '/images/books/it/clean-code.jpg',
-		},
-		{
-			id: 6,
-			title: 'The Psychology of Money',
-			author: 'Morgan Housel',
-			price: 17.99,
-			discount: 15,
-			rating: 4.7,
-			reviews: 2900,
-			url: '/images/books/it/clean-code.jpg',
-		},
-		{
-			id: 7,
-			title: 'The Psychology of Money',
-			author: 'Morgan Housel',
-			price: 17.99,
-			discount: 15,
-			rating: 4.7,
-			reviews: 2900,
-			url: '/images/books/it/clean-code.jpg',
-		},
-	]
-
-	const renderStars = (rating: number) => (
-		<div className='flex items-center gap-1.5'>
-			<div className='flex'>
-				{[1, 2, 3, 4, 5].map(i => (
-					<Star
-						key={i}
-						size={14}
-						className={
-							i <= Math.floor(rating)
-								? 'text-yellow-400 fill-yellow-400'
-								: i - rating < 1
-									? 'text-yellow-400 fill-yellow-200'
-									: 'text-slate-300'
-						}
-					/>
-				))}
-			</div>
-			<span className='text-xs font-semibold text-slate-700'>
-				{rating.toFixed(1)}
-			</span>
-		</div>
-	)
+	const { books } = useTrendingBooks(true)
 
 	return (
 		<section className='relative w-full mb-3'>
@@ -174,69 +80,7 @@ const TrendingBooks = () => {
 			>
 				{books.map(book => (
 					<SwiperSlide key={book.id} className='pb-4'>
-						<Link href={routes.books.detail(book.id.toString())}>
-							<div
-								className='relative bg-white rounded-2xl border
-							 border-slate-100 shadow-sm hover:shadow-lg transition group'
-							>
-								{/* Action */}
-								<button
-									className='absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow hover:bg-indigo-50 transition'
-									onClick={e => e.preventDefault()}
-								>
-									<ShoppingCart className='w-4 h-4 text-indigo-600' />
-								</button>
-
-								{/* Cover */}
-								<div
-									className='relative h-55 overflow-hidden rounded-t-2xl 
-									bg-slate-100'
-								>
-									<Image
-										src={book.url}
-										alt={book.title}
-										fill
-										className='group-hover:scale-105 transition-transform duration-300'
-									/>
-
-									{book.discount && (
-										<div className='absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold'>
-											-{book.discount}%
-										</div>
-									)}
-								</div>
-
-								{/* Content */}
-								<div className='p-4 flex flex-col h-[150px]'>
-									<h3 className='font-semibold text-slate-800 line-clamp-2 min-h-[3rem] group-hover:text-indigo-600 transition'>
-										{book.title}
-									</h3>
-
-									<p className='text-sm text-slate-600 line-clamp-1'>
-										{book.author}
-									</p>
-
-									<div className='mt-2'>{renderStars(book.rating)}</div>
-
-									<div className='mt-auto flex items-center justify-between'>
-										<div className='flex items-center gap-2'>
-											<span className='text-lg font-bold text-slate-800'>
-												${book.price.toFixed(2)}
-											</span>
-											{book.discount && (
-												<span className='text-sm text-slate-400 line-through'>
-													${(book.price / (1 - book.discount / 100)).toFixed(2)}
-												</span>
-											)}
-										</div>
-
-										<span className='text-xs text-slate-500'>
-											{book.reviews.toLocaleString('en-US')} reviews
-										</span>
-									</div>
-								</div>
-							</div>
-						</Link>
+						<BookSlide book={book} />
 					</SwiperSlide>
 				))}
 			</Swiper>
