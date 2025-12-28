@@ -6,7 +6,7 @@ import {
 	TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { Book } from '@/lib/@types'
-import { BadgeCheck, Eye, ShoppingCart } from 'lucide-react'
+import { BadgeCheck, Eye } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React from 'react'
@@ -23,8 +23,8 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 
 	return (
 		<div
-			className='relative bg-white rounded-2xl border 
-		border-slate-100 shadow-sm hover:shadow-lg transition group select-none'
+			className='bg-white rounded-2xl border border-slate-100 
+			shadow-sm hover:shadow-lg transition select-none'
 		>
 			{/* Cover */}
 			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-slate-100'>
@@ -32,25 +32,8 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 					src={book.coverImageUrl}
 					alt={book.title}
 					fill
-					className='object-cover group-hover:scale-105 
-					transition-transform duration-300 select-none cursor-pointer'
+					className='object-cover transition-transform duration-300 hover:scale-105'
 				/>
-
-				{/* Eye Icon */}
-				<Tooltip>
-					<TooltipTrigger asChild>
-						<button
-							onClick={() => router.push(`/books/${book.id}`)}
-							className='absolute top-3 right-3 bg-indigo-500 text-white p-2 rounded-full 
-                hover:bg-indigo-600 transition-opacity opacity-0 group-hover:opacity-100 z-10 cursor-pointer'
-						>
-							<Eye className='w-4 h-4' />
-						</button>
-					</TooltipTrigger>
-					<TooltipContent>
-						<p>View detail</p>
-					</TooltipContent>
-				</Tooltip>
 
 				{/* Discount Badge */}
 				{book.discount && (
@@ -63,9 +46,9 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 			</div>
 
 			{/* Content */}
-			<div className='p-4 flex flex-col h-[180px] justify-between'>
+			<div className='p-4 flex flex-col h-[190px]'>
 				{/* Title */}
-				<h3 className='font-semibold text-slate-800 truncate group-hover:text-indigo-600'>
+				<h3 className='font-semibold text-slate-800 truncate hover:text-indigo-600'>
 					{book.title}
 				</h3>
 
@@ -74,8 +57,8 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 					{book.authors[0]?.name || 'Unknown author'}
 				</p>
 
-				{/* Categories as badges */}
-				<div className='flex flex-wrap gap-1 mt-1'>
+				{/* Categories */}
+				<div className='flex flex-wrap gap-1 mt-2'>
 					{book.categories.map(category => (
 						<span
 							key={category.id}
@@ -87,15 +70,15 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 				</div>
 
 				{/* Seller */}
-				<div className='flex items-center gap-1 mt-4 text-xs text-slate-500'>
+				<div className='flex items-center gap-1 mt-3 text-xs text-slate-500'>
 					<span className='truncate'>{book.seller.displayName}</span>
 					{book.seller.isVerified && (
 						<BadgeCheck className='w-3.5 h-3.5 text-indigo-600' />
 					)}
 				</div>
 
-				{/* Price + Cart */}
-				<div className='mt-auto flex items-end justify-between'>
+				{/* Price + View Detail */}
+				<div className='mt-auto flex items-center justify-between'>
 					<div>
 						{book.discount && (
 							<p className='text-xs text-slate-400 line-through'>
@@ -110,15 +93,18 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<button
-								onClick={e => e.stopPropagation()}
-								className='bg-indigo-600
-								 text-white p-2 rounded-full hover:bg-indigo-700 transition cursor-pointer'
+								onClick={() => router.push(`/books/${book.id}`)}
+								className='flex items-center justify-center 
+								w-9 h-9 rounded-full 
+								border border-indigo-100 
+								text-indigo-600 hover:bg-indigo-50 
+								transition cursor-pointer'
 							>
-								<ShoppingCart className='w-4 h-4' />
+								<Eye className='w-4 h-4' />
 							</button>
 						</TooltipTrigger>
 						<TooltipContent>
-							<p>Add to Cart</p>
+							<p>View details</p>
 						</TooltipContent>
 					</Tooltip>
 				</div>
