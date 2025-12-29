@@ -1,6 +1,6 @@
 // Mock data for BookVerse API
 
-import { Book, Collection, SellerProfile } from '@/lib/@types'
+import { Book, Collection, Order, SellerProfile } from '@/lib/@types'
 
 export const mockRoles = [
 	{ id: 1, name: 'USER', description: 'Regular user' },
@@ -624,6 +624,192 @@ export const mockCollections: Collection[] = [
 		description: 'Understanding how humans think, feel, and act',
 		totalBooks: mockBooks.length,
 		books: mockBooks,
+	},
+]
+
+export const mockOrders: Order[] = [
+	{
+		id: 'ord_001',
+		orderNumber: 'BV-10293',
+		status: 'delivered',
+		totalAmount: 250000,
+		discount: {
+			type: 'fixed',
+			value: 45000,
+		},
+		finalAmount: 205000,
+		currency: 'VND',
+		createdAt: new Date('2025-09-02'),
+		paymentStatus: 'paid',
+		shippingAddress: {
+			fullName: 'Nguyễn Văn A',
+			phone: '0901234567',
+			street: '123 Nguyễn Trãi',
+			ward: 'Phường 7',
+			district: 'Quận 5',
+			city: 'TP. Hồ Chí Minh',
+			country: 'VN',
+			note: 'Giao giờ hành chính',
+		},
+	},
+
+	{
+		id: 'ord_002',
+		orderNumber: 'BV-10215',
+		status: 'shipped',
+		totalAmount: 250000,
+		discount: {
+			type: 'percentage',
+			value: 6,
+		},
+		finalAmount: 235000,
+		currency: 'VND',
+		createdAt: new Date('2025-08-27'),
+		paymentStatus: 'paid',
+		shippingAddress: {
+			fullName: 'Trần Thị B',
+			phone: '0912345678',
+			street: '45 Lê Lợi',
+			district: 'Quận 1',
+			city: 'TP. Hồ Chí Minh',
+			country: 'VN',
+		},
+	},
+
+	{
+		id: 'ord_003',
+		orderNumber: 'BV-10180',
+		status: 'delivered',
+		totalAmount: 180000,
+		finalAmount: 180000,
+		currency: 'VND',
+		createdAt: new Date('2025-08-15'),
+		paymentStatus: 'paid',
+		shippingAddress: {
+			fullName: 'Phạm Minh C',
+			phone: '0987654321',
+			street: '78 Hai Bà Trưng',
+			district: 'Quận Hoàn Kiếm',
+			city: 'Hà Nội',
+			country: 'VN',
+		},
+	},
+
+	{
+		id: 'ord_004',
+		orderNumber: 'BV-10100',
+		status: 'delivered',
+		totalAmount: 300000,
+		discount: {
+			type: 'percentage',
+			value: 10,
+		},
+		finalAmount: 270000,
+		currency: 'VND',
+		createdAt: new Date('2025-07-20'),
+		paymentStatus: 'paid',
+		shippingAddress: {
+			fullName: 'Lê Hoàng D',
+			phone: '0934567890',
+			street: '256 Điện Biên Phủ',
+			ward: 'Phường 15',
+			district: 'Quận Bình Thạnh',
+			city: 'TP. Hồ Chí Minh',
+			country: 'VN',
+		},
+	},
+
+	{
+		id: 'ord_006',
+		orderNumber: 'BV-10052',
+		status: 'cancelled',
+		totalAmount: 150000,
+		discount: {
+			type: 'fixed',
+			value: 30000,
+		},
+		finalAmount: 120000,
+		currency: 'VND',
+		createdAt: new Date('2025-07-01'),
+		paymentStatus: 'unpaid',
+		shippingAddress: {
+			fullName: 'Ngô Thanh E',
+			phone: '0978123456',
+			street: '12 Trần Phú',
+			district: 'Quận Hải Châu',
+			city: 'Đà Nẵng',
+			country: 'VN',
+			note: 'Đơn bị hủy trước khi giao',
+		},
+	},
+
+	{
+		id: 'ord_007',
+		orderNumber: 'BV-10059',
+		status: 'cancelled',
+		totalAmount: 150000,
+		discount: {
+			type: 'fixed',
+			value: 30000,
+		},
+		finalAmount: 120000,
+		currency: 'VND',
+		createdAt: new Date('2025-07-01'),
+		paymentStatus: 'unpaid',
+		shippingAddress: {
+			fullName: 'Vũ Thị F',
+			phone: '0966543210',
+			street: '90 Lý Thường Kiệt',
+			district: 'Quận Ninh Kiều',
+			city: 'Cần Thơ',
+			country: 'VN',
+		},
+	},
+
+	{
+		id: 'ord_008',
+		orderNumber: 'BV-10059',
+		status: 'cancelled',
+		totalAmount: 150000,
+		discount: {
+			type: 'fixed',
+			value: 30000,
+		},
+		finalAmount: 120000,
+		currency: 'VND',
+		createdAt: new Date('2025-07-01'),
+		paymentStatus: 'unpaid',
+		shippingAddress: {
+			fullName: 'Vũ Thị F',
+			phone: '0966543210',
+			street: '90 Lý Thường Kiệt',
+			district: 'Quận Ninh Kiều',
+			city: 'Cần Thơ',
+			country: 'VN',
+		},
+	},
+
+	{
+		id: 'ord_009',
+		orderNumber: 'BV-10059',
+		status: 'cancelled',
+		totalAmount: 150000,
+		discount: {
+			type: 'fixed',
+			value: 30000,
+		},
+		finalAmount: 120000,
+		currency: 'VND',
+		createdAt: new Date('2025-07-01'),
+		paymentStatus: 'unpaid',
+		shippingAddress: {
+			fullName: 'Vũ Thị F',
+			phone: '0966543210',
+			street: '90 Lý Thường Kiệt',
+			district: 'Quận Ninh Kiều',
+			city: 'Cần Thơ',
+			country: 'VN',
+		},
 	},
 ]
 
