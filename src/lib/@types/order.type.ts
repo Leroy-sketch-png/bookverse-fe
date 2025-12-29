@@ -70,3 +70,53 @@ export type PaginatedSellerOrdersResponse = {
 		}
 	}
 }
+
+export type OrderStatus =
+	| 'pending'
+	| 'processing'
+	| 'shipped'
+	| 'delivered'
+	| 'cancelled'
+
+export type Discount =
+	| {
+			type: 'fixed'
+			value: number // ví dụ: 50000 (VND)
+	  }
+	| {
+			type: 'percentage'
+			value: number // ví dụ: 10 (%)
+	  }
+
+export type Address = {
+	fullName: string
+	phone: string
+
+	street: string
+	ward?: string
+	district: string
+	city: string
+
+	postalCode?: string
+	country: 'VN'
+
+	note?: string
+}
+
+export type Order = {
+	id: string
+	orderNumber: string
+	status: OrderStatus
+
+	totalAmount: number // tổng trước giảm giá
+	discount?: Discount
+	finalAmount: number // tổng sau giảm giá
+
+	currency: 'VND'
+	createdAt: Date
+
+	shippingAddress: Address // ✅ ĐÚNG CHỖ
+
+	itemsCount?: number
+	paymentStatus?: 'unpaid' | 'paid' | 'refunded'
+}
