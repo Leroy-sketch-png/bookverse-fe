@@ -627,188 +627,138 @@ export const mockCollections: Collection[] = [
 	},
 ]
 
+export const sellerTechBooks: SellerProfile = {
+	id: 'seller-001',
+	username: 'techbooks',
+	displayName: 'Tech Books Store',
+
+	avatarUrl: '/sellers/techbooks-avatar.png',
+	coverImageUrl: '/sellers/techbooks-cover.jpg',
+	bio: 'Specialized in software engineering & IT books',
+	location: 'Ho Chi Minh City',
+	memberSince: '2021-06-15',
+
+	isVerified: true,
+	isProSeller: true,
+	badge: 'Top Seller',
+
+	stats: {
+		totalSales: 12450,
+		averageRating: 4.8,
+		totalReviews: 3200,
+		fulfillmentRate: 98.6,
+		responseTime: 'Within 1 hour',
+		repeatBuyerRate: 42.3,
+		membershipDuration: '3 years 6 months',
+	},
+
+	tags: ['IT', 'Programming', 'Bestseller'],
+}
+
 export const mockOrders: Order[] = [
 	{
-		id: 'ord_001',
-		orderNumber: 'BV-10293',
+		id: 'order-1',
+		orderNumber: 'ORD-BOOK-001',
+		createdAt: new Date('2024-12-20'),
 		status: 'delivered',
-		totalAmount: 250000,
+		items: [
+			{
+				id: 'id-1',
+				quantity: 1,
+				book: {
+					id: 101,
+					title: 'Clean Code',
+					isbn: '9780132350884',
+					publisher: 'Prentice Hall',
+					publicationDate: '2008-08-01',
+					pageCount: 464,
+					language: 'EN',
+					description: 'A Handbook of Agile Software Craftsmanship',
+					coverImageUrl: '/books/clean-code.jpg',
+
+					authors: [
+						{
+							olid: 'OL123',
+							name: 'Robert C. Martin',
+							bio: 'Software engineer and author',
+							birthDate: '1952-12-05',
+							nationality: 'USA',
+							photoUrl: '/authors/uncle-bob.jpg',
+						},
+					],
+
+					categories: [
+						{
+							id: 1,
+							name: 'Software Engineering',
+							slug: 'software-engineering',
+							description: 'Programming best practices',
+						},
+					],
+
+					price: 550000,
+					finalPrice: 450000,
+					discount: {
+						type: 'PERCENT',
+						value: 18,
+					},
+					currency: 'VND',
+					seller: sellerTechBooks,
+				},
+			},
+			{
+				id: 'id-2',
+				quantity: 2,
+				book: {
+					id: 102,
+					title: 'Design Patterns',
+					isbn: '9780201633610',
+					publisher: 'Addison-Wesley',
+					publicationDate: '1994-10-31',
+					pageCount: 395,
+					language: 'EN',
+					description: 'Elements of Reusable Object-Oriented Software',
+					coverImageUrl: '/books/design-patterns.jpg',
+
+					authors: [
+						{
+							olid: 'OL456',
+							name: 'Erich Gamma',
+							bio: 'Computer scientist',
+							birthDate: '1961-03-13',
+							nationality: 'Swiss',
+							photoUrl: '/authors/gamma.jpg',
+						},
+					],
+
+					categories: [
+						{
+							id: 2,
+							name: 'Architecture',
+							slug: 'architecture',
+							description: 'Software design patterns',
+						},
+					],
+
+					price: 600000,
+					finalPrice: 600000,
+					currency: 'VND',
+					seller: sellerTechBooks,
+				},
+			},
+		],
+		totalAmount: 1650000, // chỉnh lại tổng tiền đúng
 		discount: {
 			type: 'fixed',
-			value: 45000,
+			value: 150000,
 		},
-		finalAmount: 205000,
-		currency: 'VND',
-		createdAt: new Date('2025-09-02'),
-		paymentStatus: 'paid',
+		finalAmount: 1500000, // chỉnh lại finalAmount
 		shippingAddress: {
-			fullName: 'Nguyễn Văn A',
+			fullName: 'Ngoc Anh',
 			phone: '0901234567',
-			street: '123 Nguyễn Trãi',
-			ward: 'Phường 7',
-			district: 'Quận 5',
-			city: 'TP. Hồ Chí Minh',
-			country: 'VN',
-			note: 'Giao giờ hành chính',
-		},
-	},
-
-	{
-		id: 'ord_002',
-		orderNumber: 'BV-10215',
-		status: 'shipped',
-		totalAmount: 250000,
-		discount: {
-			type: 'percentage',
-			value: 6,
-		},
-		finalAmount: 235000,
-		currency: 'VND',
-		createdAt: new Date('2025-08-27'),
-		paymentStatus: 'paid',
-		shippingAddress: {
-			fullName: 'Trần Thị B',
-			phone: '0912345678',
-			street: '45 Lê Lợi',
-			district: 'Quận 1',
-			city: 'TP. Hồ Chí Minh',
-			country: 'VN',
-		},
-	},
-
-	{
-		id: 'ord_003',
-		orderNumber: 'BV-10180',
-		status: 'delivered',
-		totalAmount: 180000,
-		finalAmount: 180000,
-		currency: 'VND',
-		createdAt: new Date('2025-08-15'),
-		paymentStatus: 'paid',
-		shippingAddress: {
-			fullName: 'Phạm Minh C',
-			phone: '0987654321',
-			street: '78 Hai Bà Trưng',
-			district: 'Quận Hoàn Kiếm',
-			city: 'Hà Nội',
-			country: 'VN',
-		},
-	},
-
-	{
-		id: 'ord_004',
-		orderNumber: 'BV-10100',
-		status: 'delivered',
-		totalAmount: 300000,
-		discount: {
-			type: 'percentage',
-			value: 10,
-		},
-		finalAmount: 270000,
-		currency: 'VND',
-		createdAt: new Date('2025-07-20'),
-		paymentStatus: 'paid',
-		shippingAddress: {
-			fullName: 'Lê Hoàng D',
-			phone: '0934567890',
-			street: '256 Điện Biên Phủ',
-			ward: 'Phường 15',
-			district: 'Quận Bình Thạnh',
-			city: 'TP. Hồ Chí Minh',
-			country: 'VN',
-		},
-	},
-
-	{
-		id: 'ord_006',
-		orderNumber: 'BV-10052',
-		status: 'cancelled',
-		totalAmount: 150000,
-		discount: {
-			type: 'fixed',
-			value: 30000,
-		},
-		finalAmount: 120000,
-		currency: 'VND',
-		createdAt: new Date('2025-07-01'),
-		paymentStatus: 'unpaid',
-		shippingAddress: {
-			fullName: 'Ngô Thanh E',
-			phone: '0978123456',
-			street: '12 Trần Phú',
-			district: 'Quận Hải Châu',
-			city: 'Đà Nẵng',
-			country: 'VN',
-			note: 'Đơn bị hủy trước khi giao',
-		},
-	},
-
-	{
-		id: 'ord_007',
-		orderNumber: 'BV-10059',
-		status: 'cancelled',
-		totalAmount: 150000,
-		discount: {
-			type: 'fixed',
-			value: 30000,
-		},
-		finalAmount: 120000,
-		currency: 'VND',
-		createdAt: new Date('2025-07-01'),
-		paymentStatus: 'unpaid',
-		shippingAddress: {
-			fullName: 'Vũ Thị F',
-			phone: '0966543210',
-			street: '90 Lý Thường Kiệt',
-			district: 'Quận Ninh Kiều',
-			city: 'Cần Thơ',
-			country: 'VN',
-		},
-	},
-
-	{
-		id: 'ord_008',
-		orderNumber: 'BV-10059',
-		status: 'cancelled',
-		totalAmount: 150000,
-		discount: {
-			type: 'fixed',
-			value: 30000,
-		},
-		finalAmount: 120000,
-		currency: 'VND',
-		createdAt: new Date('2025-07-01'),
-		paymentStatus: 'unpaid',
-		shippingAddress: {
-			fullName: 'Vũ Thị F',
-			phone: '0966543210',
-			street: '90 Lý Thường Kiệt',
-			district: 'Quận Ninh Kiều',
-			city: 'Cần Thơ',
-			country: 'VN',
-		},
-	},
-
-	{
-		id: 'ord_009',
-		orderNumber: 'BV-10059',
-		status: 'cancelled',
-		totalAmount: 150000,
-		discount: {
-			type: 'fixed',
-			value: 30000,
-		},
-		finalAmount: 120000,
-		currency: 'VND',
-		createdAt: new Date('2025-07-01'),
-		paymentStatus: 'unpaid',
-		shippingAddress: {
-			fullName: 'Vũ Thị F',
-			phone: '0966543210',
-			street: '90 Lý Thường Kiệt',
-			district: 'Quận Ninh Kiều',
-			city: 'Cần Thơ',
-			country: 'VN',
+			street: '123 Nguyen Trai',
+			district: 'District 1',
+			city: 'Ho Chi Minh City',
 		},
 	},
 ]

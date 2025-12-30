@@ -1,3 +1,5 @@
+import { Book } from '@/lib/@types/book.type'
+
 export type SellerOrder = {
 	id: string
 	orderNumber: string
@@ -78,45 +80,38 @@ export type OrderStatus =
 	| 'delivered'
 	| 'cancelled'
 
-export type Discount =
-	| {
-			type: 'fixed'
-			value: number // ví dụ: 50000 (VND)
-	  }
-	| {
-			type: 'percentage'
-			value: number // ví dụ: 10 (%)
-	  }
+export interface Discount {
+	type: 'fixed' | 'percentage'
+	value: number
+}
 
-export type Address = {
+export interface ShippingAddress {
 	fullName: string
 	phone: string
-
 	street: string
 	ward?: string
 	district: string
 	city: string
-
-	postalCode?: string
-	country: 'VN'
-
 	note?: string
 }
 
-export type Order = {
+export interface OrderBookItem {
+	id: string
+	book: Book
+	quantity: number
+}
+
+export interface Order {
 	id: string
 	orderNumber: string
+	createdAt: Date
 	status: OrderStatus
 
-	totalAmount: number // tổng trước giảm giá
+	items: OrderBookItem[]
+
+	totalAmount: number
+	finalAmount: number
 	discount?: Discount
-	finalAmount: number // tổng sau giảm giá
 
-	currency: 'VND'
-	createdAt: Date
-
-	shippingAddress: Address // ✅ ĐÚNG CHỖ
-
-	itemsCount?: number
-	paymentStatus?: 'unpaid' | 'paid' | 'refunded'
+	shippingAddress: ShippingAddress
 }
