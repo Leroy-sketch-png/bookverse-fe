@@ -2,6 +2,7 @@
 
 import { format } from 'date-fns'
 import { useEffect, useState } from 'react'
+import { ChevronDown, ChevronUp, PackageX } from 'lucide-react'
 
 import Modal from '@/components/Modal'
 import { Badge } from '@/components/ui/badge'
@@ -17,7 +18,8 @@ import {
 
 import { Order, OrderStatus } from '@/lib/@types'
 import { mockOrders } from '@/mocks/data/mockData'
-import { PackageX } from 'lucide-react'
+import Image from 'next/image'
+import { ScrollArea } from '@/components/ui/scroll-area'
 
 const PAGE_SIZE = 5
 
@@ -25,14 +27,16 @@ export default function OrderHistory() {
 	const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all')
 	const [page, setPage] = useState(1)
 
-	/* Modal state */
+	/* ===== MODAL STATE ===== */
 	const [isModalOpen, setIsModalOpen] = useState(false)
 	const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
+	const [showItems, setShowItems] = useState(false)
 
 	useEffect(() => {
 		setPage(1)
 	}, [statusFilter])
 
+	/* ===== FILTER + PAGINATION ===== */
 	const filteredOrders = mockOrders.filter(order =>
 		statusFilter === 'all' ? true : order.status === statusFilter,
 	)
@@ -44,6 +48,7 @@ export default function OrderHistory() {
 		page * PAGE_SIZE,
 	)
 
+	/* ===== STATUS ===== */
 	const statusLabel: Record<OrderStatus, string> = {
 		pending: 'Pending',
 		processing: 'Processing',
@@ -68,26 +73,27 @@ export default function OrderHistory() {
 	const renderDiscount = (order: Order) => {
 		if (!order.discount) return '—'
 
-		if (order.discount.type === 'fixed') {
-			return `-₫${order.discount.value.toLocaleString('vi-VN')}`
-		}
-
-		return `-${order.discount.value}%`
+		return order.discount.type === 'fixed'
+			? `-₫${order.discount.value.toLocaleString('vi-VN')}`
+			: `-${order.discount.value}%`
 	}
 
+	/* ===== HANDLERS ===== */
 	const handleViewDetails = (order: Order) => {
 		setSelectedOrder(order)
+		setShowItems(false)
 		setIsModalOpen(true)
 	}
 
 	const handleCloseModal = () => {
 		setIsModalOpen(false)
 		setSelectedOrder(null)
+		setShowItems(false)
 	}
 
 	return (
 		<>
-			{/* ===== TABLE ===== */}
+			{/* ================= TABLE ================= */}
 			<div className='md:p-6 md:max-w-7xl md:mx-auto space-y-6'>
 				<div className='flex flex-col md:flex-row md:justify-between gap-4'>
 					<div>
@@ -99,18 +105,18 @@ export default function OrderHistory() {
 
 					<Select
 						value={statusFilter}
-						onValueChange={v => setStatusFilter(v as any)}
+						onValueChange={v => setStatusFilter(v as OrderStatus | 'all')}
 					>
 						<SelectTrigger className='w-48'>
 							<SelectValue placeholder='All Statuses' />
 						</SelectTrigger>
 						<SelectContent>
 							<SelectItem value='all'>All Statuses</SelectItem>
-							<SelectItem value='pending'>Pending</SelectItem>
-							<SelectItem value='processing'>Processing</SelectItem>
-							<SelectItem value='shipped'>Shipped</SelectItem>
-							<SelectItem value='delivered'>Delivered</SelectItem>
-							<SelectItem value='cancelled'>Cancelled</SelectItem>
+							{Object.keys(statusLabel).map(s => (
+								<SelectItem key={s} value={s}>
+									{statusLabel[s as OrderStatus]}
+								</SelectItem>
+							))}
 						</SelectContent>
 					</Select>
 				</div>
@@ -133,14 +139,12 @@ export default function OrderHistory() {
 							<tbody>
 								{paginatedOrders.length === 0 ? (
 									<tr>
-										<td colSpan={7} className='px-6 py-14 text-center'>
+										<td colSpan={7} className='px-6 py-16 text-center'>
 											<div className='flex flex-col items-center gap-2 text-muted-foreground'>
-												<PackageX className='w-9 h-9 opacity-60' />
-
-												<p className='font-medium text-sm'>No orders found</p>
-
+												<PackageX className='w-10 h-10 opacity-60' />
+												<p className='font-medium'>No orders found</p>
 												<p className='text-xs'>
-													Try adjusting your filters or check back later
+													Try adjusting filters or check back later
 												</p>
 											</div>
 										</td>
@@ -151,11 +155,9 @@ export default function OrderHistory() {
 											<td className='px-6 py-3 font-medium'>
 												#{order.orderNumber}
 											</td>
-
 											<td className='px-6 py-3 text-muted-foreground'>
 												{format(order.createdAt, 'MMM dd, yyyy')}
 											</td>
-
 											<td className='px-6 py-3'>
 												<span
 													className={
@@ -167,27 +169,23 @@ export default function OrderHistory() {
 													₫{order.totalAmount.toLocaleString('vi-VN')}
 												</span>
 											</td>
-
 											<td className='px-6 py-3 text-center'>
 												{order.discount ? (
 													<Badge variant='secondary'>
 														{renderDiscount(order)}
 													</Badge>
 												) : (
-													<span className='text-muted-foreground'>—</span>
+													'—'
 												)}
 											</td>
-
 											<td className='px-6 py-3 font-semibold'>
 												₫{order.finalAmount.toLocaleString('vi-VN')}
 											</td>
-
 											<td className='px-6 py-3'>
 												<Badge variant={statusVariant(order.status)}>
 													{statusLabel[order.status]}
 												</Badge>
 											</td>
-
 											<td className='px-6 py-3'>
 												<Button
 													size='sm'
@@ -204,8 +202,9 @@ export default function OrderHistory() {
 					</CardContent>
 				</Card>
 
+				{/* ================= PAGINATION ================= */}
 				{totalPages > 1 && (
-					<div className='flex justify-end items-center gap-2'>
+					<div className='flex justify-end gap-2'>
 						<Button
 							size='sm'
 							variant='outline'
@@ -242,78 +241,159 @@ export default function OrderHistory() {
 				isOpen={isModalOpen}
 				onClose={handleCloseModal}
 				title='Order Details'
+				maxWidth={showItems ? 'lg' : 'md'}
 			>
 				{selectedOrder && (
-					<div className='space-y-5 text-sm'>
-						{/* Order info */}
-						<div className='grid grid-cols-2 gap-3'>
-							<div className='flex flex-col gap-1'>
-								<p className='text-muted-foreground'>Order ID</p>
-								<p className='font-medium'>#{selectedOrder.orderNumber}</p>
-							</div>
-							<div className='flex flex-col gap-1'>
-								<p className='text-muted-foreground'>Date</p>
-								<p>{format(selectedOrder.createdAt, 'MMM dd, yyyy')}</p>
-							</div>
-							<div className='flex flex-col gap-1'>
-								<p className='text-muted-foreground'>Status</p>
-								<Badge variant={statusVariant(selectedOrder.status)}>
-									{statusLabel[selectedOrder.status]}
-								</Badge>
-							</div>
-						</div>
+					<ScrollArea className='h-[450px]'>
+						<div className='space-y-6 text-sm mb-3'>
+							{/* ===== ORDER META ===== */}
+							<div className='grid grid-cols-2 gap-4'>
+								<div className='space-y-1'>
+									<p className='text-muted-foreground'>Order ID</p>
+									<p className='font-medium'>#{selectedOrder.orderNumber}</p>
+								</div>
 
-						<hr />
+								<div className='space-y-1'>
+									<p className='text-muted-foreground'>Order Date</p>
+									<p>{format(selectedOrder.createdAt, 'MMM dd, yyyy')}</p>
+								</div>
 
-						{/* Shipping address */}
-						<div>
-							<h3 className='font-semibold mb-2'>Shipping Address</h3>
-							<p className='font-medium'>
-								{selectedOrder.shippingAddress.fullName}
-							</p>
-							<p className='text-muted-foreground'>
-								{selectedOrder.shippingAddress.phone}
-							</p>
-							<p>
-								{selectedOrder.shippingAddress.street},{' '}
-								{selectedOrder.shippingAddress.ward &&
-									`${selectedOrder.shippingAddress.ward}, `}
-								{selectedOrder.shippingAddress.district},{' '}
-								{selectedOrder.shippingAddress.city}
-							</p>
-							{selectedOrder.shippingAddress.note && (
-								<p className='italic text-muted-foreground mt-1'>
-									Note: {selectedOrder.shippingAddress.note}
+								<div className='space-y-1'>
+									<p className='text-muted-foreground'>Status</p>
+									<Badge variant={statusVariant(selectedOrder.status)}>
+										{statusLabel[selectedOrder.status]}
+									</Badge>
+								</div>
+							</div>
+
+							<hr />
+
+							{/* ===== SHIPPING ADDRESS ===== */}
+							<div className='space-y-1'>
+								<h3 className='font-semibold'>Shipping Address</h3>
+
+								<p className='font-medium'>
+									{selectedOrder.shippingAddress.fullName}
 								</p>
-							)}
-						</div>
 
-						<hr />
+								<p className='text-muted-foreground'>
+									{selectedOrder.shippingAddress.phone}
+								</p>
 
-						{/* Payment */}
-						<div className='space-y-2'>
-							<div className='flex justify-between'>
-								<span>Total</span>
-								<span>
-									₫{selectedOrder.totalAmount.toLocaleString('vi-VN')}
-								</span>
+								<p>
+									{selectedOrder.shippingAddress.street}
+									{selectedOrder.shippingAddress.ward &&
+										`, ${selectedOrder.shippingAddress.ward}`}
+									, {selectedOrder.shippingAddress.district},{' '}
+									{selectedOrder.shippingAddress.city}
+								</p>
+
+								{selectedOrder.shippingAddress.note && (
+									<p className='text-xs italic text-muted-foreground'>
+										Note: {selectedOrder.shippingAddress.note}
+									</p>
+								)}
 							</div>
 
-							{selectedOrder.discount && (
-								<div className='flex justify-between text-muted-foreground'>
-									<span>Discount</span>
-									<span>{renderDiscount(selectedOrder)}</span>
+							<hr />
+
+							{/* ===== PAYMENT SUMMARY ===== */}
+							<div className='space-y-2'>
+								<div className='flex justify-between'>
+									<span>Total</span>
+									<span>
+										₫{selectedOrder.totalAmount.toLocaleString('vi-VN')}
+									</span>
+								</div>
+
+								{selectedOrder.discount && (
+									<div className='flex justify-between text-muted-foreground'>
+										<span>Discount</span>
+										<span>{renderDiscount(selectedOrder)}</span>
+									</div>
+								)}
+
+								<div className='flex justify-between font-semibold text-base'>
+									<span>Final Amount</span>
+									<span>
+										₫{selectedOrder.finalAmount.toLocaleString('vi-VN')}
+									</span>
+								</div>
+							</div>
+
+							{/* ===== TOGGLE ITEMS ===== */}
+							<Button
+								variant='outline'
+								size='sm'
+								className='w-full flex items-center gap-2'
+								onClick={() => setShowItems(prev => !prev)}
+							>
+								{showItems ? (
+									<>
+										Hide items
+										<ChevronUp className='w-4 h-4' />
+									</>
+								) : (
+									<>
+										View items ({selectedOrder.items.length})
+										<ChevronDown className='w-4 h-4' />
+									</>
+								)}
+							</Button>
+
+							{/* ===== ORDER ITEMS ===== */}
+							{showItems && (
+								<div className='space-y-3'>
+									{selectedOrder.items.map(item => {
+										const subtotal = item.book.finalPrice * item.quantity
+
+										return (
+											<div
+												key={item.id}
+												className='flex gap-4 border rounded-lg p-3'
+											>
+												<Image
+													src={item.book.coverImageUrl}
+													alt={item.book.title}
+													width={64}
+													height={80}
+													className='object-cover rounded'
+												/>
+
+												<div className='flex-1 space-y-1'>
+													<p className='font-medium'>{item.book.title}</p>
+
+													<p className='text-xs text-muted-foreground'>
+														by {item.book.authors.map(a => a.name).join(', ')}
+													</p>
+
+													<p className='text-xs text-muted-foreground'>
+														Seller: {item.book.seller.displayName}
+													</p>
+
+													<div className='flex justify-between items-center mt-2'>
+														<div className='text-xs text-muted-foreground'>
+															<span className='line-through mr-2'>
+																₫{item.book.price.toLocaleString('vi-VN')}
+															</span>
+															<span>
+																₫{item.book.finalPrice.toLocaleString('vi-VN')}{' '}
+																× {item.quantity}
+															</span>
+														</div>
+
+														<span className='font-semibold'>
+															₫{subtotal.toLocaleString('vi-VN')}
+														</span>
+													</div>
+												</div>
+											</div>
+										)
+									})}
 								</div>
 							)}
-
-							<div className='flex justify-between font-semibold text-base'>
-								<span>Final Amount</span>
-								<span>
-									₫{selectedOrder.finalAmount.toLocaleString('vi-VN')}
-								</span>
-							</div>
 						</div>
-					</div>
+					</ScrollArea>
 				)}
 			</Modal>
 		</>
