@@ -21,7 +21,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ReactNode } from 'react'
+import { ReactNode, useState } from 'react'
 import Profile from './dashboard/components/Profile'
 
 interface HomeLayoutProps {
@@ -31,6 +31,7 @@ interface HomeLayoutProps {
 export default function HomeLayout({ children }: HomeLayoutProps) {
 	const pathname = usePathname()
 	const { user } = useUserStore()
+	const [searchText, setSearchText] = useState<string>('')
 
 	const cleanPathname = (pathname || '/').split('?')[0]
 
@@ -117,7 +118,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 
 					{/* Right-side actions */}
 					<div className='items-center gap-4 hidden md:flex'>
-						<SearchBar />
+						<SearchBar searchText={searchText} setSearchText={setSearchText} />
 						<Popover>
 							<PopoverTrigger asChild>
 								<button className='relative p-2 rounded-xl hover:bg-slate-100 transition-colors duration-200'>

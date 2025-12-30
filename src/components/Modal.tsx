@@ -26,19 +26,15 @@ const Modal = ({
 	children,
 	maxWidth = 'md',
 }: ModalProps) => {
-	/* ===== LOCK SCROLL + PREVENT HEADER JUMP ===== */
+	/* ===== LOCK SCROLL ===== */
 	useEffect(() => {
 		if (!isOpen) return
 
-		const scrollbarWidth =
-			window.innerWidth - document.documentElement.clientWidth
-
+		// chỉ lock scroll, không set paddingRight
 		document.body.style.overflow = 'hidden'
-		document.body.style.paddingRight = `${scrollbarWidth}px`
 
 		return () => {
 			document.body.style.overflow = ''
-			document.body.style.paddingRight = ''
 		}
 	}, [isOpen])
 
@@ -85,8 +81,9 @@ const Modal = ({
 					<div
 						onClick={e => e.stopPropagation()}
 						className={`bg-white rounded-2xl shadow-xl w-full ${widthMap[maxWidth]} relative`}
+						style={{ scrollbarGutter: 'stable' }} // giữ chỗ scrollbar, tránh nhảy layout
 					>
-						{/* ===== HEADER (ALWAYS RENDERED – NO FLICKER) ===== */}
+						{/* ===== HEADER ===== */}
 						<div className='px-6 pt-6 pb-4 border-b min-h-[64px] flex items-center'>
 							{title && <h2 className='text-lg font-semibold'>{title}</h2>}
 						</div>

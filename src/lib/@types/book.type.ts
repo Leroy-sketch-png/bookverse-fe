@@ -1,4 +1,9 @@
-import { Pagination, SellerListingsResult, SellerProfile } from '@/lib/@types'
+import {
+	Author,
+	Pagination,
+	SellerListingsResult,
+	SellerProfile,
+} from '@/lib/@types'
 
 export type Book = {
 	id: number
@@ -10,14 +15,7 @@ export type Book = {
 	language: string
 	description: string
 	coverImageUrl: string
-	authors: {
-		olid: string
-		name: string
-		bio: string
-		birthDate: string
-		nationality: string
-		photoUrl: string
-	}[]
+	authors: Author[]
 	categories: {
 		id: number
 		name: string

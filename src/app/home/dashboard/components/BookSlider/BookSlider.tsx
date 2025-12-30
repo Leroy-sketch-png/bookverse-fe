@@ -2,7 +2,7 @@
 
 import BookSlide from '@/components/BookSlide'
 import { Book } from '@/lib/@types'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, BookOpen } from 'lucide-react'
 import { useRef } from 'react'
 import 'swiper/css'
 import 'swiper/css/navigation'
@@ -20,6 +20,17 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
 
+	if (books.length === 0) {
+		return (
+			<section className='flex flex-col items-center justify-center py-16'>
+				<BookOpen className='w-12 h-12 text-gray-400 mb-4' />
+				<p className='text-gray-500 text-center text-lg'>
+					No books found matching your search.
+				</p>
+			</section>
+		)
+	}
+
 	return (
 		<section className='relative w-full'>
 			{/* Header */}
@@ -32,13 +43,8 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				{subtitle && <p className='text-sm text-slate-600'>{subtitle}</p>}
 			</div>
 
-			<div
-				className='
-							absolute -bottom-8 z-10 flex items-center gap-2
-							left-1/2 -translate-x-1/2
-							md:left-auto md:right-0 md:translate-x-0
-						'
-			>
+			{/* Navigation Buttons */}
+			<div className='absolute -bottom-8 z-10 flex items-center gap-2 left-1/2 -translate-x-1/2 md:left-auto md:right-0 md:translate-x-0'>
 				<button
 					ref={prevRef}
 					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
@@ -48,8 +54,7 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 
 				<button
 					ref={nextRef}
-					className='bg-white border border-gray-200 shadow-md rounded-full p-2 
-					hover:bg-gray-100 transition'
+					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
 				>
 					<ChevronRight className='w-5 h-5 text-gray-600' />
 				</button>
