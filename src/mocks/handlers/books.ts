@@ -35,9 +35,9 @@ export const bookHandlers = [
 		// Filter by author
 		if (authorId) {
 			filteredBooks = filteredBooks.filter(
-				(book: { authors: Array<{ olid: string }> }) =>
+				(book: { authors: Array<{ id: number }> }) =>
 					book.authors.some(
-						(author: { olid: string }) => author.olid === authorId,
+						(author: { id: number }) => author.id.toString() === authorId,
 					),
 			)
 		}

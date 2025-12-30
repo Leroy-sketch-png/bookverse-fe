@@ -1,6 +1,6 @@
 // Mock data for BookVerse API
 
-import { Book, Collection, Order, SellerProfile } from '@/lib/@types'
+import { Author, Book, Collection, Order, SellerProfile } from '@/lib/@types'
 
 export const mockRoles = [
 	{ id: 1, name: 'USER', description: 'Regular user' },
@@ -77,75 +77,100 @@ export const mockProfiles = [
 	},
 ]
 
-export const mockAuthors = [
+export const mockAuthors: Author[] = [
 	{
-		olid: 'OL23919A',
+		id: 1,
 		name: 'J.K. Rowling',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL23919A-M.jpg',
 		bio: 'British author, best known for the Harry Potter series',
-		birthDate: '1965-07-31',
+		position: 'Novelist',
+		booksCount: 15,
+		mainGenre: 'Fantasy',
 		nationality: 'British',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL23919A-M.jpg',
+		dob: '1965-07-31',
+		website: 'https://www.jkrowling.com/',
+		awards: ['Hugo Award', 'Nestlé Smarties Book Prize'],
 	},
 	{
-		olid: 'OL26783A',
+		id: 2,
 		name: 'George R.R. Martin',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL26783A-M.jpg',
 		bio: 'American novelist and short story writer, known for A Song of Ice and Fire',
-		birthDate: '1948-09-20',
+		position: 'Novelist',
+		booksCount: 20,
+		mainGenre: 'Epic Fantasy',
 		nationality: 'American',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL26783A-M.jpg',
+		dob: '1948-09-20',
+		website: 'http://www.georgerrmartin.com/',
+		awards: ['Hugo Award', 'Nebula Award'],
 	},
 	{
-		olid: 'OL34221A',
+		id: 3,
 		name: 'Brandon Sanderson',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL34221A-M.jpg',
 		bio: 'American author of epic fantasy and science fiction',
-		birthDate: '1975-12-19',
+		position: 'Novelist',
+		booksCount: 30,
+		mainGenre: 'Fantasy / Sci-Fi',
 		nationality: 'American',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL34221A-M.jpg',
+		dob: '1975-12-19',
+		website: 'https://www.brandonsanderson.com/',
 	},
-
-	/* -----------------------------
-		Additional authors
-	----------------------------- */
-
 	{
-		olid: 'OL12345A',
+		id: 4,
 		name: 'J.R.R. Tolkien',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL26320A-M.jpg',
 		bio: 'English writer, poet, and philologist, author of The Lord of the Rings',
-		birthDate: '1892-01-03',
+		position: 'Novelist / Poet',
+		booksCount: 25,
+		mainGenre: 'Fantasy',
 		nationality: 'British',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL26320A-M.jpg',
+		dob: '1892-01-03',
+		awards: ['Order of the British Empire'],
 	},
 	{
-		olid: 'OL67890A',
+		id: 5,
 		name: 'Agatha Christie',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL45805A-M.jpg',
 		bio: 'English writer known for her detective novels',
-		birthDate: '1890-09-15',
+		position: 'Novelist',
+		booksCount: 85,
+		mainGenre: 'Mystery / Detective',
 		nationality: 'British',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL45805A-M.jpg',
+		dob: '1890-09-15',
 	},
 	{
-		olid: 'OL54321A',
+		id: 6,
 		name: 'Stephen King',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL2162283A-M.jpg',
 		bio: 'American author of horror, supernatural fiction, suspense, and fantasy novels',
-		birthDate: '1947-09-21',
+		position: 'Novelist',
+		booksCount: 70,
+		mainGenre: 'Horror / Thriller',
 		nationality: 'American',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL2162283A-M.jpg',
+		dob: '1947-09-21',
 	},
 	{
-		olid: 'OL11223A',
+		id: 7,
 		name: 'Neil Gaiman',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL34184A-M.jpg',
 		bio: 'English author of short fiction, novels, and graphic novels',
-		birthDate: '1960-11-10',
+		position: 'Novelist / Graphic Novelist',
+		booksCount: 25,
+		mainGenre: 'Fantasy / Horror',
 		nationality: 'British',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL34184A-M.jpg',
+		dob: '1960-11-10',
 	},
 	{
-		olid: 'OL44556A',
+		id: 8,
 		name: 'Haruki Murakami',
+		avatar: 'https://covers.openlibrary.org/a/olid/OL262283A-M.jpg',
 		bio: 'Japanese writer known for surrealistic contemporary fiction',
-		birthDate: '1949-01-12',
+		position: 'Novelist',
+		booksCount: 20,
+		mainGenre: 'Contemporary Fiction / Magical Realism',
 		nationality: 'Japanese',
-		photoUrl: 'https://covers.openlibrary.org/a/olid/OL262283A-M.jpg',
+		dob: '1949-01-12',
 	},
 ]
 
@@ -675,18 +700,7 @@ export const mockOrders: Order[] = [
 					language: 'EN',
 					description: 'A Handbook of Agile Software Craftsmanship',
 					coverImageUrl: '/books/clean-code.jpg',
-
-					authors: [
-						{
-							olid: 'OL123',
-							name: 'Robert C. Martin',
-							bio: 'Software engineer and author',
-							birthDate: '1952-12-05',
-							nationality: 'USA',
-							photoUrl: '/authors/uncle-bob.jpg',
-						},
-					],
-
+					authors: mockAuthors,
 					categories: [
 						{
 							id: 1,
@@ -719,18 +733,7 @@ export const mockOrders: Order[] = [
 					language: 'EN',
 					description: 'Elements of Reusable Object-Oriented Software',
 					coverImageUrl: '/books/design-patterns.jpg',
-
-					authors: [
-						{
-							olid: 'OL456',
-							name: 'Erich Gamma',
-							bio: 'Computer scientist',
-							birthDate: '1961-03-13',
-							nationality: 'Swiss',
-							photoUrl: '/authors/gamma.jpg',
-						},
-					],
-
+					authors: mockAuthors,
 					categories: [
 						{
 							id: 2,
@@ -739,7 +742,6 @@ export const mockOrders: Order[] = [
 							description: 'Software design patterns',
 						},
 					],
-
 					price: 600000,
 					finalPrice: 600000,
 					currency: 'VND',
