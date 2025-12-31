@@ -1,3 +1,7 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
+
 const categories = [
 	{ name: 'Fiction', icon: '📚', desc: 'Stories & imagination' },
 	{ name: 'Non-fiction', icon: '📖', desc: 'Real stories & knowledge' },
@@ -8,8 +12,13 @@ const categories = [
 ]
 
 const CategoriesSection = () => {
+	const router = useRouter()
+
 	return (
-		<section id='categories' className='py-20 px-4 md:px-6 bg-white'>
+		<section
+			id='categories'
+			className='py-20 px-4 md:px-6 bg-white scroll-mt-16 md:scroll-mt-24'
+		>
 			<div className='max-w-6xl mx-auto'>
 				{/* Header */}
 				<div className='text-center mb-14'>
@@ -27,7 +36,7 @@ const CategoriesSection = () => {
 						<div
 							key={cat.name}
 							className='group rounded-xl border bg-gray-50 p-5
-							hover:bg-white hover:shadow-sm transition'
+							hover:bg-white hover:shadow-sm transition cursor-pointer'
 						>
 							<div className='text-3xl mb-3'>{cat.icon}</div>
 							<h3 className='font-semibold text-gray-900 mb-1'>{cat.name}</h3>
@@ -38,7 +47,10 @@ const CategoriesSection = () => {
 
 				{/* CTA */}
 				<div className='text-center mt-12'>
-					<button className='text-indigo-600 font-medium hover:underline'>
+					<button
+						className='text-indigo-600 font-medium hover:underline cursor-pointer'
+						onClick={() => router.push('/categories')}
+					>
 						View all categories →
 					</button>
 				</div>

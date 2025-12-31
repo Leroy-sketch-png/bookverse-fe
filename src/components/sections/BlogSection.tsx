@@ -1,3 +1,5 @@
+import { useRouter } from 'next/navigation'
+
 const blogPosts = [
 	{
 		id: 1,
@@ -20,8 +22,12 @@ const blogPosts = [
 ]
 
 const BlogSection = () => {
+	const router = useRouter()
 	return (
-		<section id='blog' className='py-20 px-4 md:px-6 bg-gray-50'>
+		<section
+			id='blog'
+			className='py-20 px-4 md:px-6 bg-gray-50 scroll-mt-16 md:scroll-mt-24'
+		>
 			<div className='max-w-6xl mx-auto'>
 				{/* Header */}
 				<div className='text-center mb-14'>
@@ -39,7 +45,7 @@ const BlogSection = () => {
 						<article
 							key={post.id}
 							className='bg-white rounded-xl border p-6
-							hover:shadow-sm transition'
+							hover:shadow-sm transition cursor-pointer'
 						>
 							<div className='text-sm text-gray-500 mb-2'>{post.date}</div>
 							<h3 className='text-lg font-semibold text-gray-900 mb-2'>
@@ -52,7 +58,10 @@ const BlogSection = () => {
 
 				{/* CTA */}
 				<div className='text-center mt-12'>
-					<button className='text-indigo-600 font-medium hover:underline'>
+					<button
+						className='text-indigo-600 font-medium hover:underline cursor-pointer'
+						onClick={() => router.push('/blogs')}
+					>
 						Read more articles →
 					</button>
 				</div>
