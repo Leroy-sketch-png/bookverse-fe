@@ -2,7 +2,10 @@ import WhyChooseUs from '@/components/WhyChooseUs'
 
 const AboutSection = () => {
 	return (
-		<section id='about' className='bg-gray-50 py-20 px-4 md:px-6 mt-5'>
+		<section
+			id='about'
+			className='bg-gray-50 py-20 px-4 md:px-6 mt-5 scroll-mt-16 md:scroll-mt-24'
+		>
 			<div className='max-w-6xl mx-auto'>
 				<div className='text-center mb-14'>
 					<h2 className='text-3xl md:text-4xl font-bold text-gray-900 mb-3'>
