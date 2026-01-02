@@ -34,13 +34,15 @@ export default function OrderConfirmationPage() {
 	const router = useRouter()
 
 	useEffect(() => {
+		// chỉ chạy client-side
 		const sessionId = searchParams.get('session_id')
 		if (!sessionId) {
 			router.replace('/home/dashboard')
 			return
 		}
 
-		setTimeout(() => {
+		// fake fetch order
+		const timer = setTimeout(() => {
 			setOrder({
 				id: 'BV-12345',
 				date: 'September 7, 2025',
@@ -55,7 +57,9 @@ export default function OrderConfirmationPage() {
 					address: '123 Main St, Ho Chi Minh City',
 				},
 			})
-		}, 600)
+		}, 500)
+
+		return () => clearTimeout(timer)
 	}, [searchParams, router])
 
 	if (!order) {
@@ -69,7 +73,7 @@ export default function OrderConfirmationPage() {
 	return (
 		<div className='min-h-screen bg-gray-50 py-10'>
 			<div className='max-w-3xl mx-auto px-4'>
-				{/* Back */}
+				{/* Back button */}
 				<Link
 					href='/home/dashboard'
 					className='mb-4 inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 md:hidden'
@@ -78,60 +82,48 @@ export default function OrderConfirmationPage() {
 					Back to shop
 				</Link>
 
-				{/* MAIN CONTAINER */}
+				{/* Main container */}
 				<div className='bg-white rounded-2xl shadow-sm overflow-hidden'>
 					<div className='p-8 text-center'>
 						<div className='mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-green-100'>
 							<CheckCircleIcon className='h-10 w-10 text-green-600' />
 						</div>
-
 						<h1 className='text-2xl font-bold text-gray-900'>
 							Payment Successful 🎉
 						</h1>
-
 						<p className='mt-1 text-gray-600'>
 							Order <span className='font-medium'>#{order.id}</span> has been
 							placed
 						</p>
-
 						<p className='mt-2 text-sm text-gray-500'>
-							A confirmation email has been sent to your email address. You’ll
-							be notified once your order is shipped.
+							A confirmation email has been sent. You’ll be notified once
+							shipped.
 						</p>
 					</div>
 
 					<hr />
 
-					{/* ORDER SUMMARY */}
+					{/* Order Summary */}
 					<div className='p-6 space-y-4'>
 						<h2 className='flex items-center gap-2 text-lg font-semibold mb-4'>
 							<ReceiptIcon className='w-5 h-5 text-indigo-600' />
 							Order Summary
 						</h2>
-
-						{/* Order date */}
 						<div className='flex justify-between text-sm text-gray-600'>
 							<span>Order date</span>
 							<span>{order.date}</span>
 						</div>
-
-						{/* Payment method */}
 						<div className='flex justify-between text-sm text-gray-600'>
 							<span>Payment method</span>
 							<span className='font-medium text-gray-800'>Visa •••• 4242</span>
 						</div>
-
-						{/* Status */}
 						<div className='flex justify-between text-sm'>
 							<span className='text-gray-600'>Payment status</span>
 							<span className='inline-flex items-center rounded-full bg-green-100 px-3 py-0.5 text-xs font-semibold text-green-700'>
 								Paid
 							</span>
 						</div>
-
 						<hr />
-
-						{/* Total */}
 						<div className='flex justify-between text-base font-semibold'>
 							<span>Total</span>
 							<span className='text-indigo-600'>
@@ -142,7 +134,7 @@ export default function OrderConfirmationPage() {
 
 					<hr />
 
-					{/* SHIPPING */}
+					{/* Shipping */}
 					<div className='p-6'>
 						<h2 className='flex items-center gap-2 text-lg font-semibold mb-3'>
 							<TruckIcon className='w-5 h-5 text-indigo-600' />
@@ -159,7 +151,7 @@ export default function OrderConfirmationPage() {
 
 					<hr />
 
-					{/* ITEMS */}
+					{/* Items */}
 					<div className='p-6'>
 						<h2 className='flex items-center gap-2 text-lg font-semibold mb-4'>
 							<PackageIcon className='w-5 h-5 text-indigo-600' />
@@ -181,7 +173,7 @@ export default function OrderConfirmationPage() {
 
 					<hr />
 
-					{/* ACTIONS */}
+					{/* Actions */}
 					<div className='p-6 flex flex-col sm:flex-row gap-4'>
 						<Link
 							href='/account/orders'
