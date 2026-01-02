@@ -4,7 +4,7 @@ import BookSlider from '@/app/home/dashboard/components/BookSlider'
 import CategoryTabs from '@/app/home/dashboard/components/CategoryTabs'
 import SearchBar from '@/components/SearchBar'
 import { Book } from '@/lib/@types'
-import { mockBooks } from '@/mocks/data/mockData'
+import { useBooks } from '@/hooks/use-books'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
@@ -12,23 +12,7 @@ const AvailableBooks = () => {
 	const router = useRouter()
 	const [searchText, setSearchText] = useState<string>('')
 	const [selectedCategory, setSelectedCategory] = useState<string>('')
-	const [books, setBooks] = useState<Book[]>(mockBooks)
-
-	useEffect(() => {
-		const filteredBooks = mockBooks.filter(book => {
-			const matchesName = book.title
-				.toLowerCase()
-				.includes(searchText.toLowerCase())
-			const matchesCategory =
-				!selectedCategory || selectedCategory === 'All'
-					? true
-					: book.categories.some(
-							cat => cat.name.toLowerCase() === selectedCategory.toLowerCase(),
-						)
-			return matchesName && matchesCategory
-		})
-		setBooks(filteredBooks)
-	}, [searchText, selectedCategory])
+	const { books: apiBooks, loading } = useBooks()
 
 	return (
 		<section className='relative w-full md:mt-14 mt-8 mb-10'>
@@ -70,7 +54,7 @@ const AvailableBooks = () => {
 				<SearchBar searchText={searchText} setSearchText={setSearchText} />
 			</div>
 
-			<BookSlider books={books} />
+			<BookSlider books={apiBooks} />
 		</section>
 	)
 }
