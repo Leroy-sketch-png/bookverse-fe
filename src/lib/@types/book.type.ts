@@ -40,7 +40,7 @@ export interface BooksResult {
 export interface GetBooksParams {
 	q?: string
 	author_id?: string
-	category_id?: string
+	category_id?: number
 	page?: number
 	limit?: number
 }

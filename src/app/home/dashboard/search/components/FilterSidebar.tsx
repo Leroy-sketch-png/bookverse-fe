@@ -1,19 +1,20 @@
 'use client'
 
-import { Filter } from 'lucide-react'
+import { Filter, X } from 'lucide-react'
+import { Category } from '@/lib/@types'
 
 type Props = {
-	filters: Record<string, string[]>
-	activeFilters: string[]
-	toggleFilter: (f: string) => void
+	categories: Category[]
+	selectedCategory?: number
+	onSelectCategory: (id?: number) => void
 	show: boolean
 	onClose: () => void
 }
 
 export default function FilterSidebar({
-	filters,
-	activeFilters,
-	toggleFilter,
+	categories,
+	selectedCategory,
+	onSelectCategory,
 	show,
 	onClose,
 }: Props) {
@@ -22,84 +23,61 @@ export default function FilterSidebar({
 			className={`bg-white/90 backdrop-blur-md rounded-2xl shadow-lg p-5
 				border border-gray-100 z-30
 				transition-all duration-300
-                md:sticky md:top-20 h-fit
+				md:sticky md:top-20 h-fit
 				${show ? 'block' : 'hidden lg:block'}
 			`}
 		>
 			{/* Header */}
 			<div className='flex items-center justify-between mb-6'>
 				<h2 className='text-lg font-semibold flex items-center gap-2 text-gray-900'>
-					<Filter className='w-4 h-4 text-cyan-600' />
-					Filters
+					<Filter className='w-4 h-4 text-indigo-600' />
+					Categories
 				</h2>
 
 				<button
-					className='lg:hidden text-sm text-cyan-600 font-semibold hover:underline'
+					className='lg:hidden text-sm text-indigo-600 font-semibold hover:underline'
 					onClick={onClose}
 				>
 					Close
 				</button>
 			</div>
 
-			{/* Filter groups */}
-			<div className='space-y-8'>
-				{Object.entries(filters).map(([group, options]) => (
-					<div key={group}>
-						<h3 className='text-xs font-bold uppercase tracking-wide text-gray-500 mb-3'>
-							{group}
-						</h3>
+			{/* Category list */}
+			<div className='flex flex-wrap gap-2'>
+				{/* ALL */}
+				<button
+					onClick={() => onSelectCategory(undefined)}
+					className={`px-3 py-1.5 rounded-full text-sm font-medium transition
+						${
+							selectedCategory === undefined
+								? 'bg-indigo-600 text-white'
+								: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+						}
+					`}
+				>
+					All
+				</button>
 
-						{/* CATEGORY → Chips */}
-						{group === 'Category' && (
-							<div className='flex flex-wrap gap-2'>
-								{options.map(option => {
-									const active = activeFilters.includes(option)
+				{/* API categories */}
+				{categories.map(cat => {
+					const active = selectedCategory === cat.id
 
-									return (
-										<button
-											key={option}
-											onClick={() => toggleFilter(option)}
-											className={`px-3 py-1.5 rounded-full text-sm font-medium transition
-												${
-													active
-														? 'bg-cyan-600 text-white shadow-sm'
-														: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-												}
-											`}
-										>
-											{option}
-										</button>
-									)
-								})}
-							</div>
-						)}
-
-						{/* CONDITION + PRICE → Segmented buttons */}
-						{group !== 'Category' && (
-							<div className='grid grid-cols-2 gap-2'>
-								{options.map(option => {
-									const active = activeFilters.includes(option)
-
-									return (
-										<button
-											key={option}
-											onClick={() => toggleFilter(option)}
-											className={`rounded-xl py-2 text-sm font-medium transition text-center
-												${
-													active
-														? 'bg-cyan-600 text-white shadow-sm'
-														: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-												}
-											`}
-										>
-											{option}
-										</button>
-									)
-								})}
-							</div>
-						)}
-					</div>
-				))}
+					return (
+						<button
+							key={cat.id}
+							onClick={() => onSelectCategory(cat.id)}
+							className={`px-3 py-1.5 rounded-full text-sm font-medium transition
+								${
+									active
+										? 'bg-indigo-600 text-white'
+										: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+								}
+							`}
+						>
+							{cat.name}
+						</button>
+					)
+				})}
 			</div>
 		</aside>
 	)
