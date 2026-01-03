@@ -1,8 +1,8 @@
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
-import { Suspense } from 'react';
-import OrderConfirmationPage from './OrderConfirmationPage';
+import { Suspense } from 'react'
+import OrderConfirmationPage from './OrderConfirmationPage'
 
 export default function Page() {
 	return (
@@ -15,5 +15,5 @@ export default function Page() {
 		>
 			<OrderConfirmationPage />
 		</Suspense>
-	);
+	)
 }
