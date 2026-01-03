@@ -4,3 +4,8 @@ export interface Pagination {
 	has_next: boolean
 	page: number
 }
+export interface ApiResponse<T> {
+	code: number
+	message: string
+	result: T
+}

@@ -6,27 +6,24 @@ import {
 	ReviewResponse,
 	ReviewsListResponse,
 	UpdateReviewDto,
+	ApiResponse,
 } from '@/lib/@types'
 import { api } from '@/lib/axios'
 
 export const getBooks = async (
 	params?: GetBooksParams,
 ): Promise<BooksResult> => {
-	try {
-		const requestParams = {
-			page: 0,
-			limit: 20,
-			...params,
-		}
-
-		const { data } = await api.get<BooksResult>(apiEndpoints.book.getBooks, {
-			params: requestParams,
-		})
-		return data
-	} catch (error: any) {
-		console.error('Error fetching books:', error)
-		throw error
-	}
+	const res = await api.get<ApiResponse<BooksResult>>(
+		apiEndpoints.book.getBooks,
+		{
+			params: {
+				page: 0,
+				limit: 20,
+				...params,
+			},
+		},
+	)
+	return res.data.result
 }
 
 export const getTrendingBooks = async (): Promise<BooksResult> => {

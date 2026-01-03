@@ -4,18 +4,18 @@ import CategoryBooks from '@/components/CategoryBooks'
 
 interface CategoryBooksSectionProps {
 	title: string
-	description?: string
-	categorySlug: string
+	description?: string | null
+	categoryId: number
 }
 
 const CategoryBooksSection = ({
 	title,
 	description = 'Explore books in this category',
-	categorySlug,
+	categoryId,
 }: CategoryBooksSectionProps) => {
 	return (
 		<section
-			id={`category-${categorySlug}`}
+			id={`category-${categoryId}`}
 			className='px-4 md:px-6 flex flex-col gap-3 md:gap-4 scroll-mt-24'
 		>
 			<div className='flex flex-col'>
@@ -23,7 +23,7 @@ const CategoryBooksSection = ({
 				<p className='text-sm text-muted-foreground'>{description}</p>
 			</div>
 
-			<CategoryBooks categorySlug={categorySlug} />
+			<CategoryBooks categoryId={categoryId} />
 		</section>
 	)
 }
