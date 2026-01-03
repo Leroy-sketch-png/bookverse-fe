@@ -1,44 +1,44 @@
-'use client'
-export const dynamic = 'force-dynamic'
+'use client';
+export const dynamic = 'force-dynamic';
 import {
     ArrowLeftIcon,
     CheckCircleIcon,
     TruckIcon,
     PackageIcon,
     ReceiptIcon,
-} from 'lucide-react'
-import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+} from 'lucide-react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 interface OrderItem {
-    name: string
-    quantity: number
-    price: number
+    name: string;
+    quantity: number;
+    price: number;
 }
 
 interface Order {
-    id: string
-    date: string
-    total: number
-    items: OrderItem[]
+    id: string;
+    date: string;
+    total: number;
+    items: OrderItem[];
     shipping: {
-        estimatedDelivery: string
-        address: string
-    }
+        estimatedDelivery: string;
+        address: string;
+    };
 }
 
 export default function OrderConfirmationPage() {
-    const [order, setOrder] = useState<Order | null>(null)
-    const searchParams = useSearchParams()
-    const router = useRouter()
+    const [order, setOrder] = useState<Order | null>(null);
+    const searchParams = useSearchParams();
+    const router = useRouter();
 
     useEffect(() => {
         // chỉ chạy client-side
-        const sessionId = searchParams.get('session_id')
+        const sessionId = searchParams.get('session_id');
         if (!sessionId) {
-            router.replace('/home/dashboard')
-            return
+            router.replace('/home/dashboard');
+            return;
         }
 
         // fake fetch order
@@ -56,18 +56,18 @@ export default function OrderConfirmationPage() {
                     estimatedDelivery: 'September 10–12, 2025',
                     address: '123 Main St, Ho Chi Minh City',
                 },
-            })
-        }, 500)
+            });
+        }, 500);
 
-        return () => clearTimeout(timer)
-    }, [searchParams, router])
+        return () => clearTimeout(timer);
+    }, [searchParams, router]);
 
     if (!order) {
         return (
             <div className='min-h-screen flex items-center justify-center'>
                 <div className='animate-spin h-10 w-10 rounded-full border-b-2 border-indigo-600' />
             </div>
-        )
+        );
     }
 
     return (
@@ -191,5 +191,5 @@ export default function OrderConfirmationPage() {
                 </div>
             </div>
         </div>
-    )
+    );
 }
