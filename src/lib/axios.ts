@@ -27,29 +27,38 @@ api.interceptors.request.use(
 api.interceptors.response.use(
 	response => response,
 	async error => {
-		const accessToken = localStorage.getItem('accessToken')
 		const originalRequest = error.config
 
 		if (error.response?.status === 401 && !originalRequest._retry) {
 			originalRequest._retry = true
 			try {
-				if (!accessToken) {
+				// TODO: [SECURITY] Vision specifies refreshToken should be sent via HttpOnly cookie
+				// Current implementation uses accessToken for refresh (BE accepts this in grace period)
+				// Proper fix requires:
+				// 1. BE: Return separate refreshToken in SignInResponse
+				// 2. BE: Set refreshToken as HttpOnly cookie
+				// 3. FE: Remove token from body, rely on cookie
+				// See: vision/features/auth.md
+				const currentToken = localStorage.getItem('accessToken')
+				if (!currentToken) {
 					toast.error('Your session has expired. Please log in again.', {
 						position: 'bottom-right',
 					})
 					localStorage.clear()
 					window.location.href = routes.logIn
-					return
+					return Promise.reject(error)
 				}
 
-				const data = await refreshToken({ token: accessToken })
+				const data = await refreshToken({ token: currentToken })
 				if (data.result?.token) {
 					localStorage.setItem('accessToken', data.result.token)
 					originalRequest.headers['Authorization'] =
 						`Bearer ${data.result.token}`
+					return api(originalRequest)
 				}
 
-				return api(originalRequest)
+				// No new token returned, force re-login
+				throw new Error('Refresh failed')
 			} catch (err) {
 				localStorage.removeItem('accessToken')
 				window.location.href = routes.logIn

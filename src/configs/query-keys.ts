@@ -1,6 +1,8 @@
 export const queryKeys = {
 	me: ['me'],
+	cart: ['cart'],
 	book: {
+		detail: (id: string) => ['book-detail', id],
 		reviews: (bookId: string) => ['book-reviews', bookId],
 	},
 	seller: {

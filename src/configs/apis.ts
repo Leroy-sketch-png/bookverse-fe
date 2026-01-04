@@ -13,11 +13,18 @@ export const apiEndpoints = {
 	user: {
 		me: '/me',
 	},
+	cart: {
+		get: '/users/me/cart',
+		add: '/users/me/cart',
+		update: (itemId: string) => `/users/me/cart/${itemId}`,
+		remove: (itemId: string) => `/users/me/cart/${itemId}`,
+	},
 	category: {
 		getCategories: '/categories',
 	},
 	book: {
 		getBooks: '/books',
+		getById: (id: string) => `/listings/${id}`,
 		reviews: {
 			list: (bookId: string) => `/books/${bookId}/reviews`,
 			create: (bookId: string) => `/books/${bookId}/reviews`,

@@ -1,5 +1,6 @@
 import { apiEndpoints } from '@/configs/apis'
 import {
+	Book,
 	BooksResult,
 	CreateReviewDto,
 	GetBooksParams,
@@ -23,6 +24,11 @@ export const getBooks = async (
 			},
 		},
 	)
+	return res.data.result
+}
+
+export const getListingById = async (id: string): Promise<Book> => {
+	const res = await api.get<ApiResponse<Book>>(apiEndpoints.book.getById(id))
 	return res.data.result
 }
 

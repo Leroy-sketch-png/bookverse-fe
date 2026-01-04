@@ -2,10 +2,11 @@
 
 import RecommendedBooks from '@/app/books/[id]/components/RecommendedBooks'
 import routes from '@/configs/routes'
+import { useAddToCart } from '@/hooks/use-cart'
+import { useListing } from '@/hooks/use-listing'
 import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { useGetBookReviews } from '@/hooks/use-reviews'
-import { mockBooks } from '@/mocks/data/mockData'
-import { ArrowLeft, BadgeCheck, Crown, Heart, Star, Store } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -25,11 +26,30 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 	const { books: recommendedBooks } = useRecommendedBooks(true)
 	const { data: reviewsData } = useGetBookReviews(id)
+	const { data: book, isLoading, isError } = useListing(id)
+	const addToCart = useAddToCart()
 
 	const reviewStats = reviewsData?.result?.stats
-	const book = mockBooks.find(b => b.id === Number(id))
 
-	if (!book) return notFound()
+	const handleAddToCart = () => {
+		if (!book) return
+		addToCart.mutate({ productId: book.id, quantity })
+	}
+
+	// Loading state
+	if (isLoading) {
+		return (
+			<div className='min-h-screen bg-slate-50 flex items-center justify-center'>
+				<div className='flex flex-col items-center gap-4'>
+					<Loader2 className='w-8 h-8 animate-spin text-slate-500' />
+					<p className='text-slate-500'>Loading book details...</p>
+				</div>
+			</div>
+		)
+	}
+
+	// Error or not found
+	if (isError || !book) return notFound()
 
 	const { discount } = book
 
@@ -147,8 +167,19 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 										</button>
 									</div>
 
-									<button className='flex-1 rounded-full bg-slate-900 text-white py-3 font-semibold hover:bg-slate-800'>
-										Add to Cart
+									<button
+										onClick={handleAddToCart}
+										disabled={addToCart.isPending}
+										className='flex-1 rounded-full bg-slate-900 text-white py-3 font-semibold hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+									>
+										{addToCart.isPending ? (
+											<Loader2 className='w-5 h-5 animate-spin' />
+										) : (
+											<>
+												<ShoppingCart className='w-5 h-5' />
+												Add to Cart
+											</>
+										)}
 									</button>
 								</div>
 
