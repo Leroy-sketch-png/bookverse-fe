@@ -11,13 +11,14 @@ import CategoriesSection from '@/components/sections/CategoriesSection'
 import ContactSection from '@/components/sections/ContactSection'
 import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
-import { useAuthStore } from '@/store'
+import { useAuthStore, useUserStore } from '@/store'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Typewriter } from 'react-simple-typewriter'
 
 const LandingPage = () => {
 	const { isLoggedIn } = useAuthStore()
+	const { user } = useUserStore()
 
 	return (
 		<div className='relative flex flex-col md:gap-4 gap-3 bg-white' id='home'>
@@ -35,7 +36,7 @@ const LandingPage = () => {
 				<div className='hidden md:flex w-full items-center justify-between gap-3'>
 					<Logo />
 					<BookverseNavbar />
-					{isLoggedIn ? <Profile /> : <LandingButtons />}
+					{isLoggedIn ? <Profile user={user} /> : <LandingButtons />}
 				</div>
 			</header>
 
