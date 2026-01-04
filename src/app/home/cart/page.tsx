@@ -6,76 +6,81 @@ import {
 	PlusIcon,
 	MinusIcon,
 	ArrowLeftIcon,
+	Loader2Icon,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
-
-const sampleCartItems = [
-	{
-		id: '1',
-		title: 'The Psychology of Money',
-		author: 'Morgan Housel',
-		price: 210000,
-		quantity: 1,
-		coverImage: null,
-	},
-	{
-		id: '2',
-		title: 'The Midnight Library',
-		author: 'Matt Haig',
-		price: 180000,
-		quantity: 1,
-		coverImage: null,
-	},
-	{
-		id: '3',
-		title: 'Atomic Habits',
-		author: 'James Clear',
-		price: 250000,
-		quantity: 1,
-		coverImage: null,
-	},
-]
+import { useCart, useUpdateCartItem, useRemoveCartItem } from '@/hooks/use-cart'
+import type { CartItem } from '@/lib/@types'
 
 const CartPage = () => {
-	const [cartItems, setCartItems] = useState<typeof sampleCartItems>([])
-	const [isMounted, setIsMounted] = useState(false)
+	const { data: cart, isLoading, error } = useCart()
+	const updateCartItem = useUpdateCartItem()
+	const removeCartItem = useRemoveCartItem()
+	
+	// Track optimistic updates for immediate UI feedback
+	const [pendingUpdates, setPendingUpdates] = useState<Record<number, number>>({})
 
-	useEffect(() => {
-		setIsMounted(true)
-		setCartItems(sampleCartItems)
-	}, [])
+	const cartItems = cart?.cartItems ?? []
 
 	const getTotalItems = () => {
 		return cartItems.reduce((total, item) => total + item.quantity, 0)
 	}
 
 	const getTotalPrice = () => {
-		return cartItems.reduce(
-			(total, item) => total + item.price * item.quantity,
-			0,
-		)
+		return cart?.totalPrice ?? 0
 	}
 
-	const handleQuantityChange = (id: string, newQuantity: number) => {
+	const handleQuantityChange = (listingId: number, newQuantity: number) => {
 		if (newQuantity < 1) return
-
-		setCartItems(prevItems =>
-			prevItems.map(item =>
-				item.id === id ? { ...item, quantity: newQuantity } : item,
-			),
+		
+		// Optimistic update for immediate feedback
+		setPendingUpdates(prev => ({ ...prev, [listingId]: newQuantity }))
+		
+		updateCartItem.mutate(
+			{ listingId, data: { quantity: newQuantity } },
+			{
+				onSettled: () => {
+					// Clear pending update after mutation completes
+					setPendingUpdates(prev => {
+						const next = { ...prev }
+						delete next[listingId]
+						return next
+					})
+				}
+			}
 		)
 	}
 
-	const handleRemoveItem = (id: string) => {
-		setCartItems(prevItems => prevItems.filter(item => item.id !== id))
+	const handleRemoveItem = (listingId: number) => {
+		removeCartItem.mutate(listingId)
 	}
 
-	if (!isMounted) {
+	const getDisplayQuantity = (item: CartItem) => {
+		return pendingUpdates[item.listingId] ?? item.quantity
+	}
+
+	if (isLoading) {
 		return (
 			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<div className='animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600'></div>
+				<Loader2Icon className='h-12 w-12 animate-spin text-indigo-600' />
+			</div>
+		)
+	}
+
+	if (error) {
+		return (
+			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
+				<div className='text-center'>
+					<p className='text-red-600 mb-4'>Failed to load cart</p>
+					<Link
+						href='/home/dashboard'
+						className='text-indigo-600 hover:underline'
+					>
+						Return to Shop
+					</Link>
+				</div>
 			</div>
 		)
 	}
@@ -135,17 +140,21 @@ const CartPage = () => {
 								</div>
 
 								<div className='divide-y divide-slate-200'>
-									{cartItems.map(item => (
+									{cartItems.map(item => {
+										const coverImage = item.listing.photos?.find(p => p.isPrimary)?.url ?? item.listing.photos?.[0]?.url
+										const displayTitle = item.listing.titleOverride || item.listing.bookTitle
+										
+										return (
 										<div key={item.id} className='p-4 sm:p-6'>
 											<div className='flex gap-3 sm:gap-4'>
-												<div className='flex-shrink-0 w-16 h-20 sm:w-20 sm:h-28 bg-slate-200 rounded-lg flex items-center justify-center'>
-													{item.coverImage ? (
+												<div className='flex-shrink-0 w-16 h-20 sm:w-20 sm:h-28 bg-slate-200 rounded-lg flex items-center justify-center overflow-hidden'>
+													{coverImage ? (
 														<Image
-															src={item.coverImage}
-															alt={item.title}
+															src={coverImage}
+															alt={displayTitle}
 															width={80}
 															height={112}
-															className='w-full h-full object-cover rounded-lg'
+															className='w-full h-full object-cover'
 														/>
 													) : (
 														<span className='text-xl sm:text-2xl text-slate-400'>
@@ -156,13 +165,13 @@ const CartPage = () => {
 
 												<div className='flex-1 min-w-0'>
 													<h4 className='text-base sm:text-lg font-semibold text-slate-800 line-clamp-2 sm:line-clamp-1'>
-														{item.title}
+														{displayTitle}
 													</h4>
 													<p className='text-slate-600 text-xs sm:text-sm mb-1 sm:mb-2'>
-														by {item.author}
+														Sold by {item.listing.sellerName}
 													</p>
 													<p className='text-indigo-600 font-bold text-base sm:text-lg'>
-														₫{item.price?.toLocaleString()}
+														${item.listing.price?.toLocaleString()}
 													</p>
 
 													<div className='flex items-center justify-between mt-2 sm:hidden'>
@@ -170,33 +179,36 @@ const CartPage = () => {
 															<button
 																onClick={() =>
 																	handleQuantityChange(
-																		item.id,
-																		item.quantity - 1,
+																		item.listingId,
+																		getDisplayQuantity(item) - 1,
 																	)
 																}
-																className='w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors'
+																disabled={updateCartItem.isPending}
+																className='w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50'
 															>
 																<MinusIcon className='w-3 h-3' />
 															</button>
 															<span className='w-8 text-center font-medium text-sm'>
-																{item.quantity}
+																{getDisplayQuantity(item)}
 															</span>
 															<button
 																onClick={() =>
 																	handleQuantityChange(
-																		item.id,
-																		item.quantity + 1,
+																		item.listingId,
+																		getDisplayQuantity(item) + 1,
 																	)
 																}
-																className='w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors'
+																disabled={updateCartItem.isPending}
+																className='w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50'
 															>
 																<PlusIcon className='w-3 h-3' />
 															</button>
 														</div>
 
 														<button
-															onClick={() => handleRemoveItem(item.id)}
-															className='flex items-center gap-1 text-red-600 hover:text-red-700 text-xs font-medium transition-colors'
+															onClick={() => handleRemoveItem(item.listingId)}
+															disabled={removeCartItem.isPending}
+															className='flex items-center gap-1 text-red-600 hover:text-red-700 text-xs font-medium transition-colors disabled:opacity-50'
 														>
 															<TrashIcon className='w-3 h-3' />
 															Remove
@@ -208,28 +220,31 @@ const CartPage = () => {
 													<div className='flex items-center gap-2'>
 														<button
 															onClick={() =>
-																handleQuantityChange(item.id, item.quantity - 1)
+																handleQuantityChange(item.listingId, getDisplayQuantity(item) - 1)
 															}
-															className='w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors'
+															disabled={updateCartItem.isPending}
+															className='w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50'
 														>
 															<MinusIcon className='w-4 h-4' />
 														</button>
 														<span className='w-12 text-center font-medium'>
-															{item.quantity}
+															{getDisplayQuantity(item)}
 														</span>
 														<button
 															onClick={() =>
-																handleQuantityChange(item.id, item.quantity + 1)
+																handleQuantityChange(item.listingId, getDisplayQuantity(item) + 1)
 															}
-															className='w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors'
+															disabled={updateCartItem.isPending}
+															className='w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50'
 														>
 															<PlusIcon className='w-4 h-4' />
 														</button>
 													</div>
 
 													<button
-														onClick={() => handleRemoveItem(item.id)}
-														className='flex items-center gap-1 text-red-600 hover:text-red-700 text-sm font-medium transition-colors'
+														onClick={() => handleRemoveItem(item.listingId)}
+														disabled={removeCartItem.isPending}
+														className='flex items-center gap-1 text-red-600 hover:text-red-700 text-sm font-medium transition-colors disabled:opacity-50'
 													>
 														<TrashIcon className='w-4 h-4' />
 														Remove
@@ -237,7 +252,7 @@ const CartPage = () => {
 												</div>
 											</div>
 										</div>
-									))}
+									)})}
 								</div>
 							</div>
 						</div>

@@ -1,29 +1,35 @@
-// Cart types aligned with BE Listing entity naming
+// Cart types aligned with MSW mock structure
+export type ListingPhoto = {
+	url: string
+	isPrimary: boolean
+}
+
 export type CartItemListing = {
 	id: number
-	title: string
+	bookMetaId: number
+	bookTitle: string
+	titleOverride?: string | null
 	price: number
-	finalPrice: number
-	stock: number
-	coverImageUrl: string
 	condition: string
-	seller: {
-		id: number
-		displayName: string
-		username: string
-	}
+	quantity: number
+	sellerId: number
+	sellerName: string
+	location: string
+	status: string
+	photos: ListingPhoto[]
 }
 
 export type CartItem = {
 	id: number
+	listingId: number
 	listing: CartItemListing
 	quantity: number
 	price: number // price at time of adding
-	addedAt: string
 }
 
 export type Cart = {
 	id: number
+	userId: number
 	cartItems: CartItem[]
 	totalPrice: number
 	discount: number
@@ -31,7 +37,7 @@ export type Cart = {
 		code: string
 		discountType: 'PERCENTAGE' | 'FIXED_AMOUNT'
 		discountValue: number
-	}
+	} | null
 }
 
 export type AddToCartRequest = {
