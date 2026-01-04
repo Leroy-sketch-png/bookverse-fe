@@ -5,7 +5,7 @@ import { HeartIcon, Search, Sparkles } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 interface WelcomeSectionProps {
-	user: { fullName: string, displayName: string } | null
+	user: { fullName: string; displayName: string } | null
 }
 
 const getGreeting = () => {

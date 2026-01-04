@@ -75,13 +75,13 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 		},
 		...(user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
-				{
-					name: 'Seller',
-					icon: StoreIcon,
-					href: '/home/dashboard/seller?tab=analytics',
-					activeColor: 'text-green-600',
-				},
-			]
+					{
+						name: 'Seller',
+						icon: StoreIcon,
+						href: '/home/dashboard/seller?tab=analytics',
+						activeColor: 'text-green-600',
+					},
+				]
 			: []),
 	]
 
@@ -103,10 +103,11 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 								<Link
 									key={item.name}
 									href={item.href}
-									className={`flex flex-col items-center gap-1 transition-colors ${active
-										? item.activeColor || 'text-blue-600'
-										: 'text-slate-600 hover:text-slate-800'
-										}`}
+									className={`flex flex-col items-center gap-1 transition-colors ${
+										active
+											? item.activeColor || 'text-blue-600'
+											: 'text-slate-600 hover:text-slate-800'
+									}`}
 								>
 									<Icon size={20} />
 									<span className='text-xs font-medium'>{item.name}</span>

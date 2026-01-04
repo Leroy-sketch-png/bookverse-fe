@@ -40,7 +40,9 @@ const Profile = ({ user }) => {
 			<DropdownMenuTrigger className='select-none border-none'>
 				<div className='flex relative items-center md:gap-3 gap-2'>
 					<Avatar>
-						<AvatarImage src={user?.avatarUrl || 'https://github.com/shadcn.png'} />
+						<AvatarImage
+							src={user?.avatarUrl || 'https://github.com/shadcn.png'}
+						/>
 						<AvatarFallback>CN</AvatarFallback>
 					</Avatar>
 
