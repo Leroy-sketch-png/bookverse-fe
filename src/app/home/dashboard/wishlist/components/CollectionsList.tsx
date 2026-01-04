@@ -1,6 +1,8 @@
 'use client'
 
 import Modal from '@/components/Modal'
+import { Button } from '@/components/ui/button'
+import { useDeleteCollection } from '@/hooks/use-delete-collection'
 import { useCollectionStore } from '@/store'
 import { BookOpen, ChevronRight, Trash2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -15,6 +17,7 @@ const CollectionsList = () => {
 		string | null
 	>(null)
 	const { collections, removeCollection } = useCollectionStore()
+	const { mutate, isPending } = useDeleteCollection()
 
 	const pageSize = 4
 
@@ -42,11 +45,22 @@ const CollectionsList = () => {
 	}
 
 	const handleConfirmDelete = () => {
-		if (selectedCollectionId) {
-			removeCollection(selectedCollectionId)
-		}
-		setModalOpen(false)
-		setSelectedCollectionId(null)
+		if (isPending || !selectedCollectionId?.trim()) return
+
+		mutate(
+			{
+				collectionId: selectedCollectionId,
+			},
+			{
+				onSuccess: data => {
+					if (data && data.result) {
+						removeCollection(selectedCollectionId)
+						setModalOpen(false)
+						setSelectedCollectionId(null)
+					}
+				},
+			},
+		)
 	}
 
 	return (
@@ -174,19 +188,20 @@ const CollectionsList = () => {
 			>
 				<p>Are you sure you want to delete this collection?</p>
 				<div className='mt-4 flex justify-end gap-2'>
-					<button
+					<Button
 						onClick={() => setModalOpen(false)}
-						className='px-4 py-2 rounded-lg border hover:bg-gray-100 transition cursor-pointer'
+						className='px-4 py-2 rounded-lg border transition cursor-pointer'
 					>
 						Cancel
-					</button>
-					<button
+					</Button>
+					<Button
 						onClick={handleConfirmDelete}
 						className='px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 
 						transition cursor-pointer'
+						disabled={isPending}
 					>
-						Delete
-					</button>
+						{isPending ? 'Please wait...' : 'Delete'}
+					</Button>
 				</div>
 			</Modal>
 		</section>

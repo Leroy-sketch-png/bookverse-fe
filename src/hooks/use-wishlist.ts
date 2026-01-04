@@ -1,26 +1,12 @@
-import { Book } from '@/lib/@types'
-import { mockBooks } from '@/mocks/data/mockData'
-import { useEffect, useState } from 'react'
+import { getWishlist } from '@/services/wishlist'
+import { useQuery } from '@tanstack/react-query'
 
-export const useWishlist = (enabled: boolean) => {
-	const [books, setBooks] = useState<Book[]>([])
-	const [loading, setLoading] = useState(false)
-
-	useEffect(() => {
-		if (!enabled) return
-
-		const fetchData = async () => {
-			try {
-				setLoading(true)
-				// gọi API
-				setBooks(mockBooks)
-			} finally {
-				setLoading(false)
-			}
-		}
-
-		fetchData()
-	}, [enabled])
-
-	return { books, loading }
+export const useWishlist = (userId: number) => {
+	return useQuery({
+		queryKey: ['wishlist', userId],
+		queryFn: getWishlist,
+		refetchOnMount: true,
+		refetchOnWindowFocus: false,
+		enabled: userId > 0,
+	})
 }

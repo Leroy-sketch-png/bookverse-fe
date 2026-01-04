@@ -1,20 +1,55 @@
 'use client'
 
 import BookCard from '@/app/home/dashboard/wishlist/components/BookCard'
+import Loading from '@/components/ui/loading'
+import { useGetCollectionOfWishlist } from '@/hooks/use-get-collection-of-wishlist'
+import { useRemoveBookOfCollections } from '@/hooks/use-remove-book-of-collection'
 import { Book } from '@/lib/@types'
 import { mockBooks } from '@/mocks/data/mockData'
+import { useUserStore } from '@/store'
 import { BookOpen, ChevronLeft } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useParams } from 'next/navigation'
+import { useEffect, useMemo, useState } from 'react'
+import { toast } from 'react-toastify'
 
 const PAGE_SIZE = 8
 
 const CollectionDetailPage = () => {
+	const params = useParams()
+	const collectionId = params.id
 	const [searchQuery, setSearchQuery] = useState<string>('')
-	const [books, setBooks] = useState<Book[]>(mockBooks)
+	const [books, setBooks] = useState<Book[]>([])
 	const [currentPage, setCurrentPage] = useState<number>(1)
+	const { user } = useUserStore()
+	const { data, isLoading } = useGetCollectionOfWishlist(
+		user?.id ?? 0,
+		Number(collectionId as unknown as number) ?? 0,
+	)
+	const { mutate, isPending } = useRemoveBookOfCollections()
+
+	useEffect(() => {
+		setBooks(data?.result?.books ?? mockBooks)
+	}, [data, setBooks])
 
 	const handleRemoveBook = (id: number) => {
-		setBooks(prevBooks => prevBooks.filter(book => book.id !== id))
+		if (isPending) return
+
+		mutate(
+			{
+				collectionId: collectionId as unknown as number,
+				bookId: id,
+			},
+			{
+				onSuccess: data => {
+					if (data && data.result) {
+						toast.success('Removed successfully!', {
+							position: 'bottom-right',
+						})
+						setBooks(prevBooks => prevBooks.filter(book => book.id !== id))
+					}
+				},
+			},
+		)
 	}
 
 	const filteredBooks = useMemo(() => {
@@ -37,6 +72,8 @@ const CollectionDetailPage = () => {
 		if (currentPage < totalPages) setCurrentPage(prev => prev + 1)
 	}
 
+	if (isLoading) return <Loading />
+
 	return (
 		<div className='px-4 md:px-8 py-6'>
 			<div className='mb-4'>
@@ -51,9 +88,11 @@ const CollectionDetailPage = () => {
 
 			<div className='flex flex-col md:flex-row gap-3 md:mb-8 mb-6 items-start md:items-center justify-between'>
 				<div className='flex-1'>
-					<h1 className='text-2xl font-bold text-slate-800'>My Collection</h1>
+					<h1 className='text-2xl font-bold text-slate-800'>
+						{data?.result.title || 'My Collection'}
+					</h1>
 					<p className='text-sm text-slate-500'>
-						A collection of your favorite books
+						{data?.result?.description || 'A collection of your favorite books'}
 					</p>
 				</div>
 
@@ -66,7 +105,7 @@ const CollectionDetailPage = () => {
 						value={searchQuery}
 						onChange={e => {
 							setSearchQuery(e.target.value)
-							setCurrentPage(1) // reset page khi search
+							setCurrentPage(1)
 						}}
 					/>
 				</div>

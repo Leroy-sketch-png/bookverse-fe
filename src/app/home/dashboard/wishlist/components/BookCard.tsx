@@ -6,49 +6,44 @@ import {
 	TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { Book } from '@/lib/@types'
-import { BadgeCheck, Eye, ShoppingCart, Trash2 } from 'lucide-react'
+import { BadgeCheck, Eye, Trash2 } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 
 interface BookCardProps {
 	book: Book
-	onRemove?: (bookId: number) => void // callback xóa
+	onRemove?: (bookId: number) => void
 }
 
 const BookCard: React.FC<BookCardProps> = ({ book, onRemove }) => {
 	const router = useRouter()
 
 	const handleRemove = (e: React.MouseEvent) => {
-		e.stopPropagation() // tránh click ảnh hưởng card
+		e.stopPropagation()
 		if (onRemove) onRemove(book.id)
 	}
 
-	const formatPrice = (price: number) =>
-		`${price.toLocaleString()} ${book.currency}`
+	const formatPrice = (price: number, currency: string) =>
+		`${price.toLocaleString('vi-VN')} ${currency}`
 
 	return (
-		<div
-			className='relative bg-white rounded-2xl border 
-		border-slate-100 shadow-sm hover:shadow-lg transition group select-none'
-		>
+		<div className='relative bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition select-none group'>
 			{/* Cover */}
 			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-slate-100'>
 				<Image
 					src={book.coverImageUrl}
 					alt={book.title}
 					fill
-					className='object-cover group-hover:scale-105 
-					transition-transform duration-300 select-none cursor-pointer'
+					className='object-cover group-hover:scale-105 transition-transform duration-300 select-none cursor-pointer'
 				/>
 
-				{/* Eye Icon */}
+				{/* Eye Icon: chỉ hiện khi hover */}
 				<Tooltip>
 					<TooltipTrigger asChild>
 						<button
 							onClick={() => router.push(`/books/${book.id}`)}
-							className='absolute top-3 right-3 bg-indigo-500 text-white p-2 rounded-full 
-                hover:bg-indigo-600 transition-opacity opacity-0 group-hover:opacity-100 z-10 cursor-pointer'
+							className='absolute top-3 right-3 bg-indigo-500 text-white p-2 rounded-full hover:bg-indigo-600 transition-opacity opacity-0 group-hover:opacity-100 z-10 cursor-pointer'
 						>
 							<Eye className='w-4 h-4' />
 						</button>
@@ -63,7 +58,7 @@ const BookCard: React.FC<BookCardProps> = ({ book, onRemove }) => {
 					<span className='absolute top-3 left-3 z-10 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full'>
 						{book.discount.type === 'PERCENT'
 							? `-${book.discount.value}%`
-							: `-${book.discount.value.toLocaleString()}₫`}
+							: `-${book.discount.value.toLocaleString('vi-VN')}₫`}
 					</span>
 				)}
 			</div>
@@ -105,21 +100,22 @@ const BookCard: React.FC<BookCardProps> = ({ book, onRemove }) => {
 					<div>
 						{book.discount && (
 							<p className='text-xs text-slate-400 line-through'>
-								{formatPrice(book.price)}
+								{formatPrice(book.price, book.currency)}
 							</p>
 						)}
 						<p className='text-lg font-bold text-indigo-600'>
-							{formatPrice(book.finalPrice)}
+							{formatPrice(book.finalPrice, book.currency)}
 						</p>
 					</div>
 
 					<div className='flex items-center md:gap-2 gap-1'>
+						{/* Remove icon: luôn hiển thị */}
 						{onRemove && (
 							<Tooltip>
 								<TooltipTrigger asChild>
 									<button
 										onClick={handleRemove}
-										className='bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-opacity opacity-0 group-hover:opacity-100 z-10 cursor-pointer'
+										className='bg-red-500 text-white p-2 rounded-full hover:bg-red-600 z-10 cursor-pointer'
 									>
 										<Trash2 className='w-4 h-4' />
 									</button>
@@ -129,21 +125,6 @@ const BookCard: React.FC<BookCardProps> = ({ book, onRemove }) => {
 								</TooltipContent>
 							</Tooltip>
 						)}
-
-						<Tooltip>
-							<TooltipTrigger asChild>
-								<button
-									onClick={e => e.stopPropagation()}
-									className='bg-indigo-600
-								 text-white p-2 rounded-full hover:bg-indigo-700 transition cursor-pointer'
-								>
-									<ShoppingCart className='w-4 h-4' />
-								</button>
-							</TooltipTrigger>
-							<TooltipContent>
-								<p>Add to Cart</p>
-							</TooltipContent>
-						</Tooltip>
 					</div>
 				</div>
 			</div>

@@ -13,8 +13,8 @@ interface WishlistCardProps {
 const WishlistCard = ({ book, onRemove }: WishlistCardProps) => {
 	const authorName = book.authors?.[0]?.name ?? 'Unknown author'
 
-	const formatPrice = (price: number) =>
-		`${price.toLocaleString()} ${book.currency}`
+	const formatPrice = (price: number, currency: string) =>
+		`${price.toLocaleString('vi-VN')} ${currency}`
 
 	return (
 		<div className='group relative rounded-2xl border border-slate-100 bg-white shadow-sm hover:shadow-md transition'>
@@ -44,7 +44,7 @@ const WishlistCard = ({ book, onRemove }: WishlistCardProps) => {
 						<span className='absolute top-3 left-3 rounded-full bg-red-500 px-2 py-1 text-xs font-semibold text-white'>
 							{book.discount.type === 'PERCENT'
 								? `-${book.discount.value}%`
-								: `-${book.discount.value.toLocaleString()}₫`}
+								: `-${book.discount.value.toLocaleString('vi-VN')}₫`}
 						</span>
 					)}
 				</div>
@@ -71,11 +71,11 @@ const WishlistCard = ({ book, onRemove }: WishlistCardProps) => {
 					<div className='mt-auto'>
 						{book.discount && (
 							<p className='text-xs text-slate-400 line-through'>
-								{formatPrice(book.price)}
+								{formatPrice(book.price, book.currency)}
 							</p>
 						)}
 						<p className='text-sm font-semibold text-slate-700'>
-							{formatPrice(book.finalPrice)}
+							{formatPrice(book.finalPrice, book.currency)}
 						</p>
 					</div>
 				</div>

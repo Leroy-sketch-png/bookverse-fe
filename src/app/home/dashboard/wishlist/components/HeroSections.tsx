@@ -27,14 +27,14 @@ const HeroSections = () => {
 						Books you love,
 						<br />
 						<span className='bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 to-white'>
-							save now, read later
+							save now, buy later
 						</span>
 					</h1>
 
 					{/* Description */}
 					<p className='mt-4 text-white/90'>
 						Keep track of the books you’re interested in. Come back anytime and
-						turn your wishlist into your next great read.
+						turn your wishlist into your next great buying.
 					</p>
 
 					{/* Actions */}
