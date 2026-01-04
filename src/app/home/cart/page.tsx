@@ -7,20 +7,26 @@ import {
 	MinusIcon,
 	ArrowLeftIcon,
 	Loader2Icon,
+	XIcon,
+	TagIcon,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import Image from 'next/image'
-import { useCart, useUpdateCartItem, useRemoveCartItem } from '@/hooks/use-cart'
+import { useCart, useUpdateCartItem, useRemoveCartItem, useApplyVoucher, useRemoveVoucher } from '@/hooks/use-cart'
 import type { CartItem } from '@/lib/@types'
 
 const CartPage = () => {
 	const { data: cart, isLoading, error } = useCart()
 	const updateCartItem = useUpdateCartItem()
-	const removeCartItem = useRemoveCartItem()
+	const removeCartItemMutation = useRemoveCartItem()
+	const applyVoucher = useApplyVoucher()
+	const removeVoucher = useRemoveVoucher()
 	
 	// Track optimistic updates for immediate UI feedback
 	const [pendingUpdates, setPendingUpdates] = useState<Record<number, number>>({})
+	const [promoCode, setPromoCode] = useState('')
+	const [itemToRemove, setItemToRemove] = useState<CartItem | null>(null)
 
 	const cartItems = cart?.cartItems ?? []
 
@@ -53,8 +59,27 @@ const CartPage = () => {
 		)
 	}
 
-	const handleRemoveItem = (listingId: number) => {
-		removeCartItem.mutate(listingId)
+	const handleRemoveItem = (item: CartItem) => {
+		setItemToRemove(item)
+	}
+
+	const confirmRemoveItem = () => {
+		if (itemToRemove) {
+			removeCartItemMutation.mutate(itemToRemove.listingId)
+			setItemToRemove(null)
+		}
+	}
+
+	const handleApplyPromo = () => {
+		if (promoCode.trim()) {
+			applyVoucher.mutate(promoCode.trim(), {
+				onSuccess: () => setPromoCode('')
+			})
+		}
+	}
+
+	const handleRemoveVoucher = () => {
+		removeVoucher.mutate()
 	}
 
 	const getDisplayQuantity = (item: CartItem) => {
@@ -206,8 +231,8 @@ const CartPage = () => {
 														</div>
 
 														<button
-															onClick={() => handleRemoveItem(item.listingId)}
-															disabled={removeCartItem.isPending}
+															onClick={() => handleRemoveItem(item)}
+															disabled={removeCartItemMutation.isPending}
 															className='flex items-center gap-1 text-red-600 hover:text-red-700 text-xs font-medium transition-colors disabled:opacity-50'
 														>
 															<TrashIcon className='w-3 h-3' />
@@ -242,8 +267,8 @@ const CartPage = () => {
 													</div>
 
 													<button
-														onClick={() => handleRemoveItem(item.listingId)}
-														disabled={removeCartItem.isPending}
+														onClick={() => handleRemoveItem(item)}
+														disabled={removeCartItemMutation.isPending}
 														className='flex items-center gap-1 text-red-600 hover:text-red-700 text-sm font-medium transition-colors disabled:opacity-50'
 													>
 														<TrashIcon className='w-4 h-4' />
@@ -266,40 +291,76 @@ const CartPage = () => {
 								<div className='space-y-2 sm:space-y-3 mb-4 sm:mb-6'>
 									<div className='flex justify-between text-slate-600 text-sm sm:text-base'>
 										<span>Subtotal ({getTotalItems()} items)</span>
-										<span>₫{getTotalPrice().toLocaleString()}</span>
+										<span>${(getTotalPrice() + (cart?.discount ?? 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
 									</div>
+									{(cart?.discount ?? 0) > 0 && (
+										<div className='flex justify-between text-green-600 text-sm sm:text-base'>
+											<span>Discount</span>
+											<span>-${cart?.discount?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+										</div>
+									)}
 									<div className='flex justify-between text-slate-600 text-sm sm:text-base'>
 										<span>Shipping</span>
 										<span className='text-green-600'>Free</span>
-									</div>
-									<div className='flex justify-between text-slate-600 text-sm sm:text-base'>
-										<span>Tax</span>
-										<span>₫{(getTotalPrice() * 0.1).toLocaleString()}</span>
 									</div>
 								</div>
 
 								<div className='border-t border-slate-200 pt-3 sm:pt-4 mb-4 sm:mb-6'>
 									<div className='flex justify-between items-center text-base sm:text-lg font-semibold text-slate-800'>
 										<span>Total</span>
-										<span>₫{(getTotalPrice() * 1.1).toLocaleString()}</span>
+										<span>${getTotalPrice().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
 									</div>
 								</div>
 
-								<div className='mb-4 sm:mb-6'>
-									<label className='block text-sm font-medium text-slate-700 mb-2'>
-										Promo Code
-									</label>
-									<div className='flex gap-2'>
-										<input
-											type='text'
-											placeholder='Enter code'
-											className='flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
-										/>
-										<button className='px-3 sm:px-4 py-2 bg-slate-100 text-slate-700 font-medium rounded-lg hover:bg-slate-200 transition-colors text-sm'>
-											Apply
-										</button>
+								{/* Promo Code Section */}
+								{cart?.voucher ? (
+									<div className='mb-4 sm:mb-6 p-3 bg-green-50 border border-green-200 rounded-lg'>
+										<div className='flex items-center justify-between'>
+											<div className='flex items-center gap-2'>
+												<TagIcon className='w-4 h-4 text-green-600' />
+												<span className='text-sm font-medium text-green-800'>
+													{cart.voucher.code}
+												</span>
+												<span className='text-xs text-green-600'>
+													({cart.voucher.discountType === 'PERCENTAGE' 
+														? `${cart.voucher.discountValue}% off` 
+														: `$${cart.voucher.discountValue} off`})
+												</span>
+											</div>
+											<button
+												onClick={handleRemoveVoucher}
+												disabled={removeVoucher.isPending}
+												className='p-1 text-green-600 hover:text-green-800 disabled:opacity-50'
+												title='Remove promo code'
+											>
+												<XIcon className='w-4 h-4' />
+											</button>
+										</div>
 									</div>
-								</div>
+								) : (
+									<div className='mb-4 sm:mb-6'>
+										<label className='block text-sm font-medium text-slate-700 mb-2'>
+											Promo Code
+										</label>
+										<div className='flex gap-2'>
+											<input
+												type='text'
+												placeholder='Enter code'
+												value={promoCode}
+												onChange={(e) => setPromoCode(e.target.value)}
+												onKeyDown={(e) => e.key === 'Enter' && handleApplyPromo()}
+												className='flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+											/>
+											<button 
+												onClick={handleApplyPromo}
+												disabled={!promoCode.trim() || applyVoucher.isPending}
+												className='px-3 sm:px-4 py-2 bg-slate-100 text-slate-700 font-medium rounded-lg hover:bg-slate-200 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed'
+											>
+												{applyVoucher.isPending ? 'Applying...' : 'Apply'}
+											</button>
+										</div>
+									</div>
+								)}
 
 								<Link
 									href='/home/checkout/shipping'
@@ -319,73 +380,33 @@ const CartPage = () => {
 					</div>
 				)}
 
-				{cartItems.length > 0 && (
-					<section className='mt-8 sm:mt-12'>
-						<div className='flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-6'>
-							<h3 className='text-xl sm:text-2xl font-bold text-slate-800'>
-								Frequently Bought Together
+				{/* Remove Confirmation Modal */}
+				{itemToRemove && (
+					<div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4'>
+						<div className='bg-white rounded-xl shadow-xl max-w-md w-full p-6'>
+							<h3 className='text-lg font-semibold text-slate-800 mb-2'>
+								Remove from cart?
 							</h3>
-							<Link
-								href='/categories'
-								className='text-indigo-600 hover:text-indigo-700 font-medium text-sm sm:text-base'
-							>
-								See all →
-							</Link>
+							<p className='text-slate-600 text-sm mb-6'>
+								Are you sure you want to remove "{itemToRemove.listing.titleOverride || itemToRemove.listing.bookTitle}" from your cart?
+							</p>
+							<div className='flex gap-3 justify-end'>
+								<button
+									onClick={() => setItemToRemove(null)}
+									className='px-4 py-2 text-slate-700 font-medium hover:bg-slate-100 rounded-lg transition-colors'
+								>
+									Cancel
+								</button>
+								<button
+									onClick={confirmRemoveItem}
+									disabled={removeCartItemMutation.isPending}
+									className='px-4 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50'
+								>
+									{removeCartItemMutation.isPending ? 'Removing...' : 'Remove'}
+								</button>
+							</div>
 						</div>
-
-						<div className='grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6'>
-							<Link
-								href='/product/1'
-								className='bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200'
-							>
-								<div className='h-32 sm:h-40 md:h-48 bg-slate-200 flex items-center justify-center'>
-									<span className='text-2xl sm:text-3xl md:text-4xl'>📖</span>
-								</div>
-								<div className='p-3 sm:p-4'>
-									<h4 className='font-semibold text-slate-800 mb-1 text-sm sm:text-base'>
-										Product A
-									</h4>
-									<p className='text-indigo-600 font-bold text-sm sm:text-base'>
-										₫100,000
-									</p>
-								</div>
-							</Link>
-
-							<Link
-								href='/product/2'
-								className='bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200'
-							>
-								<div className='h-32 sm:h-40 md:h-48 bg-slate-200 flex items-center justify-center'>
-									<span className='text-2xl sm:text-3xl md:text-4xl'>📖</span>
-								</div>
-								<div className='p-3 sm:p-4'>
-									<h4 className='font-semibold text-slate-800 mb-1 text-sm sm:text-base'>
-										Product B
-									</h4>
-									<p className='text-indigo-600 font-bold text-sm sm:text-base'>
-										₫120,000
-									</p>
-								</div>
-							</Link>
-
-							<Link
-								href='/product/3'
-								className='bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200'
-							>
-								<div className='h-32 sm:h-40 md:h-48 bg-slate-200 flex items-center justify-center'>
-									<span className='text-2xl sm:text-3xl md:text-4xl'>📖</span>
-								</div>
-								<div className='p-3 sm:p-4'>
-									<h4 className='font-semibold text-slate-800 mb-1 text-sm sm:text-base'>
-										Product C
-									</h4>
-									<p className='text-indigo-600 font-bold text-sm sm:text-base'>
-										₫150,000
-									</p>
-								</div>
-							</Link>
-						</div>
-					</section>
+					</div>
 				)}
 			</div>
 		</div>

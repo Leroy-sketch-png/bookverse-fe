@@ -29,3 +29,15 @@ export const removeCartItem = async (listingId: number): Promise<Cart> => {
 	const res = await api.delete<CartResponse>(apiEndpoints.cart.removeItem(listingId))
 	return res.data.result
 }
+
+export const applyVoucher = async (voucherCode: string): Promise<Cart> => {
+	const res = await api.post<CartResponse>(
+		`${apiEndpoints.cart.applyVoucher}?voucherCode=${encodeURIComponent(voucherCode)}`
+	)
+	return res.data.result
+}
+
+export const removeVoucher = async (): Promise<Cart> => {
+	const res = await api.patch<CartResponse>(apiEndpoints.cart.removeVoucher)
+	return res.data.result
+}

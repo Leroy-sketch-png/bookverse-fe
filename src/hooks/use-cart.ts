@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/configs/query-keys'
-import { addToCart, getCart, removeCartItem, updateCartItem } from '@/services/cart'
+import { addToCart, getCart, removeCartItem, updateCartItem, applyVoucher, removeVoucher } from '@/services/cart'
 import { AddToCartRequest, UpdateCartItemRequest } from '@/lib/@types'
 import { toast } from 'react-toastify'
 import { handleAxiosError } from '@/lib/utils'
@@ -45,6 +45,32 @@ export function useRemoveCartItem() {
 		mutationFn: (listingId: number) => removeCartItem(listingId),
 		onSuccess: () => {
 			toast.success('Item removed from cart')
+			queryClient.invalidateQueries({ queryKey: queryKeys.cart })
+		},
+		onError: (error) => handleAxiosError(error),
+	})
+}
+
+export function useApplyVoucher() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: (voucherCode: string) => applyVoucher(voucherCode),
+		onSuccess: () => {
+			toast.success('Promo code applied!')
+			queryClient.invalidateQueries({ queryKey: queryKeys.cart })
+		},
+		onError: (error) => handleAxiosError(error),
+	})
+}
+
+export function useRemoveVoucher() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: () => removeVoucher(),
+		onSuccess: () => {
+			toast.success('Promo code removed')
 			queryClient.invalidateQueries({ queryKey: queryKeys.cart })
 		},
 		onError: (error) => handleAxiosError(error),
