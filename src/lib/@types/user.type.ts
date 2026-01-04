@@ -4,6 +4,7 @@ export type User = {
 	id: number
 	userId: number
 	fullName: string
+	displayName: string
 	location: string
 	accountType: string
 	preferences: string

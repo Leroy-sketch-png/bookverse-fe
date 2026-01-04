@@ -5,7 +5,7 @@ import { HeartIcon, Search, Sparkles } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 interface WelcomeSectionProps {
-	user: { fullName: string } | null
+	user: { fullName: string, displayName: string } | null
 }
 
 const getGreeting = () => {
@@ -47,7 +47,7 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 					<h2 className='text-2xl font-semibold text-slate-900'>
 						Welcome back,{' '}
 						<span className='bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent'>
-							{user?.fullName || 'Reader'}
+							{user?.displayName || 'Reader'}
 						</span>
 					</h2>
 				</div>
