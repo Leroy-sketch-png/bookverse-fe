@@ -3,19 +3,14 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 import ProfileTab from './tabs/ProfileTab'
 import OrderHistory from './tabs/OrderTab'
+import SecureTab from '@/app/home/my-account/components/tabs/SecureTab'
 
 export default function SellerAnalyticsClient() {
 	const searchParams = useSearchParams()
 	const router = useRouter()
 	const tab = searchParams.get('tab')
 
-	const validTabs = [
-		'profile',
-		'orders',
-		'addresses',
-		'payment-methods',
-		'security',
-	]
+	const validTabs = ['profile', 'orders', 'security']
 	const isValid = validTabs.includes(tab ?? '')
 
 	useEffect(() => {
@@ -32,6 +27,7 @@ export default function SellerAnalyticsClient() {
 		<div className='sticky top-0'>
 			{activeTab === 'profile' && <ProfileTab />}
 			{activeTab === 'orders' && <OrderHistory />}
+			{activeTab === 'security' && <SecureTab />}
 		</div>
 	)
 }

@@ -2,15 +2,13 @@
 
 import { useGetSellerStats } from '@/hooks/use-seller'
 import { useUserStore } from '@/store'
-import { CreditCard, MapPin, Shield, ShoppingCart, User } from 'lucide-react'
+import { Shield, ShoppingCart, User } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 const tabs = [
 	{ name: 'Profile', value: 'profile', icon: User },
 	{ name: 'Orders', value: 'orders', icon: ShoppingCart, showBadge: true },
-	{ name: 'Addresses', value: 'addresses', icon: MapPin },
-	{ name: 'Payment Methods', value: 'payment-methods', icon: CreditCard },
 	{ name: 'Security', value: 'security', icon: Shield },
 ]
 
