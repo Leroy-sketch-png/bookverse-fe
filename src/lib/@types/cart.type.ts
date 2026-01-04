@@ -1,4 +1,5 @@
-export type CartItemProduct = {
+// Cart types aligned with BE Listing entity naming
+export type CartItemListing = {
 	id: number
 	title: string
 	price: number
@@ -14,26 +15,33 @@ export type CartItemProduct = {
 }
 
 export type CartItem = {
-	id: string
-	product: CartItemProduct
+	id: number
+	listing: CartItemListing
 	quantity: number
+	price: number // price at time of adding
 	addedAt: string
 }
 
 export type Cart = {
-	items: CartItem[]
-	subtotal: number
-	itemCount: number
+	id: number
+	cartItems: CartItem[]
+	totalPrice: number
+	discount: number
+	voucher?: {
+		code: string
+		discountType: 'PERCENTAGE' | 'FIXED_AMOUNT'
+		discountValue: number
+	}
 }
 
 export type AddToCartRequest = {
-	productId: number
+	listingId: number
 	quantity: number
 }
 
 export type AddToCartResponse = {
-	id: string
-	productId: number
+	id: number
+	listingId: number
 	quantity: number
 	addedAt: string
 }
@@ -49,5 +57,5 @@ export type CartResponse = {
 
 export type AddToCartApiResponse = {
 	code: number
-	result: AddToCartResponse
+	result: Cart // Returns full cart after adding
 }

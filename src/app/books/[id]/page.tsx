@@ -33,7 +33,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 	const handleAddToCart = () => {
 		if (!book) return
-		addToCart.mutate({ productId: book.id, quantity })
+		addToCart.mutate({ listingId: book.id, quantity })
 	}
 
 	// Loading state

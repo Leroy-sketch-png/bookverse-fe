@@ -14,10 +14,12 @@ export const apiEndpoints = {
 		me: '/me',
 	},
 	cart: {
-		get: '/users/me/cart',
-		add: '/users/me/cart',
-		update: (itemId: string) => `/users/me/cart/${itemId}`,
-		remove: (itemId: string) => `/users/me/cart/${itemId}`,
+		get: '/v1/cart',
+		addItem: '/v1/cart/items',
+		updateItem: (listingId: number) => `/v1/cart/items/${listingId}`,
+		removeItem: (listingId: number) => `/v1/cart/items/${listingId}`,
+		applyVoucher: '/v1/cart/voucher',
+		removeVoucher: '/v1/cart/voucher',
 	},
 	category: {
 		getCategories: '/categories',

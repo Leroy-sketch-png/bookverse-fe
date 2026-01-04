@@ -1,6 +1,5 @@
 import { apiEndpoints } from '@/configs/apis'
 import {
-	AddToCartApiResponse,
 	AddToCartRequest,
 	Cart,
 	CartResponse,
@@ -13,18 +12,20 @@ export const getCart = async (): Promise<Cart> => {
 	return res.data.result
 }
 
-export const addToCart = async (data: AddToCartRequest): Promise<AddToCartApiResponse['result']> => {
-	const res = await api.post<AddToCartApiResponse>(apiEndpoints.cart.add, data)
+export const addToCart = async (data: AddToCartRequest): Promise<Cart> => {
+	const res = await api.post<CartResponse>(apiEndpoints.cart.addItem, data)
 	return res.data.result
 }
 
 export const updateCartItem = async (
-	itemId: string,
+	listingId: number,
 	data: UpdateCartItemRequest,
-): Promise<void> => {
-	await api.patch(apiEndpoints.cart.update(itemId), data)
+): Promise<Cart> => {
+	const res = await api.put<CartResponse>(apiEndpoints.cart.updateItem(listingId), data)
+	return res.data.result
 }
 
-export const removeCartItem = async (itemId: string): Promise<void> => {
-	await api.delete(apiEndpoints.cart.remove(itemId))
+export const removeCartItem = async (listingId: number): Promise<Cart> => {
+	const res = await api.delete<CartResponse>(apiEndpoints.cart.removeItem(listingId))
+	return res.data.result
 }

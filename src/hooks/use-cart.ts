@@ -29,8 +29,8 @@ export function useUpdateCartItem() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: ({ itemId, data }: { itemId: string; data: UpdateCartItemRequest }) =>
-			updateCartItem(itemId, data),
+		mutationFn: ({ listingId, data }: { listingId: number; data: UpdateCartItemRequest }) =>
+			updateCartItem(listingId, data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.cart })
 		},
@@ -42,7 +42,7 @@ export function useRemoveCartItem() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: (itemId: string) => removeCartItem(itemId),
+		mutationFn: (listingId: number) => removeCartItem(listingId),
 		onSuccess: () => {
 			toast.success('Item removed from cart')
 			queryClient.invalidateQueries({ queryKey: queryKeys.cart })
