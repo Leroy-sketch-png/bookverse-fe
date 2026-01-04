@@ -12,9 +12,10 @@ import {
 	SheetTrigger,
 } from '@/components/ui/sheet'
 import routes from '@/configs/routes'
-import { useAuthStore } from '@/store'
+import { useAuthStore, useUserStore } from '@/store'
 import { Menu } from 'lucide-react'
 import Link from 'next/link'
+import { useStore } from 'zustand'
 
 export function MobileNav() {
 	const tabs = [
@@ -29,6 +30,7 @@ export function MobileNav() {
 		document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 	}
 	const { isLoggedIn } = useAuthStore()
+	const { user } = useUserStore()
 	return (
 		<Sheet>
 			<SheetTrigger asChild>
@@ -72,7 +74,7 @@ export function MobileNav() {
 
 				{isLoggedIn ? (
 					<div className='flex flex-col items-center justify-center mt-14'>
-						<Profile />
+						<Profile user={user} />
 					</div>
 				) : (
 					<div

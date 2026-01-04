@@ -164,7 +164,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 							<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
 						</Link>
 
-						<Profile />
+						<Profile user={user} />
 					</div>
 
 					{/* Mobile Nav */}
