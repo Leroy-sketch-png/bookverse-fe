@@ -1,5 +1,4 @@
 import AppProviders from '@/components/providers/AppProviders'
-import { MSWProvider } from '@/components/providers/MSWProvider'
 import fonts from '@/configs/fonts'
 import { cn } from '@/lib/utils'
 import type { Metadata } from 'next'

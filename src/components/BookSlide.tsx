@@ -19,7 +19,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 	const router = useRouter()
 
 	const formatPrice = (price: number) =>
-		`${price.toLocaleString()} ${book.currency}`
+		`${price?.toLocaleString()} ${book.currency}`
 
 	return (
 		<div
@@ -29,7 +29,10 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 			{/* Cover */}
 			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-slate-100'>
 				<Image
-					src={book.coverImageUrl}
+					src={
+						book.coverImageUrl ||
+						'https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg'
+					}
 					alt={book.title}
 					fill
 					className='object-cover transition-transform duration-300 hover:scale-105'
@@ -71,8 +74,8 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 
 				{/* Seller */}
 				<div className='flex items-center gap-1 mt-3 text-xs text-slate-500'>
-					<span className='truncate'>{book.seller.displayName}</span>
-					{book.seller.isVerified && (
+					<span className='truncate'>{book.seller?.displayName}</span>
+					{book.seller?.isVerified && (
 						<BadgeCheck className='w-3.5 h-3.5 text-indigo-600' />
 					)}
 				</div>
@@ -82,7 +85,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 					<div>
 						{book.discount && (
 							<p className='text-xs text-slate-400 line-through'>
-								{formatPrice(book.price)}
+								{formatPrice(book.price ?? 0)}
 							</p>
 						)}
 						<p className='text-lg font-bold text-indigo-600'>

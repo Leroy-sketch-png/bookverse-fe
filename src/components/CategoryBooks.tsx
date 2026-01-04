@@ -10,16 +10,21 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
+import { useBooks } from '@/hooks/use-books'
 
 interface CategoryBooksProps {
-	categorySlug: string
+	categoryId: number
 }
 
-const CategoryBooks = ({ categorySlug }: CategoryBooksProps) => {
+const CategoryBooks = ({ categoryId }: CategoryBooksProps) => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
 
-	const { books, loading } = useCategoryBooks(categorySlug, true)
+	const { books, loading } = useBooks({
+		category_id: categoryId,
+		page: 0,
+		limit: 20,
+	})
 
 	if (loading) {
 		return <div className='text-sm text-muted-foreground'>Loading books...</div>

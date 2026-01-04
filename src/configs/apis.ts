@@ -13,6 +13,9 @@ export const apiEndpoints = {
 	user: {
 		me: '/me',
 	},
+	category: {
+		getCategories: '/categories',
+	},
 	book: {
 		getBooks: '/books',
 		reviews: {
