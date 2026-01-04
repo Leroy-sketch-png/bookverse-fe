@@ -1,6 +1,9 @@
 'use client'
 
 import Modal from '@/components/Modal'
+import { Button } from '@/components/ui/button'
+import { useClearAllCollections } from '@/hooks/use-clear-all-collections'
+import { useCreateCollection } from '@/hooks/use-create-collection'
 import { Heart, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
@@ -23,10 +26,21 @@ const WishlistSummary = ({
 	const [newCollectionDescription, setNewCollectionDescription] = useState('')
 	const [modalClearCollectionsOpen, setModalClearCollectionsOpen] =
 		useState<boolean>(false)
+	const { mutate, isPending } = useCreateCollection()
+	const { mutate: mutateClearAll, isPending: isClearAllPending } =
+		useClearAllCollections()
 
 	const handleConfirm = () => {
-		setModalClearCollectionsOpen(false)
-		onClearWishlist()
+		if (isClearAllPending) return
+
+		mutateClearAll(undefined, {
+			onSuccess: data => {
+				if (data && data.result) {
+					onClearWishlist()
+					setModalClearCollectionsOpen(false)
+				}
+			},
+		})
 	}
 
 	const handleAddCollection = () => {
@@ -36,10 +50,28 @@ const WishlistSummary = ({
 			})
 			return
 		}
-		onAddNewCollection(newCollectionTitle, newCollectionDescription)
-		setNewCollectionTitle('')
-		setNewCollectionDescription('')
-		setModalOpen(false)
+
+		if (isPending) return
+
+		mutate(
+			{
+				title: newCollectionTitle,
+				description: newCollectionDescription?.trim() ?? undefined,
+			},
+			{
+				onSuccess: data => {
+					if (data && data.result) {
+						onAddNewCollection(
+							data.result.title,
+							data.result.description?.trim() ?? undefined,
+						)
+						setNewCollectionTitle('')
+						setNewCollectionDescription('')
+						setModalOpen(false)
+					}
+				},
+			},
+		)
 	}
 
 	return (
@@ -91,19 +123,20 @@ const WishlistSummary = ({
 			>
 				<p>Are you sure you want to clear all your collections?</p>
 				<div className='mt-4 flex justify-end gap-2'>
-					<button
+					<Button
 						onClick={() => setModalClearCollectionsOpen(false)}
-						className='px-4 py-2 rounded-lg border hover:bg-gray-100 transition cursor-pointer'
+						className='px-4 py-2 rounded-lg border transition cursor-pointer'
 					>
 						Cancel
-					</button>
-					<button
+					</Button>
+					<Button
 						onClick={handleConfirm}
 						className='px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 
 						transition cursor-pointer'
+						disabled={isClearAllPending}
 					>
-						Confirm
-					</button>
+						{isClearAllPending ? 'Please wait...' : 'Confirm'}
+					</Button>
 				</div>
 			</Modal>
 
@@ -140,13 +173,14 @@ const WishlistSummary = ({
 					/>
 
 					{/* Submit Button */}
-					<button
+					<Button
 						onClick={handleAddCollection}
 						className='w-full rounded-xl bg-indigo-600 px-4 py-2 text-white 
 						font-semibold hover:bg-indigo-700 transition cursor-pointer md:mt-3 mt-2'
+						disabled={isPending}
 					>
-						Add Collection
-					</button>
+						{isPending ? 'Please wait...' : 'Add Collection'}
+					</Button>
 				</div>
 			</Modal>
 		</>

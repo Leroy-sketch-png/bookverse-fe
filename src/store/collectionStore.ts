@@ -13,6 +13,7 @@ interface CollectionState {
 	clearCollections: () => void
 	addBookToCollection: (collectionId: string, book: Book) => void
 	removeBookFromCollection: (collectionId: string, bookId: string) => void
+	setCollections: (collections: Collection[]) => void
 }
 
 export const useCollectionStore = create<CollectionState>()(
@@ -51,6 +52,10 @@ export const useCollectionStore = create<CollectionState>()(
 							: c,
 					),
 				})),
+			setCollections: collections =>
+				set({
+					collections,
+				}),
 		}),
 		{
 			name: 'collection-storage',

@@ -29,6 +29,15 @@ export const apiEndpoints = {
 				`/books/${bookId}/reviews/${reviewId}/helpful`,
 		},
 	},
+	wishlist: {
+		getWishlist: '/wishlist',
+		createCollection: '/wishlist/collections',
+		clearAllCollections: '/wishlist/collections/all',
+		deleteCollection: (id: string) => `/wishlist/collections/${id}`,
+		getCollectionOfWishlist: (id: number) => `/wishlist/collections/${id}`,
+		deleteBookOfCollection: (collectionId: number, bookId: number) =>
+			`/wishlist/collections/${collectionId}/books/${bookId}`,
+	},
 	seller: {
 		register: '/seller/register',
 		listings: '/seller/listings',

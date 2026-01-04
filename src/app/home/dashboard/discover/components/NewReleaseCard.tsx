@@ -19,8 +19,8 @@ const NewReleaseCard = ({ book }: Props) => {
 		},
 	)
 
-	const formatPrice = (price: number) =>
-		`${price.toLocaleString()} ${book.currency}`
+	const formatPrice = (price: number, currency: string) =>
+		`${price.toLocaleString('vi-VN')} ${currency}`
 
 	return (
 		<Link href={`/books/${book.id}`} className='block h-full'>
@@ -51,7 +51,7 @@ const NewReleaseCard = ({ book }: Props) => {
 						<span className='absolute top-3 right-3 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full'>
 							{book.discount.type === 'PERCENT'
 								? `-${book.discount.value}%`
-								: `-${book.discount.value.toLocaleString()}₫`}
+								: `-${book.discount.value.toLocaleString('vi-VN')}₫`}
 						</span>
 					)}
 				</div>
@@ -98,11 +98,11 @@ const NewReleaseCard = ({ book }: Props) => {
 						<div>
 							{book.discount && (
 								<p className='text-xs text-slate-400 line-through'>
-									{formatPrice(book.price)}
+									{formatPrice(book.price, book.currency)}
 								</p>
 							)}
 							<p className='text-lg font-bold text-indigo-600'>
-								{formatPrice(book.finalPrice)}
+								{formatPrice(book.finalPrice, book.currency)}
 							</p>
 						</div>
 

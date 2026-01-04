@@ -43,7 +43,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ book }) => {
 					<span className='absolute top-3 left-3 z-10 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full'>
 						{book.discount.type === 'PERCENT'
 							? `-${book.discount.value}%`
-							: `-${book.discount.value.toLocaleString()}₫`}
+							: `-${book.discount.value.toLocaleString('vi-VN')}₫`}
 					</span>
 				)}
 			</div>
