@@ -35,6 +35,14 @@ export const queryKeys = {
 			revenueTrend: (period: string) => ['seller-revenue-trend', period],
 		},
 	},
+	checkout: {
+		session: (sessionId: string) => ['checkout-session', sessionId],
+	},
+	orders: {
+		detail: (orderId: string) => ['order', orderId],
+		list: ['orders'],
+	},
+	shippingAddresses: ['shipping-addresses'],
 }
 
 export default queryKeys

@@ -7,67 +7,63 @@ import {
 	PackageIcon,
 	ReceiptIcon,
 } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
-
-interface OrderItem {
-	name: string
-	quantity: number
-	price: number
-}
-
-interface Order {
-	id: string
-	date: string
-	total: number
-	items: OrderItem[]
-	shipping: {
-		estimatedDelivery: string
-		address: string
-	}
-}
+import { useEffect } from 'react'
+import { useOrder } from '@/hooks/use-checkout'
 
 export default function OrderConfirmationPage() {
-	const [order, setOrder] = useState<Order | null>(null)
 	const searchParams = useSearchParams()
 	const router = useRouter()
 
+	const orderId = searchParams.get('orderId')
+	const orderNumber = searchParams.get('orderNumber')
+
+	const { data: order, isLoading, error } = useOrder(orderId)
+
 	useEffect(() => {
-		// chỉ chạy client-side
-		const sessionId = searchParams.get('session_id')
-		if (!sessionId) {
+		// Redirect if no order info
+		if (!orderId && !orderNumber) {
 			router.replace('/home/dashboard')
-			return
 		}
+	}, [orderId, orderNumber, router])
 
-		// fake fetch order
-		const timer = setTimeout(() => {
-			setOrder({
-				id: 'BV-12345',
-				date: 'September 7, 2025',
-				total: 680000,
-				items: [
-					{ name: 'The Psychology of Money', quantity: 1, price: 210000 },
-					{ name: 'The Midnight Library', quantity: 1, price: 180000 },
-					{ name: 'Atomic Habits', quantity: 1, price: 250000 },
-				],
-				shipping: {
-					estimatedDelivery: 'September 10–12, 2025',
-					address: '123 Main St, Ho Chi Minh City',
-				},
-			})
-		}, 500)
-
-		return () => clearTimeout(timer)
-	}, [searchParams, router])
-
-	if (!order) {
+	if (isLoading || !order) {
 		return (
 			<div className='min-h-screen flex items-center justify-center'>
 				<div className='animate-spin h-10 w-10 rounded-full border-b-2 border-indigo-600' />
 			</div>
 		)
+	}
+
+	if (error) {
+		return (
+			<div className='min-h-screen flex items-center justify-center'>
+				<div className='text-center'>
+					<p className='text-red-600 mb-4'>Failed to load order details</p>
+					<Link href='/home/dashboard' className='text-indigo-600 hover:underline'>
+						Return to home
+					</Link>
+				</div>
+			</div>
+		)
+	}
+
+	const formatDate = (dateStr: string) => {
+		return new Date(dateStr).toLocaleDateString('en-US', {
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric',
+		})
+	}
+
+	const estimatedDelivery = () => {
+		const start = new Date()
+		start.setDate(start.getDate() + 3)
+		const end = new Date()
+		end.setDate(end.getDate() + 5)
+		return `${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
 	}
 
 	return (
@@ -92,11 +88,11 @@ export default function OrderConfirmationPage() {
 							Payment Successful 🎉
 						</h1>
 						<p className='mt-1 text-gray-600'>
-							Order <span className='font-medium'>#{order.id}</span> has been
+							Order <span className='font-medium'>#{order.orderNumber}</span> has been
 							placed
 						</p>
 						<p className='mt-2 text-sm text-gray-500'>
-							A confirmation email has been sent. You’ll be notified once
+							A confirmation email has been sent. You'll be notified once
 							shipped.
 						</p>
 					</div>
@@ -111,23 +107,33 @@ export default function OrderConfirmationPage() {
 						</h2>
 						<div className='flex justify-between text-sm text-gray-600'>
 							<span>Order date</span>
-							<span>{order.date}</span>
+							<span>{formatDate(order.createdAt)}</span>
 						</div>
 						<div className='flex justify-between text-sm text-gray-600'>
 							<span>Payment method</span>
-							<span className='font-medium text-gray-800'>Visa •••• 4242</span>
+							<span className='font-medium text-gray-800'>Card (Stripe)</span>
 						</div>
 						<div className='flex justify-between text-sm'>
 							<span className='text-gray-600'>Payment status</span>
-							<span className='inline-flex items-center rounded-full bg-green-100 px-3 py-0.5 text-xs font-semibold text-green-700'>
-								Paid
+							<span className={`inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold ${
+								order.paymentStatus === 'completed' 
+									? 'bg-green-100 text-green-700'
+									: 'bg-yellow-100 text-yellow-700'
+							}`}>
+								{order.paymentStatus === 'completed' ? 'Paid' : 'Pending'}
 							</span>
 						</div>
+						{order.discount > 0 && (
+							<div className='flex justify-between text-sm text-green-600'>
+								<span>Discount</span>
+								<span>-${order.discount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+							</div>
+						)}
 						<hr />
 						<div className='flex justify-between text-base font-semibold'>
 							<span>Total</span>
 							<span className='text-indigo-600'>
-								₫{order.total.toLocaleString()}
+								${order.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
 							</span>
 						</div>
 					</div>
@@ -142,11 +148,16 @@ export default function OrderConfirmationPage() {
 						</h2>
 						<p className='text-sm text-gray-600 mb-1'>
 							<strong>Estimated delivery:</strong>{' '}
-							{order.shipping.estimatedDelivery}
+							{estimatedDelivery()}
 						</p>
-						<p className='text-sm text-gray-600'>
-							<strong>Address:</strong> {order.shipping.address}
-						</p>
+						{order.shippingAddress && (
+							<div className='text-sm text-gray-600'>
+								<p><strong>Ship to:</strong> {order.shippingAddress.fullName}</p>
+								<p>{order.shippingAddress.addressLine1}</p>
+								{order.shippingAddress.addressLine2 && <p>{order.shippingAddress.addressLine2}</p>}
+								<p>{order.shippingAddress.city}, {order.shippingAddress.postalCode}</p>
+							</div>
+						)}
 					</div>
 
 					<hr />
@@ -155,17 +166,35 @@ export default function OrderConfirmationPage() {
 					<div className='p-6'>
 						<h2 className='flex items-center gap-2 text-lg font-semibold mb-4'>
 							<PackageIcon className='w-5 h-5 text-indigo-600' />
-							Items Ordered
+							Items Ordered ({order.items.length})
 						</h2>
 						<ul className='divide-y'>
-							{order.items.map((item, i) => (
-								<li key={i} className='py-3 flex justify-between text-sm'>
-									<span className='text-gray-700'>
-										{item.name} × {item.quantity}
-									</span>
-									<span className='font-medium'>
-										₫{item.price.toLocaleString()}
-									</span>
+							{order.items.map((item) => (
+								<li key={item.id} className='py-3 flex gap-4'>
+									<div className='w-12 h-16 bg-slate-200 rounded flex items-center justify-center overflow-hidden flex-shrink-0'>
+										{item.listing?.photos?.[0]?.url ? (
+											<Image
+												src={item.listing.photos[0].url}
+												alt={item.listing.bookTitle}
+												width={48}
+												height={64}
+												className='w-full h-full object-cover'
+											/>
+										) : (
+											<span className='text-sm text-slate-400'>📖</span>
+										)}
+									</div>
+									<div className='flex-1 min-w-0'>
+										<p className='font-medium text-slate-800 line-clamp-2'>
+											{item.listing?.bookTitle || 'Book'}
+										</p>
+										<p className='text-sm text-slate-500'>Qty: {item.quantity}</p>
+									</div>
+									<div className='text-right'>
+										<span className='font-medium'>
+											${(item.priceAtPurchase * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+										</span>
+									</div>
 								</li>
 							))}
 						</ul>

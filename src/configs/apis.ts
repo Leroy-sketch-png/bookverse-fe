@@ -83,4 +83,28 @@ export const apiEndpoints = {
 			reviews: (sellerSlug: string) => `/seller/${sellerSlug}/profile/reviews`,
 		},
 	},
+	checkout: {
+		createSession: '/v1/checkout/session',
+		getSession: (sessionId: string) => `/v1/checkout/${sessionId}`,
+		applyVoucher: (sessionId: string) => `/v1/checkout/${sessionId}/voucher`,
+		removeVoucher: (sessionId: string) => `/v1/checkout/${sessionId}/voucher`,
+		updateSession: (sessionId: string) => `/v1/checkout/${sessionId}`,
+		complete: (sessionId: string) => `/v1/checkout/${sessionId}/complete`,
+	},
+	orders: {
+		get: (orderId: string) => `/v1/orders/${orderId}`,
+		list: '/v1/orders',
+	},
+	payments: {
+		confirm: '/v1/payments/confirm',
+	},
+	shippingAddresses: {
+		list: '/v1/shipping-addresses',
+		default: '/v1/shipping-addresses/default',
+		get: (id: number) => `/v1/shipping-addresses/${id}`,
+		create: '/v1/shipping-addresses',
+		update: (id: number) => `/v1/shipping-addresses/${id}`,
+		delete: (id: number) => `/v1/shipping-addresses/${id}`,
+		setDefault: (id: number) => `/v1/shipping-addresses/${id}/default`,
+	},
 }

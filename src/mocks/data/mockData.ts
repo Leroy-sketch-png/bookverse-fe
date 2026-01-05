@@ -766,7 +766,15 @@ export const mockOrders: Order[] = [
 ]
 
 // Mutable state for testing
-export const mutableState = {
+export const mutableState: {
+	carts: typeof mockCarts
+	listings: typeof mockListings
+	addresses: typeof mockShippingAddresses
+	users: typeof mockUsers
+	profiles: typeof mockProfiles
+	categories: typeof mockCategories
+	authors: typeof mockAuthors
+} = {
 	carts: JSON.parse(JSON.stringify(mockCarts)),
 	listings: JSON.parse(JSON.stringify(mockListings)),
 	addresses: JSON.parse(JSON.stringify(mockShippingAddresses)),

@@ -1,48 +1,130 @@
 'use client'
 
-import { TruckIcon, ArrowLeftIcon } from 'lucide-react'
+import { TruckIcon, ArrowLeftIcon, PlusIcon, CheckIcon } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import CheckoutSteps from '../components/CheckoutSteps'
 import OrderSummary from '../components/OrderSummary'
-
-const sampleCartItems = [
-	{
-		id: '1',
-		title: 'The Psychology of Money',
-		author: 'Morgan Housel',
-		price: 210000,
-		quantity: 1,
-		coverImage: null,
-	},
-	{
-		id: '2',
-		title: 'The Midnight Library',
-		author: 'Matt Haig',
-		price: 180000,
-		quantity: 1,
-		coverImage: null,
-	},
-	{
-		id: '3',
-		title: 'Atomic Habits',
-		author: 'James Clear',
-		price: 250000,
-		quantity: 1,
-		coverImage: null,
-	},
-]
+import {
+	useCreateCheckoutSession,
+	useCheckoutSession,
+	useShippingAddresses,
+	useUpdateCheckout,
+} from '@/hooks/use-checkout'
+import { useCart } from '@/hooks/use-cart'
+import type { ShippingAddressData, CreateShippingAddressRequest } from '@/lib/@types/checkout.type'
 
 export default function ShippingPage() {
-	const [cartItems, setCartItems] = useState<typeof sampleCartItems>([])
-	const [isMounted, setIsMounted] = useState(false)
+	const router = useRouter()
+	const [sessionId, setSessionId] = useState<string | null>(null)
+	const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
+	const [showNewAddressForm, setShowNewAddressForm] = useState(false)
+	const [newAddress, setNewAddress] = useState<CreateShippingAddressRequest>({
+		fullName: '',
+		phoneNumber: '',
+		addressLine1: '',
+		addressLine2: '',
+		city: '',
+		postalCode: '',
+		country: 'Vietnam',
+		isDefault: false,
+	})
 
+	// Create checkout session on mount
+	const createSession = useCreateCheckoutSession()
+	const { data: session, isLoading: sessionLoading } = useCheckoutSession(sessionId)
+	const { data: addresses, isLoading: addressesLoading } = useShippingAddresses()
+	const { data: cart, isLoading: cartLoading } = useCart()
+	const updateCheckout = useUpdateCheckout(sessionId || '')
+
+	// Create session on mount
 	useEffect(() => {
-		setIsMounted(true)
-		setCartItems(sampleCartItems)
+		const storedSessionId = sessionStorage.getItem('checkoutSessionId')
+		if (storedSessionId) {
+			setSessionId(storedSessionId)
+		} else {
+			createSession.mutate(undefined, {
+				onSuccess: (data) => {
+					setSessionId(data.sessionId)
+					sessionStorage.setItem('checkoutSessionId', data.sessionId)
+					if (data.selectedAddressId) {
+						setSelectedAddressId(data.selectedAddressId)
+					}
+				},
+			})
+		}
 	}, [])
 
-	if (!isMounted) {
+	// Set default address when addresses load
+	useEffect(() => {
+		if (addresses && addresses.length > 0 && !selectedAddressId) {
+			const defaultAddr = addresses.find(a => a.isDefault)
+			if (defaultAddr) {
+				setSelectedAddressId(defaultAddr.id)
+			} else {
+				setSelectedAddressId(addresses[0].id)
+			}
+		}
+	}, [addresses, selectedAddressId])
+
+	// Sync with session
+	useEffect(() => {
+		if (session?.selectedAddressId && !selectedAddressId) {
+			setSelectedAddressId(session.selectedAddressId)
+		}
+	}, [session])
+
+	const handleContinue = () => {
+		if (!sessionId || !selectedAddressId) return
+
+		// Update session with selected address
+		updateCheckout.mutate(
+			{ shippingAddressId: selectedAddressId },
+			{
+				onSuccess: () => {
+					router.push('/home/checkout/payment')
+				},
+			}
+		)
+	}
+
+	const handleAddNewAddress = () => {
+		if (!sessionId) return
+
+		// Add new address via checkout update (inline)
+		updateCheckout.mutate(
+			{
+				shippingAddress: {
+					...newAddress,
+					saveForFuture: true,
+				},
+			},
+			{
+				onSuccess: (updatedSession) => {
+					setShowNewAddressForm(false)
+					if (updatedSession.selectedAddressId) {
+						setSelectedAddressId(updatedSession.selectedAddressId)
+					}
+					// Reset form
+					setNewAddress({
+						fullName: '',
+						phoneNumber: '',
+						addressLine1: '',
+						addressLine2: '',
+						city: '',
+						postalCode: '',
+						country: 'Vietnam',
+						isDefault: false,
+					})
+				},
+			}
+		)
+	}
+
+	const isLoading = createSession.isPending || sessionLoading || addressesLoading || cartLoading
+
+	if (isLoading) {
 		return (
 			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
 				<div className='animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600'></div>
@@ -54,7 +136,7 @@ export default function ShippingPage() {
 		<>
 			<div className='md:hidden mb-4'>
 				<Link
-					href='/cart'
+					href='/home/cart'
 					className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors'
 				>
 					<ArrowLeftIcon className='w-4 h-4' />
@@ -71,89 +153,185 @@ export default function ShippingPage() {
 							<div className='flex items-center gap-2 mb-4'>
 								<TruckIcon className='w-5 h-5 text-indigo-600' />
 								<h2 className='text-lg sm:text-xl font-semibold text-slate-800'>
-									Shipping Information
+									Shipping Address
 								</h2>
 							</div>
 
-							<div className='space-y-4'>
-								<div>
-									<label className='block text-sm font-medium text-slate-700 mb-2'>
-										Full Name
-									</label>
-									<input
-										type='text'
-										placeholder='Enter your full name'
-										className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
-									/>
-								</div>
+							{/* Saved Addresses */}
+							{addresses && addresses.length > 0 && !showNewAddressForm && (
+								<div className='space-y-3 mb-4'>
+									{addresses.map((addr) => (
+										<div
+											key={addr.id}
+											onClick={() => setSelectedAddressId(addr.id)}
+											className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
+												selectedAddressId === addr.id
+													? 'border-indigo-600 bg-indigo-50'
+													: 'border-slate-200 hover:border-slate-300'
+											}`}
+										>
+											<div className='flex items-start justify-between'>
+												<div className='flex-1'>
+													<div className='flex items-center gap-2'>
+														<span className='font-medium text-slate-800'>{addr.fullName}</span>
+														{addr.isDefault && (
+															<span className='text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded'>
+																Default
+															</span>
+														)}
+													</div>
+													<p className='text-sm text-slate-600 mt-1'>{addr.phoneNumber}</p>
+													<p className='text-sm text-slate-600'>
+														{addr.addressLine1}
+														{addr.addressLine2 && `, ${addr.addressLine2}`}
+													</p>
+													<p className='text-sm text-slate-600'>
+														{addr.city}, {addr.postalCode}
+													</p>
+												</div>
+												{selectedAddressId === addr.id && (
+													<CheckIcon className='w-5 h-5 text-indigo-600' />
+												)}
+											</div>
+										</div>
+									))}
 
-								<div>
-									<label className='block text-sm font-medium text-slate-700 mb-2'>
-										Street Address
-									</label>
-									<input
-										type='text'
-										placeholder='123 Main St'
-										className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
-									/>
+									<button
+										onClick={() => setShowNewAddressForm(true)}
+										className='w-full p-4 border-2 border-dashed border-slate-300 rounded-lg text-slate-600 hover:border-indigo-400 hover:text-indigo-600 transition-colors flex items-center justify-center gap-2'
+									>
+										<PlusIcon className='w-5 h-5' />
+										<span>Add New Address</span>
+									</button>
 								</div>
+							)}
 
-								<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+							{/* New Address Form */}
+							{(showNewAddressForm || (!addresses || addresses.length === 0)) && (
+								<div className='space-y-4'>
+									<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+										<div>
+											<label className='block text-sm font-medium text-slate-700 mb-2'>
+												Full Name *
+											</label>
+											<input
+												type='text'
+												value={newAddress.fullName}
+												onChange={(e) => setNewAddress({ ...newAddress, fullName: e.target.value })}
+												placeholder='Enter your full name'
+												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+											/>
+										</div>
+										<div>
+											<label className='block text-sm font-medium text-slate-700 mb-2'>
+												Phone Number *
+											</label>
+											<input
+												type='tel'
+												value={newAddress.phoneNumber}
+												onChange={(e) => setNewAddress({ ...newAddress, phoneNumber: e.target.value })}
+												placeholder='0901234567'
+												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+											/>
+										</div>
+									</div>
+
 									<div>
 										<label className='block text-sm font-medium text-slate-700 mb-2'>
-											City
+											Street Address *
 										</label>
 										<input
 											type='text'
-											placeholder='Ho Chi Minh City'
+											value={newAddress.addressLine1}
+											onChange={(e) => setNewAddress({ ...newAddress, addressLine1: e.target.value })}
+											placeholder='123 Nguyen Hue Street'
 											className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
 										/>
 									</div>
+
 									<div>
 										<label className='block text-sm font-medium text-slate-700 mb-2'>
-											District
+											Apartment, Suite, etc. (optional)
 										</label>
 										<input
 											type='text'
-											placeholder='District 1'
+											value={newAddress.addressLine2 || ''}
+											onChange={(e) => setNewAddress({ ...newAddress, addressLine2: e.target.value })}
+											placeholder='Apartment 5B'
 											className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
 										/>
 									</div>
-								</div>
 
-								<div className='pt-4 border-t border-slate-200'>
-									<h3 className='text-md font-semibold text-slate-800 mb-3'>
-										Saved Addresses
-									</h3>
-									<select className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'>
-										<option>123 Main St, Anytown</option>
-										<option>456 Oak Ave, Somecity</option>
-									</select>
+									<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+										<div>
+											<label className='block text-sm font-medium text-slate-700 mb-2'>
+												City *
+											</label>
+											<input
+												type='text'
+												value={newAddress.city}
+												onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
+												placeholder='Ho Chi Minh City'
+												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+											/>
+										</div>
+										<div>
+											<label className='block text-sm font-medium text-slate-700 mb-2'>
+												Postal Code *
+											</label>
+											<input
+												type='text'
+												value={newAddress.postalCode}
+												onChange={(e) => setNewAddress({ ...newAddress, postalCode: e.target.value })}
+												placeholder='700000'
+												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+											/>
+										</div>
+									</div>
+
+									{addresses && addresses.length > 0 && (
+										<div className='flex gap-3'>
+											<button
+												onClick={() => setShowNewAddressForm(false)}
+												className='px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors text-sm'
+											>
+												Cancel
+											</button>
+											<button
+												onClick={handleAddNewAddress}
+												disabled={!newAddress.fullName || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
+												className='px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm disabled:opacity-50'
+											>
+												{updateCheckout.isPending ? 'Saving...' : 'Save Address'}
+											</button>
+										</div>
+									)}
 								</div>
-							</div>
+							)}
 						</div>
 
 						<div className='p-4 sm:p-6 border-t border-slate-200 bg-slate-50'>
 							<div className='flex flex-col sm:flex-row gap-3 justify-between'>
 								<Link
-									href='../cart'
+									href='/home/cart'
 									className='px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors text-center text-sm sm:text-base'
 								>
 									Back to Cart
 								</Link>
-								<Link
-									href='../checkout/payment'
-									className='px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors text-center text-sm sm:text-base'
+								<button
+									onClick={handleContinue}
+									disabled={!selectedAddressId || updateCheckout.isPending}
+									className='px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors text-center text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed'
 								>
-									Continue to Payment
-								</Link>
+									{updateCheckout.isPending ? 'Saving...' : 'Continue to Payment'}
+								</button>
 							</div>
 						</div>
 					</div>
 				</div>
 
 				<div className='lg:col-span-1'>
-					<OrderSummary cartItems={cartItems} />
+					<OrderSummary cart={cart || null} discount={cart?.discount} />
 				</div>
 			</div>
 		</>

@@ -1,49 +1,63 @@
 'use client'
 
-import { ArrowLeftIcon, CreditCardIcon } from 'lucide-react'
+import { ArrowLeftIcon, CreditCardIcon, ShieldCheckIcon, LockIcon } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import CheckoutSteps from '../components/CheckoutSteps'
 import OrderSummary from '../components/OrderSummary'
-
-const sampleCartItems = [
-	{
-		id: '1',
-		title: 'The Psychology of Money',
-		author: 'Morgan Housel',
-		price: 210000,
-		quantity: 1,
-		coverImage: null,
-	},
-	{
-		id: '2',
-		title: 'The Midnight Library',
-		author: 'Matt Haig',
-		price: 180000,
-		quantity: 1,
-		coverImage: null,
-	},
-	{
-		id: '3',
-		title: 'Atomic Habits',
-		author: 'James Clear',
-		price: 250000,
-		quantity: 1,
-		coverImage: null,
-	},
-]
+import {
+	useCheckoutSession,
+	useCompleteCheckout,
+	useConfirmPayment,
+	useShippingAddresses,
+} from '@/hooks/use-checkout'
+import { useCart } from '@/hooks/use-cart'
 
 export default function PaymentPage() {
-	const [cartItems, setCartItems] = useState<typeof sampleCartItems>([])
-	const [isMounted, setIsMounted] = useState(false)
-	const [loading, setLoading] = useState(false)
+	const router = useRouter()
+	const [sessionId, setSessionId] = useState<string | null>(null)
 
+	// Get session from sessionStorage
 	useEffect(() => {
-		setIsMounted(true)
-		setCartItems(sampleCartItems)
-	}, [])
+		const storedSessionId = sessionStorage.getItem('checkoutSessionId')
+		if (storedSessionId) {
+			setSessionId(storedSessionId)
+		} else {
+			// No session - redirect back to shipping
+			router.push('/home/checkout/shipping')
+		}
+	}, [router])
 
-	if (!isMounted) {
+	const { data: session, isLoading: sessionLoading } = useCheckoutSession(sessionId)
+	const { data: cart, isLoading: cartLoading } = useCart()
+	const { data: addresses } = useShippingAddresses()
+	const completeCheckout = useCompleteCheckout(sessionId || '')
+	const confirmPayment = useConfirmPayment()
+
+	const handleStripeCheckout = async () => {
+		if (!sessionId) return
+
+		try {
+			// Complete checkout and get payment intent
+			const result = await completeCheckout.mutateAsync({ paymentMethod: 'stripe' })
+
+			// In a real app, you'd use Stripe.js here to confirm payment
+			// For demo, we simulate successful payment
+			await confirmPayment.mutateAsync(result.paymentIntent.clientSecret)
+
+			// Clear session and redirect to confirmation
+			sessionStorage.removeItem('checkoutSessionId')
+			router.push(`/home/checkout/confirmation?orderId=${result.orderId}&orderNumber=${result.orderNumber}`)
+		} catch (error) {
+			console.error('Checkout failed:', error)
+		}
+	}
+
+	const isLoading = sessionLoading || cartLoading || !sessionId
+	const isProcessing = completeCheckout.isPending || confirmPayment.isPending
+
+	if (isLoading) {
 		return (
 			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
 				<div className='animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600'></div>
@@ -51,33 +65,22 @@ export default function PaymentPage() {
 		)
 	}
 
-	const handleStripeCheckout = async () => {
-		try {
-			setLoading(true)
-
-			// Mock API call
-			const res = await new Promise<{ checkoutUrl: string }>(resolve =>
-				setTimeout(
-					() => resolve({ checkoutUrl: '/mock-stripe-checkout' }),
-					1000,
-				),
-			)
-
-			// Redirect
-			window.location.href = res.checkoutUrl
-		} catch (error) {
-			console.error('Stripe checkout failed', error)
-		} finally {
-			setLoading(false)
-		}
+	// Validate session has shipping address
+	if (session && !session.selectedAddressId) {
+		router.push('/home/checkout/shipping')
+		return null
 	}
+
+	const selectedAddress = addresses?.find(
+		a => a.id === session?.selectedAddressId
+	)
 
 	return (
 		<>
 			{/* Back link mobile */}
 			<div className='md:hidden mb-4'>
 				<Link
-					href='/checkout/shipping'
+					href='/home/checkout/shipping'
 					className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors'
 				>
 					<ArrowLeftIcon className='w-4 h-4' />
@@ -89,39 +92,95 @@ export default function PaymentPage() {
 
 			<div className='grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8'>
 				{/* Payment Section */}
-				<div className='lg:col-span-2'>
+				<div className='lg:col-span-2 space-y-4'>
+					{/* Shipping Address Summary */}
+					{selectedAddress && (
+						<div className='bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6'>
+							<div className='flex items-center justify-between mb-3'>
+								<h3 className='font-semibold text-slate-800'>Shipping To</h3>
+								<Link
+									href='/home/checkout/shipping'
+									className='text-sm text-indigo-600 hover:text-indigo-700'
+								>
+									Change
+								</Link>
+							</div>
+							<div className='text-sm text-slate-600'>
+								<p className='font-medium text-slate-800'>{selectedAddress.fullName}</p>
+								<p>{selectedAddress.phoneNumber}</p>
+								<p>{selectedAddress.addressLine1}</p>
+								{selectedAddress.addressLine2 && <p>{selectedAddress.addressLine2}</p>}
+								<p>{selectedAddress.city}, {selectedAddress.postalCode}</p>
+							</div>
+						</div>
+					)}
+
+					{/* Payment Method */}
 					<div className='bg-white rounded-lg sm:rounded-xl shadow-sm'>
 						<div className='p-4 sm:p-6'>
 							<div className='flex items-center gap-2 mb-4'>
 								<CreditCardIcon className='w-5 h-5 text-indigo-600' />
 								<h2 className='text-lg sm:text-xl font-semibold text-slate-800'>
-									Payment Method (Stripe)
+									Payment Method
 								</h2>
 							</div>
 
-							<p className='text-sm text-slate-600 mb-4'>
-								Click the button below to pay with Stripe. No card details
-								required.
+							{/* Stripe Payment Option */}
+							<div className='border-2 border-indigo-600 bg-indigo-50 rounded-lg p-4 mb-4'>
+								<div className='flex items-center gap-3'>
+									<div className='w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm'>
+										<span className='text-xl'>💳</span>
+									</div>
+									<div className='flex-1'>
+										<p className='font-medium text-slate-800'>Pay with Card (Stripe)</p>
+										<p className='text-sm text-slate-600'>Visa, Mastercard, Amex, and more</p>
+									</div>
+								</div>
+							</div>
+
+							{/* Security Badges */}
+							<div className='flex items-center gap-4 text-sm text-slate-500 mb-6'>
+								<div className='flex items-center gap-1'>
+									<LockIcon className='w-4 h-4' />
+									<span>SSL Encrypted</span>
+								</div>
+								<div className='flex items-center gap-1'>
+									<ShieldCheckIcon className='w-4 h-4' />
+									<span>Secure Payment</span>
+								</div>
+							</div>
+
+							<p className='text-sm text-slate-600 mb-6'>
+								You will be redirected to Stripe's secure checkout to complete your payment.
+								Your card details are never stored on our servers.
 							</p>
 
-							<button
-								onClick={handleStripeCheckout}
-								disabled={loading}
-								className={`w-full sm:w-auto px-6 py-3 cursor-pointer rounded-lg font-semibold text-white transition-colors ${
-									loading
-										? 'bg-indigo-400 cursor-not-allowed'
-										: 'bg-indigo-600 hover:bg-indigo-700'
-								}`}
-							>
-								{loading ? 'Redirecting...' : 'Pay with Stripe'}
-							</button>
+							<div className='flex flex-col sm:flex-row gap-3'>
+								<Link
+									href='/home/checkout/shipping'
+									className='px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors text-center text-sm sm:text-base'
+								>
+									Back
+								</Link>
+								<button
+									onClick={handleStripeCheckout}
+									disabled={isProcessing}
+									className={`flex-1 px-6 py-3 cursor-pointer rounded-lg font-semibold text-white transition-colors ${
+										isProcessing
+											? 'bg-indigo-400 cursor-not-allowed'
+											: 'bg-indigo-600 hover:bg-indigo-700'
+									}`}
+								>
+									{isProcessing ? 'Processing...' : `Pay $${((cart?.totalPrice || 0) - (cart?.discount || 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+								</button>
+							</div>
 						</div>
 					</div>
 				</div>
 
 				{/* Order Summary */}
 				<div className='lg:col-span-1'>
-					<OrderSummary cartItems={cartItems} />
+					<OrderSummary cart={cart || null} discount={cart?.discount} />
 				</div>
 			</div>
 		</>
