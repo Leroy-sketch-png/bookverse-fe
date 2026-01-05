@@ -6,9 +6,11 @@ import { useAddToCart } from '@/hooks/use-cart'
 import { useListing } from '@/hooks/use-listing'
 import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { useGetBookReviews } from '@/hooks/use-reviews'
+import { useWishlistStatus, useToggleWishlist } from '@/hooks/use-wishlist'
 import { ArrowLeft, BadgeCheck, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { notFound } from 'next/navigation'
 import { use, useState } from 'react'
 import BookReviews from './components/BookReviews'
@@ -19,6 +21,7 @@ interface BookDetailPageProps {
 
 const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { id } = use(params)
+	const router = useRouter()
 	const [quantity, setQuantity] = useState(1)
 	const [activeTab, setActiveTab] = useState<'description' | 'reviews'>(
 		'description',
@@ -28,12 +31,30 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { data: reviewsData } = useGetBookReviews(id)
 	const { data: book, isLoading, isError } = useListing(id)
 	const addToCart = useAddToCart()
+	
+	// Wishlist state
+	const { data: wishlistStatus } = useWishlistStatus(Number(id))
+	const { toggle: toggleWishlist, isPending: isWishlistPending } = useToggleWishlist()
+	const isInWishlist = wishlistStatus?.inWishlist ?? false
 
 	const reviewStats = reviewsData?.result?.stats
 
 	const handleAddToCart = () => {
 		if (!book) return
 		addToCart.mutate({ listingId: book.id, quantity })
+	}
+
+	const handleBuyNow = () => {
+		if (!book) return
+		// Add to cart then navigate to checkout
+		addToCart.mutate(
+			{ listingId: book.id, quantity },
+			{
+				onSuccess: () => {
+					router.push('/home/checkout/shipping')
+				},
+			}
+		)
 	}
 
 	// Loading state
@@ -94,8 +115,21 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 									</p>
 								</div>
 
-								<button className='p-2 rounded-full border hover:bg-slate-100'>
-									<Heart className='text-red-500' />
+								<button
+									onClick={() => toggleWishlist(book.id, isInWishlist)}
+									disabled={isWishlistPending}
+									className={`p-2 rounded-full border transition-colors ${
+										isInWishlist
+											? 'bg-red-50 border-red-200 hover:bg-red-100'
+											: 'hover:bg-slate-100'
+									} ${isWishlistPending ? 'opacity-50 cursor-not-allowed' : ''}`}
+									title={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+								>
+									<Heart
+										className={`w-5 h-5 transition-colors ${
+											isInWishlist ? 'fill-red-500 text-red-500' : 'text-red-500'
+										}`}
+									/>
 								</button>
 							</div>
 
@@ -183,8 +217,16 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 									</button>
 								</div>
 
-								<button className='w-full rounded-full bg-sky-500 text-white py-3 font-semibold hover:bg-sky-600'>
-									Buy Now
+								<button
+									onClick={handleBuyNow}
+									disabled={addToCart.isPending}
+									className='w-full rounded-full bg-sky-500 text-white py-3 font-semibold hover:bg-sky-600 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+								>
+									{addToCart.isPending ? (
+										<Loader2 className='w-5 h-5 animate-spin' />
+									) : (
+										'Buy Now'
+									)}
 								</button>
 							</div>
 						</div>
@@ -239,10 +281,6 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 									>
 										View shop
 									</Link>
-
-									<button className='rounded-full bg-sky-500 px-4 py-1.5 text-sm font-semibold text-white hover:bg-sky-600'>
-										Follow
-									</button>
 								</div>
 							</div>
 						</div>

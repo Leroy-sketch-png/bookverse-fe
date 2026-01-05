@@ -39,6 +39,13 @@ export const apiEndpoints = {
 		},
 	},
 	wishlist: {
+		// Simple wishlist (add/remove listing directly)
+		list: '/v1/wishlists',
+		add: (listingId: number) => `/v1/wishlists/${listingId}`,
+		remove: (listingId: number) => `/v1/wishlists/${listingId}`,
+		check: (listingId: number) => `/v1/wishlists/check/${listingId}`,
+		count: '/v1/wishlists/wishlist-count',
+		// Legacy collection-based (deprecated)
 		getWishlist: '/wishlist',
 		createCollection: '/wishlist/collections',
 		clearAllCollections: '/wishlist/collections/all',

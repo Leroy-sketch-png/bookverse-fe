@@ -10,8 +10,52 @@ import {
 	GetCollectionOfWishlistDto,
 	GetCollectionOfWishlistResponse,
 	GetWishlistResponse,
+	WishlistApiResponse,
+	WishlistItemApiResponse,
+	WishlistCheckResponse,
+	WishlistCountResponse,
+	WishlistItem,
+	WishlistResponse,
 } from '@/lib/@types/wishlist.type'
 import { api } from '@/lib/axios'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Simple Wishlist API (matches WishlistController)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const getWishlistItems = async (): Promise<WishlistResponse> => {
+	const { data } = await api.get<WishlistApiResponse>(apiEndpoints.wishlist.list)
+	return data.result
+}
+
+export const addToWishlist = async (listingId: number): Promise<WishlistItem> => {
+	const { data } = await api.post<WishlistItemApiResponse>(
+		apiEndpoints.wishlist.add(listingId)
+	)
+	return data.result
+}
+
+export const removeFromWishlist = async (listingId: number): Promise<void> => {
+	await api.delete(apiEndpoints.wishlist.remove(listingId))
+}
+
+export const checkWishlistStatus = async (
+	listingId: number
+): Promise<WishlistCheckResponse['result']> => {
+	const { data } = await api.get<WishlistCheckResponse>(
+		apiEndpoints.wishlist.check(listingId)
+	)
+	return data.result
+}
+
+export const getWishlistCount = async (): Promise<number> => {
+	const { data } = await api.get<WishlistCountResponse>(apiEndpoints.wishlist.count)
+	return data.result.count
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Legacy Collection-based Wishlist (deprecated)
+// ─────────────────────────────────────────────────────────────────────────────
 
 export const getWishlist = async () => {
 	const response = await api.get<GetWishlistResponse>(
