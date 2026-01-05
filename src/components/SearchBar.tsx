@@ -1,8 +1,13 @@
 'use client'
 
 import { Input } from '@/components/ui/input'
-import { Search } from 'lucide-react'
-import React, { useState } from 'react'
+import { getBooks } from '@/services/books'
+import { Book } from '@/lib/@types'
+import { Search, Loader2 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import routes from '@/configs/routes'
+import Image from 'next/image'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 
 interface SearchBarProps {
 	searchText: string
@@ -11,6 +16,56 @@ interface SearchBarProps {
 
 const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 	const [open, setOpen] = useState(false)
+	const [suggestions, setSuggestions] = useState<Book[]>([])
+	const [isLoading, setIsLoading] = useState(false)
+	const debounceRef = useRef<NodeJS.Timeout | null>(null)
+	const router = useRouter()
+
+	// Debounced search for suggestions
+	const fetchSuggestions = useCallback(async (query: string) => {
+		if (!query || query.length < 2) {
+			setSuggestions([])
+			return
+		}
+
+		setIsLoading(true)
+		try {
+			const result = await getBooks({ q: query, limit: 5 })
+			setSuggestions(result.data || [])
+		} catch {
+			setSuggestions([])
+		} finally {
+			setIsLoading(false)
+		}
+	}, [])
+
+	useEffect(() => {
+		if (debounceRef.current) {
+			clearTimeout(debounceRef.current)
+		}
+
+		debounceRef.current = setTimeout(() => {
+			fetchSuggestions(searchText)
+		}, 300)
+
+		return () => {
+			if (debounceRef.current) {
+				clearTimeout(debounceRef.current)
+			}
+		}
+	}, [searchText, fetchSuggestions])
+
+	const handleSuggestionClick = (book: Book) => {
+		setOpen(false)
+		router.push(routes.bookDetail(book.id))
+	}
+
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (e.key === 'Enter' && searchText.trim()) {
+			setOpen(false)
+			router.push(`${routes.search}?q=${encodeURIComponent(searchText.trim())}`)
+		}
+	}
 
 	return (
 		<div className='relative w-88 max-w-full'>
@@ -19,7 +74,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 			<Input
 				placeholder='Search books...'
 				onFocus={() => setOpen(true)}
-				onBlur={() => setOpen(false)}
+				onBlur={() => setTimeout(() => setOpen(false), 150)}
+				onKeyDown={handleKeyDown}
 				value={searchText}
 				onChange={e => setSearchText(e.target.value)}
 				className='
@@ -34,27 +90,52 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
         '
 			/>
 
-			{open && (
+			{open && searchText.length >= 2 && (
 				<div
 					className='
             absolute top-full mt-2 w-full
             rounded-xl border border-slate-200
             bg-white shadow-lg
             z-50
+            overflow-hidden
           '
-					onMouseDown={e => e.preventDefault()}
 				>
-					<ul className='py-2 text-sm'>
-						<li className='px-4 py-2 hover:bg-slate-100 cursor-pointer'>
-							Harry Potter
-						</li>
-						<li className='px-4 py-2 hover:bg-slate-100 cursor-pointer'>
-							Clean Code
-						</li>
-						<li className='px-4 py-2 hover:bg-slate-100 cursor-pointer'>
-							Design Patterns
-						</li>
-					</ul>
+					{isLoading ? (
+						<div className='flex items-center justify-center py-4'>
+							<Loader2 className='w-4 h-4 animate-spin text-slate-400' />
+							<span className='ml-2 text-sm text-slate-400'>Searching...</span>
+						</div>
+					) : suggestions.length > 0 ? (
+						<ul className='py-2 text-sm max-h-64 overflow-y-auto'>
+							{suggestions.map(book => (
+								<li
+									key={book.id}
+									className='px-4 py-2 hover:bg-slate-100 cursor-pointer flex items-center gap-3'
+									onMouseDown={() => handleSuggestionClick(book)}
+								>
+									{book.coverImageUrl && (
+										<Image
+											src={book.coverImageUrl}
+											alt={book.title}
+											width={32}
+											height={40}
+											className='w-8 h-10 object-cover rounded'
+										/>
+									)}
+									<div className='flex-1 min-w-0'>
+										<p className='font-medium truncate'>{book.title}</p>
+										<p className='text-xs text-slate-500 truncate'>
+											{book.authors?.map(a => a.name).join(', ')}
+										</p>
+									</div>
+								</li>
+							))}
+						</ul>
+					) : (
+						<div className='py-4 text-center text-sm text-slate-400'>
+							No books found for &quot;{searchText}&quot;
+						</div>
+					)}
 				</div>
 			)}
 		</div>

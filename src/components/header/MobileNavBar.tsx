@@ -13,22 +13,30 @@ import {
 } from '@/components/ui/sheet'
 import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
-import { Menu } from 'lucide-react'
+import { Menu, Home, LayoutGrid, Search, Heart, ShoppingCart, Package, Store } from 'lucide-react'
 import Link from 'next/link'
 
 export function MobileNav() {
-	const tabs = [
-		{ title: 'Home', id: 'home' },
-		{ title: 'About', id: 'about' },
-		{ title: 'Categories', id: 'categories' },
-		{ title: 'Contact', id: 'contact' },
-	]
-
-	const scrollTo = (id: string) => {
-		document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-	}
 	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
+
+	// Navigation items with proper routes
+	const publicTabs = [
+		{ title: 'Home', href: routes.dashboard, icon: Home },
+		{ title: 'Categories', href: routes.categories, icon: LayoutGrid },
+		{ title: 'Search', href: routes.search, icon: Search },
+	]
+
+	const authTabs = [
+		{ title: 'My Wishlist', href: '/home/my-account?tab=wishlist', icon: Heart },
+		{ title: 'My Cart', href: '/home/cart', icon: ShoppingCart },
+		{ title: 'My Orders', href: '/home/my-account?tab=orders', icon: Package },
+	]
+
+	const sellerTabs = user?.accountType !== 'BUYER' ? [
+		{ title: 'Seller Dashboard', href: routes.seller.dashboard, icon: Store },
+	] : []
+
 	return (
 		<Sheet>
 			<SheetTrigger asChild>
@@ -49,45 +57,90 @@ export function MobileNav() {
 					</SheetTitle>
 				</SheetHeader>
 
-				<nav className='mt-6 flex flex-col items-center justify-center gap-4'>
-					{tabs.map(tab => (
-						<SheetClose asChild key={tab.id}>
-							<button
-								onClick={() => scrollTo(tab.id)}
+				<nav className='mt-6 flex flex-col gap-1'>
+					{/* Public navigation */}
+					{publicTabs.map(tab => (
+						<SheetClose asChild key={tab.href}>
+							<Link
+								href={tab.href}
 								className='
-			relative text-base font-medium text-slate-700
-			hover:text-[#11DCE8]
-			after:absolute after:left-1/2 after:-bottom-1
-			after:h-[2px] after:w-0 after:bg-[#11DCE8]
-			after:transition-all after:duration-300
-			after:-translate-x-1/2
-			hover:after:w-full
-		'
+									flex items-center gap-3 px-4 py-3 rounded-lg
+									text-base font-medium text-slate-700
+									hover:bg-slate-100 hover:text-[#11DCE8]
+									transition-colors
+								'
 							>
+								<tab.icon className='w-5 h-5' />
 								{tab.title}
-							</button>
+							</Link>
 						</SheetClose>
 					))}
+
+					{/* Authenticated navigation */}
+					{isLoggedIn && (
+						<>
+							<div className='my-2 border-t border-slate-200' />
+							{authTabs.map(tab => (
+								<SheetClose asChild key={tab.href}>
+									<Link
+										href={tab.href}
+										className='
+											flex items-center gap-3 px-4 py-3 rounded-lg
+											text-base font-medium text-slate-700
+											hover:bg-slate-100 hover:text-[#11DCE8]
+											transition-colors
+										'
+									>
+										<tab.icon className='w-5 h-5' />
+										{tab.title}
+									</Link>
+								</SheetClose>
+							))}
+
+							{/* Seller navigation */}
+							{sellerTabs.length > 0 && (
+								<>
+									<div className='my-2 border-t border-slate-200' />
+									{sellerTabs.map(tab => (
+										<SheetClose asChild key={tab.href}>
+											<Link
+												href={tab.href}
+												className='
+													flex items-center gap-3 px-4 py-3 rounded-lg
+													text-base font-medium text-slate-700
+													hover:bg-slate-100 hover:text-[#11DCE8]
+													transition-colors
+												'
+											>
+												<tab.icon className='w-5 h-5' />
+												{tab.title}
+											</Link>
+										</SheetClose>
+									))}
+								</>
+							)}
+						</>
+					)}
 				</nav>
 
-				{isLoggedIn ? (
-					<div className='flex flex-col items-center justify-center mt-14'>
-						<Profile user={user} />
-					</div>
-				) : (
-					<div
-						className='flex items-center justify-center gap-3 flex-col
-				px-10 mt-14'
-					>
-						<Button className='cursor-pointer w-full' variant='outline' asChild>
-							<Link href={routes.logIn}>Login</Link>
-						</Button>
+				{/* Auth section */}
+				<div className='mt-8'>
+					{isLoggedIn ? (
+						<div className='flex flex-col items-center justify-center'>
+							<Profile user={user} />
+						</div>
+					) : (
+						<div className='flex items-center justify-center gap-3 flex-col px-4'>
+							<Button className='cursor-pointer w-full' variant='outline' asChild>
+								<Link href={routes.logIn}>Login</Link>
+							</Button>
 
-						<Button className='cursor-pointer w-full' asChild>
-							<Link href={routes.signUp}>Register</Link>
-						</Button>
-					</div>
-				)}
+							<Button className='cursor-pointer w-full' asChild>
+								<Link href={routes.signUp}>Register</Link>
+							</Button>
+						</div>
+					)}
+				</div>
 			</SheetContent>
 		</Sheet>
 	)
