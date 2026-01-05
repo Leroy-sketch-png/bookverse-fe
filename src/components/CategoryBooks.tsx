@@ -1,7 +1,6 @@
 'use client'
 
 import BookSlide from '@/components/BookSlide'
-import { useCategoryBooks } from '@/hooks/use-category-books'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
 import { Autoplay, Navigation } from 'swiper/modules'

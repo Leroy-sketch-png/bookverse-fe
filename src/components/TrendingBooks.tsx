@@ -1,6 +1,6 @@
 'use client'
 
-import BookSlide from '@/components/BookSlide'
+import ListingCard from '@/components/ListingCard'
 import { useTrendingBooks } from '@/hooks/use-trending-books'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
@@ -13,7 +13,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 const TrendingBooks = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
-	const { books } = useTrendingBooks(true)
+	const { listings, loading } = useTrendingBooks(true)
 
 	return (
 		<section className='relative w-full mb-3'>
@@ -78,11 +78,17 @@ const TrendingBooks = () => {
 					swiper.navigation.update()
 				}}
 			>
-				{books.map(book => (
-					<SwiperSlide key={book.id} className='pb-4'>
-						<BookSlide book={book} />
-					</SwiperSlide>
-				))}
+				{loading ? (
+					<div className='text-center py-8 text-slate-500'>Loading...</div>
+				) : listings.length === 0 ? (
+					<div className='text-center py-8 text-slate-500'>No trending books yet</div>
+				) : (
+					listings.map(listing => (
+						<SwiperSlide key={listing.id} className='pb-4'>
+							<ListingCard listing={listing} />
+						</SwiperSlide>
+					))
+				)}
 			</Swiper>
 		</section>
 	)

@@ -1,6 +1,6 @@
 'use client'
 
-import BookSlide from '@/components/BookSlide'
+import ListingCard from '@/components/ListingCard'
 import { usePopularBooks } from '@/hooks'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
@@ -12,7 +12,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 const PopularBooks = () => {
 	const prevRef = useRef<HTMLButtonElement | null>(null)
 	const nextRef = useRef<HTMLButtonElement | null>(null)
-	const { books } = usePopularBooks(true)
+	const { listings, loading } = usePopularBooks(true)
 
 	return (
 		<section className='w-full relative md:mt-12 mt-6 md:mb-5 mb-16'>
@@ -89,11 +89,17 @@ const PopularBooks = () => {
 				}}
 				className='w-full'
 			>
-				{books.map(book => (
-					<SwiperSlide key={book.id} className='pb-4'>
-						<BookSlide book={book} />
-					</SwiperSlide>
-				))}
+				{loading ? (
+					<div className='text-center py-8 text-slate-500'>Loading...</div>
+				) : listings.length === 0 ? (
+					<div className='text-center py-8 text-slate-500'>No popular books yet</div>
+				) : (
+					listings.map(listing => (
+						<SwiperSlide key={listing.id} className='pb-4'>
+							<ListingCard listing={listing} />
+						</SwiperSlide>
+					))
+				)}
 			</Swiper>
 		</section>
 	)
