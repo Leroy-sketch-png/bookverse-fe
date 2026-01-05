@@ -44,6 +44,19 @@ export const queryKeys = {
 		list: ['orders'],
 		myOrders: (params?: Record<string, unknown>) => ['my-orders', params],
 	},
+	listings: {
+		all: 'listings',
+		newReleases: 'listings-new-releases',
+		trending: 'listings-trending',
+		popular: 'listings-popular',
+		recommended: 'listings-recommended',
+		byCategory: (categoryId: number) => ['listings-category', categoryId],
+	},
+	authors: {
+		all: 'authors',
+		detail: (id: string) => ['author', id],
+		search: (query: string) => ['authors-search', query],
+	},
 	shippingAddresses: ['shipping-addresses'],
 }
 
