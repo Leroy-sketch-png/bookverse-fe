@@ -9,13 +9,12 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 
 import { useNewRelease } from '@/hooks/use-new-release'
-import NewReleaseCard from './NewReleaseCard'
-import BookSlide from '@/components/BookSlide'
+import ListingCard from '@/components/ListingCard'
 
 const NewReleasesSection = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
-	const { books } = useNewRelease(true)
+	const { listings, loading } = useNewRelease(true)
 
 	return (
 		<section className='relative px-4 md:px-6 flex flex-col gap-4 mb-8'>
@@ -79,11 +78,17 @@ const NewReleasesSection = () => {
 				}}
 				className='w-full'
 			>
-				{books.map(book => (
-					<SwiperSlide key={book.id} className='pb-4'>
-						<BookSlide book={book} />
-					</SwiperSlide>
-				))}
+				{loading ? (
+					<div className='text-center py-8 text-slate-500'>Loading...</div>
+				) : listings.length === 0 ? (
+					<div className='text-center py-8 text-slate-500'>No new releases yet</div>
+				) : (
+					listings.map(listing => (
+						<SwiperSlide key={listing.id} className='pb-4'>
+							<ListingCard listing={listing} />
+						</SwiperSlide>
+					))
+				)}
 			</Swiper>
 		</section>
 	)

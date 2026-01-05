@@ -27,7 +27,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 		'description',
 	)
 
-	const { books: recommendedBooks } = useRecommendedBooks(true)
+	const { listings: recommendedListings, loading: recommendedLoading } = useRecommendedBooks(true)
 	const { data: reviewsData } = useGetBookReviews(id)
 	const { data: book, isLoading, isError } = useListing(id)
 	const addToCart = useAddToCart()
@@ -315,7 +315,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 					</div>
 				</div>
 
-				<RecommendedBooks books={recommendedBooks} />
+				<RecommendedBooks listings={recommendedListings} loading={recommendedLoading} />
 			</div>
 		</div>
 	)
