@@ -1,6 +1,16 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import routes from '@/configs/routes'
 import { useWishlistItems, useRemoveFromWishlist } from '@/hooks/use-wishlist'
 import { WishlistItem } from '@/lib/@types/wishlist.type'
@@ -9,17 +19,26 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useAddToCart } from '@/hooks/use-cart'
 import { toast } from 'react-toastify'
+import { useState } from 'react'
 
 export default function WishlistTab() {
 	const { data: wishlistData, isLoading, error } = useWishlistItems()
 	const { mutate: removeFromWishlist, isPending: isRemoving } =
 		useRemoveFromWishlist()
 	const { mutate: addToCart, isPending: isAddingToCart } = useAddToCart()
+	const [itemToRemove, setItemToRemove] = useState<WishlistItem | null>(null)
 
 	const items: WishlistItem[] = wishlistData?.items || []
 
-	const handleRemove = (listingId: number) => {
-		removeFromWishlist(listingId)
+	const handleRemove = (item: WishlistItem) => {
+		setItemToRemove(item)
+	}
+
+	const confirmRemove = () => {
+		if (itemToRemove) {
+			removeFromWishlist(itemToRemove.listingId)
+			setItemToRemove(null)
+		}
 	}
 
 	const handleAddToCart = (listingId: number) => {
@@ -162,7 +181,7 @@ export default function WishlistTab() {
 								<Button
 									variant='outline'
 									size='sm'
-									onClick={() => handleRemove(item.listingId)}
+									onClick={() => handleRemove(item)}
 									disabled={isRemoving}
 									className='text-red-600 hover:text-red-700 hover:bg-red-50'
 								>
@@ -174,6 +193,27 @@ export default function WishlistTab() {
 					))}
 				</div>
 			)}
+
+			{/* Remove Confirmation Dialog */}
+			<AlertDialog open={!!itemToRemove} onOpenChange={() => setItemToRemove(null)}>
+				<AlertDialogContent>
+					<AlertDialogHeader>
+						<AlertDialogTitle>Remove from Wishlist?</AlertDialogTitle>
+						<AlertDialogDescription>
+							Are you sure you want to remove "{itemToRemove?.title}" from your wishlist?
+						</AlertDialogDescription>
+					</AlertDialogHeader>
+					<AlertDialogFooter>
+						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogAction
+							onClick={confirmRemove}
+							className='bg-red-600 hover:bg-red-700'
+						>
+							Remove
+						</AlertDialogAction>
+					</AlertDialogFooter>
+				</AlertDialogContent>
+			</AlertDialog>
 		</div>
 	)
 }

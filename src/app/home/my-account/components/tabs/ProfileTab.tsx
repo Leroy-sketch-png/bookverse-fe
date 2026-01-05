@@ -6,21 +6,23 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Edit3, User, Mail, Phone, MapPin, Loader2 } from 'lucide-react'
+import { Edit3, User, Phone, MapPin, Loader2, Camera } from 'lucide-react'
 import { useUserStore } from '@/store'
 import { useGetMe } from '@/hooks'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { toast } from 'react-toastify'
 import { api } from '@/lib/axios'
 import { apiEndpoints } from '@/configs/apis'
 
 const ProfileTab = () => {
-	const { user } = useUserStore()
+	const { user, setUser } = useUserStore()
 	const { data: profileData, isLoading, refetch } = useGetMe(true)
 	const profile = profileData?.result
+	const fileInputRef = useRef<HTMLInputElement>(null)
 
 	const [isEditing, setIsEditing] = useState(false)
 	const [isSaving, setIsSaving] = useState(false)
+	const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
 	const [formData, setFormData] = useState({
 		fullName: '',
 		phoneNumber: '',
@@ -64,6 +66,53 @@ const ProfileTab = () => {
 				location: profile.location || '',
 				bio: profile.bio || '',
 			})
+		}
+	}
+
+	const handleAvatarClick = () => {
+		fileInputRef.current?.click()
+	}
+
+	const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0]
+		if (!file) return
+
+		// Validate file type
+		if (!file.type.startsWith('image/')) {
+			toast.error('Please select an image file')
+			return
+		}
+
+		// Validate file size (max 5MB)
+		if (file.size > 5 * 1024 * 1024) {
+			toast.error('Image must be less than 5MB')
+			return
+		}
+
+		setIsUploadingAvatar(true)
+		try {
+			const formData = new FormData()
+			formData.append('file', file)
+
+			const response = await api.patch('/user/me/avatar', formData, {
+				headers: { 'Content-Type': 'multipart/form-data' },
+			})
+
+			toast.success('Avatar updated successfully!')
+			refetch()
+			
+			// Update store with new avatar
+			if (response.data?.result?.avatar_url && user) {
+				setUser({ ...user, avatarUrl: response.data.result.avatar_url })
+			}
+		} catch (error) {
+			toast.error('Failed to upload avatar')
+		} finally {
+			setIsUploadingAvatar(false)
+			// Reset input so same file can be selected again
+			if (fileInputRef.current) {
+				fileInputRef.current.value = ''
+			}
 		}
 	}
 
@@ -142,13 +191,29 @@ const ProfileTab = () => {
 						</AvatarFallback>
 					</Avatar>
 
+					{/* Hidden file input */}
+					<input
+						ref={fileInputRef}
+						type='file'
+						accept='image/*'
+						onChange={handleAvatarUpload}
+						className='hidden'
+					/>
+
 					<Button
 						size='icon'
+						onClick={handleAvatarClick}
+						disabled={isUploadingAvatar}
 						className='absolute bottom-2 right-2 rounded-full w-8 h-8 md:w-10 md:h-10
 						bg-neutral-800 hover:bg-neutral-700 text-white shadow-lg
-						transition-all duration-300 hover:scale-105 border-2 border-white'
+						transition-all duration-300 hover:scale-105 border-2 border-white
+						disabled:opacity-70 disabled:cursor-not-allowed'
 					>
-						<Edit3 className='w-4 h-4' />
+						{isUploadingAvatar ? (
+							<Loader2 className='w-4 h-4 animate-spin' />
+						) : (
+							<Camera className='w-4 h-4' />
+						)}
 					</Button>
 				</div>
 
