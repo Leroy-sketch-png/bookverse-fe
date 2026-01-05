@@ -200,7 +200,7 @@ export default function WishlistTab() {
 					<AlertDialogHeader>
 						<AlertDialogTitle>Remove from Wishlist?</AlertDialogTitle>
 						<AlertDialogDescription>
-							Are you sure you want to remove "{itemToRemove?.title}" from your wishlist?
+							Are you sure you want to remove &quot;{itemToRemove?.title}&quot; from your wishlist?
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>

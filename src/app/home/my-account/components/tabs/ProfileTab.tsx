@@ -49,7 +49,7 @@ const ProfileTab = () => {
 			toast.success('Profile updated successfully!')
 			setIsEditing(false)
 			refetch()
-		} catch (error) {
+		} catch {
 			toast.error('Failed to update profile')
 		} finally {
 			setIsSaving(false)
@@ -105,7 +105,7 @@ const ProfileTab = () => {
 			if (response.data?.result?.avatar_url && user) {
 				setUser({ ...user, avatarUrl: response.data.result.avatar_url })
 			}
-		} catch (error) {
+		} catch {
 			toast.error('Failed to upload avatar')
 		} finally {
 			setIsUploadingAvatar(false)

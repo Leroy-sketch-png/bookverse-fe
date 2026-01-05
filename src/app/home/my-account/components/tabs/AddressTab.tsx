@@ -109,7 +109,7 @@ export default function AddressTab() {
 				await createAddress.mutateAsync(formData)
 			}
 			handleCloseDialog()
-		} catch (err) {
+		} catch {
 			// Error handled by hooks
 		}
 	}
@@ -117,7 +117,7 @@ export default function AddressTab() {
 	const handleDelete = async (id: number) => {
 		try {
 			await deleteAddress.mutateAsync(id)
-		} catch (err) {
+		} catch {
 			// Error handled by hook
 		}
 	}
@@ -125,7 +125,7 @@ export default function AddressTab() {
 	const handleSetDefault = async (id: number) => {
 		try {
 			await setDefaultAddress.mutateAsync(id)
-		} catch (err) {
+		} catch {
 			// Error handled by hook
 		}
 	}

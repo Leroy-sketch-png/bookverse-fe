@@ -92,7 +92,7 @@ export default function OrderConfirmationPage() {
 							placed
 						</p>
 						<p className='mt-2 text-sm text-gray-500'>
-							A confirmation email has been sent. You'll be notified once
+							A confirmation email has been sent. You&apos;ll be notified once
 							shipped.
 						</p>
 					</div>

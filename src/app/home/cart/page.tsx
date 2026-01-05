@@ -388,7 +388,7 @@ const CartPage = () => {
 								Remove from cart?
 							</h3>
 							<p className='text-slate-600 text-sm mb-6'>
-								Are you sure you want to remove "{itemToRemove.listing.titleOverride || itemToRemove.listing.bookTitle}" from your cart?
+								Are you sure you want to remove &quot;{itemToRemove.listing.titleOverride || itemToRemove.listing.bookTitle}&quot; from your cart?
 							</p>
 							<div className='flex gap-3 justify-end'>
 								<button
