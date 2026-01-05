@@ -29,6 +29,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 
 	const coverImage =
 		listing.photos?.[0]?.url ||
+		listing.bookCoverImage ||
 		'https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg'
 
 	const conditionColors: Record<string, string> = {
@@ -76,9 +77,14 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					{listing.titleOverride || listing.bookTitle}
 				</h3>
 
-				{/* Seller */}
+				{/* Author */}
 				<p className='text-sm text-slate-500 truncate mt-0.5'>
-					by {listing.sellerName}
+					{listing.authors?.[0]?.name || 'Unknown author'}
+				</p>
+
+				{/* Seller */}
+				<p className='text-xs text-slate-400 truncate'>
+					Sold by {listing.sellerName}
 				</p>
 
 				{/* Condition Badge */}

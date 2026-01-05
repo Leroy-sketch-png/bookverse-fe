@@ -6,7 +6,6 @@ import { MobileNav } from '@/components/header/MobileNavBar'
 import Logo from '@/components/Logo'
 import LottieLanding from '@/components/LottieLanding'
 import AboutSection from '@/components/sections/AboutSection'
-import BlogSection from '@/components/sections/BlogSection'
 import CategoriesSection from '@/components/sections/CategoriesSection'
 import ContactSection from '@/components/sections/ContactSection'
 import { Button } from '@/components/ui/button'
@@ -151,7 +150,6 @@ const LandingPage = () => {
 
 			<AboutSection />
 			<CategoriesSection />
-			<BlogSection />
 			<ContactSection />
 		</div>
 	)

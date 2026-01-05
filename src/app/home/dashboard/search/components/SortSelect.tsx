@@ -8,21 +8,26 @@ import {
 	SelectValue,
 } from '@/components/ui/select'
 
+type SortOption = {
+	value: string
+	label: string
+}
+
 type Props = {
 	value: string
-	options: string[]
+	options: SortOption[]
 	onChange: (v: string) => void
 }
 
 export default function SortSelect({ value, options, onChange }: Props) {
 	return (
 		<div className='flex items-center gap-2'>
-			<span className='text-sm text-gray-600 whitespace-nowrap'>Sort by:</span>
+			<span className='text-sm text-gray-600 whitespace-nowrap hidden sm:inline'>Sort by:</span>
 
 			<Select value={value} onValueChange={onChange}>
 				<SelectTrigger
 					className='
-                    space-x-4
+                    w-48
             bg-white/90 backdrop-blur-md
             border-gray-200
             rounded-xl
@@ -44,11 +49,11 @@ export default function SortSelect({ value, options, onChange }: Props) {
 				>
 					{options.map(opt => (
 						<SelectItem
-							key={opt}
-							value={opt}
+							key={opt.value}
+							value={opt.value}
 							className='text-sm cursor-pointer'
 						>
-							{opt}
+							{opt.label}
 						</SelectItem>
 					))}
 				</SelectContent>

@@ -57,7 +57,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 								size='sm'
 								onClick={() => onChange(p)}
 								className={clsx(
-									'min-w-[36px] rounded-full transition',
+									'min-w-9 rounded-full transition',
 									p === page
 										? 'bg-cyan-600 text-white shadow hover:bg-cyan-600'
 										: 'bg-transparent text-gray-600 hover:bg-gray-100',

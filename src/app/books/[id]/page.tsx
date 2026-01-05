@@ -7,6 +7,7 @@ import { useListing } from '@/hooks/use-listing'
 import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { useGetBookReviews } from '@/hooks/use-reviews'
 import { useWishlistStatus, useToggleWishlist } from '@/hooks/use-wishlist'
+import { ImageLightbox } from '@/components/ImageLightbox'
 import { ArrowLeft, BadgeCheck, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -90,14 +91,16 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 				<div className='grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12'>
 					{/* COVER */}
 					<div className='flex justify-center self-start'>
-						<Image
-							src={book.coverImageUrl}
-							alt={book.title}
-							width={380}
-							height={560}
-							className='rounded-3xl shadow-xl object-cover'
-							priority
-						/>
+						<ImageLightbox src={book.coverImageUrl} alt={book.title}>
+							<Image
+								src={book.coverImageUrl}
+								alt={book.title}
+								width={380}
+								height={560}
+								className='rounded-3xl shadow-xl object-cover'
+								priority
+							/>
+						</ImageLightbox>
 					</div>
 
 					{/* INFO */}
