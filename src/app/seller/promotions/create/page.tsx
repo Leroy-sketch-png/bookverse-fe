@@ -75,7 +75,7 @@ const CreatePromotionPage = () => {
 	}
 
 	const bookOptions = listings
-		.filter(listing => listing.status === 'active')
+		.filter(listing => listing.status === 'ACTIVE')
 		.map(listing => ({
 			label: `${listing.title} - $${listing.price}`,
 			value: listing.id,

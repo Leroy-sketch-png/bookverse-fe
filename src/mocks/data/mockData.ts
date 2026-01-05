@@ -1,6 +1,13 @@
 // Mock data for BookVerse API
 
-import { Author, Book, Collection, Order, SellerProfile } from '@/lib/@types'
+import {
+	Author,
+	Book,
+	Cart,
+	Collection,
+	Order,
+	SellerProfile,
+} from '@/lib/@types'
 
 export const mockRoles = [
 	{ id: 1, name: 'USER', description: 'Regular user' },
@@ -532,7 +539,7 @@ export const mockVouchers = [
 	{
 		id: 1,
 		code: 'SAVE10',
-		discountType: 'PERCENTAGE',
+		discountType: 'PERCENTAGE' as const,
 		discountValue: 10.0,
 		minOrderValue: 50.0,
 		description: '10% off on orders over $50',
@@ -545,7 +552,7 @@ export const mockVouchers = [
 	{
 		id: 2,
 		code: 'FLAT5',
-		discountType: 'FIXED_AMOUNT',
+		discountType: 'FIXED_AMOUNT' as const,
 		discountValue: 5.0,
 		minOrderValue: 20.0,
 		description: '$5 off on orders over $20',
@@ -588,7 +595,7 @@ export const mockShippingAddresses = [
 	},
 ]
 
-export const mockCarts = [
+export const mockCarts: Cart[] = [
 	{
 		id: 1,
 		userId: 1,
@@ -684,7 +691,7 @@ export const mockOrders: Order[] = [
 	{
 		id: 'order-1',
 		orderNumber: 'ORD-BOOK-001',
-		createdAt: new Date('2024-12-20'),
+		createdAt: new Date('2024-12-20').toISOString(),
 		status: 'delivered',
 		items: [
 			{

@@ -16,7 +16,7 @@ export const authorHandlers = [
 			await delay()
 			const { id } = params
 			const author = mutableState.authors.find(
-				(a: { olid: string }) => a.olid === id,
+				a => a.id === Number(id),
 			)
 
 			if (!author) {
@@ -51,8 +51,8 @@ export const authorHandlers = [
 			await delay()
 			const { national } = params
 			const authors = mutableState.authors.filter(
-				(a: { nationality: string }) =>
-					a.nationality.toLowerCase() === (national as string).toLowerCase(),
+				a =>
+					a.nationality?.toLowerCase() === (national as string).toLowerCase(),
 			)
 
 			return HttpResponse.json(wrapResponse(authors))
@@ -67,12 +67,13 @@ export const authorHandlers = [
 			const body = (await request.json()) as any
 
 			const newAuthor = {
-				olid: `OL${Math.floor(Math.random() * 100000)}A`,
+				id: Math.floor(Math.random() * 100000),
 				name: body.name,
 				bio: body.bio || '',
-				birthDate: body.birthDate || null,
-				nationality: body.nationality || '',
-				photoUrl: body.photoUrl || '',
+				dob: body.birthDate || undefined,
+				nationality: body.nationality || undefined,
+				avatar: body.photoUrl || '',
+				booksCount: 0,
 			}
 
 			mutableState.authors.push(newAuthor)
@@ -89,7 +90,7 @@ export const authorHandlers = [
 			const { id } = params
 			const body = (await request.json()) as any
 			const authorIndex = mutableState.authors.findIndex(
-				(a: { olid: string }) => a.olid === id,
+				a => a.id === Number(id),
 			)
 
 			if (authorIndex === -1) {
@@ -114,7 +115,7 @@ export const authorHandlers = [
 			await delay()
 			const { id } = params
 			const authorIndex = mutableState.authors.findIndex(
-				(a: { olid: string }) => a.olid === id,
+				a => a.id === Number(id),
 			)
 
 			if (authorIndex === -1) {

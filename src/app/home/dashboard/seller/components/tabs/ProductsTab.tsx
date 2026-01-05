@@ -97,29 +97,55 @@ const ProductsTab = () => {
 	// Extract pagination info
 	const pagination = useMemo(() => {
 		if (!data?.result) return null
-		if ('pagination' in data.result && data.result.pagination) {
-			return data.result.pagination
+		const raw = 'pagination' in data.result ? (data.result as any).pagination : null
+
+		// Prefer backend-provided pagination when present.
+		// Support both:
+		// - New format: { page, pageSize, totalItems, totalPages, hasNext, hasPrev }
+		// - Legacy format: { total, limit, has_next, page }
+		if (raw) {
+			if (
+				typeof raw.totalItems === 'number' &&
+				typeof raw.totalPages === 'number' &&
+				typeof raw.pageSize === 'number'
+			) {
+				return raw
+			}
+			if (typeof raw.total === 'number' && typeof raw.limit === 'number') {
+				const derivedTotalPages = Math.max(1, Math.ceil(raw.total / raw.limit))
+				const currentPage = typeof raw.page === 'number' ? raw.page : 1
+				return {
+					page: currentPage,
+					pageSize: raw.limit,
+					totalItems: raw.total,
+					totalPages: derivedTotalPages,
+					hasNext: Boolean(raw.has_next) || currentPage < derivedTotalPages,
+					hasPrev: currentPage > 1,
+				}
+			}
 		}
+
 		// Fallback pagination when backend doesn't support it yet
+		const derivedTotalPages = Math.max(1, Math.ceil(listings.length / pageSize))
 		return {
-			total: listings.length,
-			limit: pageSize,
 			page: 1,
-			has_next: false,
+			pageSize,
+			totalItems: listings.length,
+			totalPages: derivedTotalPages,
+			hasNext: false,
+			hasPrev: false,
 		}
 	}, [data, listings.length, pageSize])
 
-	const totalPages = pagination
-		? Math.ceil(pagination.total / pagination.limit)
-		: 1
+	const totalPages = pagination?.totalPages ?? 1
 
 	// Stats calculation
 	const stats = useMemo(() => {
 		const all = listings
 		return {
-			total: pagination?.total ?? all.length,
-			active: all.filter(l => l.status === 'active').length,
-			outOfStock: all.filter(l => l.status === 'out_of_stock').length,
+			total: pagination?.totalItems ?? all.length,
+			active: all.filter(l => l.status === 'ACTIVE').length,
+			outOfStock: all.filter(l => l.status === 'SOLD_OUT').length,
 			lowStock: all.filter(l => l.stock > 0 && l.stock <= 5).length,
 			totalSold: all.reduce((sum, l) => sum + l.sold, 0),
 		}
@@ -289,21 +315,27 @@ const ProductsTab = () => {
 	}
 
 	const getStatusBadge = (status: BookListing['status']) => {
-		const badges = {
-			active: 'bg-green-100 text-green-800 border-green-200',
-			draft: 'bg-gray-100 text-gray-800 border-gray-200',
-			out_of_stock: 'bg-red-100 text-red-800 border-red-200',
+		const badges: Record<string, string> = {
+			ACTIVE: 'bg-green-100 text-green-800 border-green-200',
+			DRAFT: 'bg-gray-100 text-gray-800 border-gray-200',
+			SOLD_OUT: 'bg-red-100 text-red-800 border-red-200',
+			PAUSED: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+			INACTIVE: 'bg-slate-100 text-slate-800 border-slate-200',
+			REMOVED: 'bg-red-100 text-red-800 border-red-200',
 		}
-		const labels = {
-			active: 'Active',
-			draft: 'Draft',
-			out_of_stock: 'Out of Stock',
+		const labels: Record<string, string> = {
+			ACTIVE: 'Active',
+			DRAFT: 'Draft',
+			SOLD_OUT: 'Sold Out',
+			PAUSED: 'Paused',
+			INACTIVE: 'Inactive',
+			REMOVED: 'Removed',
 		}
 		return (
 			<span
-				className={`px-2 py-1 rounded-full text-xs font-medium border ${badges[status]}`}
+				className={`px-2 py-1 rounded-full text-xs font-medium border ${badges[status] || badges.DRAFT}`}
 			>
-				{labels[status]}
+				{labels[status] || status}
 			</span>
 		)
 	}
@@ -425,9 +457,10 @@ const ProductsTab = () => {
 						className='px-4 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring min-w-[150px]'
 					>
 						<option value='all'>All Status</option>
-						<option value='active'>Active</option>
-						<option value='out_of_stock'>Out of Stock</option>
-						<option value='draft'>Draft</option>
+						<option value='ACTIVE'>Active</option>
+						<option value='SOLD_OUT'>Sold Out</option>
+						<option value='DRAFT'>Draft</option>
+						<option value='PAUSED'>Paused</option>
 					</select>
 
 					{/* Sort Dropdown */}
@@ -480,10 +513,9 @@ const ProductsTab = () => {
 						{filterStatus && filterStatus !== 'all' && (
 							<span className='inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium'>
 								Status:{' '}
-								{filterStatus === 'out_of_stock'
-									? 'Out of Stock'
-									: filterStatus.charAt(0).toUpperCase() +
-										filterStatus.slice(1)}
+								{filterStatus === 'SOLD_OUT'
+									? 'Sold Out'
+									: filterStatus.charAt(0) + filterStatus.slice(1).toLowerCase()}
 								<button
 									onClick={() => setFilterStatus('all')}
 									className='ml-1 hover:text-primary/70'
@@ -885,7 +917,7 @@ const ProductsTab = () => {
 						<PaginationInfo
 							currentPage={page}
 							pageSize={pageSize}
-							totalItems={pagination.total}
+							totalItems={pagination.totalItems}
 						/>
 						<PageSizeSelector
 							pageSize={pageSize}

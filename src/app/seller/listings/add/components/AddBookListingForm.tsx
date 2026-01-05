@@ -23,6 +23,7 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useCreateBookListing } from '@/hooks/use-seller'
+import { ListingStatus } from '@/lib/@types/book.type'
 
 const bookCategories = [
 	{ value: 'fiction', label: 'Fiction' },
@@ -118,7 +119,7 @@ export default function AddBookListingForm() {
 	const [imageFiles, setImageFiles] = useState<File[]>([])
 	const [imagePreviews, setImagePreviews] = useState<string[]>([])
 	const [isSavingDraft, setIsSavingDraft] = useState(false)
-	const pendingStatusRef = useRef<'active' | 'draft'>('active')
+	const pendingStatusRef = useRef<ListingStatus>('ACTIVE')
 
 	const form = useForm<AddBookListingFormData>({
 		resolver: zodResolver(addBookListingSchema),
@@ -193,7 +194,7 @@ export default function AddBookListingForm() {
 		}
 
 		const status = pendingStatusRef.current
-		setIsSavingDraft(status === 'draft')
+		setIsSavingDraft(status === 'DRAFT')
 
 		createListing({
 			...data,
@@ -205,12 +206,12 @@ export default function AddBookListingForm() {
 	}
 
 	const handlePublish = () => {
-		pendingStatusRef.current = 'active'
+		pendingStatusRef.current = 'ACTIVE'
 		form.handleSubmit(onSubmit)()
 	}
 
 	const handleSaveAsDraft = () => {
-		pendingStatusRef.current = 'draft'
+		pendingStatusRef.current = 'DRAFT'
 		form.handleSubmit(onSubmit)()
 	}
 

@@ -107,7 +107,7 @@ const editBookListingSchema = z.object({
 		.string()
 		.min(2, 'Publisher name must be at least 2 characters')
 		.max(100, 'Publisher name must be less than 100 characters'),
-	status: z.enum(['active', 'draft'], {
+	status: z.enum(['ACTIVE', 'DRAFT', 'PAUSED'], {
 		message: 'Please select a status',
 	}),
 })
@@ -131,7 +131,7 @@ export default function EditBookListingForm({
 	const { mutate: updateListing, isPending } = useUpdateBookListing()
 	const [images, setImages] = useState<ImageFile[]>([])
 
-	const form = useForm<EditBookListingFormData>({
+	const form = useForm<EditBookListingFormData, any, EditBookListingFormData>({
 		resolver: zodResolver(editBookListingSchema),
 		defaultValues: {
 			title: '',
@@ -146,7 +146,7 @@ export default function EditBookListingForm({
 			description: '',
 			publishYear: new Date().getFullYear(),
 			publisher: '',
-			status: 'active',
+			status: 'ACTIVE',
 		},
 	})
 
@@ -182,7 +182,7 @@ export default function EditBookListingForm({
 				publishYear: listing.publishYear,
 				publisher: listing.publisher,
 				status:
-					(listing.status as EditBookListingFormData['status']) || 'active',
+					(listing.status as EditBookListingFormData['status']) || 'DRAFT',
 			})
 
 			// Set existing images
@@ -605,15 +605,15 @@ export default function EditBookListingForm({
 											Listing Status
 										</Label>
 										<p className='text-sm text-muted-foreground'>
-											{field.value === 'active'
+											{field.value === 'ACTIVE'
 												? 'This listing is visible to buyers'
 												: 'This listing is hidden from buyers'}
 										</p>
 									</div>
 									<Switch
-										checked={field.value === 'active'}
+										checked={field.value === 'ACTIVE'}
 										onCheckedChange={(checked: boolean) =>
-											field.onChange(checked ? 'active' : 'draft')
+											field.onChange(checked ? 'ACTIVE' : 'DRAFT')
 										}
 									/>
 								</div>
