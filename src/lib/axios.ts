@@ -5,6 +5,24 @@ import { refreshToken } from '@/services'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 
+// Flag to prevent multiple refresh attempts
+let isRefreshing = false
+let failedQueue: Array<{
+	resolve: (token: string) => void
+	reject: (error: unknown) => void
+}> = []
+
+const processQueue = (error: unknown, token: string | null = null) => {
+	failedQueue.forEach((prom) => {
+		if (error) {
+			prom.reject(error)
+		} else {
+			prom.resolve(token!)
+		}
+	})
+	failedQueue = []
+}
+
 export const api = axios.create({
 	baseURL: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000/api',
 	headers: {
@@ -29,40 +47,52 @@ api.interceptors.response.use(
 	async error => {
 		const originalRequest = error.config
 
-		if (error.response?.status === 401 && !originalRequest._retry) {
+		// Only attempt refresh on 401, and not for auth endpoints
+		const isAuthEndpoint = originalRequest.url?.includes('/auth/')
+		if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint) {
 			originalRequest._retry = true
+			
+			// If already refreshing, queue this request
+			if (isRefreshing) {
+				return new Promise((resolve, reject) => {
+					failedQueue.push({ resolve, reject })
+				}).then(token => {
+					originalRequest.headers['Authorization'] = `Bearer ${token}`
+					return api(originalRequest)
+				}).catch(err => Promise.reject(err))
+			}
+			
+			isRefreshing = true
+			
 			try {
-				// TODO: [SECURITY] Vision specifies refreshToken should be sent via HttpOnly cookie
-				// Current implementation uses accessToken for refresh (BE accepts this in grace period)
-				// Proper fix requires:
-				// 1. BE: Return separate refreshToken in SignInResponse
-				// 2. BE: Set refreshToken as HttpOnly cookie
-				// 3. FE: Remove token from body, rely on cookie
+				// TODO: [SECURITY-DEFERRED] Vision specifies refreshToken via HttpOnly cookie
+				// Current: BE accepts accessToken for refresh (grace period)
+				// Post-sprint: BE returns separate refreshToken, set as HttpOnly cookie
 				// See: vision/features/auth.md
 				const currentToken = localStorage.getItem('accessToken')
 				if (!currentToken) {
-					toast.error('Your session has expired. Please log in again.', {
-						position: 'bottom-right',
-					})
-					localStorage.clear()
-					window.location.href = routes.logIn
-					return Promise.reject(error)
+					throw new Error('No token available')
 				}
 
 				const data = await refreshToken({ token: currentToken })
 				if (data.result?.token) {
 					localStorage.setItem('accessToken', data.result.token)
-					originalRequest.headers['Authorization'] =
-						`Bearer ${data.result.token}`
+					processQueue(null, data.result.token)
+					originalRequest.headers['Authorization'] = `Bearer ${data.result.token}`
 					return api(originalRequest)
 				}
 
-				// No new token returned, force re-login
-				throw new Error('Refresh failed')
+				throw new Error('Refresh failed - no token returned')
 			} catch (err) {
+				processQueue(err, null)
 				localStorage.removeItem('accessToken')
+				toast.error('Your session has expired. Please log in again.', {
+					position: 'bottom-right',
+				})
 				window.location.href = routes.logIn
 				return Promise.reject(err)
+			} finally {
+				isRefreshing = false
 			}
 		}
 
