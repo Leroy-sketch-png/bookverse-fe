@@ -27,7 +27,7 @@ export default function SortSelect({ value, options, onChange }: Props) {
 			<Select value={value} onValueChange={onChange}>
 				<SelectTrigger
 					className='
-                    w-[180px]
+                    w-48
             bg-white/90 backdrop-blur-md
             border-gray-200
             rounded-xl
