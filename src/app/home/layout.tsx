@@ -71,7 +71,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 		{
 			name: 'Wishlist',
 			icon: HeartIcon,
-			href: '/home/dashboard/wishlist',
+			href: '/home/my-account?tab=wishlist',
 		},
 		...(user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
 			? [

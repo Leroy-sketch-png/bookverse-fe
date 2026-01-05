@@ -86,7 +86,7 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
               hover:bg-slate-50
               active:scale-[0.98] cursor-pointer
             '
-						onClick={() => router.push('/home/dashboard/wishlist')}
+						onClick={() => router.push('/home/my-account?tab=wishlist')}
 					>
 						<HeartIcon className='h-4 w-4' />
 						My Wishlist
