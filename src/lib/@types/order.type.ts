@@ -104,7 +104,7 @@ export interface OrderBookItem {
 export interface Order {
 	id: string
 	orderNumber: string
-	createdAt: Date
+	createdAt: string // ISO string from backend
 	status: OrderStatus
 
 	items: OrderBookItem[]
@@ -114,4 +114,88 @@ export interface Order {
 	discount?: Discount
 
 	shippingAddress: ShippingAddress
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Buyer Order Types (per vision/features/buyer-flow.md §5)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type BuyerOrderItem = {
+	id: number
+	listing: {
+		id: number
+		bookTitle: string
+		price: number
+		photos: Array<{ url: string; isPrimary: boolean }>
+	}
+	quantity: number
+	priceAtPurchase: number
+}
+
+export type BuyerOrderTimeline = {
+	status: string
+	timestamp: string
+	note: string
+}
+
+export type BuyerOrder = {
+	id: string
+	orderNumber: string
+	status: OrderStatus
+	items: BuyerOrderItem[]
+	subtotal: number
+	discount: number
+	shippingFee: number
+	total: number
+	paymentStatus: 'pending' | 'paid' | 'failed' | 'refunded'
+	shippingAddress: {
+		fullName: string
+		phoneNumber: string
+		addressLine1: string
+		addressLine2?: string
+		city: string
+		postalCode: string
+		country: string
+	}
+	timeline?: BuyerOrderTimeline[]
+	trackingNumber?: string | null
+	estimatedDelivery?: string | null
+	createdAt: string
+	updatedAt?: string
+}
+
+export type BuyerOrdersParams = {
+	page?: number
+	limit?: number
+	status?: OrderStatus | 'all'
+}
+
+export type BuyerOrdersResponse = {
+	code: number
+	result: {
+		items: BuyerOrder[]
+		page: number
+		limit: number
+		totalItems: number
+		totalPages: number
+		hasNext: boolean
+		hasPrev: boolean
+	}
+}
+
+export type BuyerOrderResponse = {
+	code: number
+	result: BuyerOrder
+}
+
+export type CancelOrderRequest = {
+	reason: string
+}
+
+export type CancelOrderResponse = {
+	code: number
+	result: {
+		success: boolean
+		message: string
+	}
 }

@@ -94,6 +94,8 @@ export const apiEndpoints = {
 	orders: {
 		get: (orderId: string) => `/v1/orders/${orderId}`,
 		list: '/v1/orders',
+		myOrders: '/v1/users/me/orders',
+		cancel: (orderId: string) => `/v1/orders/${orderId}/cancel`,
 	},
 	payments: {
 		confirm: '/v1/payments/confirm',

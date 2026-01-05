@@ -39,8 +39,10 @@ export const queryKeys = {
 		session: (sessionId: string) => ['checkout-session', sessionId],
 	},
 	orders: {
+		all: ['orders'],
 		detail: (orderId: string) => ['order', orderId],
 		list: ['orders'],
+		myOrders: (params?: Record<string, unknown>) => ['my-orders', params],
 	},
 	shippingAddresses: ['shipping-addresses'],
 }
