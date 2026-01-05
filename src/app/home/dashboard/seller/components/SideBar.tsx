@@ -4,7 +4,7 @@ import {
 	BarChart3,
 	ShoppingBag,
 	Package,
-	MessageSquare,
+	// MessageSquare, // Hidden until messaging feature is implemented
 	Settings,
 } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -16,7 +16,7 @@ const tabs = [
 	{ name: 'Analytics', value: 'analytics', icon: BarChart3 },
 	{ name: 'Orders', value: 'orders', icon: ShoppingBag, showBadge: true },
 	{ name: 'Products', value: 'products', icon: Package },
-	{ name: 'Messages', value: 'messages', icon: MessageSquare },
+	// { name: 'Messages', value: 'messages', icon: MessageSquare }, // Hidden until messaging feature is implemented
 	{ name: 'Settings', value: 'settings', icon: Settings },
 ]
 

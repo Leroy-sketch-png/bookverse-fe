@@ -21,7 +21,6 @@ export function MobileNav() {
 		{ title: 'Home', id: 'home' },
 		{ title: 'About', id: 'about' },
 		{ title: 'Categories', id: 'categories' },
-		{ title: 'Blog', id: 'blog' },
 		{ title: 'Contact', id: 'contact' },
 	]
 
