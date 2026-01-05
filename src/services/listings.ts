@@ -1,5 +1,5 @@
 import { apiEndpoints } from '@/configs/apis'
-import { ApiResponse, ListingStatus } from '@/lib/@types'
+import { ApiResponse, Author, Category, ListingStatus } from '@/lib/@types'
 import { api } from '@/lib/axios'
 
 // Types matching backend PagedResponse<ListingResponse>
@@ -11,23 +11,34 @@ export type ListingPhoto = {
 
 export type ListingItem = {
 	id: number
+	// Book information
 	bookMetaId: number
 	bookTitle: string
+	authors: Author[]
+	bookCoverImage: string | null
+	isbn: string
+	// Category
+	category: Category | null
+	// Seller
 	sellerId: number
 	sellerName: string
+	// Listing details
 	titleOverride?: string
 	price: number
 	currency: string
-	condition: string
+	condition: 'NEW' | 'LIKE_NEW' | 'GOOD' | 'ACCEPTABLE'
 	quantity: number
 	location: string
 	status: ListingStatus
 	visibility: boolean
+	// Stats
 	views: number
 	likes: number
 	soldCount: number
+	// Timestamps
 	createdAt: string
 	updatedAt: string
+	// Photos
 	photos: ListingPhoto[]
 }
 
