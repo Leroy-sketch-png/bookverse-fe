@@ -205,10 +205,10 @@ export default function OrderConfirmationPage() {
 					{/* Actions */}
 					<div className='p-6 flex flex-col sm:flex-row gap-4'>
 						<Link
-							href='/account/orders'
+							href='/home/my-account?tab=orders'
 							className='flex-1 text-center rounded-lg bg-indigo-600 px-6 py-3 text-white font-semibold hover:bg-indigo-700'
 						>
-							Track Order
+							View My Orders
 						</Link>
 						<Link
 							href='/home/dashboard'
