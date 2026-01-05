@@ -11,6 +11,7 @@ import {
 	CustomerInsightsResponse,
 	PaginatedBookListingsResponse,
 	PaginatedSellerOrdersResponse,
+	ProApplicationStatusResponse,
 	PromotionResponse,
 	PromotionsListResponse,
 	ProSellerApplicationDto,
@@ -316,6 +317,14 @@ export const applyForProSeller = async (
 	)
 	return response.data
 }
+
+export const getProApplicationStatus =
+	async (): Promise<ProApplicationStatusResponse> => {
+		const response = await api.get<ProApplicationStatusResponse>(
+			apiEndpoints.seller.pro.status,
+		)
+		return response.data
+	}
 
 export const bulkUploadBooks = async (
 	books: BulkBookUploadDto[],

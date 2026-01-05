@@ -19,6 +19,7 @@ import {
 	getBookListing,
 	getConversionFunnel,
 	getCustomerInsights,
+	getProApplicationStatus,
 	getPromotion,
 	getPromotions,
 	getRevenueTrend,
@@ -219,6 +220,7 @@ export function useGetRevenueTrend(
 
 export function useApplyForProSeller() {
 	const router = useRouter()
+	const queryClient = useQueryClient()
 
 	return useMutation({
 		mutationFn: applyForProSeller,
@@ -226,9 +228,18 @@ export function useApplyForProSeller() {
 			toast.success(
 				'PRO application submitted! We will review within 2-3 business days.',
 			)
+			queryClient.invalidateQueries({ queryKey: ['proApplicationStatus'] })
 			router.push(routes.seller.dashboard)
 		},
 		onError: error => handleAxiosError(error),
+	})
+}
+
+export function useGetProApplicationStatus() {
+	return useQuery({
+		queryKey: ['proApplicationStatus'],
+		queryFn: getProApplicationStatus,
+		staleTime: 1000 * 60 * 5, // 5 minutes - status doesn't change often
 	})
 }
 

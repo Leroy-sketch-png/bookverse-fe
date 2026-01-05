@@ -32,6 +32,28 @@ export type ProSellerApplicationResponse = {
 	}
 }
 
+export type ProApplicationStatus =
+	| 'pending'
+	| 'under_review'
+	| 'approved'
+	| 'rejected'
+	| 'additional_info_needed'
+
+export type ProApplicationStatusResponse = {
+	code: number
+	message: string
+	result: {
+		applicationId: number
+		status: ProApplicationStatus
+		businessName: string
+		submittedAt: string
+		reviewStartedAt?: string
+		reviewedAt?: string
+		reason?: string // For rejected applications
+		canReapplyAfter?: string // ISO date when user can reapply
+	} | null // null if no application exists
+}
+
 export type SellerListingsParams = {
 	page?: number
 	limit?: number
