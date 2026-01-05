@@ -57,7 +57,7 @@ export type BookListingDto = {
 	stock: number
 	description: string
 	images: File[]
-	status?: 'active' | 'draft'
+	status?: ListingStatus
 }
 
 export type BulkBookUploadDto = {
@@ -74,6 +74,18 @@ export type BulkBookUploadDto = {
 }
 
 export type BulkBookUploadResponse = BookListingsResponse
+
+/**
+ * Listing status enum aligned with backend (vision/AUDIT.md Decision 6)
+ * UPPERCASE format to match Java enums
+ */
+export type ListingStatus = 
+	| 'DRAFT'      // Not yet published
+	| 'ACTIVE'     // Available for sale
+	| 'PAUSED'     // Temporarily paused by seller
+	| 'SOLD_OUT'   // No stock available (auto-set when quantity = 0)
+	| 'INACTIVE'   // Temporarily disabled by seller
+	| 'REMOVED'    // Soft deleted
 
 export type BookListing = {
 	id: string
@@ -94,7 +106,7 @@ export type BookListing = {
 	favorites?: number
 	description: string
 	images: string[]
-	status: 'active' | 'out_of_stock' | 'draft'
+	status: ListingStatus
 	createdAt: Date
 	updatedAt: Date
 }

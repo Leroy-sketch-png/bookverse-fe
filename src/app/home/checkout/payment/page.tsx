@@ -151,7 +151,7 @@ export default function PaymentPage() {
 							</div>
 
 							<p className='text-sm text-slate-600 mb-6'>
-								You will be redirected to Stripe's secure checkout to complete your payment.
+								You will be redirected to Stripe&apos;s secure checkout to complete your payment.
 								Your card details are never stored on our servers.
 							</p>
 

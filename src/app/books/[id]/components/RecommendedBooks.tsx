@@ -1,7 +1,7 @@
 'use client'
 
-import BookSlide from '@/components/BookSlide'
-import { Book } from '@/lib/@types'
+import ListingCard from '@/components/ListingCard'
+import { ListingItem } from '@/services/listings'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
 import 'swiper/css'
@@ -11,12 +11,26 @@ import { Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
 interface RecommendedBooksProps {
-	books: Book[]
+	listings: ListingItem[]
+	loading?: boolean
 }
 
-const RecommendedBooks = ({ books }: RecommendedBooksProps) => {
+const RecommendedBooks = ({ listings, loading }: RecommendedBooksProps) => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
+
+	if (loading) {
+		return (
+			<div className='mt-16 rounded-2xl bg-white p-8 shadow-sm'>
+				<h3 className='text-xl font-bold mb-6'>⭐ Recommended for you</h3>
+				<div className='text-center py-8 text-slate-500'>Loading recommendations...</div>
+			</div>
+		)
+	}
+
+	if (listings.length === 0) {
+		return null
+	}
 
 	return (
 		<div className='mt-16 rounded-2xl bg-white p-8 shadow-sm'>
@@ -74,9 +88,9 @@ const RecommendedBooks = ({ books }: RecommendedBooksProps) => {
 				}}
 				className='!pb-10'
 			>
-				{books.map(book => (
-					<SwiperSlide key={book.id}>
-						<BookSlide book={book} />
+				{listings.map(listing => (
+					<SwiperSlide key={listing.id}>
+						<ListingCard listing={listing} />
 					</SwiperSlide>
 				))}
 			</Swiper>

@@ -1,5 +1,6 @@
 import {
 	BookListing,
+	ListingStatus,
 	ListingsStats,
 	OrdersBreakdown,
 	Pagination,
@@ -35,7 +36,7 @@ export type SellerListingsParams = {
 	page?: number
 	limit?: number
 	search?: string
-	status?: 'all' | 'active' | 'out_of_stock' | 'draft'
+	status?: 'all' | ListingStatus
 	sortBy?: 'createdAt' | 'price' | 'stock' | 'sold' | 'title'
 	sortOrder?: 'asc' | 'desc'
 }

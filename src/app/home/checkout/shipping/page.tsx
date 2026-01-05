@@ -13,7 +13,7 @@ import {
 	useUpdateCheckout,
 } from '@/hooks/use-checkout'
 import { useCart } from '@/hooks/use-cart'
-import type { ShippingAddressData, CreateShippingAddressRequest } from '@/lib/@types/checkout.type'
+import type { CreateShippingAddressRequest } from '@/lib/@types/checkout.type'
 
 export default function ShippingPage() {
 	const router = useRouter()
@@ -54,6 +54,7 @@ export default function ShippingPage() {
 				},
 			})
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [])
 
 	// Set default address when addresses load
@@ -66,13 +67,15 @@ export default function ShippingPage() {
 				setSelectedAddressId(addresses[0].id)
 			}
 		}
-	}, [addresses, selectedAddressId])
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [addresses])
 
 	// Sync with session
 	useEffect(() => {
 		if (session?.selectedAddressId && !selectedAddressId) {
 			setSelectedAddressId(session.selectedAddressId)
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [session])
 
 	const handleContinue = () => {

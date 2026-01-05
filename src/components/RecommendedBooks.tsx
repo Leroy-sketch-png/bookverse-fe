@@ -6,12 +6,12 @@ import { useRef } from 'react'
 import { Navigation, Autoplay } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
-import BookSlide from '@/components/BookSlide'
+import ListingCard from '@/components/ListingCard'
 import 'swiper/css'
 import 'swiper/css/navigation'
 
 const RecommendedBooks = () => {
-	const { loading, books } = useRecommendedBooks(true)
+	const { loading, listings } = useRecommendedBooks(true)
 
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
@@ -20,7 +20,7 @@ const RecommendedBooks = () => {
 		return <div className='h-40 rounded-xl bg-slate-100 animate-pulse' />
 	}
 
-	if (!books || books.length === 0) return null
+	if (!listings || listings.length === 0) return null
 
 	return (
 		<section className='relative space-y-4 mt-12 md:mb-4 mb-10'>
@@ -91,9 +91,9 @@ const RecommendedBooks = () => {
 					swiper.navigation.update()
 				}}
 			>
-				{books.map(book => (
-					<SwiperSlide key={book.id} className='pb-4'>
-						<BookSlide book={book} />
+				{listings.map(listing => (
+					<SwiperSlide key={listing.id} className='pb-4'>
+						<ListingCard listing={listing} />
 					</SwiperSlide>
 				))}
 			</Swiper>

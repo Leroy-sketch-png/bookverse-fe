@@ -83,7 +83,7 @@ const SecureTab = () => {
 								Update Password
 							</Button>
 							<p className='text-xs text-neutral-500 self-center'>
-								Use "Forgot Password" on the login page to reset your password
+								Use &quot;Forgot Password&quot; on the login page to reset your password
 							</p>
 						</div>
 					</CardContent>

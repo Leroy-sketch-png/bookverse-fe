@@ -26,7 +26,7 @@ export default function OrderSummary({ cart, discount = 0, showItems = true }: O
 	const cartItems = cart.cartItems || []
 	const subtotal = cart.totalPrice || 0
 	const finalDiscount = discount || cart.discount || 0
-	const shippingFee = 0 // Free shipping
+	const shippingFee: number = 0 // Free shipping
 	const total = subtotal - finalDiscount + shippingFee
 
 	const getTotalItems = () => {

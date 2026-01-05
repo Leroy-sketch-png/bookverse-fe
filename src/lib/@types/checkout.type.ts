@@ -1,4 +1,4 @@
-import { Cart, CartItem } from './cart.type'
+import { Cart } from './cart.type'
 
 // Shipping Address (aligned with MSW mock structure)
 export type ShippingAddressData = {

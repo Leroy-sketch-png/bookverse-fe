@@ -14,6 +14,10 @@ export type Review = {
 
 export type CreateReviewDto = {
 	bookId: string
+	/**
+	 * Required by vision (verified purchase). Optional until BE requires it.
+	 */
+	orderId?: string
 	rating: number
 	comment: string
 }

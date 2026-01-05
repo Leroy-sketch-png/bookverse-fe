@@ -19,7 +19,7 @@ export default function SearchPage() {
 
 	const { categories } = useCategories()
 
-	const { books, loading } = useBooks({
+	const { books } = useBooks({
 		q: searchText || undefined,
 		category_id: selectedCategory,
 		page: 0,

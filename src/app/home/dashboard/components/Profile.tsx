@@ -8,7 +8,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import routes from '@/configs/routes'
 import { useSignOut } from '@/hooks'
-import { User } from '@/lib/@types'
 import { useRouter } from 'next/navigation'
 
 const Profile = ({ user }) => {

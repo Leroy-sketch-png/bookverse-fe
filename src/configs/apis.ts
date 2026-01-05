@@ -24,6 +24,12 @@ export const apiEndpoints = {
 	category: {
 		getCategories: '/categories',
 	},
+	author: {
+		list: '/author',
+		get: (id: string) => `/author/${id}`,
+		byName: (name: string) => `/author/name/${name}`,
+		byNationality: (nationality: string) => `/author/national/${nationality}`,
+	},
 	book: {
 		getBooks: '/books',
 		getById: (id: string) => `/listings/${id}`,
@@ -37,6 +43,11 @@ export const apiEndpoints = {
 			helpful: (bookId: string, reviewId: string) =>
 				`/books/${bookId}/reviews/${reviewId}/helpful`,
 		},
+	},
+	// Public listings endpoints (for browsing/discovery)
+	listings: {
+		list: '/listings', // GET with filters: sortBy, status, page, size
+		get: (id: string) => `/listings/${id}`,
 	},
 	wishlist: {
 		// Simple wishlist (add/remove listing directly)

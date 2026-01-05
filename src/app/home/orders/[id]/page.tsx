@@ -114,7 +114,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 			})
 			toast.success('Order cancelled successfully')
 			refetch()
-		} catch (err) {
+		} catch {
 			// Error handled by hook
 		}
 	}
@@ -147,7 +147,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 						Order not found
 					</h2>
 					<p className='text-slate-600 mb-4'>
-						The order you're looking for doesn't exist or you don't have access.
+						The order you&apos;re looking for doesn&apos;t exist or you don&apos;t have access.
 					</p>
 					<Link href='/home/my-account'>
 						<Button>Back to My Account</Button>

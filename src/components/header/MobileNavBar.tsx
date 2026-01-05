@@ -15,7 +15,6 @@ import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
 import { Menu } from 'lucide-react'
 import Link from 'next/link'
-import { useStore } from 'zustand'
 
 export function MobileNav() {
 	const tabs = [

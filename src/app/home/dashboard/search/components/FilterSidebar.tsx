@@ -1,6 +1,6 @@
 'use client'
 
-import { Filter, X } from 'lucide-react'
+import { Filter } from 'lucide-react'
 import { Category } from '@/lib/@types'
 
 type Props = {

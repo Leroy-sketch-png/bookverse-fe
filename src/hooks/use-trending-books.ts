@@ -1,26 +1,21 @@
-import { Book } from '@/lib/@types'
-import { mockBooks } from '@/mocks/data/mockData'
-import { useEffect, useState } from 'react'
+import { queryKeys } from '@/configs/query-keys'
+import { getTrendingListings, ListingItem } from '@/services/listings'
+import { useQuery } from '@tanstack/react-query'
 
-export const useTrendingBooks = (enabled: boolean) => {
-	const [books, setBooks] = useState<Book[]>([])
-	const [loading, setLoading] = useState(false)
+export const useTrendingBooks = (enabled: boolean = true) => {
+	const { data, isLoading, error } = useQuery({
+		queryKey: [queryKeys.listings.trending],
+		queryFn: () => getTrendingListings(10),
+		enabled,
+		staleTime: 5 * 60 * 1000, // 5 minutes
+	})
 
-	useEffect(() => {
-		if (!enabled) return
-
-		const fetchData = async () => {
-			try {
-				setLoading(true)
-				// gọi API
-				setBooks(mockBooks)
-			} finally {
-				setLoading(false)
-			}
-		}
-
-		fetchData()
-	}, [enabled])
-
-	return { books, loading }
+	return {
+		listings: data?.data ?? [],
+		loading: isLoading,
+		error,
+	}
 }
+
+// Re-export type for convenience
+export type { ListingItem }

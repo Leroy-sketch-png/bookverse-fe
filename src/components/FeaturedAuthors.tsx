@@ -3,21 +3,21 @@
 
 import AuthorsList from '@/app/home/dashboard/components/AuthorsList'
 import { Input } from '@/components/ui/input'
-import { Author } from '@/lib/@types'
-import { mockAuthors } from '@/mocks/data/mockData'
-import { Search, User } from 'lucide-react'
+import { useAuthors } from '@/hooks/use-authors'
+import { Search, User, Loader2 } from 'lucide-react'
 import { useState, useMemo } from 'react'
 
 const FeaturedAuthors = () => {
 	const [searchText, setSearchText] = useState<string>('')
+	const { authors, loading } = useAuthors(true)
 
-	// Lọc danh sách theo search text
+	// Filter authors by search text (client-side for responsiveness)
 	const filteredAuthors = useMemo(() => {
-		if (!searchText) return mockAuthors
-		return mockAuthors.filter(author =>
+		if (!searchText) return authors
+		return authors.filter(author =>
 			author.name.toLowerCase().includes(searchText.toLowerCase()),
 		)
-	}, [searchText])
+	}, [searchText, authors])
 
 	return (
 		<div className='relative flex flex-col md:mt-5 mt-16'>
@@ -54,8 +54,13 @@ const FeaturedAuthors = () => {
 				</div>
 			</div>
 
-			{/* Nếu danh sách rỗng */}
-			{filteredAuthors.length === 0 ? (
+			{/* Loading state */}
+			{loading ? (
+				<div className='flex flex-col items-center justify-center py-20 text-gray-500'>
+					<Loader2 className='w-8 h-8 animate-spin mb-2' />
+					<p className='text-sm'>Loading authors...</p>
+				</div>
+			) : filteredAuthors.length === 0 ? (
 				<div className='flex flex-col items-center justify-center py-20 text-gray-500'>
 					<User className='w-12 h-12 mb-2' />
 					<p className='text-sm'>No authors found</p>
