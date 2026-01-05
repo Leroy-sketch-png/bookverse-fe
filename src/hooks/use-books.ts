@@ -29,7 +29,7 @@ export const useBooks = ({
 
 				setBooks(res.data)
 				setPagination(res.pagination)
-			} catch (err) {
+			} catch {
 				setError('Failed to fetch books')
 			} finally {
 				setLoading(false)

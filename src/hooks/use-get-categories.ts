@@ -15,7 +15,7 @@ export const useCategories = () => {
 				setLoading(true)
 				const res = await getCategories()
 				setCategories(res)
-			} catch (err) {
+			} catch {
 				setError('Failed to fetch categories')
 			} finally {
 				setLoading(false)
