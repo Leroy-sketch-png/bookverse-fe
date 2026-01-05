@@ -3,11 +3,24 @@ import { AccountTypeEnum } from '@/lib/enums'
 export type User = {
 	id: number
 	userId: number
-	fullName: string
 	displayName: string
+	fullName: string
+	phoneNumber?: string
+	avatarUrl?: string
+	coverImageUrl?: string
+	bio?: string
 	location: string
 	accountType: string
+	ratingAvg?: number
+	ratingCount?: number
 	preferences: string
+	isProSeller?: boolean
+	responseTime?: string
+	fulfillmentRate?: number
+	sellerSince?: string
+	createdAt?: string
+	updatedAt?: string
+	version?: number
 }
 
 export type GetMeResponse = {

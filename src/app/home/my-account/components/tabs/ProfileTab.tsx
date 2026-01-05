@@ -5,9 +5,111 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
-import { Edit3, User, Mail, Phone } from 'lucide-react'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Edit3, User, Mail, Phone, MapPin, Loader2 } from 'lucide-react'
+import { useUserStore } from '@/store'
+import { useGetMe } from '@/hooks'
+import { useState, useEffect } from 'react'
+import { toast } from 'react-toastify'
+import { api } from '@/lib/axios'
+import { apiEndpoints } from '@/configs/apis'
 
 const ProfileTab = () => {
+	const { user } = useUserStore()
+	const { data: profileData, isLoading, refetch } = useGetMe(true)
+	const profile = profileData?.result
+
+	const [isEditing, setIsEditing] = useState(false)
+	const [isSaving, setIsSaving] = useState(false)
+	const [formData, setFormData] = useState({
+		fullName: '',
+		phoneNumber: '',
+		location: '',
+		bio: '',
+	})
+
+	// Initialize form data when profile loads
+	useEffect(() => {
+		if (profile) {
+			setFormData({
+				fullName: profile.fullName || '',
+				phoneNumber: profile.phoneNumber || '',
+				location: profile.location || '',
+				bio: profile.bio || '',
+			})
+		}
+	}, [profile])
+
+	const handleSave = async () => {
+		setIsSaving(true)
+		try {
+			await api.put(apiEndpoints.user.me, formData)
+			toast.success('Profile updated successfully!')
+			setIsEditing(false)
+			refetch()
+		} catch (error) {
+			toast.error('Failed to update profile')
+		} finally {
+			setIsSaving(false)
+		}
+	}
+
+	const handleCancel = () => {
+		setIsEditing(false)
+		// Reset form to original values
+		if (profile) {
+			setFormData({
+				fullName: profile.fullName || '',
+				phoneNumber: profile.phoneNumber || '',
+				location: profile.location || '',
+				bio: profile.bio || '',
+			})
+		}
+	}
+
+	const getInitials = () => {
+		if (profile?.fullName) {
+			return profile.fullName
+				.split(' ')
+				.map(n => n[0])
+				.join('')
+				.toUpperCase()
+				.slice(0, 2)
+		}
+		if (profile?.displayName) {
+			return profile.displayName.slice(0, 2).toUpperCase()
+		}
+		return 'U'
+	}
+
+	if (isLoading) {
+		return (
+			<section className='relative flex flex-col gap-6 md:gap-8 p-4 md:p-6'>
+				<div className='flex flex-col gap-3 items-center md:items-start'>
+					<Skeleton className='h-8 w-64' />
+					<Skeleton className='h-5 w-48' />
+				</div>
+				<div className='flex flex-col items-center justify-center gap-4 py-4'>
+					<Skeleton className='w-24 h-24 md:w-36 md:h-36 rounded-full' />
+					<Skeleton className='h-7 w-40' />
+					<Skeleton className='h-5 w-48' />
+				</div>
+				<Card>
+					<CardContent className='p-6 md:p-8'>
+						<div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6'>
+							{[...Array(4)].map((_, i) => (
+								<div key={i} className='flex flex-col gap-3'>
+									<Skeleton className='h-5 w-24' />
+									<Skeleton className='h-11 w-full md:max-w-md' />
+								</div>
+							))}
+						</div>
+					</CardContent>
+				</Card>
+			</section>
+		)
+	}
+
 	return (
 		<section className='relative flex flex-col gap-6 md:gap-8 p-4 md:p-6'>
 			{/* Header */}
@@ -31,12 +133,12 @@ const ProfileTab = () => {
 				<div className='relative group'>
 					<Avatar className='w-24 h-24 md:w-36 md:h-36 rounded-full shadow-lg border-4 border-white ring-2 ring-neutral-100 transition-all duration-300 group-hover:ring-neutral-300'>
 						<AvatarImage
-							src='https://github.com/shadcn.png'
+							src={profile?.avatarUrl}
 							className='rounded-full object-cover'
 							alt='Profile picture'
 						/>
 						<AvatarFallback className='text-2xl font-semibold bg-gradient-to-br from-neutral-100 to-neutral-200'>
-							JD
+							{getInitials()}
 						</AvatarFallback>
 					</Avatar>
 
@@ -52,12 +154,19 @@ const ProfileTab = () => {
 
 				<div className='flex flex-col items-center justify-center text-center space-y-1'>
 					<h1 className='text-xl md:text-2xl font-semibold text-neutral-800 tracking-tight'>
-						John Doe
+						{profile?.fullName || profile?.displayName || 'User'}
 					</h1>
-					<p className='text-neutral-500 text-sm flex items-center gap-1'>
-						<Mail className='w-3 h-3' />
-						johndoe01@gmail.com
-					</p>
+					{profile?.location && (
+						<p className='text-neutral-500 text-sm flex items-center gap-1'>
+							<MapPin className='w-3 h-3' />
+							{profile.location}
+						</p>
+					)}
+					{profile?.accountType && (
+						<span className='text-xs px-2 py-1 bg-indigo-100 text-indigo-700 rounded-full'>
+							{profile.accountType}
+						</span>
+					)}
 				</div>
 			</div>
 
@@ -75,63 +184,117 @@ const ProfileTab = () => {
 								placeholder='Enter your full name'
 								className='bg-white border-neutral-300 focus-visible:ring-neutral-400 
 								transition-colors duration-200 h-11 rounded-lg max-w-full md:max-w-md'
-								defaultValue='John Doe'
-							/>
-						</div>
-
-						{/* Email */}
-						<div className='flex flex-col gap-3'>
-							<Label className='text-neutral-700 font-medium flex items-center gap-2'>
-								<Mail className='w-4 h-4' />
-								Email
-							</Label>
-							<Input
-								type='email'
-								placeholder='your@email.com'
-								className='bg-white border-neutral-300 focus-visible:ring-neutral-400 
-								transition-colors duration-200 h-11 rounded-lg max-w-full md:max-w-md'
-								defaultValue='johndoe01@gmail.com'
+								value={formData.fullName}
+								onChange={e =>
+									setFormData({ ...formData, fullName: e.target.value })
+								}
+								disabled={!isEditing}
 							/>
 						</div>
 
 						{/* Phone Number */}
-						<div className='flex flex-col gap-3 md:col-span-2'>
+						<div className='flex flex-col gap-3'>
 							<Label className='text-neutral-700 font-medium flex items-center gap-2'>
 								<Phone className='w-4 h-4' />
 								Phone Number
 							</Label>
 							<Input
-								placeholder='0393873630'
+								placeholder='Enter your phone number'
 								className='bg-white border-neutral-300 focus-visible:ring-neutral-400 
 								transition-colors duration-200 h-11 rounded-lg max-w-full md:max-w-md'
+								value={formData.phoneNumber}
+								onChange={e =>
+									setFormData({ ...formData, phoneNumber: e.target.value })
+								}
+								disabled={!isEditing}
+							/>
+						</div>
+
+						{/* Location */}
+						<div className='flex flex-col gap-3'>
+							<Label className='text-neutral-700 font-medium flex items-center gap-2'>
+								<MapPin className='w-4 h-4' />
+								Location
+							</Label>
+							<Input
+								placeholder='City, Country'
+								className='bg-white border-neutral-300 focus-visible:ring-neutral-400 
+								transition-colors duration-200 h-11 rounded-lg max-w-full md:max-w-md'
+								value={formData.location}
+								onChange={e =>
+									setFormData({ ...formData, location: e.target.value })
+								}
+								disabled={!isEditing}
+							/>
+						</div>
+
+						{/* Bio */}
+						<div className='flex flex-col gap-3 md:col-span-2'>
+							<Label className='text-neutral-700 font-medium flex items-center gap-2'>
+								<Edit3 className='w-4 h-4' />
+								Bio
+							</Label>
+							<textarea
+								placeholder='Tell us about yourself...'
+								className='bg-white border border-neutral-300 focus-visible:ring-neutral-400 
+								transition-colors duration-200 rounded-lg max-w-full p-3 min-h-[100px] resize-none
+								focus:outline-none focus:ring-2 focus:ring-neutral-400 disabled:opacity-50 disabled:cursor-not-allowed'
+								value={formData.bio}
+								onChange={e =>
+									setFormData({ ...formData, bio: e.target.value })
+								}
+								disabled={!isEditing}
 							/>
 						</div>
 					</div>
 
 					{/* Action Buttons */}
 					<div className='flex flex-col sm:flex-row gap-3 pt-6 mt-4 border-t border-neutral-100'>
-						<Button
-							className='bg-neutral-800 hover:bg-neutral-700 
-							text-white font-medium rounded-lg shadow-md transition-all duration-300 
-							hover:shadow-lg px-6 py-2.5'
-						>
-							Save Changes
-						</Button>
-						<Button
-							variant='outline'
-							className='border-neutral-300 text-neutral-700 font-medium 
-							rounded-lg hover:bg-neutral-50 transition-all duration-200 px-6 py-2.5'
-						>
-							Cancel
-						</Button>
+						{isEditing ? (
+							<>
+								<Button
+									onClick={handleSave}
+									disabled={isSaving}
+									className='bg-neutral-800 hover:bg-neutral-700 
+									text-white font-medium rounded-lg shadow-md transition-all duration-300 
+									hover:shadow-lg px-6 py-2.5'
+								>
+									{isSaving && <Loader2 className='w-4 h-4 mr-2 animate-spin' />}
+									{isSaving ? 'Saving...' : 'Save Changes'}
+								</Button>
+								<Button
+									variant='outline'
+									onClick={handleCancel}
+									disabled={isSaving}
+									className='border-neutral-300 text-neutral-700 font-medium 
+									rounded-lg hover:bg-neutral-50 transition-all duration-200 px-6 py-2.5'
+								>
+									Cancel
+								</Button>
+							</>
+						) : (
+							<Button
+								onClick={() => setIsEditing(true)}
+								className='bg-neutral-800 hover:bg-neutral-700 
+								text-white font-medium rounded-lg shadow-md transition-all duration-300 
+								hover:shadow-lg px-6 py-2.5'
+							>
+								Edit Profile
+							</Button>
+						)}
 					</div>
 				</CardContent>
 			</Card>
 
 			{/* Additional Info */}
-			<div className='text-center text-sm text-neutral-500 pt-4'>
-				Last updated: September 15, 2024
-			</div>
+			{profile?.createdAt && (
+				<div className='text-center text-sm text-neutral-500 pt-4'>
+					Member since {new Date(profile.createdAt).toLocaleDateString('en-US', {
+						month: 'long',
+						year: 'numeric',
+					})}
+				</div>
+			)}
 		</section>
 	)
 }
