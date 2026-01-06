@@ -29,6 +29,10 @@ const routes = {
 		editPromotion: (id: number) => `/seller/promotions/${id}/edit`,
 		publicProfile: (slug: string) => `/seller/${slug}`,
 	},
+	admin: {
+		dashboard: '/admin',
+		proApplications: '/admin?tab=pro-applications',
+	},
 }
 
 export default routes

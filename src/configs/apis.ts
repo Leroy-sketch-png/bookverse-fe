@@ -127,4 +127,12 @@ export const apiEndpoints = {
 		delete: (id: number) => `/v1/shipping-addresses/${id}`,
 		setDefault: (id: number) => `/v1/shipping-addresses/${id}/default`,
 	},
+	admin: {
+		stats: '/admin/stats',
+		proApplications: {
+			list: '/admin/pro-applications',
+			approve: (id: number) => `/admin/pro-applications/${id}/approve`,
+			reject: (id: number) => `/admin/pro-applications/${id}/reject`,
+		},
+	},
 }

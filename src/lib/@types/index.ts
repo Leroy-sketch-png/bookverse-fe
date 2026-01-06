@@ -16,6 +16,7 @@ export * from './order.type'
 // ─────────────────────────────────────────────────────────────────────────────
 // Domain Types
 // ─────────────────────────────────────────────────────────────────────────────
+export * from './admin.type'
 export * from './analytic.type'
 export * from './author.type'
 export * from './category.type'
