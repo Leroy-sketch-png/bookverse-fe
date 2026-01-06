@@ -4,10 +4,12 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import routes from '@/configs/routes'
 import { useChangePassword } from '@/hooks'
 import { AuthChangePasswordRequest } from '@/lib/@types'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CheckCircle, Eye, EyeOff, Lock, Shield, Smartphone, Trash2 } from 'lucide-react'
+import { CheckCircle, Eye, EyeOff, Loader2, Lock, Shield } from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -35,50 +37,21 @@ const passwordSchema = z
 type PasswordFormData = z.infer<typeof passwordSchema>
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Feature Card Component
+// Password Strength Indicator
 // ─────────────────────────────────────────────────────────────────────────────
 
-const FeatureCard = ({
-	icon: Icon,
-	title,
-	description,
-	status,
-	variant = 'default',
-}: {
-	icon: React.ElementType
-	title: string
-	description: string
-	status: 'available' | 'planned'
-	variant?: 'default' | 'danger'
-}) => (
-	<Card className={`border shadow-sm ${variant === 'danger' ? 'border-red-100' : 'border-neutral-200'}`}>
-		<CardContent className='p-5'>
-			<div className='flex items-start gap-3'>
-				<div className={`p-2.5 rounded-lg ${variant === 'danger' ? 'bg-red-50' : 'bg-neutral-100'}`}>
-					<Icon className={`w-4 h-4 ${variant === 'danger' ? 'text-red-500' : 'text-neutral-600'}`} />
-				</div>
-				<div className='flex-1'>
-					<div className='flex items-center justify-between mb-0.5'>
-						<h3 className={`font-medium text-sm ${variant === 'danger' ? 'text-red-600' : 'text-neutral-800'}`}>
-							{title}
-						</h3>
-						<span
-							className={`text-xs px-2 py-0.5 rounded-full ${
-								status === 'available'
-									? 'bg-emerald-100 text-emerald-700'
-									: 'bg-neutral-100 text-neutral-400'
-							}`}
-						>
-							{status === 'available' ? 'Available' : 'Planned'}
-						</span>
-					</div>
-					<p className='text-xs text-neutral-500'>{description}</p>
-				</div>
-			</div>
-		</CardContent>
-	</Card>
-)
+const getPasswordStrength = (password: string): { score: number; label: string; color: string } => {
+	let score = 0
+	if (password.length >= 8) score++
+	if (password.length >= 12) score++
+	if (/[A-Z]/.test(password)) score++
+	if (/[0-9]/.test(password)) score++
+	if (/[^A-Za-z0-9]/.test(password)) score++
 
+	if (score <= 2) return { score, label: 'Weak', color: 'bg-red-500' }
+	if (score <= 3) return { score, label: 'Fair', color: 'bg-yellow-500' }
+	if (score <= 4) return { score, label: 'Good', color: 'bg-emerald-400' }
+	return { score, label: 'Strong', color: 'bg-emerald-600' }
 // ─────────────────────────────────────────────────────────────────────────────
 // Main Component
 // ─────────────────────────────────────────────────────────────────────────────
@@ -87,6 +60,7 @@ const SecureTab = () => {
 	const [showCurrentPassword, setShowCurrentPassword] = useState(false)
 	const [showNewPassword, setShowNewPassword] = useState(false)
 	const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+	const [newPasswordValue, setNewPasswordValue] = useState('')
 
 	const { mutate: changePassword, isPending, isSuccess, reset: resetMutation } = useChangePassword()
 
@@ -95,9 +69,14 @@ const SecureTab = () => {
 		handleSubmit,
 		reset: resetForm,
 		formState: { errors },
+		watch,
 	} = useForm<PasswordFormData>({
 		resolver: zodResolver(passwordSchema),
 	})
+
+	// Watch password for strength indicator
+	const watchedPassword = watch('newPassword', '')
+	const passwordStrength = getPasswordStrength(watchedPassword || '')
 
 	const onSubmit = (data: PasswordFormData) => {
 		const request: AuthChangePasswordRequest = {
@@ -107,53 +86,61 @@ const SecureTab = () => {
 		changePassword(request, {
 			onSuccess: () => {
 				resetForm()
-				// Reset success state after 5 seconds
-				setTimeout(() => resetMutation(), 5000)
 			},
 		})
 	}
 
 	return (
-		<section className='flex flex-col gap-8 p-4 md:p-6 max-w-4xl mx-auto'>
-			{/* Header */}
-			<div className='flex flex-col gap-2 items-center md:items-start'>
-				<div className='flex items-center gap-3'>
-					<div className='p-2 bg-neutral-100 rounded-lg'>
-						<Shield className='w-5 h-5 text-neutral-700' />
-					</div>
-					<h1 className='text-2xl font-bold text-neutral-800 tracking-tight'>Account Security</h1>
-				</div>
-				<p className='text-neutral-600 text-sm text-center md:text-left'>
-					Manage your password and account security settings
+		<section className='flex flex-col gap-6 p-4 md:p-6 max-w-2xl mx-auto'>
+			{/* Header - Simplified */}
+			<div>
+				<h1 className='text-xl font-semibold text-neutral-800'>Change Password</h1>
+				<p className='text-neutral-500 text-sm mt-1'>
+					Keep your account secure by updating your password regularly
 				</p>
-				<div className='w-full h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent mt-2'></div>
 			</div>
 
-			{/* Password Change Form - THE REAL THING */}
-			<Card className='border border-neutral-200 shadow-sm'>
-				<CardContent className='p-6 md:p-8'>
-					<div className='flex items-center gap-3 mb-6'>
-						<div className='p-2.5 bg-neutral-100 rounded-lg'>
-							<Lock className='w-5 h-5 text-neutral-700' />
+			{/* Success State */}
+			{isSuccess ? (
+				<Card className='border-2 border-emerald-200 bg-emerald-50/50'>
+					<CardContent className='p-6'>
+						<div className='flex items-center gap-4'>
+							<div className='p-3 bg-emerald-100 rounded-full'>
+								<CheckCircle className='w-6 h-6 text-emerald-600' />
+							</div>
+							<div>
+								<h2 className='text-lg font-semibold text-emerald-800'>Password Updated!</h2>
+								<p className='text-emerald-700 text-sm'>
+									Your password has been changed successfully. Use your new password next time you sign in.
+								</p>
+							</div>
 						</div>
-						<div>
-							<h2 className='text-lg font-semibold text-neutral-800'>Change Password</h2>
-							<p className='text-sm text-neutral-500'>Update your password to keep your account secure</p>
-						</div>
-					</div>
-
-					{isSuccess ? (
-						<div className='flex items-center gap-3 p-4 bg-emerald-50 border border-emerald-200 rounded-lg'>
-							<CheckCircle className='w-5 h-5 text-emerald-600' />
-							<p className='text-emerald-700 font-medium'>Password changed successfully!</p>
-						</div>
-					) : (
+						<Button
+							onClick={() => resetMutation()}
+							variant='outline'
+							className='mt-4 border-emerald-300 text-emerald-700 hover:bg-emerald-100'
+						>
+							Change Again
+						</Button>
+					</CardContent>
+				</Card>
+			) : (
+				<Card className='border border-neutral-200 shadow-sm'>
+					<CardContent className='p-6'>
 						<form onSubmit={handleSubmit(onSubmit)} className='space-y-5'>
 							{/* Current Password */}
 							<div className='space-y-2'>
-								<Label htmlFor='currentPassword' className='text-neutral-700'>
-									Current Password
-								</Label>
+								<div className='flex items-center justify-between'>
+									<Label htmlFor='currentPassword' className='text-neutral-700'>
+										Current Password
+									</Label>
+									<Link
+										href={routes.forgotPassword}
+										className='text-xs text-blue-600 hover:text-blue-700 hover:underline'
+									>
+										Forgot password?
+									</Link>
+								</div>
 								<div className='relative'>
 									<Input
 										id='currentPassword'
@@ -175,7 +162,7 @@ const SecureTab = () => {
 								)}
 							</div>
 
-							{/* New Password */}
+							{/* New Password with Strength Indicator */}
 							<div className='space-y-2'>
 								<Label htmlFor='newPassword' className='text-neutral-700'>
 									New Password
@@ -196,10 +183,30 @@ const SecureTab = () => {
 										{showNewPassword ? <EyeOff className='w-4 h-4' /> : <Eye className='w-4 h-4' />}
 									</button>
 								</div>
+								{/* Password Strength Indicator */}
+								{watchedPassword && (
+									<div className='space-y-1.5'>
+										<div className='flex gap-1'>
+											{[1, 2, 3, 4, 5].map(i => (
+												<div
+													key={i}
+													className={`h-1 flex-1 rounded-full transition-colors ${
+														i <= passwordStrength.score ? passwordStrength.color : 'bg-neutral-200'
+													}`}
+												/>
+											))}
+										</div>
+										<p className={`text-xs ${passwordStrength.score <= 2 ? 'text-red-500' : passwordStrength.score <= 3 ? 'text-yellow-600' : 'text-emerald-600'}`}>
+											Password strength: {passwordStrength.label}
+										</p>
+									</div>
+								)}
 								{errors.newPassword && <p className='text-sm text-red-500'>{errors.newPassword.message}</p>}
-								<p className='text-xs text-neutral-400'>
-									Min 8 characters with uppercase, number, and special character
-								</p>
+								{!watchedPassword && (
+									<p className='text-xs text-neutral-400'>
+										Min 8 characters with uppercase, number, and special character
+									</p>
+								)}
 							</div>
 
 							{/* Confirm Password */}
@@ -229,7 +236,7 @@ const SecureTab = () => {
 							</div>
 
 							{/* Submit Button */}
-							<div className='pt-2'>
+							<div className='pt-3'>
 								<Button
 									type='submit'
 									disabled={isPending}
@@ -237,7 +244,7 @@ const SecureTab = () => {
 								>
 									{isPending ? (
 										<>
-											<span className='animate-spin mr-2'>⏳</span>
+											<Loader2 className='w-4 h-4 mr-2 animate-spin' />
 											Updating...
 										</>
 									) : (
@@ -252,26 +259,6 @@ const SecureTab = () => {
 					)}
 				</CardContent>
 			</Card>
-
-			{/* Future Features - Honest Roadmap */}
-			<div>
-				<h2 className='text-sm font-medium text-neutral-500 mb-3 uppercase tracking-wide'>Coming Soon</h2>
-				<div className='grid gap-3'>
-					<FeatureCard
-						icon={Smartphone}
-						title='Two-Factor Authentication'
-						description='Add extra protection with authenticator app verification.'
-						status='planned'
-					/>
-					<FeatureCard
-						icon={Trash2}
-						title='Delete Account'
-						description='Permanently delete your account. Contact support for assistance.'
-						status='planned'
-						variant='danger'
-					/>
-				</div>
-			</div>
 		</section>
 	)
 }
