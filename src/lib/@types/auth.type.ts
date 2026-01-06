@@ -120,7 +120,7 @@ export interface RefreshTokenResponse {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Password Change
+// Password Change (via Forgot Password flow - email + OTP)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface ChangePasswordDto {
@@ -131,6 +131,21 @@ export interface ChangePasswordDto {
 }
 
 export type ChangePasswordResponse = SignInResponse
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Password Change (Authenticated - logged in user)
+// Vision: POST /api/v1/auth/change-password
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface AuthChangePasswordRequest {
+	currentPassword: string
+	newPassword: string
+}
+
+export interface AuthChangePasswordResponse {
+	success: boolean
+	message: string
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Seller Registration

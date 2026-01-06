@@ -12,6 +12,7 @@ export const apiEndpoints = {
 	},
 	user: {
 		me: '/me',
+		changePassword: '/users/me/password', // Vision: POST /api/v1/auth/change-password (authenticated)
 	},
 	cart: {
 		get: '/v1/cart',

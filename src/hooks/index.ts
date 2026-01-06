@@ -1,3 +1,4 @@
+export * from './use-change-password'
 export * from './use-debounce'
 export * from './use-device-size'
 export * from './use-get-books'
