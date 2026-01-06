@@ -13,6 +13,8 @@ import {
 	MapPin,
 	AlertTriangle,
 	Loader2,
+	Star,
+	MessageSquare,
 } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
@@ -20,6 +22,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -32,6 +36,14 @@ import {
 	AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from '@/components/ui/dialog'
+import {
 	Select,
 	SelectContent,
 	SelectItem,
@@ -40,7 +52,8 @@ import {
 } from '@/components/ui/select'
 
 import { useOrderDetail, useCancelOrder } from '@/hooks/use-orders'
-import type { OrderStatus } from '@/lib/@types/order.type'
+import { useCreateReview } from '@/hooks/use-reviews'
+import type { OrderStatus, OrderItem } from '@/lib/@types/order.type'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 
@@ -52,7 +65,71 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 	const { id } = use(params)
 	const { data: order, isLoading, error, refetch } = useOrderDetail(id)
 	const cancelOrder = useCancelOrder()
+	const { mutate: createReview, isPending: isSubmittingReview } = useCreateReview()
+	
 	const [cancelReason, setCancelReason] = useState('Changed my mind')
+	
+	// Review modal state
+	const [reviewItem, setReviewItem] = useState<OrderItem | null>(null)
+	const [reviewRating, setReviewRating] = useState(5)
+	const [reviewComment, setReviewComment] = useState('')
+	const [reviewedItems, setReviewedItems] = useState<Set<number>>(new Set())
+
+	const handleOpenReviewModal = (item: OrderItem) => {
+		setReviewItem(item)
+		setReviewRating(5)
+		setReviewComment('')
+	}
+
+	const handleCloseReviewModal = () => {
+		setReviewItem(null)
+		setReviewRating(5)
+		setReviewComment('')
+	}
+
+	const handleSubmitReview = () => {
+		if (!reviewItem || !order) return
+		
+		createReview(
+			{
+				listingId: reviewItem.listing.id,
+				orderId: parseInt(id, 10),
+				rating: reviewRating,
+				comment: reviewComment.trim(),
+			},
+			{
+				onSuccess: () => {
+					toast.success('Review submitted! Thank you for your feedback.')
+					setReviewedItems(prev => new Set(prev).add(reviewItem.listing.id))
+					handleCloseReviewModal()
+				},
+			}
+		)
+	}
+
+	const renderStars = (rating: number, interactive = false) => {
+		return (
+			<div className='flex gap-1'>
+				{[1, 2, 3, 4, 5].map((star) => (
+					<button
+						key={star}
+						type='button'
+						disabled={!interactive}
+						onClick={() => interactive && setReviewRating(star)}
+						className={`${interactive ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}`}
+					>
+						<Star
+							className={`w-6 h-6 ${
+								star <= rating
+									? 'fill-yellow-400 text-yellow-400'
+									: 'text-slate-300'
+							}`}
+						/>
+					</button>
+				))}
+			</div>
+		)
+	}
 
 	const statusLabel: Record<OrderStatus, string> = {
 		PENDING: 'Pending',
@@ -263,6 +340,27 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 									<p className='text-sm text-muted-foreground'>
 										Qty: {item.quantity}
 									</p>
+									{/* Write Review button - only for DELIVERED orders */}
+									{order.status === 'DELIVERED' && (
+										<div className='mt-2'>
+											{reviewedItems.has(item.listing.id) ? (
+												<span className='inline-flex items-center gap-1 text-xs text-green-600'>
+													<CheckCircle2 className='w-3 h-3' />
+													Review submitted
+												</span>
+											) : (
+												<Button
+													variant='outline'
+													size='sm'
+													onClick={() => handleOpenReviewModal(item)}
+													className='h-7 text-xs gap-1'
+												>
+													<MessageSquare className='w-3 h-3' />
+													Write Review
+												</Button>
+											)}
+										</div>
+									)}
 								</div>
 								<div className='text-right'>
 									<p className='font-semibold'>{formatPrice(item.priceAtPurchase)}</p>
@@ -408,6 +506,68 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 					</CardContent>
 				</Card>
 			)}
+
+			{/* Review Modal */}
+			<Dialog open={!!reviewItem} onOpenChange={(open) => !open && handleCloseReviewModal()}>
+				<DialogContent className='sm:max-w-md'>
+					<DialogHeader>
+						<DialogTitle className='flex items-center gap-2'>
+							<Star className='w-5 h-5 text-yellow-400' />
+							Write a Review
+						</DialogTitle>
+						<DialogDescription>
+							Share your experience with &quot;{reviewItem?.listing.book.title}&quot;
+						</DialogDescription>
+					</DialogHeader>
+					
+					<div className='space-y-4 py-4'>
+						{/* Rating */}
+						<div className='space-y-2'>
+							<Label>Your Rating</Label>
+							{renderStars(reviewRating, true)}
+						</div>
+						
+						{/* Comment */}
+						<div className='space-y-2'>
+							<Label htmlFor='reviewComment'>Your Review</Label>
+							<Textarea
+								id='reviewComment'
+								placeholder='Tell others about your experience with this book...'
+								value={reviewComment}
+								onChange={(e) => setReviewComment(e.target.value)}
+								rows={4}
+								className='resize-none'
+							/>
+							<p className='text-xs text-muted-foreground'>
+								Your review helps other buyers make informed decisions.
+							</p>
+						</div>
+					</div>
+					
+					<DialogFooter className='gap-2 sm:gap-0'>
+						<Button
+							variant='outline'
+							onClick={handleCloseReviewModal}
+							disabled={isSubmittingReview}
+						>
+							Cancel
+						</Button>
+						<Button
+							onClick={handleSubmitReview}
+							disabled={isSubmittingReview || !reviewComment.trim()}
+						>
+							{isSubmittingReview ? (
+								<>
+									<Loader2 className='w-4 h-4 mr-2 animate-spin' />
+									Submitting...
+								</>
+							) : (
+								'Submit Review'
+							)}
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
 		</div>
 	)
 }

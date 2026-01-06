@@ -21,13 +21,11 @@ import { Label } from '@/components/ui/label'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { Textarea } from '@/components/ui/textarea'
 import {
-	useCreateReview,
 	useDeleteReview,
 	useGetBookReviews,
 	useMarkReviewHelpful,
 	useUpdateReview,
 } from '@/hooks/use-reviews'
-import { CreateReviewDto } from '@/lib/@types'
 import { useAuthStore, useUserStore } from '@/store'
 import { MoreVertical, Pencil, Star, ThumbsUp, Trash2 } from 'lucide-react'
 import { useState } from 'react'
@@ -36,7 +34,6 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 	const { user } = useUserStore()
 	const { hasHydrated } = useAuthStore()
 	const { data: reviewsData, isLoading } = useGetBookReviews(bookId)
-	const { mutate: createReview, isPending: isSubmitting } = useCreateReview()
 	const { mutate: updateReview, isPending: isUpdating } = useUpdateReview()
 	const { mutate: deleteReview, isPending: isDeleting } = useDeleteReview()
 	const { mutate: markHelpful } = useMarkReviewHelpful()
@@ -61,44 +58,27 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 			: null
 
 	const handleSubmitReview = () => {
-		if (!comment.trim()) {
+		if (!comment.trim() || !editingReviewId) {
 			return
 		}
 
-		if (editingReviewId) {
-			// Update existing review
-			updateReview(
-				{
-					bookId,
-					reviewId: editingReviewId,
-					data: { rating, comment: comment.trim() },
-				},
-				{
-					onSuccess: () => {
-						setComment('')
-						setRating(5)
-						setShowReviewForm(false)
-						setEditingReviewId(null)
-					},
-				},
-			)
-		} else {
-			// Create new review
-			const reviewData: CreateReviewDto = {
-				listingId: parseInt(bookId, 10),
-				orderId: 0, // TODO: should get from order context
-				rating,
-				comment: comment.trim(),
-			}
-
-			createReview(reviewData, {
+		// Only editing is supported from book detail page
+		// New reviews must be created from Order Detail page (with valid orderId)
+		updateReview(
+			{
+				bookId,
+				reviewId: editingReviewId,
+				data: { rating, comment: comment.trim() },
+			},
+			{
 				onSuccess: () => {
 					setComment('')
 					setRating(5)
 					setShowReviewForm(false)
+					setEditingReviewId(null)
 				},
-			})
-		}
+			},
+		)
 	}
 
 	const handleEditReview = (
@@ -270,15 +250,9 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 						<div className='flex gap-3'>
 							<Button
 								onClick={handleSubmitReview}
-								disabled={isSubmitting || isUpdating || !comment.trim()}
+								disabled={isUpdating || !comment.trim()}
 							>
-								{isSubmitting || isUpdating
-									? editingReviewId
-										? 'Updating...'
-										: 'Submitting...'
-									: editingReviewId
-										? 'Update Review'
-										: 'Submit Review'}
+								{isUpdating ? 'Updating...' : 'Update Review'}
 							</Button>
 							<Button variant='outline' onClick={handleCancelEdit}>
 								Cancel
