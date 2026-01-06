@@ -86,7 +86,7 @@ const SetupProfileForm = () => {
 					setIsClickedSubmitButton(false)
 
 					// Redirect based on account type
-					if (values.accountType === AccountTypeEnum.SELLER) {
+					if (values.accountType === AccountTypeEnum.CASUAL_SELLER) {
 						router.push(routes.seller.onboarding)
 					} else {
 						router.push(routes.dashboard)
@@ -188,10 +188,10 @@ const SetupProfileForm = () => {
 													BUYER
 												</SelectItem>
 												<SelectItem
-													value={AccountTypeEnum.SELLER}
+													value={AccountTypeEnum.CASUAL_SELLER}
 													className='cursor-pointer'
 												>
-													SELLER
+													CASUAL SELLER
 												</SelectItem>
 											</SelectContent>
 										</Select>

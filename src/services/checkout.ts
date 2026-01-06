@@ -1,9 +1,9 @@
 import { apiEndpoints } from '@/configs/apis'
 import { api } from '@/lib/axios'
+import type { ApplyVoucherResponse } from '@/lib/@types/cart.type'
 import type {
 	CheckoutSession,
 	CreateCheckoutSessionResponse,
-	ApplyVoucherResponse,
 	UpdateCheckoutRequest,
 	UpdateCheckoutResponse,
 	CompleteCheckoutRequest,

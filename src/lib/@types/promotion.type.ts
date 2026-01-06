@@ -1,39 +1,82 @@
-export type PromotionStatus = 'active' | 'scheduled' | 'expired' | 'paused'
+/**
+ * Promotion types — Vision 2.0
+ */
 
-export type Promotion = {
-	id: string
-	name: string
-	discountPercentage: number
-	startDate: string // ISO date string
-	endDate: string // ISO date string
-	status: PromotionStatus
-	appliedBooks: string[] // Book listing IDs
-	createdAt: string
-	updatedAt: string
-	totalRevenue?: number
-	itemsSold?: number
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// Promotion Status
+// ─────────────────────────────────────────────────────────────────────────────
 
-export type CreatePromotionDto = {
+export type PromotionStatus = 'ACTIVE' | 'SCHEDULED' | 'EXPIRED' | 'PAUSED'
+export type PromotionType = 'PERCENTAGE' | 'FIXED'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Promotion Entity
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface Promotion {
+	id: number
 	name: string
-	discountPercentage: number
+	/** @deprecated Use 'type' instead */
+	discountType?: PromotionType
+	type: PromotionType
+	/** @deprecated Use 'value' instead */
+	discountValue?: number
+	value: number
 	startDate: string
 	endDate: string
-	appliedBooks: string[]
+	status: PromotionStatus
+	/** @deprecated Use 'applicableListingIds' instead */
+	listingIds?: number[]
+	applicableListingIds: number[]
+	createdAt: string
+	updatedAt: string
+	// Analytics fields
+	totalRevenue?: number
+	itemsSold?: number
+	usageCount?: number
+	usageLimit?: number
 }
 
-export type UpdatePromotionDto = Partial<CreatePromotionDto> & {
+// ─────────────────────────────────────────────────────────────────────────────
+// API Requests
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CreatePromotionRequest {
+	name: string
+	type: PromotionType
+	value: number
+	startDate: string
+	endDate: string
+	applicableListingIds: number[]
+}
+
+export interface UpdatePromotionRequest {
+	name?: string
+	type?: PromotionType
+	value?: number
+	startDate?: string
+	endDate?: string
+	applicableListingIds?: number[]
 	status?: PromotionStatus
 }
 
-export type PromotionResponse = {
+// ─────────────────────────────────────────────────────────────────────────────
+// API Responses
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface PromotionResponse {
 	code: number
-	message: string
 	result: Promotion
 }
 
-export type PromotionsListResponse = {
+export interface PromotionsListResponse {
 	code: number
-	message: string
-	result: Promotion[]
+	result: {
+		data: Promotion[]
+		meta: {
+			page: number
+			totalPages: number
+			totalItems: number
+		}
+	}
 }

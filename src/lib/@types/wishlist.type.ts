@@ -1,48 +1,77 @@
-import { Collection } from '@/lib/@types/collection.type'
+/**
+ * Wishlist types — Vision 2.0
+ */
+
+import { BookCondition } from '@/lib/enums'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Simple Wishlist (per backend WishlistController)
+// Wishlist Item
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type WishlistItem = {
+export interface WishlistItem {
 	id: number
-	listingId: number
-	title: string
-	coverImageUrl: string
-	price: number
-	originalPrice?: number
-	condition: string
-	sellerName: string
+	listing: {
+		id: number
+		book: {
+			title: string
+			coverImage: string
+		}
+		price: number
+		condition: BookCondition
+		quantity: number
+	}
 	addedAt: string
-	priceAtAddition?: number
 }
 
-export type WishlistResponse = {
-	items: WishlistItem[]
-	totalFavorites: number
-	page: number
-	totalPages: number
+// ─────────────────────────────────────────────────────────────────────────────
+// API Requests
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface AddToWishlistRequest {
+	listingId: number
 }
 
-export type WishlistApiResponse = {
-	code: number
-	result: WishlistResponse
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// API Responses
+// ─────────────────────────────────────────────────────────────────────────────
 
-export type WishlistItemApiResponse = {
-	code: number
-	result: WishlistItem
-}
-
-export type WishlistCheckResponse = {
+export interface WishlistResponse {
 	code: number
 	result: {
-		inWishlist: boolean
-		wishlistItemId?: number
-		addedAt?: string
+		items: WishlistItem[]
+		meta: {
+			totalItems: number
+		}
 	}
 }
 
+export interface AddToWishlistResponse {
+	code: number
+	result: {
+		id: number
+		listingId: number
+		addedAt: string
+	}
+}
+
+export interface RemoveFromWishlistResponse {
+	code: number
+	message: string
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Type Aliases (for service layer compatibility)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type GetWishlistResponse = WishlistResponse
+export type WishlistApiResponse = WishlistResponse
+export type WishlistItemApiResponse = AddToWishlistResponse
+export type WishlistCheckResponse = {
+	code: number
+	result: {
+		isWishlisted: boolean
+	}
+}
 export type WishlistCountResponse = {
 	code: number
 	result: {
@@ -50,69 +79,47 @@ export type WishlistCountResponse = {
 	}
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Legacy Collection-based Wishlist (deprecated)
-// ─────────────────────────────────────────────────────────────────────────────
-
-export type Wishlist = {
-	id: number
-	totalBooks: number
-	totalCollections: number
-	collections: Collection[]
-	createdAt: Date
-	updatedAt: Date
-}
-
-export type GetWishlistResponse = {
-	code: number
-	message: string
-	result: Wishlist
-}
-
+// Collection types (for service compatibility)
 export type CreateCollectionDto = {
-	title: string
+	name: string
 	description?: string
 }
-
 export type CreateCollectionResponse = {
 	code: number
-	message: string
-	result: Collection
+	result: {
+		id: number
+		name: string
+		description?: string
+		createdAt: string
+	}
 }
-
-export type ClearAllCollectionResponse = {
-	code: number
-	message: number
-	result: any
-}
-
 export type DeleteCollectionDto = {
-	collectionId: string
+	collectionId: number
 }
-
 export type DeleteCollectionResponse = {
 	code: number
-	message: number
-	result: any
-}
-
-export type GetCollectionOfWishlistDto = {
-	collectionId: number
-}
-
-export type GetCollectionOfWishlistResponse = {
-	code: number
 	message: string
-	result: Collection
 }
-
 export type DeleteBookOfCollectionDto = {
-	bookId: number
 	collectionId: number
+	listingId: number
 }
-
 export type DeleteBookOfCollectionResponse = {
 	code: number
 	message: string
-	result: Collection
+}
+export type GetCollectionOfWishlistDto = {
+	collectionId: number
+}
+export type GetCollectionOfWishlistResponse = {
+	code: number
+	result: {
+		id: number
+		name: string
+		items: WishlistItem[]
+	}
+}
+export type ClearAllCollectionResponse = {
+	code: number
+	message: string
 }

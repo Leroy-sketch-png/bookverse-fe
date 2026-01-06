@@ -1,9 +1,13 @@
-import { Book } from '@/lib/@types/book.type'
+/**
+ * Collection types (Vision 2.0)
+ */
 
-export type Collection = {
-	id: string
+import { Listing } from './listing.type'
+
+export interface Collection {
+	id: number
 	title: string
 	description: string
-	books: Book[]
-	totalBooks: number
+	listings: Listing[]
+	totalItems: number
 }

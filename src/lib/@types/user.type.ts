@@ -1,41 +1,76 @@
-import { AccountTypeEnum } from '@/lib/enums'
+/**
+ * User types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ */
 
-export type User = {
-	id: number
-	userId: number
+import { AccountTypeEnum, RoleEnum } from '@/lib/enums'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// User Profile (nested in User)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface UserProfile {
 	displayName: string
-	fullName: string
-	phoneNumber?: string
-	avatarUrl?: string
-	coverImageUrl?: string
-	bio?: string
-	location: string
-	accountType: string
-	ratingAvg?: number
-	ratingCount?: number
-	preferences: string
-	isProSeller?: boolean
-	responseTime?: string
-	fulfillmentRate?: number
-	sellerSince?: string
-	createdAt?: string
-	updatedAt?: string
-	version?: number
+	avatar: string | null
+	bio: string | null
+	phone?: string
+	location?: string
+	joinedAt?: string
 }
 
-export type GetMeResponse = {
+// ─────────────────────────────────────────────────────────────────────────────
+// User Stats
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface UserStats {
+	totalOrders: number
+	totalSales: number
+	rating: number
+	reviewCount: number
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Core User Type (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * User type aligned with Vision 2.0 (vision/VISION_DIFF.md §2.2)
+ */
+export interface User {
+	id: number
+	email: string
+	username: string
+	profile: UserProfile
+	roles: RoleEnum[]
+	accountType: AccountTypeEnum
+	isVerified: boolean
+	stats?: UserStats
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// API Responses
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface GetMeResponse {
 	code: number
-	message: string
+	message?: string
 	result: User
 }
 
-export type SetupProfileDto = {
+// ─────────────────────────────────────────────────────────────────────────────
+// Profile Update
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface SetupProfileDto {
 	fullName: string
-	location: string
-	accountType: AccountTypeEnum
-	preferences: string
-	phoneNumber: string
+	displayName?: string
+	phone?: string
+	phoneNumber?: string
 	bio?: string
+	location?: string
+	accountType?: AccountTypeEnum
+	preferences?: string
 }
 
 export type SetupProfileResponse = GetMeResponse
+
+

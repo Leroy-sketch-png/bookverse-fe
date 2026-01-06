@@ -21,10 +21,11 @@ const CreatePromotionPage = () => {
 
 	const [formData, setFormData] = useState<CreatePromotionDto>({
 		name: '',
-		discountPercentage: 10,
+		type: 'PERCENTAGE',
+		value: 10,
 		startDate: '',
 		endDate: '',
-		appliedBooks: [],
+		applicableListingIds: [],
 	})
 
 	const [errors, setErrors] = useState<
@@ -38,8 +39,8 @@ const CreatePromotionPage = () => {
 			newErrors.name = 'Promotion name is required'
 		}
 
-		if (formData.discountPercentage < 5 || formData.discountPercentage > 90) {
-			newErrors.discountPercentage = 'Discount must be between 5% and 90%'
+		if (formData.value < 5 || formData.value > 90) {
+			newErrors.value = 'Discount must be between 5% and 90%'
 		}
 
 		if (!formData.startDate) {
@@ -58,8 +59,8 @@ const CreatePromotionPage = () => {
 			}
 		}
 
-		if (formData.appliedBooks.length === 0) {
-			newErrors.appliedBooks = 'Select at least one book'
+		if (formData.applicableListingIds.length === 0) {
+			newErrors.applicableListingIds = 'Select at least one book'
 		}
 
 		setErrors(newErrors)
@@ -131,22 +132,22 @@ const CreatePromotionPage = () => {
 								type='number'
 								min={5}
 								max={90}
-								value={formData.discountPercentage}
+								value={formData.value}
 								onChange={e =>
 									setFormData({
 										...formData,
-										discountPercentage: parseInt(e.target.value) || 0,
+										value: parseInt(e.target.value) || 0,
 									})
 								}
-								className={errors.discountPercentage ? 'border-red-500' : ''}
+								className={errors.value ? 'border-red-500' : ''}
 							/>
 							<span className='text-muted-foreground text-2xl font-bold'>
 								%
 							</span>
 						</div>
-						{errors.discountPercentage && (
+						{errors.value && (
 							<p className='text-red-500 text-sm mt-1'>
-								{errors.discountPercentage}
+								{errors.value}
 							</p>
 						)}
 					</div>
@@ -192,30 +193,31 @@ const CreatePromotionPage = () => {
 						<MultiSelect
 							label='Select books'
 							options={bookOptions}
-							value={formData.appliedBooks}
-							onChange={(values: string[]) =>
-								setFormData({ ...formData, appliedBooks: values })
+							value={formData.applicableListingIds}
+							onChange={(values) =>
+								setFormData({ ...formData, applicableListingIds: values })
 							}
-							error={errors.appliedBooks}
+							error={errors.applicableListingIds}
+							showOther={false}
 						/>
 						<p className='text-sm text-muted-foreground mt-2'>
-							Selected {formData.appliedBooks.length} book(s) • Only active
+							Selected {formData.applicableListingIds.length} book(s) • Only active
 							listings are shown
 						</p>
 					</div>
 
 					{/* Summary */}
 					{formData.name &&
-						formData.discountPercentage > 0 &&
-						formData.appliedBooks.length > 0 && (
+						formData.value > 0 &&
+						formData.applicableListingIds.length > 0 && (
 							<div className='bg-muted/50 border border-border rounded-lg p-4'>
 								<h3 className='font-semibold mb-2'>Promotion Summary</h3>
 								<ul className='space-y-1 text-sm text-muted-foreground'>
 									<li>
 										<span className='font-medium text-foreground'>
-											{formData.discountPercentage}% OFF
+											{formData.value}% OFF
 										</span>{' '}
-										on {formData.appliedBooks.length} book(s)
+										on {formData.applicableListingIds.length} book(s)
 									</li>
 									{formData.startDate && formData.endDate && (
 										<li>

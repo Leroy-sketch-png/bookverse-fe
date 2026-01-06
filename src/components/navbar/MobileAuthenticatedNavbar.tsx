@@ -38,7 +38,7 @@ export function MobileAuthenticatedNavbar() {
 		{ name: 'Categories', icon: GridIcon, href: '/home/dashboard/categories' },
 		{ name: 'Discover', icon: CompassIcon, href: '/home/dashboard/discover' },
 		{ name: 'Wishlist', icon: HeartIcon, href: '/home/my-account?tab=wishlist' },
-		...(user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
+		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
 					{
 						name: 'Seller',

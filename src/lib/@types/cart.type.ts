@@ -1,67 +1,134 @@
-// Cart types aligned with MSW mock structure
-export type ListingPhoto = {
-	url: string
-	isPrimary: boolean
-}
+/**
+ * Cart types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ */
 
-export type CartItemListing = {
+import { BookCondition } from '@/lib/enums'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Cart Item Listing (nested in cart item)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CartItemListing {
 	id: number
-	bookMetaId: number
-	bookTitle: string
-	titleOverride?: string | null
+	book: {
+		title: string
+		coverImage: string
+	}
 	price: number
-	condition: string
-	quantity: number
-	sellerId: number
-	sellerName: string
-	location: string
-	status: string
-	photos: ListingPhoto[]
+	finalPrice: number
+	quantity: number // available stock
+	condition: BookCondition
+	seller: {
+		id: number
+		name: string
+	}
 }
 
-export type CartItem = {
+// ─────────────────────────────────────────────────────────────────────────────
+// Cart Item
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CartItem {
 	id: number
-	listingId: number
 	listing: CartItemListing
-	quantity: number
-	price: number // price at time of adding
+	quantity: number // quantity in cart
 }
 
-export type Cart = {
-	id: number
-	userId: number
-	cartItems: CartItem[]
-	totalPrice: number
+// ─────────────────────────────────────────────────────────────────────────────
+// Cart Summary (nested financial data)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CartSummary {
+	subtotal: number
 	discount: number
-	voucher?: {
-		code: string
-		discountType: 'PERCENTAGE' | 'FIXED_AMOUNT'
-		discountValue: number
-	} | null
+	total: number
 }
 
-export type AddToCartRequest = {
-	listingId: number
-	quantity: number
+// ─────────────────────────────────────────────────────────────────────────────
+// Voucher
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CartVoucher {
+	code: string
+	discountType: 'PERCENTAGE' | 'FIXED_AMOUNT'
+	discountValue: number
 }
 
-export type AddToCartResponse = {
+// ─────────────────────────────────────────────────────────────────────────────
+// Core Cart Type (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface Cart {
 	id: number
+	cartItems: CartItem[]
+	summary: CartSummary
+	voucher: CartVoucher | null
+	itemCount: number
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// API Request Types
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface AddToCartRequest {
 	listingId: number
 	quantity: number
-	addedAt: string
 }
 
-export type UpdateCartItemRequest = {
+export interface UpdateCartItemRequest {
 	quantity: number
 }
 
-export type CartResponse = {
+export interface ApplyVoucherRequest {
+	code: string
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// API Response Types
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CartResponse {
 	code: number
+	message?: string
 	result: Cart
 }
 
-export type AddToCartApiResponse = {
-	code: number
-	result: Cart // Returns full cart after adding
+// All cart mutations return the full updated cart
+export type AddToCartResponse = CartResponse
+export type UpdateCartItemResponse = CartResponse
+export type RemoveCartItemResponse = CartResponse
+export type ApplyVoucherResponse = CartResponse
+export type RemoveVoucherResponse = CartResponse
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Legacy Types (for gradual migration)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * @deprecated Use Cart instead
+ */
+export interface LegacyCart {
+	id: number
+	userId: number
+	cartItems: Array<{
+		id: number
+		listingId: number
+		quantity: number
+		price: number
+		listing: {
+			id: number
+			bookMetaId: number
+			bookTitle: string
+			price: number
+			condition: string
+			quantity: number
+			sellerId: number
+			sellerName: string
+			photos: Array<{ url: string; isPrimary: boolean }>
+		}
+	}>
+	totalPrice: number
+	discount: number
+	voucher: CartVoucher | null
 }
+

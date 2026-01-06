@@ -1,5 +1,15 @@
 'use client'
 
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
 import {
@@ -12,6 +22,7 @@ import {
 	Play,
 } from 'lucide-react'
 import Link from 'next/link'
+import { useState } from 'react'
 import { LoadingButton } from '@/components/ui/loading-button'
 import {
 	useGetPromotions,
@@ -21,13 +32,19 @@ import {
 import { useUserStore } from '@/store'
 import { Promotion } from '@/lib/@types'
 
+type DeleteConfirmation = { id: number; name: string } | null
+
 const PromotionsPage = () => {
 	const user = useUserStore(state => state.user)
 	const { data: promotionsData, isLoading } = useGetPromotions()
-	const { mutate: deletePromotion } = useDeletePromotion()
+	const { mutate: deletePromotion, isPending: isDeleting } = useDeletePromotion()
 	const { mutate: updatePromotion } = useUpdatePromotion()
+	const [deleteConfirmation, setDeleteConfirmation] = useState<DeleteConfirmation>(null)
 
-	const promotions = promotionsData?.result || []
+	const promotionsResult = promotionsData?.result
+	const promotions: Promotion[] = Array.isArray(promotionsResult) 
+		? promotionsResult 
+		: promotionsResult?.data || []
 
 	// Check if user is PRO seller
 	const isPro = user?.accountType === 'PRO_SELLER'
@@ -49,42 +66,43 @@ const PromotionsPage = () => {
 		)
 	}
 
-	const handleDelete = (id: string, name: string) => {
-		if (
-			confirm(
-				`Are you sure you want to delete "${name}"? This action cannot be undone.`,
-			)
-		) {
-			deletePromotion(id)
+	const handleDelete = (id: number, name: string) => {
+		setDeleteConfirmation({ id, name })
+	}
+
+	const confirmDelete = () => {
+		if (deleteConfirmation) {
+			deletePromotion(deleteConfirmation.id)
+			setDeleteConfirmation(null)
 		}
 	}
 
 	const handleToggleStatus = (
-		id: string,
+		id: number,
 		currentStatus: Promotion['status'],
 	) => {
-		const newStatus = currentStatus === 'paused' ? 'active' : 'paused'
+		const newStatus = currentStatus === 'PAUSED' ? 'ACTIVE' : 'PAUSED'
 		updatePromotion({ id, data: { status: newStatus } })
 	}
 
 	const getStatusBadge = (status: Promotion['status']) => {
-		const badges = {
-			active: 'bg-green-100 text-green-800 border-green-200',
-			scheduled: 'bg-blue-100 text-blue-800 border-blue-200',
-			expired: 'bg-gray-100 text-gray-800 border-gray-200',
-			paused: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+		const badges: Record<string, string> = {
+			ACTIVE: 'bg-green-100 text-green-800 border-green-200',
+			SCHEDULED: 'bg-blue-100 text-blue-800 border-blue-200',
+			EXPIRED: 'bg-gray-100 text-gray-800 border-gray-200',
+			PAUSED: 'bg-yellow-100 text-yellow-800 border-yellow-200',
 		}
-		const labels = {
-			active: 'Active',
-			scheduled: 'Scheduled',
-			expired: 'Expired',
-			paused: 'Paused',
+		const labels: Record<string, string> = {
+			ACTIVE: 'Active',
+			SCHEDULED: 'Scheduled',
+			EXPIRED: 'Expired',
+			PAUSED: 'Paused',
 		}
 		return (
 			<span
-				className={`px-2 py-1 rounded-full text-xs font-medium border ${badges[status]}`}
+				className={`px-2 py-1 rounded-full text-xs font-medium border ${badges[status] || badges.ACTIVE}`}
 			>
-				{labels[status]}
+				{labels[status] || status}
 			</span>
 		)
 	}
@@ -105,9 +123,9 @@ const PromotionsPage = () => {
 		)
 	}
 
-	const activePromotions = promotions.filter(p => p.status === 'active')
-	const scheduledPromotions = promotions.filter(p => p.status === 'scheduled')
-	const expiredPromotions = promotions.filter(p => p.status === 'expired')
+	const activePromotions = promotions.filter(p => p.status === 'ACTIVE')
+	const scheduledPromotions = promotions.filter(p => p.status === 'SCHEDULED')
+	const expiredPromotions = promotions.filter(p => p.status === 'EXPIRED')
 
 	return (
 		<div className='container mx-auto px-4 py-8'>
@@ -212,7 +230,9 @@ const PromotionsPage = () => {
 										</td>
 										<td className='px-4 py-4'>
 											<span className='font-semibold text-orange-600'>
-												{promotion.discountPercentage}% OFF
+												{promotion.type === 'PERCENTAGE'
+													? `${promotion.value}% OFF`
+													: `$${promotion.value} OFF`}
 											</span>
 										</td>
 										<td className='px-4 py-4 text-sm hidden md:table-cell'>
@@ -224,15 +244,15 @@ const PromotionsPage = () => {
 											</div>
 										</td>
 										<td className='px-4 py-4 text-sm hidden lg:table-cell'>
-											{promotion.appliedBooks.length} books
+											{promotion.applicableListingIds.length} books
 										</td>
 										<td className='px-4 py-4'>
 											{getStatusBadge(promotion.status)}
 										</td>
 										<td className='px-4 py-4'>
 											<div className='flex items-center justify-end gap-2'>
-												{(promotion.status === 'active' ||
-													promotion.status === 'paused') && (
+												{(promotion.status === 'ACTIVE' ||
+													promotion.status === 'PAUSED') && (
 													<Button
 														variant='ghost'
 														size='sm'
@@ -241,10 +261,10 @@ const PromotionsPage = () => {
 															handleToggleStatus(promotion.id, promotion.status)
 														}
 														title={
-															promotion.status === 'paused' ? 'Resume' : 'Pause'
+															promotion.status === 'PAUSED' ? 'Resume' : 'Pause'
 														}
 													>
-														{promotion.status === 'paused' ? (
+														{promotion.status === 'PAUSED' ? (
 															<Play className='h-4 w-4' />
 														) : (
 															<Pause className='h-4 w-4' />
@@ -279,6 +299,28 @@ const PromotionsPage = () => {
 					</div>
 				)}
 			</div>
+
+			{/* Delete Confirmation Dialog */}
+			<AlertDialog open={!!deleteConfirmation} onOpenChange={() => setDeleteConfirmation(null)}>
+				<AlertDialogContent>
+					<AlertDialogHeader>
+						<AlertDialogTitle>Delete promotion?</AlertDialogTitle>
+						<AlertDialogDescription>
+							Are you sure you want to delete &quot;{deleteConfirmation?.name}&quot;? This action cannot be undone.
+						</AlertDialogDescription>
+					</AlertDialogHeader>
+					<AlertDialogFooter>
+						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogAction 
+							onClick={confirmDelete} 
+							className='bg-red-600 hover:bg-red-700'
+							disabled={isDeleting}
+						>
+							{isDeleting ? 'Deleting...' : 'Delete'}
+						</AlertDialogAction>
+					</AlertDialogFooter>
+				</AlertDialogContent>
+			</AlertDialog>
 		</div>
 	)
 }

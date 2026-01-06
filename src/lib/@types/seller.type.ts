@@ -1,6 +1,9 @@
+/**
+ * Seller types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ */
+
 import {
 	BookListing,
-	ListingStatus,
 	ListingsStats,
 	OrdersBreakdown,
 	Pagination,
@@ -9,6 +12,13 @@ import {
 	SalesData,
 	ViewsData,
 } from '@/lib/@types'
+import { ListingStatus } from '@/lib/enums'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PRO Seller Application (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type ApplicationStatus = 'PENDING' | 'UNDER_REVIEW' | 'APPROVED' | 'REJECTED'
 
 export type ProSellerApplicationDto = {
 	businessName: string
@@ -24,14 +34,16 @@ export type ProSellerApplicationDto = {
 
 export type ProSellerApplicationResponse = {
 	code: number
-	message: string
 	result: {
 		applicationId: number
-		status: 'pending' | 'approved' | 'rejected'
-		submittedAt: Date
+		status: ApplicationStatus
+		submittedAt: string
 	}
 }
 
+/**
+ * @deprecated Use ApplicationStatus (UPPERCASE)
+ */
 export type ProApplicationStatus =
 	| 'pending'
 	| 'under_review'
@@ -41,18 +53,21 @@ export type ProApplicationStatus =
 
 export type ProApplicationStatusResponse = {
 	code: number
-	message: string
 	result: {
 		applicationId: number
-		status: ProApplicationStatus
+		status: ApplicationStatus
 		businessName: string
 		submittedAt: string
 		reviewStartedAt?: string
 		reviewedAt?: string
-		reason?: string // For rejected applications
-		canReapplyAfter?: string // ISO date when user can reapply
-	} | null // null if no application exists
+		reason?: string
+		canReapplyAfter?: string
+	} | null
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Listings Query
+// ─────────────────────────────────────────────────────────────────────────────
 
 export type SellerListingsParams = {
 	page?: number
@@ -68,9 +83,28 @@ export type SellerListingsResult = {
 	pagination: Pagination
 }
 
-// Public Seller Profile Types
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Orders Query (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { OrderStatus } from './order.type'
+
+export type SellerOrdersParams = {
+	page?: number
+	limit?: number
+	search?: string
+	status?: 'all' | OrderStatus
+	sortBy?: 'createdAt' | 'total' | 'orderNumber'
+	sortOrder?: 'asc' | 'desc'
+	dateRange?: 'all' | 'today' | 'week' | 'month' | 'year'
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Public Seller Profile (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
 export type SellerProfileListing = {
-	id: string
+	id: number
 	title: string
 	price: number
 	image?: string
@@ -81,7 +115,7 @@ export type SellerProfileListing = {
 }
 
 export type SellerProfileReview = {
-	id: string
+	id: number
 	reviewerName: string
 	reviewerInitials?: string
 	rating: number
@@ -101,7 +135,7 @@ export type SellerProfileStats = {
 }
 
 export type SellerProfile = {
-	id: string
+	id: number
 	username: string
 	displayName: string
 	avatarUrl?: string
@@ -118,19 +152,16 @@ export type SellerProfile = {
 
 export type SellerProfileResponse = {
 	code: number
-	message: string
 	result: SellerProfile
 }
 
 export type SellerProfileListingsResponse = {
 	code: number
-	message: string
 	result: SellerProfileListing[]
 }
 
 export type SellerProfileReviewsResponse = {
 	code: number
-	message: string
 	result: {
 		reviews: SellerProfileReview[]
 		stats: {
@@ -140,6 +171,10 @@ export type SellerProfileReviewsResponse = {
 		}
 	}
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Dashboard Stats (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
 
 export type SellerStats = {
 	revenue: RevenueData
@@ -158,6 +193,158 @@ export type SellerStats = {
 
 export type SellerStatsResponse = {
 	code: number
-	message: string
 	result: SellerStats
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Type Aliases (for service layer compatibility)
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Listing types
+
+/**
+ * DTO for creating/updating listings. Images are File[] for upload.
+ */
+export type BookListingDto = {
+	title: string
+	author: string
+	isbn?: string
+	publisher?: string
+	publishYear?: number
+	category: string
+	condition: string
+	conditionNotes?: string
+	price: number
+	originalPrice?: number
+	stock: number
+	description: string
+	images: File[]
+	status?: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'SOLD_OUT' | 'DELETED'
+}
+
+export type BookListingResponse = {
+	code: number
+	result: BookListing
+}
+export type BookListingsResponse = {
+	code: number
+	result: BookListing[]
+}
+export type PaginatedBookListingsResponse = {
+	code: number
+	result: {
+		data: BookListing[]
+		meta: {
+			page: number
+			totalPages: number
+			totalItems: number
+		}
+	}
+}
+
+// Bulk upload types
+
+/**
+ * Single book entry for bulk upload
+ */
+export type BulkBookEntry = {
+	title: string
+	author?: string
+	isbn?: string
+	publisher?: string
+	publishYear?: number
+	category?: string
+	condition: string
+	price: number
+	stock?: number
+	quantity?: number
+	description?: string
+	categoryId?: number
+}
+
+/**
+ * Request DTO for bulk upload (array of books)
+ */
+export type BulkBookUploadDto = BulkBookEntry
+
+export type BulkBookUploadResponse = {
+	code: number
+	result: {
+		successCount: number
+		failureCount: number
+		listings: BookListing[]
+		errors?: Array<{
+			index: number
+			message: string
+		}>
+	}
+}
+
+// Promotion types — aligned with Vision 2.0
+export type CreatePromotionDto = {
+	name: string
+	type: 'PERCENTAGE' | 'FIXED'
+	value: number
+	startDate: string
+	endDate: string
+	applicableListingIds: number[]
+}
+export type UpdatePromotionDto = Partial<CreatePromotionDto> & {
+	status?: 'ACTIVE' | 'PAUSED'
+}
+
+// Order status update types
+export type UpdateOrderStatusDto = {
+	status: string
+	trackingNumber?: string
+	carrier?: string
+	note?: string
+}
+export type UpdateOrderStatusResponse = {
+	code: number
+	message?: string
+	result: {
+		id: number
+		status: string
+		updatedAt: string
+	}
+}
+
+// Paginated seller orders (alias to SellerOrdersResponse)
+export type PaginatedSellerOrdersResponse = {
+	code: number
+	result: {
+		data: Array<{
+			id: number
+			orderNumber: string
+			status: OrderStatus
+			buyer: { id: number; name: string }
+			items: Array<{
+				id: number
+				listing: {
+					id: number
+					book: { title: string; coverImage: string }
+					condition: string
+				}
+				quantity: number
+				priceAtPurchase: number
+			}>
+			summary: { subtotal: number; shipping: number; discount: number; total: number }
+			shippingAddress: {
+				fullName: string
+				phone: string
+				addressLine1: string
+				addressLine2?: string
+				city: string
+				postalCode?: string
+				country?: string
+			}
+			createdAt: string
+		}>
+		meta: {
+			page: number
+			totalPages: number
+			totalItems: number
+		}
+	}
 }

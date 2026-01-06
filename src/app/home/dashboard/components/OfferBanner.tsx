@@ -24,16 +24,16 @@ const OfferBanner = () => {
 					<div className='inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 backdrop-blur rounded-full mb-4'>
 						<span className='w-2 h-2 bg-yellow-400 rounded-full animate-pulse' />
 						<span className='text-sm font-semibold text-white tracking-wide'>
-							Limited time offer
+							Featured collection
 						</span>
 					</div>
 
 					<h3 className='text-3xl font-extrabold text-white leading-tight mb-2'>
-						Save <span className='text-yellow-300'>25%</span> on Your Next Read
+						Discover Your Next <span className='text-yellow-300'>Favorite</span> Book
 					</h3>
 
 					<p className='text-white/90 max-w-lg mb-6'>
-						Discover hand-picked books you’ll love. Enjoy an exclusive discount
+						Hand-picked books you&apos;ll love. Browse our curated collections
 						crafted just for BookVerse readers.
 					</p>
 

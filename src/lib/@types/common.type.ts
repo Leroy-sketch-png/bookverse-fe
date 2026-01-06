@@ -1,5 +1,29 @@
 /**
- * Pagination type aligned with vision/AUDIT.md Decision 7
+ * Common types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ */
+
+/**
+ * Pagination metadata aligned with Vision 2.0
+ */
+export interface PaginationMeta {
+	page: number
+	totalPages: number
+	totalItems: number
+	limit: number
+	hasNext: boolean
+	hasPrev: boolean
+}
+
+/**
+ * Paginated result wrapper
+ */
+export interface PaginatedResult<T> {
+	data: T[]
+	meta: PaginationMeta
+}
+
+/**
+ * @deprecated Use PaginationMeta instead
  */
 export interface Pagination {
 	page: number
@@ -11,8 +35,7 @@ export interface Pagination {
 }
 
 /**
- * Legacy pagination format (for backward compatibility with some endpoints)
- * @deprecated Use Pagination instead
+ * @deprecated Legacy pagination format
  */
 export interface LegacyPagination {
 	total: number
@@ -21,8 +44,25 @@ export interface LegacyPagination {
 	page: number
 }
 
+/**
+ * Standard API response wrapper (Vision 2.0)
+ */
 export interface ApiResponse<T> {
 	code: number
-	message: string
+	message?: string
 	result: T
+}
+
+/**
+ * Error response format
+ */
+export interface ApiError {
+	code: number
+	message: string
+	result?: {
+		errors?: Array<{
+			field: string
+			message: string
+		}>
+	}
 }

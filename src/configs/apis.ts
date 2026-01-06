@@ -60,7 +60,7 @@ export const apiEndpoints = {
 		getWishlist: '/wishlist',
 		createCollection: '/wishlist/collections',
 		clearAllCollections: '/wishlist/collections/all',
-		deleteCollection: (id: string) => `/wishlist/collections/${id}`,
+		deleteCollection: (id: number) => `/wishlist/collections/${id}`,
 		getCollectionOfWishlist: (id: number) => `/wishlist/collections/${id}`,
 		deleteBookOfCollection: (collectionId: number, bookId: number) =>
 			`/wishlist/collections/${collectionId}/books/${bookId}`,
@@ -68,10 +68,10 @@ export const apiEndpoints = {
 	seller: {
 		register: '/seller/register',
 		listings: '/seller/listings',
-		listing: (id: string) => `/seller/listings/${id}`,
+		listing: (id: number) => `/seller/listings/${id}`,
 		bulkUpload: '/seller/listings/bulk-upload',
 		orders: '/seller/orders',
-		order: (id: string) => `/seller/orders/${id}`,
+		order: (id: number) => `/seller/orders/${id}`,
 		pro: {
 			apply: '/seller/pro/apply',
 			status: '/seller/pro/status',
@@ -79,9 +79,9 @@ export const apiEndpoints = {
 		promotions: {
 			list: '/seller/promotions',
 			create: '/seller/promotions',
-			get: (id: string) => `/seller/promotions/${id}`,
-			update: (id: string) => `/seller/promotions/${id}`,
-			delete: (id: string) => `/seller/promotions/${id}`,
+			get: (id: number) => `/seller/promotions/${id}`,
+			update: (id: number) => `/seller/promotions/${id}`,
+			delete: (id: number) => `/seller/promotions/${id}`,
 		},
 		analytics: {
 			stats: (sellerId: number) => `/seller/${sellerId}/stats`,

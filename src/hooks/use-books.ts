@@ -1,18 +1,17 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Book, GetBooksParams } from '@/lib/@types'
+import { Listing, GetListingsParams, PaginationMeta } from '@/lib/@types'
 import { getBooks } from '@/services/books'
-import { Pagination } from '@/lib/@types'
 
 export const useBooks = ({
 	q,
 	category_id,
 	page = 0,
 	limit = 20,
-}: GetBooksParams = {}) => {
-	const [books, setBooks] = useState<Book[]>([])
-	const [pagination, setPagination] = useState<Pagination | null>(null)
+}: GetListingsParams = {}) => {
+	const [books, setBooks] = useState<Listing[]>([])
+	const [pagination, setPagination] = useState<PaginationMeta | null>(null)
 	const [loading, setLoading] = useState(true)
 	const [error, setError] = useState<string | null>(null)
 
@@ -28,7 +27,7 @@ export const useBooks = ({
 				})
 
 				setBooks(res.data)
-				setPagination(res.pagination)
+				setPagination(res.meta)
 			} catch {
 				setError('Failed to fetch books')
 			} finally {

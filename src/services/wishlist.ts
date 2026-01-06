@@ -23,12 +23,12 @@ import { api } from '@/lib/axios'
 // Simple Wishlist API (matches WishlistController)
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const getWishlistItems = async (): Promise<WishlistResponse> => {
+export const getWishlistItems = async (): Promise<WishlistResponse['result']> => {
 	const { data } = await api.get<WishlistApiResponse>(apiEndpoints.wishlist.list)
 	return data.result
 }
 
-export const addToWishlist = async (listingId: number): Promise<WishlistItem> => {
+export const addToWishlist = async (listingId: number): Promise<WishlistItemApiResponse['result']> => {
 	const { data } = await api.post<WishlistItemApiResponse>(
 		apiEndpoints.wishlist.add(listingId)
 	)
@@ -102,12 +102,12 @@ export const getCollectionOfWishlist = async (
 export const deleteBookOfCollection = async (
 	dto: DeleteBookOfCollectionDto,
 ) => {
-	const { collectionId, bookId } = dto
+	const { collectionId, listingId } = dto
 	const response = await api.patch<DeleteBookOfCollectionResponse>(
-		apiEndpoints.wishlist.deleteBookOfCollection(collectionId, bookId),
+		apiEndpoints.wishlist.deleteBookOfCollection(collectionId, listingId),
 		{
 			collectionId,
-			bookId,
+			listingId,
 		},
 	)
 	return response.data

@@ -171,7 +171,7 @@ export default function PaymentPage() {
 											: 'bg-indigo-600 hover:bg-indigo-700'
 									}`}
 								>
-									{isProcessing ? 'Processing...' : `Pay $${((cart?.totalPrice || 0) - (cart?.discount || 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+									{isProcessing ? 'Processing...' : `Pay $${(cart?.summary?.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
 								</button>
 							</div>
 						</div>
@@ -180,7 +180,7 @@ export default function PaymentPage() {
 
 				{/* Order Summary */}
 				<div className='lg:col-span-1'>
-					<OrderSummary cart={cart || null} discount={cart?.discount} />
+					<OrderSummary cart={cart || null} discount={cart?.summary?.discount} />
 				</div>
 			</div>
 		</>

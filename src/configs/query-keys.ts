@@ -42,7 +42,7 @@ export const queryKeys = {
 		all: ['orders'],
 		detail: (orderId: string) => ['order', orderId],
 		list: ['orders'],
-		myOrders: (params?: Record<string, unknown>) => ['my-orders', params],
+		myOrders: (params?: object) => ['my-orders', params],
 	},
 	listings: {
 		all: 'listings',

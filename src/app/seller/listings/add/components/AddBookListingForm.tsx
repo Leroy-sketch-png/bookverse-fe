@@ -23,7 +23,7 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useCreateBookListing } from '@/hooks/use-seller'
-import { ListingStatus } from '@/lib/@types/book.type'
+import { ListingStatus } from '@/lib/enums'
 
 const bookCategories = [
 	{ value: 'fiction', label: 'Fiction' },

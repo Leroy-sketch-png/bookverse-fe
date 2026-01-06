@@ -55,20 +55,23 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 	const [cancelReason, setCancelReason] = useState('Changed my mind')
 
 	const statusLabel: Record<OrderStatus, string> = {
-		pending: 'Pending',
-		processing: 'Processing',
-		shipped: 'Shipped',
-		delivered: 'Delivered',
-		cancelled: 'Cancelled',
+		PENDING: 'Pending',
+		CONFIRMED: 'Confirmed',
+		PROCESSING: 'Processing',
+		SHIPPED: 'Shipped',
+		DELIVERED: 'Delivered',
+		CANCELLED: 'Cancelled',
+		REFUNDED: 'Refunded',
 	}
 
 	const statusVariant = (status: OrderStatus) => {
 		switch (status) {
-			case 'delivered':
+			case 'DELIVERED':
 				return 'default'
-			case 'shipped':
+			case 'SHIPPED':
 				return 'secondary'
-			case 'cancelled':
+			case 'CANCELLED':
+			case 'REFUNDED':
 				return 'destructive'
 			default:
 				return 'outline'
@@ -77,13 +80,14 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 
 	const StatusIcon = ({ status }: { status: OrderStatus }) => {
 		switch (status) {
-			case 'delivered':
+			case 'DELIVERED':
 				return <CheckCircle2 className='w-5 h-5 text-green-500' />
-			case 'shipped':
+			case 'SHIPPED':
 				return <Truck className='w-5 h-5 text-blue-500' />
-			case 'cancelled':
+			case 'CANCELLED':
+			case 'REFUNDED':
 				return <XCircle className='w-5 h-5 text-red-500' />
-			case 'processing':
+			case 'PROCESSING':
 				return <Package className='w-5 h-5 text-yellow-500' />
 			default:
 				return <Clock className='w-5 h-5 text-slate-500' />
@@ -103,7 +107,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 	const formatPrice = (price: number) =>
 		`$${price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
-	const canCancel = order && ['pending', 'processing'].includes(order.status)
+	const canCancel = order && ['PENDING', 'PROCESSING'].includes(order.status)
 
 	const handleCancelOrder = async () => {
 		if (!order) return
@@ -232,14 +236,14 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 				<CardContent>
 					<div className='divide-y'>
 						{order.items.map((item) => {
-							const primaryPhoto = item.listing.photos?.find(p => p.isPrimary)?.url || item.listing.photos?.[0]?.url
+							const primaryPhoto = item.listing.book.coverImage
 							return (
 							<div key={item.id} className='flex gap-4 py-4 first:pt-0 last:pb-0'>
 								<div className='relative w-16 h-20 bg-slate-100 rounded overflow-hidden flex-shrink-0'>
 									{primaryPhoto ? (
 										<Image
 											src={primaryPhoto}
-											alt={item.listing.bookTitle}
+											alt={item.listing.book.title}
 											fill
 											className='object-cover'
 										/>
@@ -254,7 +258,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 										href={`/books/${item.listing.id}`}
 										className='font-medium hover:text-primary transition-colors line-clamp-1'
 									>
-										{item.listing.bookTitle}
+										{item.listing.book.title}
 									</Link>
 									<p className='text-sm text-muted-foreground'>
 										Qty: {item.quantity}
@@ -279,22 +283,22 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 					<div className='space-y-2'>
 						<div className='flex justify-between text-sm'>
 							<span className='text-muted-foreground'>Subtotal</span>
-							<span>{formatPrice(order.subtotal)}</span>
+							<span>{formatPrice(order.summary.subtotal)}</span>
 						</div>
 						<div className='flex justify-between text-sm'>
 							<span className='text-muted-foreground'>Shipping</span>
-							<span>{formatPrice(order.shippingFee)}</span>
+							<span>{formatPrice(order.summary.shipping)}</span>
 						</div>
-						{order.discount > 0 && (
+						{order.summary.discount > 0 && (
 							<div className='flex justify-between text-sm text-green-600'>
 								<span>Discount</span>
-								<span>-{formatPrice(order.discount)}</span>
+								<span>-{formatPrice(order.summary.discount)}</span>
 							</div>
 						)}
 						<Separator />
 						<div className='flex justify-between font-semibold text-lg'>
 							<span>Total</span>
-							<span>{formatPrice(order.total)}</span>
+							<span>{formatPrice(order.summary.total)}</span>
 						</div>
 					</div>
 				</CardContent>
@@ -310,23 +314,23 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 				</CardHeader>
 				<CardContent>
 					<div className='text-sm space-y-1'>
-						<p className='font-medium'>{order.shippingAddress.fullName}</p>
-						<p className='text-muted-foreground'>{order.shippingAddress.phoneNumber}</p>
+						<p className='font-medium'>{order.shipping.address.fullName}</p>
+						<p className='text-muted-foreground'>{order.shipping.address.phone}</p>
 						<p className='text-muted-foreground'>
-							{order.shippingAddress.addressLine1}
-							{order.shippingAddress.addressLine2 &&
-								`, ${order.shippingAddress.addressLine2}`}
+							{order.shipping.address.addressLine1}
+							{order.shipping.address.addressLine2 &&
+								`, ${order.shipping.address.addressLine2}`}
 						</p>
 						<p className='text-muted-foreground'>
-							{order.shippingAddress.city}, {order.shippingAddress.postalCode}
+							{order.shipping.address.city}{order.shipping.address.postalCode && `, ${order.shipping.address.postalCode}`}
 						</p>
-						<p className='text-muted-foreground'>{order.shippingAddress.country}</p>
+						{order.shipping.address.country && <p className='text-muted-foreground'>{order.shipping.address.country}</p>}
 					</div>
 				</CardContent>
 			</Card>
 
 			{/* Tracking Info */}
-			{order.trackingNumber && (
+			{order.shipping.trackingNumber && (
 				<Card>
 					<CardHeader>
 						<CardTitle className='text-lg flex items-center gap-2'>
@@ -338,7 +342,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 						<div className='text-sm space-y-1'>
 							<p>
 								<span className='text-muted-foreground'>Tracking #:</span>{' '}
-								<span className='font-mono'>{order.trackingNumber}</span>
+								<span className='font-mono'>{order.shipping.trackingNumber}</span>
 							</p>
 						</div>
 					</CardContent>

@@ -1,5 +1,6 @@
 import { apiEndpoints } from '@/configs/apis'
-import { ApiResponse, Author, Category, ListingStatus } from '@/lib/@types'
+import { ApiResponse, Author, Category } from '@/lib/@types'
+import { ListingStatus } from '@/lib/enums'
 import { api } from '@/lib/axios'
 
 // Types matching backend PagedResponse<ListingResponse>

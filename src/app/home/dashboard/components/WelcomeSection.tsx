@@ -3,9 +3,10 @@
 import { motion } from 'framer-motion'
 import { HeartIcon, Search, Sparkles } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import type { User } from '@/lib/@types/user.type'
 
 interface WelcomeSectionProps {
-	user: { fullName: string; displayName: string } | null
+	user: User | null
 }
 
 const getGreeting = () => {
@@ -47,7 +48,7 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 					<h2 className='text-2xl font-semibold text-slate-900'>
 						Welcome back,{' '}
 						<span className='bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent'>
-							{user?.displayName || 'Reader'}
+						{user?.profile?.displayName || user?.username || 'Reader'}
 						</span>
 					</h2>
 				</div>

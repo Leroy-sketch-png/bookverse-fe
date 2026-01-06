@@ -73,7 +73,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			icon: HeartIcon,
 			href: '/home/my-account?tab=wishlist',
 		},
-		...(user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
+		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
 					{
 						name: 'Seller',

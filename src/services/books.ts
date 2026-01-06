@@ -4,6 +4,7 @@ import {
 	BooksResult,
 	CreateReviewDto,
 	GetBooksParams,
+	ListingDetail,
 	ReviewResponse,
 	ReviewsListResponse,
 	UpdateReviewDto,
@@ -27,8 +28,8 @@ export const getBooks = async (
 	return res.data.result
 }
 
-export const getListingById = async (id: string): Promise<Book> => {
-	const res = await api.get<ApiResponse<Book>>(apiEndpoints.book.getById(id))
+export const getListingById = async (id: string): Promise<ListingDetail> => {
+	const res = await api.get<ApiResponse<ListingDetail>>(apiEndpoints.book.getById(id))
 	return res.data.result
 }
 
@@ -54,8 +55,8 @@ export const createReview = async (
 	data: CreateReviewDto,
 ): Promise<ReviewResponse> => {
 	const response = await api.post<ReviewResponse>(
-		apiEndpoints.book.reviews.create(data.bookId),
-		{ rating: data.rating, comment: data.comment },
+		apiEndpoints.book.reviews.create(String(data.listingId)),
+		{ rating: data.rating, comment: data.comment, orderId: data.orderId },
 	)
 	return response.data
 }

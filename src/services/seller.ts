@@ -81,14 +81,15 @@ export const createBookListing = async (
 	formData.append('title', data.title)
 	formData.append('author', data.author)
 	if (data.isbn) formData.append('isbn', data.isbn)
-	formData.append('publisher', data.publisher)
-	formData.append('publishYear', data.publishYear.toString())
+	if (data.publisher) formData.append('publisher', data.publisher)
+	if (data.publishYear) formData.append('publishYear', data.publishYear.toString())
 	formData.append('category', data.category)
 	formData.append('condition', data.condition)
 	formData.append('price', data.price.toString())
+	if (data.originalPrice) formData.append('originalPrice', data.originalPrice.toString())
 	formData.append('stock', data.stock.toString())
 	formData.append('description', data.description)
-	formData.append('status', data.status || 'active')
+	formData.append('status', data.status || 'ACTIVE')
 
 	data.images.forEach(image => {
 		formData.append('images', image)
@@ -107,7 +108,7 @@ export const createBookListing = async (
 }
 
 export const getBookListing = async (
-	id: string,
+	id: number,
 ): Promise<BookListingResponse> => {
 	const response = await api.get<BookListingResponse>(
 		apiEndpoints.seller.listing(id),
@@ -116,7 +117,7 @@ export const getBookListing = async (
 }
 
 export const updateBookListing = async (
-	id: string,
+	id: number,
 	data: BookListingDto,
 ): Promise<BookListingResponse> => {
 	const formData = new FormData()
@@ -124,13 +125,15 @@ export const updateBookListing = async (
 	formData.append('title', data.title)
 	formData.append('author', data.author)
 	if (data.isbn) formData.append('isbn', data.isbn)
-	formData.append('publisher', data.publisher)
-	formData.append('publishYear', data.publishYear.toString())
+	if (data.publisher) formData.append('publisher', data.publisher)
+	if (data.publishYear) formData.append('publishYear', data.publishYear.toString())
 	formData.append('category', data.category)
 	formData.append('condition', data.condition)
 	formData.append('price', data.price.toString())
+	if (data.originalPrice) formData.append('originalPrice', data.originalPrice.toString())
 	formData.append('stock', data.stock.toString())
 	formData.append('description', data.description)
+	if (data.status) formData.append('status', data.status)
 
 	data.images.forEach(image => {
 		formData.append('images', image)
@@ -149,7 +152,7 @@ export const updateBookListing = async (
 }
 
 export const deleteBookListing = async (
-	id: string,
+	id: number,
 ): Promise<{ code: number; message: string }> => {
 	const response = await api.delete<{ code: number; message: string }>(
 		apiEndpoints.seller.listing(id),
@@ -189,7 +192,7 @@ export const getSellerOrdersPaginated = async (
 }
 
 export const updateOrderStatus = async (
-	id: string,
+	id: number,
 	data: UpdateOrderStatusDto,
 ): Promise<UpdateOrderStatusResponse> => {
 	const response = await api.patch<UpdateOrderStatusResponse>(
@@ -344,7 +347,7 @@ export const getPromotions = async (): Promise<PromotionsListResponse> => {
 	return response.data
 }
 
-export const getPromotion = async (id: string): Promise<PromotionResponse> => {
+export const getPromotion = async (id: number): Promise<PromotionResponse> => {
 	const response = await api.get<PromotionResponse>(
 		apiEndpoints.seller.promotions.get(id),
 	)
@@ -362,7 +365,7 @@ export const createPromotion = async (
 }
 
 export const updatePromotion = async (
-	id: string,
+	id: number,
 	data: UpdatePromotionDto,
 ): Promise<PromotionResponse> => {
 	const response = await api.patch<PromotionResponse>(
@@ -373,7 +376,7 @@ export const updatePromotion = async (
 }
 
 export const deletePromotion = async (
-	id: string,
+	id: number,
 ): Promise<{ code: number; message: string }> => {
 	const response = await api.delete<{ code: number; message: string }>(
 		apiEndpoints.seller.promotions.delete(id),

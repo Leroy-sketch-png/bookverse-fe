@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
-import { ProApplicationStatus as StatusType } from '@/lib/@types'
+import { ApplicationStatus } from '@/lib/@types'
 import {
 	AlertCircle,
 	CheckCircle2,
@@ -14,7 +14,7 @@ import {
 import Link from 'next/link'
 
 interface ProApplicationStatusProps {
-	status: StatusType
+	status: ApplicationStatus
 	businessName: string
 	submittedAt: string
 	reviewStartedAt?: string
@@ -24,8 +24,18 @@ interface ProApplicationStatusProps {
 	onReapply?: () => void
 }
 
-const statusConfig = {
-	pending: {
+const statusConfig: Record<
+	ApplicationStatus,
+	{
+		icon: typeof Clock
+		color: string
+		bgColor: string
+		borderColor: string
+		title: string
+		description: string
+	}
+> = {
+	PENDING: {
 		icon: Clock,
 		color: 'text-yellow-600',
 		bgColor: 'bg-yellow-50',
@@ -33,7 +43,7 @@ const statusConfig = {
 		title: 'Application Submitted',
 		description: 'Your PRO seller application is in the queue for review.',
 	},
-	under_review: {
+	UNDER_REVIEW: {
 		icon: FileSearch,
 		color: 'text-blue-600',
 		bgColor: 'bg-blue-50',
@@ -42,7 +52,7 @@ const statusConfig = {
 		description:
 			'Our team is currently reviewing your application. This usually takes 2-3 business days.',
 	},
-	approved: {
+	APPROVED: {
 		icon: CheckCircle2,
 		color: 'text-green-600',
 		bgColor: 'bg-green-50',
@@ -51,7 +61,7 @@ const statusConfig = {
 		description:
 			"Your PRO seller application has been approved! You now have access to all PRO features.",
 	},
-	rejected: {
+	REJECTED: {
 		icon: XCircle,
 		color: 'text-red-600',
 		bgColor: 'bg-red-50',
@@ -59,15 +69,6 @@ const statusConfig = {
 		title: 'Application Not Approved',
 		description:
 			'Unfortunately, your application was not approved at this time.',
-	},
-	additional_info_needed: {
-		icon: AlertCircle,
-		color: 'text-orange-600',
-		bgColor: 'bg-orange-50',
-		borderColor: 'border-orange-200',
-		title: 'Additional Information Required',
-		description:
-			'We need more information to process your application. Please check your email for details.',
 	},
 }
 
@@ -154,7 +155,7 @@ export default function ProApplicationStatus({
 			</div>
 
 			{/* Rejection Reason */}
-			{status === 'rejected' && reason && (
+			{status === 'REJECTED' && reason && (
 				<div className='bg-red-50 border border-red-200 rounded-lg p-4'>
 					<h4 className='font-semibold text-red-800 mb-2'>Reason</h4>
 					<p className='text-red-700 text-sm'>{reason}</p>
@@ -162,7 +163,7 @@ export default function ProApplicationStatus({
 			)}
 
 			{/* Reapply Section */}
-			{status === 'rejected' && (
+			{status === 'REJECTED' && (
 				<div className='space-y-3'>
 					{canReapplyNow ? (
 						<Button onClick={onReapply} className='w-full' size='lg'>
@@ -178,7 +179,7 @@ export default function ProApplicationStatus({
 			)}
 
 			{/* Approved CTA */}
-			{status === 'approved' && (
+			{status === 'APPROVED' && (
 				<Link href={routes.seller.dashboard}>
 					<Button className='w-full' size='lg'>
 						Go to PRO Dashboard
@@ -187,7 +188,7 @@ export default function ProApplicationStatus({
 			)}
 
 			{/* Pending/Under Review Info */}
-			{(status === 'pending' || status === 'under_review') && (
+			{(status === 'PENDING' || status === 'UNDER_REVIEW') && (
 				<div className='text-center text-gray-500 text-sm'>
 					<p>We&apos;ll notify you by email when we have an update.</p>
 					<p className='mt-1'>

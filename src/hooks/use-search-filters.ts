@@ -1,11 +1,11 @@
 'use client'
 
-import { Book } from '@/lib/@types'
+import { Listing } from '@/lib/@types'
 import debounce from 'lodash/debounce'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 type UseSearchParams = {
-	data: Book[]
+	data: Listing[]
 	debounceMs?: number
 }
 
@@ -61,65 +61,67 @@ export function useSearchFilters({ data, debounceMs = 400 }: UseSearchParams) {
 		MAIN LOGIC
 	----------------------------- */
 	const result = useMemo(() => {
-		let books = [...data]
+		let listings = [...data]
 
 		/* 🔍 SEARCH */
 		if (keyword.trim()) {
 			const q = keyword.toLowerCase()
 
-			books = books.filter(b =>
+			listings = listings.filter(listing =>
 				[
-					b.title,
-					b.seller.displayName,
-					...b.authors.map(a => a.name),
-					...b.categories.map(c => c.name),
+					listing.book.title,
+					listing.seller.name,
+					...listing.book.authors.map(a => a.name),
+					listing.category.name,
 				].some(field => field.toLowerCase().includes(q)),
 			)
 		}
 
 		/* 🏷 FILTERS */
 		if (activeFilters.includes('On Sale')) {
-			books = books.filter(b => Boolean(b.discount))
+			// On sale = originalPrice exists and is higher than finalPrice
+			listings = listings.filter(
+				listing =>
+					listing.originalPrice && listing.originalPrice > listing.finalPrice,
+			)
 		}
 
 		if (activeFilters.includes('Top Rated')) {
-			books = books.filter(b => b.seller.stats.averageRating >= 4.5)
+			listings = listings.filter(listing => listing.seller.rating >= 4.5)
 		}
 
 		if (activeFilters.includes('Pro Seller')) {
-			books = books.filter(b => b.seller.isProSeller)
+			listings = listings.filter(listing => listing.seller.isPro)
 		}
 
 		/* 🔀 SORT */
 		switch (sortBy) {
 			case 'Price: Low to High':
-				books.sort((a, b) => a.finalPrice - b.finalPrice)
+				listings.sort((a, b) => a.finalPrice - b.finalPrice)
 				break
 
 			case 'Price: High to Low':
-				books.sort((a, b) => b.finalPrice - a.finalPrice)
+				listings.sort((a, b) => b.finalPrice - a.finalPrice)
 				break
 
 			case 'Highest Rated':
-				books.sort(
-					(a, b) => b.seller.stats.averageRating - a.seller.stats.averageRating,
-				)
+				listings.sort((a, b) => b.seller.rating - a.seller.rating)
 				break
 
 			case 'Newest':
-				books.sort(
+				// Sort by createdAt (listing creation date)
+				listings.sort(
 					(a, b) =>
-						new Date(b.publicationDate).getTime() -
-						new Date(a.publicationDate).getTime(),
+						new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
 				)
 				break
 
 			default:
-				// Best Match → giữ nguyên thứ tự backend / mock
+				// Best Match → keep backend/mock order
 				break
 		}
 
-		return books
+		return listings
 	}, [data, keyword, activeFilters, sortBy])
 
 	return {

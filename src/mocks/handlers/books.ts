@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { http, HttpResponse } from 'msw'
 import { wrapResponse, delay, notFoundResponse } from '../utils'
 import { mockBooks } from '../data/mockData'

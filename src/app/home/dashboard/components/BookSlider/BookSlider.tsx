@@ -1,7 +1,7 @@
 'use client'
 
 import BookSlide from '@/components/BookSlide'
-import { Book } from '@/lib/@types'
+import { Listing } from '@/lib/@types'
 import { ChevronLeft, ChevronRight, BookOpen } from 'lucide-react'
 import { useRef } from 'react'
 import 'swiper/css'
@@ -11,7 +11,7 @@ import { Autoplay, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
 interface BookSliderProps {
-	books: Book[]
+	books: Listing[]
 	title?: string
 	subtitle?: string
 }
@@ -94,9 +94,9 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 					swiper.navigation.update()
 				}}
 			>
-				{books.map(book => (
-					<SwiperSlide key={book.id} className='pb-6'>
-						<BookSlide book={book} />
+				{books.map(listing => (
+					<SwiperSlide key={listing.id} className='pb-6'>
+						<BookSlide listing={listing} />
 					</SwiperSlide>
 				))}
 			</Swiper>

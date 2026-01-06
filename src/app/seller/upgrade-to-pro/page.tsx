@@ -46,7 +46,7 @@ export default function UpgradeToProPage() {
 	const shouldShowForm =
 		showForm || // User clicked "reapply"
 		!hasExistingApplication || // No application exists
-		(application?.status === 'rejected' &&
+		(application?.status === 'REJECTED' &&
 			application?.canReapplyAfter &&
 			new Date(application.canReapplyAfter) <= new Date()) // Can reapply
 

@@ -85,7 +85,7 @@ export function useCreateBookListing() {
 	})
 }
 
-export function useGetBookListing(id: string) {
+export function useGetBookListing(id: number) {
 	return useQuery({
 		queryKey: [queryKeys.seller.listing, id],
 		queryFn: () => getBookListing(id),
@@ -98,7 +98,7 @@ export function useUpdateBookListing() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: ({ id, data }: { id: string; data: BookListingDto }) =>
+		mutationFn: ({ id, data }: { id: number; data: BookListingDto }) =>
 			updateBookListing(id, data),
 		onSuccess: () => {
 			toast.success('Listing updated successfully!')
@@ -141,7 +141,7 @@ export function useUpdateOrderStatus() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: ({ id, data }: { id: string; data: UpdateOrderStatusDto }) =>
+		mutationFn: ({ id, data }: { id: number; data: UpdateOrderStatusDto }) =>
 			updateOrderStatus(id, data),
 		onSuccess: () => {
 			toast.success('Order status updated successfully!')
@@ -250,7 +250,7 @@ export function useBulkUploadBooks() {
 	return useMutation({
 		mutationFn: bulkUploadBooks,
 		onSuccess: data => {
-			const count = data.result?.length || 0
+			const count = data.result?.successCount || 0
 			toast.success(`Successfully uploaded ${count} books!`)
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
 			router.push(routes.seller.listings)
@@ -267,7 +267,7 @@ export function useGetPromotions() {
 	})
 }
 
-export function useGetPromotion(id: string) {
+export function useGetPromotion(id: number) {
 	return useQuery({
 		queryKey: [queryKeys.seller.promotion, id],
 		queryFn: () => getPromotion(id),
@@ -295,7 +295,7 @@ export function useUpdatePromotion() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: ({ id, data }: { id: string; data: UpdatePromotionDto }) =>
+		mutationFn: ({ id, data }: { id: number; data: UpdatePromotionDto }) =>
 			updatePromotion(id, data),
 		onSuccess: () => {
 			toast.success('Promotion updated successfully!')

@@ -1,5 +1,15 @@
 'use client'
 
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -48,6 +58,9 @@ type SortOrder = SellerListingsParams['sortOrder']
 const ITEMS_PER_PAGE_OPTIONS = [10, 20, 50]
 const DEFAULT_PAGE_SIZE = 10
 
+// Delete confirmation state type
+type DeleteConfirmation = { type: 'single'; id: number; title: string } | { type: 'bulk'; count: number } | null
+
 const ProductsTab = () => {
 	const user = useUserStore(state => state.user)
 	const { mutate: deleteListing, isPending: isDeleting } =
@@ -63,7 +76,10 @@ const ProductsTab = () => {
 	const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
 
 	// Bulk selection state
-	const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
+	const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
+
+	// Delete confirmation dialog state
+	const [deleteConfirmation, setDeleteConfirmation] = useState<DeleteConfirmation>(null)
 
 	// Debounce search input to avoid excessive API calls
 	const debouncedSearch = useDebounce(searchInput, 300)
@@ -151,19 +167,33 @@ const ProductsTab = () => {
 		}
 	}, [listings, pagination])
 
+	// Bulk selection helpers (defined early for use in other handlers)
+	const clearSelection = useCallback(() => {
+		setSelectedIds(new Set())
+	}, [])
+
 	// Handlers
 	const handleDelete = useCallback(
-		(id: string, title: string) => {
-			if (
-				confirm(
-					`Are you sure you want to delete "${title}"? This action cannot be undone.`,
-				)
-			) {
-				deleteListing(id)
-			}
+		(id: number, title: string) => {
+			setDeleteConfirmation({ type: 'single', id, title })
 		},
-		[deleteListing],
+		[],
 	)
+
+	const confirmDelete = useCallback(() => {
+		if (!deleteConfirmation) return
+		
+		if (deleteConfirmation.type === 'single') {
+			deleteListing(deleteConfirmation.id)
+		} else {
+			// Bulk delete
+			selectedIds.forEach(id => {
+				deleteListing(id)
+			})
+			clearSelection()
+		}
+		setDeleteConfirmation(null)
+	}, [deleteConfirmation, deleteListing, selectedIds, clearSelection])
 
 	const handleSort = useCallback(
 		(field: SortField) => {
@@ -214,7 +244,7 @@ const ProductsTab = () => {
 		}
 	}, [listings, selectedIds.size])
 
-	const toggleSelectOne = useCallback((id: string) => {
+	const toggleSelectOne = useCallback((id: number) => {
 		setSelectedIds(prev => {
 			const newSet = new Set(prev)
 			if (newSet.has(id)) {
@@ -226,23 +256,9 @@ const ProductsTab = () => {
 		})
 	}, [])
 
-	const clearSelection = useCallback(() => {
-		setSelectedIds(new Set())
-	}, [])
-
 	const handleBulkDelete = useCallback(() => {
 		const count = selectedIds.size
-		if (
-			confirm(
-				`Are you sure you want to delete ${count} listing${count > 1 ? 's' : ''}? This action cannot be undone.`,
-			)
-		) {
-			// Delete each selected listing
-			selectedIds.forEach(id => {
-				deleteListing(id)
-			})
-			clearSelection()
-		}
+		setDeleteConfirmation({ type: 'bulk', count })
 	}, [selectedIds, deleteListing, clearSelection])
 
 	// Export listings to CSV
@@ -932,6 +948,34 @@ const ProductsTab = () => {
 					/>
 				</div>
 			)}
+
+			{/* Delete Confirmation Dialog */}
+			<AlertDialog open={!!deleteConfirmation} onOpenChange={() => setDeleteConfirmation(null)}>
+				<AlertDialogContent>
+					<AlertDialogHeader>
+						<AlertDialogTitle>
+							{deleteConfirmation?.type === 'bulk' 
+								? `Delete ${deleteConfirmation.count} listing${deleteConfirmation.count > 1 ? 's' : ''}?`
+								: 'Delete listing?'}
+						</AlertDialogTitle>
+						<AlertDialogDescription>
+							{deleteConfirmation?.type === 'bulk' 
+								? `Are you sure you want to delete ${deleteConfirmation.count} selected listing${deleteConfirmation.count > 1 ? 's' : ''}? This action cannot be undone.`
+								: `Are you sure you want to delete "${deleteConfirmation?.title}"? This action cannot be undone.`}
+						</AlertDialogDescription>
+					</AlertDialogHeader>
+					<AlertDialogFooter>
+						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogAction 
+							onClick={confirmDelete} 
+							className='bg-red-600 hover:bg-red-700'
+							disabled={isDeleting}
+						>
+							{isDeleting ? 'Deleting...' : 'Delete'}
+						</AlertDialogAction>
+					</AlertDialogFooter>
+				</AlertDialogContent>
+			</AlertDialog>
 		</div>
 	)
 }

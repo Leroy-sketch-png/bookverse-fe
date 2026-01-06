@@ -1,3 +1,8 @@
+/**
+ * Analytics types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ * Used for seller dashboard and PRO seller analytics
+ */
+
 export type AnalyticsPeriod = '7d' | '30d' | '90d' | '1y'
 
 export type RevenueData = {
@@ -44,8 +49,12 @@ export type RatingData = {
 	count: number
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Product Performance (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
 export type ProductPerformance = {
-	productId: string
+	listingId: number // Changed from productId: string
 	title: string
 	imageUrl?: string
 	price: number
@@ -57,9 +66,12 @@ export type ProductPerformance = {
 
 export type TopProductsResponse = {
 	code: number
-	message: string
 	result: ProductPerformance[]
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Traffic Analytics (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
 
 export type TrafficSource = {
 	source: 'direct' | 'organic' | 'social' | 'referral' | 'email'
@@ -75,9 +87,12 @@ export type TrafficSourcesData = {
 
 export type TrafficSourcesResponse = {
 	code: number
-	message: string
 	result: TrafficSourcesData
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Conversion Funnel (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
 
 export type ConversionFunnelStep = {
 	stage: 'views' | 'wishlist' | 'cart' | 'checkout' | 'purchase'
@@ -92,9 +107,12 @@ export type ConversionFunnelData = {
 
 export type ConversionFunnelResponse = {
 	code: number
-	message: string
 	result: ConversionFunnelData
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Customer Insights (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
 
 export type CustomerInsights = {
 	totalCustomers: number
@@ -112,11 +130,13 @@ export type CustomerInsights = {
 
 export type CustomerInsightsResponse = {
 	code: number
-	message: string
 	result: CustomerInsights
 }
 
-// Revenue Trend Types
+// ─────────────────────────────────────────────────────────────────────────────
+// Revenue Trend (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
 export type RevenueTrendDataPoint = {
 	date: string // Format: "YYYY-MM-DD"
 	revenue: number
@@ -138,6 +158,5 @@ export type RevenueTrend = {
 
 export type RevenueTrendResponse = {
 	code: number
-	message: string
 	result: RevenueTrend
 }

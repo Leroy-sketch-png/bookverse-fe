@@ -94,9 +94,9 @@ const CategoryBooks = ({ categoryId }: CategoryBooksProps) => {
 					swiper.navigation.update()
 				}}
 			>
-				{books.map(book => (
-					<SwiperSlide key={book.id} className='pb-4'>
-						<BookSlide book={book} />
+				{books.map(listing => (
+					<SwiperSlide key={listing.id} className='pb-4'>
+						<BookSlide listing={listing} />
 					</SwiperSlide>
 				))}
 			</Swiper>

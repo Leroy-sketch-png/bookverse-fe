@@ -1,29 +1,33 @@
-import { Book } from '@/lib/@types'
+import { Listing } from '@/lib/@types'
 import { BadgeCheck } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
 interface Props {
-	book: Book
+	listing: Listing
+	/** @deprecated Use listing prop instead */
+	book?: Listing
 }
 
-const NewReleaseCard = ({ book }: Props) => {
-	const authorName = book.authors?.[0]?.name ?? 'Unknown author'
-	const categoryName = book.categories?.[0]?.name
+const NewReleaseCard = ({ listing, book }: Props) => {
+	// Support legacy 'book' prop during migration
+	const item = listing || book
 
-	const releaseDate = new Date(book.publicationDate).toLocaleDateString(
-		'en-US',
-		{
-			year: 'numeric',
-			month: 'short',
-		},
-	)
+	if (!item) return null
 
-	const formatPrice = (price: number, currency: string) =>
-		`${price.toLocaleString('vi-VN')} ${currency}`
+	const authorName = item.book?.authors?.[0]?.name ?? 'Unknown author'
+	const categoryName = item.category?.name
+
+	const formatPrice = (price: number) =>
+		`$${price.toLocaleString(undefined, { minimumFractionDigits: 2 })}`
+
+	const hasDiscount = item.originalPrice && item.originalPrice > item.price
+	const discountPercent = hasDiscount
+		? Math.round(((item.originalPrice! - item.price) / item.originalPrice!) * 100)
+		: 0
 
 	return (
-		<Link href={`/books/${book.id}`} className='block h-full'>
+		<Link href={`/books/${item.id}`} className='block h-full'>
 			<div
 				className='
 					group h-full bg-white rounded-2xl
@@ -35,8 +39,8 @@ const NewReleaseCard = ({ book }: Props) => {
 				{/* ================= COVER ================= */}
 				<div className='relative h-56 bg-slate-100 rounded-t-2xl overflow-hidden'>
 					<Image
-						src={book.coverImageUrl}
-						alt={book.title}
+						src={item.book?.coverImage || item.photos?.[0] || '/images/book-placeholder.png'}
+						alt={item.book?.title || 'Book'}
 						fill
 						className='object-cover group-hover:scale-105 transition-transform duration-300'
 					/>
@@ -47,18 +51,16 @@ const NewReleaseCard = ({ book }: Props) => {
 					</span>
 
 					{/* Discount badge */}
-					{book.discount && (
+					{hasDiscount && (
 						<span className='absolute top-3 right-3 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full'>
-							{book.discount.type === 'PERCENT'
-								? `-${book.discount.value}%`
-								: `-${book.discount.value.toLocaleString('vi-VN')}₫`}
+							-{discountPercent}%
 						</span>
 					)}
 				</div>
 
 				{/* ================= CONTENT ================= */}
 				<div className='p-4 flex flex-col h-[200px]'>
-					{/* Category (giữ chỗ) */}
+					{/* Category */}
 					<span className='text-xs text-indigo-600 font-medium mb-1 min-h-[1.25rem]'>
 						{categoryName ?? ''}
 					</span>
@@ -77,7 +79,7 @@ const NewReleaseCard = ({ book }: Props) => {
 			group-hover:bg-clip-text
 		'
 					>
-						{book.title}
+						{item.book?.title || 'Untitled'}
 					</h3>
 
 					{/* Author */}
@@ -87,8 +89,8 @@ const NewReleaseCard = ({ book }: Props) => {
 
 					{/* Seller */}
 					<div className='flex items-center gap-1 text-xs text-slate-500 mt-1 min-h-[1rem]'>
-						<span className='truncate'>{book.seller.displayName}</span>
-						{book.seller.isVerified && (
+						<span className='truncate'>{item.seller?.name}</span>
+						{item.seller?.isPro && (
 							<BadgeCheck className='w-3.5 h-3.5 text-indigo-600' />
 						)}
 					</div>
@@ -96,17 +98,17 @@ const NewReleaseCard = ({ book }: Props) => {
 					{/* Bottom */}
 					<div className='mt-auto flex items-end justify-between'>
 						<div>
-							{book.discount && (
+							{hasDiscount && (
 								<p className='text-xs text-slate-400 line-through'>
-									{formatPrice(book.price, book.currency)}
+									{formatPrice(item.originalPrice!)}
 								</p>
 							)}
 							<p className='text-lg font-bold text-indigo-600'>
-								{formatPrice(book.finalPrice, book.currency)}
+								{formatPrice(item.finalPrice || item.price)}
 							</p>
 						</div>
 
-						<p className='text-xs text-slate-400'>{releaseDate}</p>
+						<p className='text-xs text-slate-400'>Just released</p>
 					</div>
 				</div>
 			</div>

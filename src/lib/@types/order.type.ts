@@ -1,201 +1,243 @@
-import { Book } from '@/lib/@types/book.type'
+/**
+ * Order types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ */
 
-export type SellerOrder = {
-	id: string
-	orderNumber: string
-	status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
-	buyerName: string
-	buyerEmail: string
-	shippingAddress: {
-		street: string
-		city: string
-		state: string
-		zipCode: string
-	}
-	books: Array<{
-		listingId: string
-		title: string
-		image: string
-		quantity: number
-		price: number
-	}>
-	totalPrice: number
-	trackingNumber?: string
-	shippedAt?: Date
-	createdAt: Date
-	updatedAt: Date
-}
+import { OrderStatusEnum, PaymentStatusEnum } from '@/lib/enums'
+import { PaginatedResult, PaginationMeta } from './common.type'
 
-export type SellerOrdersResponse = {
-	code: number
-	message: string
-	result: SellerOrder[]
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// Order Status (UPPERCASE)
+// ─────────────────────────────────────────────────────────────────────────────
 
-export type UpdateOrderStatusDto = {
-	status: 'processing' | 'shipped'
-	trackingNumber?: string
-}
+export type OrderStatus = `${OrderStatusEnum}`
+export type PaymentStatus = `${PaymentStatusEnum}`
 
-export type UpdateOrderStatusResponse = {
-	code: number
-	message: string
-	result: SellerOrder
-}
-// Paginated Orders Types
-export type SellerOrdersParams = {
-	page?: number
-	limit?: number
-	search?: string
-	status?:
-		| 'all'
-		| 'pending'
-		| 'processing'
-		| 'shipped'
-		| 'delivered'
-		| 'cancelled'
-	sortBy?: 'createdAt' | 'totalPrice' | 'orderNumber'
-	sortOrder?: 'asc' | 'desc'
-	dateRange?: '7d' | '30d' | '3mo' | 'all'
-}
-
-export type PaginatedSellerOrdersResponse = {
-	code: number
-	message: string
-	result: {
-		orders: SellerOrder[]
-		pagination: {
-			total: number
-			page: number
-			limit: number
-			has_next: boolean
-		}
-	}
-}
-
-export type OrderStatus =
-	| 'pending'
-	| 'processing'
-	| 'shipped'
-	| 'delivered'
-	| 'cancelled'
-
-export interface Discount {
-	type: 'fixed' | 'percentage'
-	value: number
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// Shipping Address
+// ─────────────────────────────────────────────────────────────────────────────
 
 export interface ShippingAddress {
 	fullName: string
 	phone: string
-	street: string
+	addressLine1: string
+	addressLine2?: string
 	ward?: string
 	district: string
 	city: string
+	postalCode?: string
+	country?: string
 	note?: string
 }
 
-export interface OrderBookItem {
-	id: string
-	book: Book
-	quantity: number
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// Order Summary (nested financial data)
+// ─────────────────────────────────────────────────────────────────────────────
 
-export interface Order {
-	id: string
-	orderNumber: string
-	createdAt: string // ISO string from backend
-	status: OrderStatus
-
-	items: OrderBookItem[]
-
-	totalAmount: number
-	finalAmount: number
-	discount?: Discount
-
-	shippingAddress: ShippingAddress
+export interface OrderSummary {
+	subtotal: number
+	shipping: number
+	discount: number
+	total: number
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Buyer Order Types (per vision/features/buyer-flow.md §5)
+// Order Item
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type BuyerOrderItem = {
+export interface OrderItem {
 	id: number
 	listing: {
 		id: number
-		bookTitle: string
-		price: number
-		photos: Array<{ url: string; isPrimary: boolean }>
+		book: {
+			title: string
+			coverImage: string
+		}
+		condition: string
 	}
 	quantity: number
 	priceAtPurchase: number
 }
 
-export type BuyerOrderTimeline = {
-	status: string
+// ─────────────────────────────────────────────────────────────────────────────
+// Order Timeline
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface OrderTimeline {
+	status: OrderStatus
 	timestamp: string
 	note: string
 }
 
-export type BuyerOrder = {
-	id: string
+// ─────────────────────────────────────────────────────────────────────────────
+// Shipping Info
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface OrderShipping {
+	address: ShippingAddress
+	carrier?: string
+	trackingNumber?: string
+	trackingUrl?: string
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Core Order Types (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Order for buyer view
+ */
+export interface Order {
+	id: number
 	orderNumber: string
 	status: OrderStatus
-	items: BuyerOrderItem[]
-	subtotal: number
-	discount: number
-	shippingFee: number
-	total: number
-	paymentStatus: 'pending' | 'paid' | 'failed' | 'refunded'
-	shippingAddress: {
-		fullName: string
-		phoneNumber: string
-		addressLine1: string
-		addressLine2?: string
-		city: string
-		postalCode: string
-		country: string
+	seller: {
+		id: number
+		name: string
+		avatar: string | null
 	}
-	timeline?: BuyerOrderTimeline[]
-	trackingNumber?: string | null
-	estimatedDelivery?: string | null
+	items: OrderItem[]
+	summary: OrderSummary
+	paymentMethod: string
+	paymentStatus: PaymentStatus
+	shipping: OrderShipping
+	timeline?: OrderTimeline[]
+	estimatedDelivery?: string
 	createdAt: string
 	updatedAt?: string
 }
 
-export type BuyerOrdersParams = {
+/**
+ * Order for seller view
+ */
+export interface SellerOrder {
+	id: number
+	orderNumber: string
+	status: OrderStatus
+	buyer: {
+		id: number
+		name: string
+	}
+	items: OrderItem[]
+	summary: OrderSummary
+	shippingAddress: ShippingAddress
+	createdAt: string
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Order List Item (for order lists)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface OrderListItem {
+	id: number
+	orderNumber: string
+	status: OrderStatus
+	seller: {
+		id: number
+		name: string
+	}
+	itemCount: number
+	total: number
+	createdAt: string
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// API Request/Response Types
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CreateOrderRequest {
+	items: Array<{
+		listingId: number
+		quantity: number
+	}>
+	shippingAddressId: number
+	paymentMethod: string
+	note?: string
+	voucherCode?: string
+}
+
+export interface UpdateOrderStatusRequest {
+	status: OrderStatus
+	trackingNumber?: string
+	carrier?: string
+	note?: string
+}
+
+export interface CancelOrderRequest {
+	reason: string
+	note?: string
+}
+
+export interface OrdersParams {
 	page?: number
 	limit?: number
 	status?: OrderStatus | 'all'
+	sortBy?: 'createdAt' | 'total' | 'orderNumber'
+	sortOrder?: 'asc' | 'desc'
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// API Responses
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type OrdersResult = PaginatedResult<OrderListItem>
+
+export interface OrderResponse {
+	code: number
+	message?: string
+	result: Order
+}
+
+export interface SellerOrdersResponse {
+	code: number
+	message?: string
+	result: {
+		data: SellerOrder[]
+		meta: PaginationMeta
+	}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Type Aliases (for service layer compatibility)
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Buyer order types
+export type BuyerOrder = Order
+export type BuyerOrdersParams = OrdersParams
+export type BuyerOrderResponse = OrderResponse
 export type BuyerOrdersResponse = {
 	code: number
+	message?: string
 	result: {
-		items: BuyerOrder[]
-		page: number
-		limit: number
-		totalItems: number
-		totalPages: number
-		hasNext: boolean
-		hasPrev: boolean
+		data: Order[]
+		meta: PaginationMeta
 	}
 }
+export type CancelOrderResponse = OrderResponse
 
-export type BuyerOrderResponse = {
-	code: number
-	result: BuyerOrder
+// ─────────────────────────────────────────────────────────────────────────────
+// Legacy Types (for gradual migration)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * @deprecated Use Order instead
+ */
+export interface LegacyOrder {
+	id: string
+	orderNumber: string
+	status: string
+	items: Array<{
+		productId: string
+		title: string
+		quantity: number
+		price: number
+		imageUrl: string
+	}>
+	subtotal: number
+	shippingFee: number
+	total: number
+	paymentMethod: string
+	paymentStatus: string
+	shippingAddress: ShippingAddress
+	createdAt: string
 }
 
-export type CancelOrderRequest = {
-	reason: string
-}
-
-export type CancelOrderResponse = {
-	code: number
-	result: {
-		success: boolean
-		message: string
-	}
-}

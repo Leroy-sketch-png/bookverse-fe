@@ -8,7 +8,7 @@ import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { useGetBookReviews } from '@/hooks/use-reviews'
 import { useWishlistStatus, useToggleWishlist } from '@/hooks/use-wishlist'
 import { ImageLightbox } from '@/components/ImageLightbox'
-import { ArrowLeft, BadgeCheck, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
+import { ArrowLeft, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -30,26 +30,26 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 	const { listings: recommendedListings, loading: recommendedLoading } = useRecommendedBooks(true)
 	const { data: reviewsData } = useGetBookReviews(id)
-	const { data: book, isLoading, isError } = useListing(id)
+	const { data: listing, isLoading, isError } = useListing(id)
 	const addToCart = useAddToCart()
 	
 	// Wishlist state
 	const { data: wishlistStatus } = useWishlistStatus(Number(id))
 	const { toggle: toggleWishlist, isPending: isWishlistPending } = useToggleWishlist()
-	const isInWishlist = wishlistStatus?.inWishlist ?? false
+	const isInWishlist = wishlistStatus?.isWishlisted ?? false
 
 	const reviewStats = reviewsData?.result?.stats
 
 	const handleAddToCart = () => {
-		if (!book) return
-		addToCart.mutate({ listingId: book.id, quantity })
+		if (!listing) return
+		addToCart.mutate({ listingId: listing.id, quantity })
 	}
 
 	const handleBuyNow = () => {
-		if (!book) return
+		if (!listing) return
 		// Add to cart then navigate to checkout
 		addToCart.mutate(
-			{ listingId: book.id, quantity },
+			{ listingId: listing.id, quantity },
 			{
 				onSuccess: () => {
 					router.push('/home/checkout/shipping')
@@ -71,9 +71,13 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	}
 
 	// Error or not found
-	if (isError || !book) return notFound()
+	if (isError || !listing) return notFound()
 
-	const { discount } = book
+	// Check for discount: originalPrice exists and is greater than finalPrice
+	const hasDiscount = listing.originalPrice && listing.originalPrice > listing.finalPrice
+	const discountPercent = hasDiscount 
+		? Math.round(((listing.originalPrice! - listing.finalPrice) / listing.originalPrice!) * 100)
+		: 0
 
 	return (
 		<div className='min-h-screen bg-slate-50'>
@@ -91,10 +95,10 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 				<div className='grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12'>
 					{/* COVER */}
 					<div className='flex justify-center self-start'>
-						<ImageLightbox src={book.coverImageUrl} alt={book.title}>
+						<ImageLightbox src={listing.book.coverImage} alt={listing.book.title}>
 							<Image
-								src={book.coverImageUrl}
-								alt={book.title}
+								src={listing.book.coverImage}
+								alt={listing.book.title}
 								width={380}
 								height={560}
 								className='rounded-3xl shadow-xl object-cover'
@@ -111,15 +115,15 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 							<div className='flex justify-between items-start gap-4'>
 								<div>
 									<h1 className='text-3xl font-bold leading-tight'>
-										{book.title}
+										{listing.book.title}
 									</h1>
 									<p className='text-gray-500 italic mt-1'>
-										by {book.authors.map(a => a.name).join(', ')}
+										by {listing.book.authors.map(a => a.name).join(', ')}
 									</p>
 								</div>
 
 								<button
-									onClick={() => toggleWishlist(book.id, isInWishlist)}
+									onClick={() => toggleWishlist(listing.id, isInWishlist)}
 									disabled={isWishlistPending}
 									className={`p-2 rounded-full border transition-colors ${
 										isInWishlist
@@ -136,16 +140,13 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 								</button>
 							</div>
 
-							{/* CATEGORIES */}
+							{/* CATEGORY */}
 							<div className='flex flex-wrap gap-2 text-sm'>
-								{book.categories.map(cat => (
-									<span
-										key={cat.id}
-										className='rounded-full bg-slate-100 px-3 py-1'
-									>
-										📚 {cat.name}
-									</span>
-								))}
+								<span
+									className='rounded-full bg-slate-100 px-3 py-1'
+								>
+									📚 {listing.category.name}
+								</span>
 
 								{reviewStats?.totalReviews ? (
 									<span className='flex items-center gap-1 rounded-full bg-yellow-50 px-3 py-1 font-semibold text-yellow-600'>
@@ -165,21 +166,17 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 							{/* PRICE */}
 							<div className='flex items-end gap-3'>
 								<p className='text-3xl font-bold text-red-500'>
-									{book.finalPrice.toLocaleString()} {book.currency}
+									${listing.finalPrice.toLocaleString()}
 								</p>
 
-								{discount && (
+								{hasDiscount && (
 									<>
 										<p className='line-through text-gray-400'>
-											{book.price.toLocaleString()} {book.currency}
+											${listing.originalPrice!.toLocaleString()}
 										</p>
 
 										<span className='rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-600'>
-											{discount.type === 'PERCENT'
-												? `-${discount.value}%`
-												: `-${discount.value.toLocaleString()} ${
-														book.currency
-													}`}
+											-{discountPercent}%
 										</span>
 									</>
 								)}
@@ -244,8 +241,8 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 							<div className='flex items-center justify-between gap-6'>
 								<div className='flex items-center gap-4'>
 									<Image
-										src={book.seller.avatarUrl ?? '/avatar-placeholder.png'}
-										alt={book.seller.displayName}
+										src={listing.seller.avatar ?? '/avatar-placeholder.png'}
+										alt={listing.seller.name}
 										width={56}
 										height={56}
 										className='rounded-full object-cover'
@@ -253,33 +250,31 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 									<div>
 										<Link
-											href={routes.seller.publicProfile(book.seller.username)}
+											href={routes.seller.publicProfile(listing.seller.id.toString())}
 											className='font-semibold hover:text-sky-600 flex items-center gap-1'
 										>
-											{book.seller.displayName}
-											{book.seller.isVerified && (
-												<BadgeCheck className='w-4 h-4 text-sky-500' />
-											)}
-											{book.seller.isProSeller && (
+											{listing.seller.name}
+											{listing.seller.isPro && (
 												<Crown className='w-4 h-4 text-yellow-500' />
 											)}
 										</Link>
 
 										<p className='text-xs text-gray-500'>
-											{book.seller.stats.totalSales.toLocaleString()} sales · ⭐{' '}
-											{book.seller.stats.averageRating.toFixed(1)} (
-											{book.seller.stats.totalReviews})
+											{listing.seller.totalSales?.toLocaleString() ?? 0} sales · ⭐{' '}
+											{listing.seller.rating.toFixed(1)}
 										</p>
 
-										<p className='text-xs text-gray-400'>
-											Response time: {book.seller.stats.responseTime}
-										</p>
+										{listing.seller.responseTime && (
+											<p className='text-xs text-gray-400'>
+												Response time: {listing.seller.responseTime}
+											</p>
+										)}
 									</div>
 								</div>
 
 								<div className='flex gap-2'>
 									<Link
-										href={routes.seller.publicProfile(book.seller.username)}
+										href={routes.seller.publicProfile(listing.seller.id.toString())}
 										className='rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-slate-50'
 									>
 										View shop
@@ -311,7 +306,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 					<div className='mt-6'>
 						{activeTab === 'description' && (
 							<p className='text-gray-700 leading-relaxed max-w-3xl'>
-								{book.description}
+								{listing.book.description || 'No description available.'}
 							</p>
 						)}
 						{activeTab === 'reviews' && <BookReviews bookId={id} />}

@@ -1,64 +1,100 @@
-import { RoleEnum } from '@/lib/enums'
+/**
+ * Auth types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ */
 
-export type SignInDto = {
+import { AccountTypeEnum, RoleEnum } from '@/lib/enums'
+import { UserProfile } from './user.type'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Auth User (returned on login/register)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * User object returned in auth responses
+ */
+export interface AuthUser {
+	id: number
+	email: string
+	username: string
+	profile: UserProfile
+	roles: RoleEnum[]
+	accountType: AccountTypeEnum
+	isVerified: boolean
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Sign In
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface SignInDto {
 	emailOrUsername: string
 	password: string
 }
 
-export type SignUpDto = {
-	email: string
-	password: string
-	username: string
-}
-
-export type SignInResponse = {
+export interface SignInResponse {
 	code: number
-	message: string
+	message?: string
 	result: {
 		token: string
+		refreshToken?: string
 		authenticated: boolean
-		lastLogin: Date
-		user: {
-			id: number
-			username: string
-			email: string
-			enabled: boolean
-			roles: {
-				id: number
-				name: RoleEnum
-			}[]
-		}
+		lastLogin?: string
+		user: AuthUser
 	}
 }
 
-export type SignUpResponse = {
-	code: number
-	message: string
-	result: string
+// ─────────────────────────────────────────────────────────────────────────────
+// Sign Up
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface SignUpDto {
+	email: string
+	password: string
+	username: string
+	displayName?: string
+	phone?: string
 }
 
-export type VerifyOtpDto = {
+export interface SignUpResponse {
+	code: number
+	message?: string
+	result: {
+		token: string
+		refreshToken?: string
+		user: AuthUser
+	}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// OTP Verification
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface VerifyOtpDto {
 	email: string
 	otp: string
 }
 
-export type VerifyOtpResponse = {
+export interface VerifyOtpResponse {
 	code: number
-	message: string
+	message?: string
 	result: string
 }
 
-export type SendOtpDto = {
+export interface SendOtpDto {
 	email: string
 }
 
-export type SendOtpResponse = {
+export interface SendOtpResponse {
 	code: number
-	message: string
+	message?: string
 	result: string
 }
 
-export type SignInGoogleDto = {
+// ─────────────────────────────────────────────────────────────────────────────
+// Google Sign In
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface SignInGoogleDto {
 	idToken: string
 	accessToken?: string
 	refreshToken?: string
@@ -66,13 +102,28 @@ export type SignInGoogleDto = {
 
 export type SignInGoogleResponse = SignInResponse
 
-export type RefreshTokenDto = {
+// ─────────────────────────────────────────────────────────────────────────────
+// Token Refresh
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface RefreshTokenDto {
 	token: string
 }
 
-export type RefreshTokenResponse = SignInResponse
+export interface RefreshTokenResponse {
+	code: number
+	message?: string
+	result: {
+		token: string
+		refreshToken: string
+	}
+}
 
-export type ChangePasswordDto = {
+// ─────────────────────────────────────────────────────────────────────────────
+// Password Change
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface ChangePasswordDto {
 	email: string
 	otp: string
 	password: string
@@ -81,7 +132,11 @@ export type ChangePasswordDto = {
 
 export type ChangePasswordResponse = SignInResponse
 
-export type SellerRegistrationDto = {
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Registration
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface SellerRegistrationDto {
 	shopName: string
 	shopDescription: string
 	returnPolicy: string
@@ -89,9 +144,9 @@ export type SellerRegistrationDto = {
 	responseTime: string
 }
 
-export type SellerRegistrationResponse = {
+export interface SellerRegistrationResponse {
 	code: number
-	message: string
+	message?: string
 	result: {
 		id: number
 		shopName: string

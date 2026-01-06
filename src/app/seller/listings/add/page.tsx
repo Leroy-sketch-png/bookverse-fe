@@ -24,7 +24,7 @@ export default function AddBookListingPage() {
 	if (!hasHydrated) return <Loading />
 
 	// Only sellers can add listings
-	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
+	if (!user || !isLoggedIn || (user.accountType !== 'CASUAL_SELLER' && user.accountType !== 'PRO_SELLER')) {
 		return <NotFoundPage />
 	}
 

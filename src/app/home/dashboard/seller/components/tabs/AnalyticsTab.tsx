@@ -44,8 +44,8 @@ const AnalyticsTab = () => {
 			sortOrder: 'desc',
 		})
 	const recentOrders =
-		ordersData?.result && 'orders' in ordersData.result
-			? ordersData.result.orders.slice(0, 4)
+		ordersData?.result && 'data' in ordersData.result
+			? ordersData.result.data.slice(0, 4)
 			: []
 
 	// Helper to format time ago

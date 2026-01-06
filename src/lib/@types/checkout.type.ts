@@ -1,6 +1,14 @@
-import { Cart } from './cart.type'
+/**
+ * Checkout types aligned with Vision 2.0 (vision/API_CONTRACTS.md)
+ */
 
-// Shipping Address (aligned with MSW mock structure)
+import { Cart } from './cart.type'
+import { OrderStatus, PaymentStatus } from '@/lib/enums'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Shipping Address (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
 export type ShippingAddressData = {
 	id: number
 	userId: number
@@ -29,7 +37,10 @@ export type CreateShippingAddressRequest = {
 
 export type UpdateShippingAddressRequest = Partial<CreateShippingAddressRequest>
 
-// Checkout Session (per vision/features/buyer-flow.md §4)
+// ─────────────────────────────────────────────────────────────────────────────
+// Checkout Session (Vision 2.0)
+// ─────────────────────────────────────────────────────────────────────────────
+
 export type CheckoutSession = {
 	sessionId: string
 	cart: Cart
@@ -41,9 +52,9 @@ export type CheckoutSession = {
 
 export type AppliedVoucher = {
 	code: string
-	discountType: 'PERCENTAGE' | 'FIXED_AMOUNT'
+	discountType: 'PERCENT' | 'FIXED'
 	discountValue: number
-	discountAmount: number // calculated discount in currency
+	discountAmount: number
 }
 
 export type CreateCheckoutSessionRequest = {
@@ -56,17 +67,8 @@ export type CreateCheckoutSessionResponse = {
 }
 
 // Apply Voucher to Checkout
-export type ApplyVoucherRequest = {
-	code: string
-}
-
-export type ApplyVoucherResponse = {
-	code: number
-	result: {
-		voucher: AppliedVoucher
-		newTotal: number
-	}
-}
+// Note: ApplyVoucherRequest and ApplyVoucherResponse are in cart.type.ts
+// Use those for voucher operations on cart
 
 // Update Checkout Session (set shipping address)
 export type UpdateCheckoutRequest = {
@@ -84,7 +86,7 @@ export type UpdateCheckoutResponse = {
 
 // Complete Checkout (create payment intent)
 export type CompleteCheckoutRequest = {
-	paymentMethod: 'stripe' // only stripe for now
+	paymentMethod: 'stripe'
 }
 
 export type PaymentIntent = {
@@ -95,34 +97,40 @@ export type PaymentIntent = {
 export type CompleteCheckoutResponse = {
 	code: number
 	result: {
-		orderId: string
+		orderId: number
 		orderNumber: string
 		paymentIntent: PaymentIntent
 	}
 }
 
-// Order Confirmation (after successful payment)
+// Order Confirmation (after successful payment) — Vision 2.0 structure
 export type OrderConfirmation = {
-	id: string
+	id: number
 	orderNumber: string
-	status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
+	status: OrderStatus
 	items: Array<{
 		id: number
 		listing: {
 			id: number
-			bookTitle: string
-			price: number
-			photos: Array<{ url: string; isPrimary: boolean }>
+			book: {
+				title: string
+				coverImage: string
+			}
+			condition: string
 		}
 		quantity: number
 		priceAtPurchase: number
 	}>
-	subtotal: number
-	discount: number
-	shippingCost: number
-	total: number
-	shippingAddress: ShippingAddressData
-	paymentStatus: 'pending' | 'completed' | 'failed' | 'refunded'
+	summary: {
+		subtotal: number
+		discount: number
+		shipping: number
+		total: number
+	}
+	shipping: {
+		address: ShippingAddressData
+	}
+	paymentStatus: PaymentStatus
 	createdAt: string
 }
 

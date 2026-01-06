@@ -27,7 +27,7 @@ export function useCreateReview() {
 		onSuccess: (data, variables) => {
 			toast.success('Review submitted successfully!')
 			queryClient.invalidateQueries({
-				queryKey: queryKeys.book.reviews(variables.bookId),
+				queryKey: queryKeys.book.reviews(String(variables.listingId)),
 			})
 		},
 		onError: error => handleAxiosError(error),

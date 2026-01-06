@@ -1,53 +1,75 @@
-export type Review = {
-	id: string
-	bookId: string
-	userId: number
-	userName: string
-	userAvatar?: string
-	rating: number // 1-5 stars
+/**
+ * Review types — Vision 2.0
+ */
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Review Entity
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface Review {
+	id: number
+	user: {
+		id: number
+		username: string
+		avatar?: string
+	}
+	rating: number
 	comment: string
+	helpfulCount: number
+	verifiedPurchase: boolean
 	createdAt: string
 	updatedAt: string
-	helpful: number // helpful count
-	verified: boolean // verified purchase
 }
 
-export type CreateReviewDto = {
-	bookId: string
-	/**
-	 * Required by vision (verified purchase). Optional until BE requires it.
-	 */
-	orderId?: string
+// ─────────────────────────────────────────────────────────────────────────────
+// Review Stats (for listing/book pages)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface ReviewStats {
+	averageRating: number
+	totalReviews: number
+	ratingDistribution: {
+		5: number
+		4: number
+		3: number
+		2: number
+		1: number
+	}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// API Requests
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CreateReviewDto {
+	listingId: number
+	orderId: number
 	rating: number
 	comment: string
 }
 
-export type UpdateReviewDto = {
+export interface UpdateReviewDto {
 	rating?: number
 	comment?: string
 }
 
-export type ReviewResponse = {
+// Aliases for backwards compatibility with existing code
+export type CreateReviewRequest = CreateReviewDto
+export type UpdateReviewRequest = UpdateReviewDto
+
+// ─────────────────────────────────────────────────────────────────────────────
+// API Responses
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface ReviewResponse {
 	code: number
-	message: string
 	result: Review
 }
 
-export type ReviewsListResponse = {
+export interface ReviewsListResponse {
 	code: number
-	message: string
 	result: {
 		reviews: Review[]
-		stats: {
-			averageRating: number
-			totalReviews: number
-			ratingDistribution: {
-				5: number
-				4: number
-				3: number
-				2: number
-				1: number
-			}
-		}
+		stats: ReviewStats
 	}
 }

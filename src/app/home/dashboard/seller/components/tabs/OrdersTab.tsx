@@ -61,16 +61,16 @@ const OrdersTab = () => {
 	const [dateRange, setDateRange] = useState<DateRange>('all')
 
 	// Bulk selection state
-	const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
+	const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
 
 	// Modal state
-	const [showTrackingModal, setShowTrackingModal] = useState<string | null>(
+	const [showTrackingModal, setShowTrackingModal] = useState<number | null>(
 		null,
 	)
 	const [trackingNumber, setTrackingNumber] = useState('')
 	const [showBulkShipModal, setShowBulkShipModal] = useState(false)
 	const [bulkTrackingNumbers, setBulkTrackingNumbers] = useState<
-		Record<string, string>
+		Record<number, string>
 	>({})
 
 	// Debounce search input
@@ -102,14 +102,14 @@ const OrdersTab = () => {
 		useGetSellerOrdersPaginated(queryParams)
 
 	// Extract orders from paginated response
-	const orders = useMemo((): SellerOrder[] => {
+	const orders: SellerOrder[] = useMemo(() => {
 		if (!data?.result) return []
-		if ('orders' in data.result && Array.isArray(data.result.orders)) {
-			return data.result.orders
+		if ('data' in data.result && Array.isArray(data.result.data)) {
+			return data.result.data as SellerOrder[]
 		}
 		// Fallback for non-paginated response
 		if (Array.isArray(data.result)) {
-			return data.result as unknown as SellerOrder[]
+			return data.result as SellerOrder[]
 		}
 		return []
 	}, [data])
@@ -117,25 +117,25 @@ const OrdersTab = () => {
 	// Extract pagination info
 	const pagination = useMemo(() => {
 		if (!data?.result) return null
-		if ('pagination' in data.result && data.result.pagination) {
-			return data.result.pagination
+		if ('meta' in data.result && data.result.meta) {
+			return data.result.meta
 		}
 		// Fallback pagination
 		return {
-			total: orders.length,
+			totalItems: orders.length,
 			limit: pageSize,
 			page: 1,
-			has_next: false,
+			hasNext: false,
+			hasPrev: false,
+			totalPages: 1,
 		}
 	}, [data, orders.length, pageSize])
 
-	const totalPages = pagination
-		? Math.ceil(pagination.total / pagination.limit)
-		: 1
+	const totalPages = pagination?.totalPages ?? 1
 
 	// Check if order is urgent (pending > 24 hours)
 	const isUrgent = useCallback((order: SellerOrder): boolean => {
-		if (order.status !== 'pending') return false
+		if (order.status !== 'PENDING') return false
 		const hoursSinceCreated =
 			(Date.now() - new Date(order.createdAt).getTime()) / (1000 * 60 * 60)
 		return hoursSinceCreated > 24
@@ -145,10 +145,10 @@ const OrdersTab = () => {
 	const stats = useMemo(() => {
 		const all = orders
 		return {
-			total: pagination?.total ?? all.length,
-			pending: all.filter(o => o.status === 'pending').length,
-			processing: all.filter(o => o.status === 'processing').length,
-			shipped: all.filter(o => o.status === 'shipped').length,
+			total: pagination?.totalItems ?? all.length,
+			pending: all.filter(o => o.status === 'PENDING').length,
+			processing: all.filter(o => o.status === 'PROCESSING').length,
+			shipped: all.filter(o => o.status === 'SHIPPED').length,
 			urgent: all.filter(o => isUrgent(o)).length,
 		}
 	}, [orders, pagination, isUrgent])
@@ -210,7 +210,7 @@ const OrdersTab = () => {
 		}
 	}, [orders, selectedIds.size])
 
-	const toggleSelectOne = useCallback((id: string) => {
+	const toggleSelectOne = useCallback((id: number) => {
 		setSelectedIds(prev => {
 			const newSet = new Set(prev)
 			if (newSet.has(id)) {
@@ -229,22 +229,22 @@ const OrdersTab = () => {
 	// Get selected orders that can be shipped (status === 'processing')
 	const selectedProcessingOrders = useMemo(() => {
 		return orders.filter(
-			o => selectedIds.has(o.id) && o.status === 'processing',
+			o => selectedIds.has(o.id) && o.status === 'PROCESSING',
 		)
 	}, [orders, selectedIds])
 
 	const handleMarkAsProcessing = useCallback(
-		(orderId: string) => {
+		(orderId: number) => {
 			updateStatus({
 				id: orderId,
-				data: { status: 'processing' },
+				data: { status: 'PROCESSING' },
 			})
 		},
 		[updateStatus],
 	)
 
 	const handleShipOrder = useCallback(
-		(orderId: string) => {
+		(orderId: number) => {
 			if (!trackingNumber.trim()) {
 				toast.error('Please enter a tracking number')
 				return
@@ -253,7 +253,7 @@ const OrdersTab = () => {
 			updateStatus({
 				id: orderId,
 				data: {
-					status: 'shipped',
+					status: 'SHIPPED',
 					trackingNumber: trackingNumber,
 				},
 			})
@@ -277,7 +277,7 @@ const OrdersTab = () => {
 			updateStatus({
 				id: order.id,
 				data: {
-					status: 'shipped',
+					status: 'SHIPPED',
 					trackingNumber: bulkTrackingNumbers[order.id],
 				},
 			})
@@ -304,18 +304,13 @@ const OrdersTab = () => {
 		// Prepare data for CSV
 		const csvData = orders.map(order => ({
 			'Order Number': order.orderNumber,
-			Status: order.status.charAt(0).toUpperCase() + order.status.slice(1),
+			Status: order.status,
 			'Order Date': new Date(order.createdAt).toLocaleDateString('en-US'),
-			'Buyer Name': order.buyerName,
-			'Buyer Email': order.buyerEmail,
-			'Shipping Address': `${order.shippingAddress.street}, ${order.shippingAddress.city}, ${order.shippingAddress.state} ${order.shippingAddress.zipCode}`,
-			'Total Amount': `$${order.totalPrice.toFixed(2)}`,
-			'Items Count': order.books.reduce((sum, b) => sum + b.quantity, 0),
-			Books: order.books.map(b => `${b.title} (x${b.quantity})`).join('; '),
-			'Tracking Number': order.trackingNumber || '',
-			'Shipped Date': order.shippedAt
-				? new Date(order.shippedAt).toLocaleDateString('en-US')
-				: '',
+			'Buyer Name': order.buyer.name,
+			'Shipping Address': `${order.shippingAddress.addressLine1}, ${order.shippingAddress.city}${order.shippingAddress.postalCode ? ` ${order.shippingAddress.postalCode}` : ''}`,
+			'Total Amount': `$${order.summary.total.toFixed(2)}`,
+			'Items Count': order.items.reduce((sum, item) => sum + item.quantity, 0),
+			Books: order.items.map(item => `${item.listing.book.title} (x${item.quantity})`).join('; '),
 		}))
 
 		const csv = Papa.unparse(csvData)
@@ -389,25 +384,29 @@ const OrdersTab = () => {
 	}
 
 	const getStatusBadge = (status: OrderStatus) => {
-		const badges = {
-			pending: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-			processing: 'bg-blue-100 text-blue-800 border-blue-200',
-			shipped: 'bg-purple-100 text-purple-800 border-purple-200',
-			delivered: 'bg-green-100 text-green-800 border-green-200',
-			cancelled: 'bg-red-100 text-red-800 border-red-200',
+		const badges: Record<string, string> = {
+			PENDING: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+			CONFIRMED: 'bg-blue-100 text-blue-800 border-blue-200',
+			PROCESSING: 'bg-blue-100 text-blue-800 border-blue-200',
+			SHIPPED: 'bg-purple-100 text-purple-800 border-purple-200',
+			DELIVERED: 'bg-green-100 text-green-800 border-green-200',
+			CANCELLED: 'bg-red-100 text-red-800 border-red-200',
+			REFUNDED: 'bg-gray-100 text-gray-800 border-gray-200',
 		}
-		const labels = {
-			pending: 'Pending',
-			processing: 'Processing',
-			shipped: 'Shipped',
-			delivered: 'Delivered',
-			cancelled: 'Cancelled',
+		const labels: Record<string, string> = {
+			PENDING: 'Pending',
+			CONFIRMED: 'Confirmed',
+			PROCESSING: 'Processing',
+			SHIPPED: 'Shipped',
+			DELIVERED: 'Delivered',
+			CANCELLED: 'Cancelled',
+			REFUNDED: 'Refunded',
 		}
 		return (
 			<span
-				className={`px-2 py-1 rounded-full text-xs font-medium border ${badges[status]}`}
+				className={`px-2 py-1 rounded-full text-xs font-medium border ${badges[status] || badges.PENDING}`}
 			>
-				{labels[status]}
+				{labels[status] || status}
 			</span>
 		)
 	}
@@ -584,12 +583,12 @@ const OrdersTab = () => {
 							Date {getSortIcon('createdAt')}
 						</Button>
 						<Button
-							variant={sortBy === 'totalPrice' ? 'secondary' : 'ghost'}
+							variant={sortBy === 'total' ? 'secondary' : 'ghost'}
 							size='sm'
-							onClick={() => handleSort('totalPrice')}
+							onClick={() => handleSort('total')}
 							className='h-8'
 						>
-							Amount {getSortIcon('totalPrice')}
+							Amount {getSortIcon('total')}
 						</Button>
 						<Button
 							variant={sortBy === 'orderNumber' ? 'secondary' : 'ghost'}
@@ -741,7 +740,7 @@ const OrdersTab = () => {
 										</div>
 									</div>
 									<p className='text-lg font-bold'>
-										${order.totalPrice.toFixed(2)}
+										${order.summary.total.toFixed(2)}
 									</p>
 								</div>
 
@@ -749,21 +748,21 @@ const OrdersTab = () => {
 								<div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-4'>
 									{/* Book Info */}
 									<div className='space-y-3'>
-										{order.books.map((book, index) => (
+										{order.items.map((item, index) => (
 											<div key={index} className='flex items-start gap-4'>
 												<div className='w-12 h-16 sm:w-16 sm:h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
 													<Image
-														src={book.image || '/images/placeholder-book.jpg'}
-														alt={book.title}
+														src={item.listing.book.coverImage || '/images/placeholder-book.jpg'}
+														alt={item.listing.book.title}
 														fill
 														className='object-cover'
 														sizes='64px'
 													/>
 												</div>
 												<div className='min-w-0'>
-													<p className='font-medium truncate'>{book.title}</p>
+													<p className='font-medium truncate'>{item.listing.book.title}</p>
 													<p className='text-sm text-muted-foreground'>
-														Qty: {book.quantity} × ${book.price.toFixed(2)}
+														Qty: {item.quantity} × ${item.priceAtPurchase.toFixed(2)}
 													</p>
 												</div>
 											</div>
@@ -773,40 +772,18 @@ const OrdersTab = () => {
 									{/* Buyer Info */}
 									<div className='space-y-1'>
 										<p className='text-sm font-semibold'>Buyer Information</p>
-										<p className='text-sm'>{order.buyerName}</p>
-										<p className='text-sm text-muted-foreground truncate'>
-											{order.buyerEmail}
-										</p>
+										<p className='text-sm'>{order.buyer.name}</p>
 										<p className='text-sm text-muted-foreground'>
-											{order.shippingAddress.street},{' '}
-											{order.shippingAddress.city},{' '}
-											{order.shippingAddress.state}{' '}
-											{order.shippingAddress.zipCode}
+											{order.shippingAddress.addressLine1},{' '}
+											{order.shippingAddress.city}
+											{order.shippingAddress.postalCode && ` ${order.shippingAddress.postalCode}`}
 										</p>
 									</div>
 								</div>
 
-								{/* Tracking Info (if shipped) */}
-								{order.status === 'shipped' && order.trackingNumber && (
-									<div className='bg-muted/50 rounded-lg p-3 mb-4'>
-										<div className='flex items-center gap-2 text-sm'>
-											<Truck className='h-4 w-4 text-muted-foreground' />
-											<span className='text-muted-foreground'>Tracking:</span>
-											<span className='font-mono font-medium'>
-												{order.trackingNumber}
-											</span>
-										</div>
-										{order.shippedAt && (
-											<p className='text-xs text-muted-foreground mt-1'>
-												Shipped on {formatDate(order.shippedAt)}
-											</p>
-										)}
-									</div>
-								)}
-
-								{/* Actions */}
-								<div className='flex flex-wrap gap-2'>
-									{order.status === 'pending' && (
+								{/* Status-based Actions */}
+								{order.status === 'PENDING' && (
+									<div className='flex flex-wrap gap-2 mt-4'>
 										<Button
 											size='sm'
 											onClick={() => handleMarkAsProcessing(order.id)}
@@ -815,8 +792,10 @@ const OrdersTab = () => {
 											<span className='hidden sm:inline'>Mark as</span>{' '}
 											Processing
 										</Button>
-									)}
-									{order.status === 'processing' && (
+									</div>
+								)}
+								{order.status === 'PROCESSING' && (
+									<div className='flex flex-wrap gap-2 mt-4'>
 										<Button
 											size='sm'
 											onClick={() => setShowTrackingModal(order.id)}
@@ -824,13 +803,15 @@ const OrdersTab = () => {
 											<Truck className='h-4 w-4 mr-2' />
 											Ship Order
 										</Button>
-									)}
-									{order.status === 'shipped' && (
+									</div>
+								)}
+								{order.status === 'SHIPPED' && (
+									<div className='flex flex-wrap gap-2 mt-4'>
 										<Button size='sm' variant='outline' disabled>
 											Awaiting Delivery
 										</Button>
-									)}
-								</div>
+									</div>
+								)}
 							</div>
 						))}
 					</>
@@ -849,7 +830,7 @@ const OrdersTab = () => {
 						<PaginationInfo
 							currentPage={page}
 							pageSize={pageSize}
-							totalItems={pagination.total}
+							totalItems={pagination.totalItems}
 						/>
 					</div>
 					<Pagination

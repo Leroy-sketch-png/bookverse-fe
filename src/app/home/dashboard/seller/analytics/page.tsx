@@ -24,12 +24,12 @@ function AnalyticsDashboardContent() {
 
 	// Only sellers (including PRO sellers) can access analytics
 	const isSeller =
-		user?.accountType === 'SELLER' || user?.accountType === 'PRO_SELLER'
+		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 	if (!user || !isLoggedIn || !isSeller) {
 		return <NotFoundPage />
 	}
 
-	return <AnalyticsDashboardClient sellerId={user.userId} />
+	return <AnalyticsDashboardClient sellerId={user.id} />
 }
 
 export default function AnalyticsPage() {

@@ -22,7 +22,7 @@ export default function SellerOnboardingPage() {
 	if (!hasHydrated) return <Loading />
 
 	// Only allow access if user exists, is logged in, and has SELLER account type
-	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
+	if (!user || !isLoggedIn || (user.accountType !== 'CASUAL_SELLER' && user.accountType !== 'PRO_SELLER')) {
 		return <NotFoundPage />
 	}
 

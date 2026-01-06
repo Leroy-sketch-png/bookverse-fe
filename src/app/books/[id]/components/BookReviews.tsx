@@ -1,5 +1,15 @@
 'use client'
 
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import {
 	DropdownMenu,
@@ -35,6 +45,7 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 	const [rating, setRating] = useState(5)
 	const [comment, setComment] = useState('')
 	const [editingReviewId, setEditingReviewId] = useState<string | null>(null)
+	const [reviewToDelete, setReviewToDelete] = useState<string | null>(null)
 
 	const reviews = reviewsData?.result?.reviews || []
 	const stats = reviewsData?.result?.stats || {
@@ -74,7 +85,8 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 		} else {
 			// Create new review
 			const reviewData: CreateReviewDto = {
-				bookId,
+				listingId: parseInt(bookId, 10),
+				orderId: 0, // TODO: should get from order context
 				rating,
 				comment: comment.trim(),
 			}
@@ -101,8 +113,13 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 	}
 
 	const handleDeleteReview = (reviewId: string) => {
-		if (confirm('Are you sure you want to delete this review?')) {
-			deleteReview({ bookId, reviewId })
+		setReviewToDelete(reviewId)
+	}
+
+	const confirmDeleteReview = () => {
+		if (reviewToDelete) {
+			deleteReview({ bookId, reviewId: reviewToDelete })
+			setReviewToDelete(null)
 		}
 	}
 
@@ -213,12 +230,14 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 							</p>
 						</div>
 					) : (
-						<Button
-							onClick={() => setShowReviewForm(true)}
-							className='w-full md:w-auto'
-						>
-							Write a Review
-						</Button>
+						// TODO: Vision requires verified purchase to write review
+						// For now, show informative message instead of broken review form
+						<div className='border rounded-lg p-4 bg-muted/30'>
+							<p className='text-sm text-muted-foreground'>
+								💡 Reviews can only be written after purchasing this book.
+								This ensures authentic, helpful reviews for all buyers.
+							</p>
+						</div>
 					)}
 				</>
 			)}
@@ -363,6 +382,28 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 					})
 				)}
 			</div>
+
+			{/* Delete Review Confirmation Dialog */}
+			<AlertDialog open={!!reviewToDelete} onOpenChange={() => setReviewToDelete(null)}>
+				<AlertDialogContent>
+					<AlertDialogHeader>
+						<AlertDialogTitle>Delete your review?</AlertDialogTitle>
+						<AlertDialogDescription>
+							Are you sure you want to delete this review? This action cannot be undone.
+						</AlertDialogDescription>
+					</AlertDialogHeader>
+					<AlertDialogFooter>
+						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogAction 
+							onClick={confirmDeleteReview} 
+							className='bg-red-600 hover:bg-red-700'
+							disabled={isDeleting}
+						>
+							{isDeleting ? 'Deleting...' : 'Delete'}
+						</AlertDialogAction>
+					</AlertDialogFooter>
+				</AlertDialogContent>
+			</AlertDialog>
 		</div>
 	)
 }

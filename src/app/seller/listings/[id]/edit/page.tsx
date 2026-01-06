@@ -29,7 +29,7 @@ export default function EditListingPage({
 	if (!hasHydrated) return <Loading />
 
 	// Only sellers can edit listings
-	if (!user || !isLoggedIn || user.accountType !== 'SELLER') {
+	if (!user || !isLoggedIn || (user.accountType !== 'CASUAL_SELLER' && user.accountType !== 'PRO_SELLER')) {
 		return <NotFoundPage />
 	}
 

@@ -125,8 +125,8 @@ const SettingsTab = () => {
 				...prev,
 				shop: {
 					...prev.shop,
-					shopName: user.fullName || '',
-					location: user.location || '',
+					shopName: user.profile?.displayName || '',
+					location: user.profile?.location || '',
 				},
 			}))
 		}

@@ -33,20 +33,23 @@ export default function OrderHistory() {
 	})
 
 	const statusLabel: Record<OrderStatus, string> = {
-		pending: 'Pending',
-		processing: 'Processing',
-		shipped: 'Shipped',
-		delivered: 'Delivered',
-		cancelled: 'Cancelled',
+		PENDING: 'Pending',
+		CONFIRMED: 'Confirmed',
+		PROCESSING: 'Processing',
+		SHIPPED: 'Shipped',
+		DELIVERED: 'Delivered',
+		CANCELLED: 'Cancelled',
+		REFUNDED: 'Refunded',
 	}
 
 	const statusVariant = (status: OrderStatus) => {
 		switch (status) {
-			case 'delivered':
+			case 'DELIVERED':
 				return 'default'
-			case 'shipped':
+			case 'SHIPPED':
 				return 'secondary'
-			case 'cancelled':
+			case 'CANCELLED':
+			case 'REFUNDED':
 				return 'destructive'
 			default:
 				return 'outline'
@@ -109,8 +112,9 @@ export default function OrderHistory() {
 		)
 	}
 
-	const orders = data?.items || []
-	const totalPages = data?.totalPages || 1
+	const orders = data?.data || []
+	const totalPages = data?.meta?.totalPages || 1
+	const totalItems = data?.meta?.totalItems || 0
 
 	return (
 		<div className='md:p-6 md:max-w-7xl md:mx-auto space-y-6'>
@@ -193,7 +197,7 @@ export default function OrderHistory() {
 												{order.items.length} item{order.items.length !== 1 ? 's' : ''}
 											</td>
 											<td className='px-6 py-4 font-semibold'>
-												${order.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+												${order.summary.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
 											</td>
 											<td className='px-6 py-4'>
 												<Badge variant={statusVariant(order.status)}>
@@ -255,7 +259,7 @@ export default function OrderHistory() {
 											{order.items.length} item{order.items.length !== 1 ? 's' : ''}
 										</span>
 										<span className='font-semibold'>
-											${order.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+											${order.summary.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
 										</span>
 									</div>
 								</Link>
@@ -270,7 +274,7 @@ export default function OrderHistory() {
 				<div className='flex items-center justify-between'>
 					<p className='text-sm text-muted-foreground'>
 						Page {page} of {totalPages}
-						{data?.totalItems && ` · ${data.totalItems} orders`}
+						{totalItems > 0 && ` · ${totalItems} orders`}
 					</p>
 					<div className='flex gap-2'>
 						<Button

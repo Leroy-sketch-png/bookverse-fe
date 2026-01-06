@@ -116,24 +116,24 @@ export default function OrderConfirmationPage() {
 						<div className='flex justify-between text-sm'>
 							<span className='text-gray-600'>Payment status</span>
 							<span className={`inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold ${
-								order.paymentStatus === 'completed' 
+								order.paymentStatus === 'COMPLETED' 
 									? 'bg-green-100 text-green-700'
 									: 'bg-yellow-100 text-yellow-700'
 							}`}>
-								{order.paymentStatus === 'completed' ? 'Paid' : 'Pending'}
+								{order.paymentStatus === 'COMPLETED' ? 'Paid' : 'Pending'}
 							</span>
 						</div>
-						{order.discount > 0 && (
+						{order.summary?.discount > 0 && (
 							<div className='flex justify-between text-sm text-green-600'>
 								<span>Discount</span>
-								<span>-${order.discount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+								<span>-${order.summary.discount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
 							</div>
 						)}
 						<hr />
 						<div className='flex justify-between text-base font-semibold'>
 							<span>Total</span>
 							<span className='text-indigo-600'>
-								${order.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+								${(order.summary?.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
 							</span>
 						</div>
 					</div>
@@ -150,12 +150,12 @@ export default function OrderConfirmationPage() {
 							<strong>Estimated delivery:</strong>{' '}
 							{estimatedDelivery()}
 						</p>
-						{order.shippingAddress && (
+						{order.shipping?.address && (
 							<div className='text-sm text-gray-600'>
-								<p><strong>Ship to:</strong> {order.shippingAddress.fullName}</p>
-								<p>{order.shippingAddress.addressLine1}</p>
-								{order.shippingAddress.addressLine2 && <p>{order.shippingAddress.addressLine2}</p>}
-								<p>{order.shippingAddress.city}, {order.shippingAddress.postalCode}</p>
+								<p><strong>Ship to:</strong> {order.shipping.address.fullName}</p>
+								<p>{order.shipping.address.addressLine1}</p>
+								{order.shipping.address.addressLine2 && <p>{order.shipping.address.addressLine2}</p>}
+								<p>{order.shipping.address.city}, {order.shipping.address.postalCode}</p>
 							</div>
 						)}
 					</div>
@@ -172,10 +172,10 @@ export default function OrderConfirmationPage() {
 							{order.items.map((item) => (
 								<li key={item.id} className='py-3 flex gap-4'>
 									<div className='w-12 h-16 bg-slate-200 rounded flex items-center justify-center overflow-hidden flex-shrink-0'>
-										{item.listing?.photos?.[0]?.url ? (
+										{item.listing?.book?.coverImage ? (
 											<Image
-												src={item.listing.photos[0].url}
-												alt={item.listing.bookTitle}
+												src={item.listing.book.coverImage}
+												alt={item.listing.book.title}
 												width={48}
 												height={64}
 												className='w-full h-full object-cover'
@@ -186,7 +186,7 @@ export default function OrderConfirmationPage() {
 									</div>
 									<div className='flex-1 min-w-0'>
 										<p className='font-medium text-slate-800 line-clamp-2'>
-											{item.listing?.bookTitle || 'Book'}
+											{item.listing?.book?.title || 'Book'}
 										</p>
 										<p className='text-sm text-slate-500'>Qty: {item.quantity}</p>
 									</div>

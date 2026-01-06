@@ -2,7 +2,7 @@
 
 import { Input } from '@/components/ui/input'
 import { getBooks } from '@/services/books'
-import { Book } from '@/lib/@types'
+import { Listing } from '@/lib/@types'
 import { Search, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import routes from '@/configs/routes'
@@ -16,7 +16,7 @@ interface SearchBarProps {
 
 const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 	const [open, setOpen] = useState(false)
-	const [suggestions, setSuggestions] = useState<Book[]>([])
+	const [suggestions, setSuggestions] = useState<Listing[]>([])
 	const [isLoading, setIsLoading] = useState(false)
 	const debounceRef = useRef<NodeJS.Timeout | null>(null)
 	const router = useRouter()
@@ -55,9 +55,9 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 		}
 	}, [searchText, fetchSuggestions])
 
-	const handleSuggestionClick = (book: Book) => {
+	const handleSuggestionClick = (listing: Listing) => {
 		setOpen(false)
-		router.push(routes.bookDetail(book.id))
+		router.push(routes.bookDetail(listing.id))
 	}
 
 	const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -107,25 +107,25 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 						</div>
 					) : suggestions.length > 0 ? (
 						<ul className='py-2 text-sm max-h-64 overflow-y-auto'>
-							{suggestions.map(book => (
+							{suggestions.map(listing => (
 								<li
-									key={book.id}
+									key={listing.id}
 									className='px-4 py-2 hover:bg-slate-100 cursor-pointer flex items-center gap-3'
-									onMouseDown={() => handleSuggestionClick(book)}
+									onMouseDown={() => handleSuggestionClick(listing)}
 								>
-									{book.coverImageUrl && (
+									{(listing.book?.coverImage || listing.photos?.[0]) && (
 										<Image
-											src={book.coverImageUrl}
-											alt={book.title}
+											src={listing.book?.coverImage || listing.photos?.[0] || ''}
+											alt={listing.book?.title || 'Book'}
 											width={32}
 											height={40}
 											className='w-8 h-10 object-cover rounded'
 										/>
 									)}
 									<div className='flex-1 min-w-0'>
-										<p className='font-medium truncate'>{book.title}</p>
+										<p className='font-medium truncate'>{listing.book?.title}</p>
 										<p className='text-xs text-slate-500 truncate'>
-											{book.authors?.map(a => a.name).join(', ')}
+											{listing.book?.authors?.map(a => a.name).join(', ')}
 										</p>
 									</div>
 								</li>

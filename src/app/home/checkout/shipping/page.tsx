@@ -334,7 +334,7 @@ export default function ShippingPage() {
 				</div>
 
 				<div className='lg:col-span-1'>
-					<OrderSummary cart={cart || null} discount={cart?.discount} />
+					<OrderSummary cart={cart || null} discount={cart?.summary?.discount} />
 				</div>
 			</div>
 		</>
