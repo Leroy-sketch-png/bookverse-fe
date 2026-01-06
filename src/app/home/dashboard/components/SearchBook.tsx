@@ -1,15 +1,19 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Search, X } from 'lucide-react'
+import routes from '@/configs/routes'
 
 const SearchBar = () => {
 	const [searchQuery, setSearchQuery] = useState('')
+	const router = useRouter()
 
 	const handleSearch = (e: React.FormEvent) => {
 		e.preventDefault()
 		if (searchQuery.trim()) {
-			console.log('Searching for:', searchQuery)
+			// Navigate to search page with query
+			router.push(`${routes.search}?q=${encodeURIComponent(searchQuery.trim())}`)
 		}
 	}
 

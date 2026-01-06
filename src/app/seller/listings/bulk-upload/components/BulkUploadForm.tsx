@@ -7,6 +7,7 @@ import { BulkBookUploadDto } from '@/lib/@types'
 import { AlertCircle, CheckCircle, Upload, XCircle } from 'lucide-react'
 import Papa from 'papaparse'
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { z } from 'zod'
 
 const categories = [
@@ -56,13 +57,13 @@ export default function BulkUploadForm() {
 		if (!selectedFile) return
 
 		if (!selectedFile.name.endsWith('.csv')) {
-			alert('Please upload a CSV file')
+			toast.error('Please upload a CSV file')
 			return
 		}
 
 		if (selectedFile.size > 5 * 1024 * 1024) {
 			// 5MB limit
-			alert('File size must be less than 5MB')
+			toast.error('File size must be less than 5MB')
 			return
 		}
 
@@ -77,12 +78,12 @@ export default function BulkUploadForm() {
 				const { data, errors } = result
 
 				if (errors.length > 0) {
-					alert(`CSV parsing error: ${errors[0].message}`)
+					toast.error(`CSV parsing error: ${errors[0].message}`)
 					return
 				}
 
 				if (data.length === 0) {
-					alert('CSV file is empty')
+					toast.error('CSV file is empty')
 					return
 				}
 
@@ -90,12 +91,12 @@ export default function BulkUploadForm() {
 				const dataRows = data.slice(1)
 
 				if (dataRows.length === 0) {
-					alert('No data rows found in CSV')
+					toast.error('No data rows found in CSV')
 					return
 				}
 
 				if (dataRows.length > 100) {
-					alert('Maximum 100 rows allowed per upload')
+					toast.error('Maximum 100 rows allowed per upload')
 					return
 				}
 
@@ -137,7 +138,7 @@ export default function BulkUploadForm() {
 				setParsedRows(parsed)
 			},
 			error: (error: Error) => {
-				alert(`Error reading file: ${error.message}`)
+				toast.error(`Error reading file: ${error.message}`)
 			},
 		})
 	}
@@ -146,7 +147,7 @@ export default function BulkUploadForm() {
 		const validRows = parsedRows.filter(row => row.isValid)
 
 		if (validRows.length === 0) {
-			alert('No valid rows to upload. Please fix errors first.')
+			toast.error('No valid rows to upload. Please fix errors first.')
 			return
 		}
 
