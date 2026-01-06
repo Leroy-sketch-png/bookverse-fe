@@ -305,9 +305,122 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 					<div className='mt-6'>
 						{activeTab === 'description' && (
-							<p className='text-gray-700 leading-relaxed max-w-3xl'>
-								{listing.book.description || 'No description available.'}
-							</p>
+							<div className='space-y-8'>
+								{/* Famous Opening Line */}
+								{listing.book.firstLine && (
+									<blockquote className='relative border-l-4 border-sky-300 pl-6 py-2 bg-sky-50/50 rounded-r-lg'>
+										<p className='text-lg italic text-gray-700'>
+											"{listing.book.firstLine}"
+										</p>
+										<cite className='text-sm text-gray-500 mt-2 block'>
+											— Opening line
+										</cite>
+									</blockquote>
+								)}
+
+								{/* Description */}
+								<div>
+									<p className='text-gray-700 leading-relaxed max-w-3xl'>
+										{listing.book.description || 'No description available.'}
+									</p>
+								</div>
+
+								{/* Tags */}
+								{listing.book.tags && listing.book.tags.length > 0 && (
+									<div>
+										<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3'>
+											Tags
+										</h3>
+										<div className='flex flex-wrap gap-2'>
+											{listing.book.tags.map((tag, idx) => (
+												<span
+													key={idx}
+													className='rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 hover:bg-slate-200 transition-colors'
+												>
+													{tag}
+												</span>
+											))}
+										</div>
+									</div>
+								)}
+
+								{/* Discovery Grid: Places, People, Times */}
+								{(listing.book.subjectPlaces?.length ||
+									listing.book.subjectPeople?.length ||
+									listing.book.subjectTimes?.length) && (
+									<div className='grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t'>
+										{/* Places */}
+										{listing.book.subjectPlaces && listing.book.subjectPlaces.length > 0 && (
+											<div>
+												<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-2'>
+													📍 Places
+												</h3>
+												<ul className='space-y-1'>
+													{listing.book.subjectPlaces.slice(0, 5).map((place, idx) => (
+														<li key={idx} className='text-gray-600 text-sm'>
+															{place}
+														</li>
+													))}
+												</ul>
+											</div>
+										)}
+
+										{/* Characters */}
+										{listing.book.subjectPeople && listing.book.subjectPeople.length > 0 && (
+											<div>
+												<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-2'>
+													👥 Characters
+												</h3>
+												<ul className='space-y-1'>
+													{listing.book.subjectPeople.slice(0, 5).map((person, idx) => (
+														<li key={idx} className='text-gray-600 text-sm'>
+															{person}
+														</li>
+													))}
+												</ul>
+											</div>
+										)}
+
+										{/* Time Periods */}
+										{listing.book.subjectTimes && listing.book.subjectTimes.length > 0 && (
+											<div>
+												<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-2'>
+													🕐 Time Period
+												</h3>
+												<ul className='space-y-1'>
+													{listing.book.subjectTimes.slice(0, 5).map((time, idx) => (
+														<li key={idx} className='text-gray-600 text-sm'>
+															{time}
+														</li>
+													))}
+												</ul>
+											</div>
+										)}
+									</div>
+								)}
+
+								{/* External Links */}
+								{listing.book.externalLinks && listing.book.externalLinks.length > 0 && (
+									<div className='pt-4 border-t'>
+										<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3'>
+											Learn More
+										</h3>
+										<div className='flex flex-wrap gap-3'>
+											{listing.book.externalLinks.map((link, idx) => (
+												<a
+													key={idx}
+													href={link.url}
+													target='_blank'
+													rel='noopener noreferrer'
+													className='inline-flex items-center gap-1.5 text-sm text-sky-600 hover:text-sky-700 hover:underline'
+												>
+													🔗 {link.title}
+												</a>
+											))}
+										</div>
+									</div>
+								)}
+							</div>
 						)}
 						{activeTab === 'reviews' && <BookReviews bookId={id} />}
 					</div>

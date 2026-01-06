@@ -21,7 +21,16 @@ export type { Category } from './category.type'
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
+ * External link from Open Library enrichment
+ */
+export interface ExternalLink {
+	title: string
+	url: string
+}
+
+/**
  * Book metadata - the book itself, not for sale
+ * Includes Open Library enrichment fields for rich discovery
  */
 export interface BookMeta {
 	id: number
@@ -34,6 +43,40 @@ export interface BookMeta {
 	publishedYear?: number
 	pages?: number
 	language?: string
+
+	// ═══════════════════════════════════════════════════════════════════════════
+	// OPEN LIBRARY ENRICHMENT (Vision 2.0)
+	// ═══════════════════════════════════════════════════════════════════════════
+
+	/** Granular tags for filtering: ["Romance", "Historical Fiction"] */
+	tags?: string[]
+
+	/** Famous opening line: "It is a truth universally acknowledged..." */
+	firstLine?: string | null
+
+	/** Story locations: ["England", "Derbyshire"] */
+	subjectPlaces?: string[]
+
+	/** Characters: ["Elizabeth Bennet", "Mr. Darcy"] */
+	subjectPeople?: string[]
+
+	/** Time periods: ["19th century"] */
+	subjectTimes?: string[]
+
+	/** External links: Wikipedia, Britannica, etc. */
+	externalLinks?: ExternalLink[]
+
+	/** Open Library Edition ID */
+	openLibraryId?: string | null
+
+	/** Goodreads ID for linking */
+	goodreadsId?: string | null
+
+	/** Average rating (from reviews) */
+	averageRating?: number
+
+	/** Total number of reviews */
+	totalReviews?: number
 }
 
 /**
