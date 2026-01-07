@@ -73,9 +73,10 @@ export const apiEndpoints = {
 		bulkUpload: '/seller/listings/bulk-upload',
 		orders: '/seller/orders',
 		order: (id: number) => `/seller/orders/${id}`,
+		orderStatus: (id: number) => `/seller/orders/${id}/status`,
 		pro: {
-			apply: '/seller/pro/apply',
-			status: '/seller/pro/status',
+			apply: '/seller/pro-application',
+			status: '/seller/pro-application',
 		},
 		promotions: {
 			list: '/seller/promotions',

@@ -207,7 +207,7 @@ export const updateOrderStatus = async (
 	data: UpdateOrderStatusDto,
 ): Promise<UpdateOrderStatusResponse> => {
 	const response = await api.patch<UpdateOrderStatusResponse>(
-		apiEndpoints.seller.order(id),
+		apiEndpoints.seller.orderStatus(id),
 		data,
 	)
 	return response.data
