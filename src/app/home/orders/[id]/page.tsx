@@ -92,15 +92,19 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 		
 		createReview(
 			{
+				orderId: order.id,
+				orderItemId: reviewItem.id,
 				listingId: reviewItem.listing.id,
-				orderId: parseInt(id, 10),
-				rating: reviewRating,
-				comment: reviewComment.trim(),
+				sellerId: order.seller.id,
+				data: {
+					rating: reviewRating,
+					comment: reviewComment.trim(),
+				},
 			},
 			{
 				onSuccess: () => {
 					toast.success('Review submitted! Thank you for your feedback.')
-					setReviewedItems(prev => new Set(prev).add(reviewItem.listing.id))
+					setReviewedItems(prev => new Set(prev).add(reviewItem.id))
 					handleCloseReviewModal()
 				},
 			}
@@ -343,7 +347,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 									{/* Write Review button - only for DELIVERED orders */}
 									{order.status === 'DELIVERED' && (
 										<div className='mt-2'>
-											{reviewedItems.has(item.listing.id) ? (
+											{reviewedItems.has(item.id) ? (
 												<span className='inline-flex items-center gap-1 text-xs text-green-600'>
 													<CheckCircle2 className='w-3 h-3' />
 													Review submitted

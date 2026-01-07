@@ -36,17 +36,30 @@ export const apiEndpoints = {
 	book: {
 		getBooks: '/books',
 		getById: (id: string) => `/listings/${id}`,
-		reviews: {
-			list: (bookId: string) => `/books/${bookId}/reviews`,
-			create: (bookId: string) => `/books/${bookId}/reviews`,
-			update: (bookId: string, reviewId: string) =>
-				`/books/${bookId}/reviews/${reviewId}`,
-			delete: (bookId: string, reviewId: string) =>
-				`/books/${bookId}/reviews/${reviewId}`,
-			helpful: (bookId: string, reviewId: string) =>
-				`/books/${bookId}/reviews/${reviewId}/helpful`,
-		},
 	},
+
+	// ─────────────────────────────────────────────────────────────────────────
+	// Reviews (Transaction-Based - Marketplace Model)
+	// Reviews are on ORDER ITEMS (verified purchases), build SELLER trust.
+	// ─────────────────────────────────────────────────────────────────────────
+	reviews: {
+		// Create review for delivered order item
+		create: (orderId: number, orderItemId: number) =>
+			`/orders/${orderId}/items/${orderItemId}/review`,
+		// Get reviews for a listing
+		listByListing: (listingId: number) => `/listings/${listingId}/reviews`,
+		// Get reviews for a seller
+		listBySeller: (sellerId: number) => `/sellers/${sellerId}/reviews`,
+		// Get rating stats
+		listingStats: (listingId: number) => `/listings/${listingId}/rating`,
+		sellerStats: (sellerId: number) => `/sellers/${sellerId}/rating`,
+		// Update/delete own review
+		update: (reviewId: number) => `/reviews/${reviewId}`,
+		delete: (reviewId: number) => `/reviews/${reviewId}`,
+		// Vote helpful
+		helpful: (reviewId: number) => `/reviews/${reviewId}/helpful`,
+	},
+
 	// Public listings endpoints (for browsing/discovery)
 	listings: {
 		list: '/listings', // GET with filters: sortBy, status, page, size

@@ -1,5 +1,15 @@
 'use client'
 
+/**
+ * ListingReviews Component — Transaction-Based (Marketplace Model)
+ *
+ * Shows reviews for a specific listing from verified purchasers.
+ * Reviews build SELLER TRUST in the marketplace.
+ *
+ * Note: New reviews can only be created from Order Detail page
+ * after the order is delivered. Edit/delete only allowed on own reviews.
+ */
+
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -22,18 +32,26 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { Textarea } from '@/components/ui/textarea'
 import {
 	useDeleteReview,
-	useGetBookReviews,
+	useGetListingReviews,
+	useGetListingRatingStats,
 	useMarkReviewHelpful,
 	useUpdateReview,
 } from '@/hooks/use-reviews'
+import { Review } from '@/lib/@types'
 import { useAuthStore, useUserStore } from '@/store'
-import { MoreVertical, Pencil, Star, ThumbsUp, Trash2 } from 'lucide-react'
+import { MoreVertical, Pencil, Star, ThumbsUp, Trash2, CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
 
-export default function BookReviews({ bookId }: { bookId: string }) {
+interface ListingReviewsProps {
+	listingId: number
+	sellerId: number
+}
+
+export default function BookReviews({ listingId, sellerId }: ListingReviewsProps) {
 	const { user } = useUserStore()
 	const { hasHydrated } = useAuthStore()
-	const { data: reviewsData, isLoading } = useGetBookReviews(bookId)
+	const { data: reviewsData, isLoading } = useGetListingReviews(listingId)
+	const { data: stats } = useGetListingRatingStats(listingId)
 	const { mutate: updateReview, isPending: isUpdating } = useUpdateReview()
 	const { mutate: deleteReview, isPending: isDeleting } = useDeleteReview()
 	const { mutate: markHelpful } = useMarkReviewHelpful()
@@ -41,20 +59,20 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 	const [showReviewForm, setShowReviewForm] = useState(false)
 	const [rating, setRating] = useState(5)
 	const [comment, setComment] = useState('')
-	const [editingReviewId, setEditingReviewId] = useState<string | null>(null)
-	const [reviewToDelete, setReviewToDelete] = useState<string | null>(null)
+	const [editingReviewId, setEditingReviewId] = useState<number | null>(null)
+	const [reviewToDelete, setReviewToDelete] = useState<number | null>(null)
 
-	const reviews = reviewsData?.result?.reviews || []
-	const stats = reviewsData?.result?.stats || {
+	const reviews = reviewsData?.data || []
+	const ratingStats = stats || {
 		averageRating: 0,
 		totalReviews: 0,
 		ratingDistribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
 	}
 
-	// Check if current user has already reviewed this book
+	// Check if current user has a review on this listing
 	const userReview =
 		user && hasHydrated
-			? reviews.find((review: any) => review.userId === user.id)
+			? reviews.find((review: Review) => review.isCurrentUserReview)
 			: null
 
 	const handleSubmitReview = () => {
@@ -62,12 +80,13 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 			return
 		}
 
-		// Only editing is supported from book detail page
+		// Only editing is supported from listing detail page
 		// New reviews must be created from Order Detail page (with valid orderId)
 		updateReview(
 			{
-				bookId,
 				reviewId: editingReviewId,
+				listingId,
+				sellerId,
 				data: { rating, comment: comment.trim() },
 			},
 			{
@@ -82,7 +101,7 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 	}
 
 	const handleEditReview = (
-		reviewId: string,
+		reviewId: number,
 		currentRating: number,
 		currentComment: string,
 	) => {
@@ -92,13 +111,13 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 		setShowReviewForm(true)
 	}
 
-	const handleDeleteReview = (reviewId: string) => {
+	const handleDeleteReview = (reviewId: number) => {
 		setReviewToDelete(reviewId)
 	}
 
 	const confirmDeleteReview = () => {
 		if (reviewToDelete) {
-			deleteReview({ bookId, reviewId: reviewToDelete })
+			deleteReview({ reviewId: reviewToDelete, listingId, sellerId })
 			setReviewToDelete(null)
 		}
 	}
@@ -108,6 +127,12 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 		setComment('')
 		setRating(5)
 		setEditingReviewId(null)
+	}
+
+	const handleHelpfulClick = (review: Review) => {
+		if (!review.userHasVotedHelpful) {
+			markHelpful({ reviewId: review.id, listingId, sellerId })
+		}
 	}
 
 	const renderStars = (
@@ -140,7 +165,7 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 
 	const renderRatingBar = (stars: number, count: number) => {
 		const percentage =
-			stats.totalReviews > 0 ? (count / stats.totalReviews) * 100 : 0
+			ratingStats.totalReviews > 0 ? (count / ratingStats.totalReviews) * 100 : 0
 
 		return (
 			<div className='flex items-center gap-3 text-sm'>
@@ -172,14 +197,14 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 					{/* Average Rating */}
 					<div className='text-center md:text-left'>
 						<div className='text-5xl font-bold mb-2'>
-							{stats.averageRating.toFixed(1)}
+							{ratingStats.averageRating.toFixed(1)}
 						</div>
 						<div className='flex justify-center md:justify-start mb-2'>
-							{renderStars(Math.round(stats.averageRating))}
+							{renderStars(Math.round(ratingStats.averageRating))}
 						</div>
 						<p className='text-muted-foreground'>
-							{stats.totalReviews}{' '}
-							{stats.totalReviews === 1 ? 'review' : 'reviews'}
+							{ratingStats.totalReviews}{' '}
+							{ratingStats.totalReviews === 1 ? 'review' : 'reviews'}
 						</p>
 					</div>
 
@@ -189,8 +214,8 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 							<div key={stars}>
 								{renderRatingBar(
 									stars,
-									stats.ratingDistribution[
-										stars as keyof typeof stats.ratingDistribution
+									ratingStats.ratingDistribution[
+										stars as keyof typeof ratingStats.ratingDistribution
 									],
 								)}
 							</div>
@@ -199,22 +224,20 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 				</div>
 			</div>
 
-			{/* Write Review Button */}
+			{/* Info Banner */}
 			{user && hasHydrated && !showReviewForm && (
 				<>
 					{userReview ? (
 						<div className='border rounded-lg p-4 bg-blue-50/50'>
 							<p className='text-sm text-muted-foreground mb-2'>
-								You&apos;ve already reviewed this book. You can edit or delete
+								You&apos;ve reviewed this listing. You can edit or delete
 								your review from the list below.
 							</p>
 						</div>
 					) : (
-						// TODO: Vision requires verified purchase to write review
-						// For now, show informative message instead of broken review form
 						<div className='border rounded-lg p-4 bg-muted/30'>
 							<p className='text-sm text-muted-foreground'>
-								💡 Reviews can only be written after purchasing this book.
+								💡 Reviews can only be written after your order is delivered.
 								This ensures authentic, helpful reviews for all buyers.
 							</p>
 						</div>
@@ -222,11 +245,11 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 				</>
 			)}
 
-			{/* Review Form */}
+			{/* Review Form (Edit only) */}
 			{showReviewForm && (
 				<div className='border rounded-lg p-6 bg-muted/20'>
 					<h3 className='font-semibold text-lg mb-4'>
-						{editingReviewId ? 'Edit Your Review' : 'Write Your Review'}
+						Edit Your Review
 					</h3>
 
 					<div className='space-y-4'>
@@ -239,7 +262,7 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 							<Label htmlFor='comment'>Your Review</Label>
 							<Textarea
 								id='comment'
-								placeholder='Share your thoughts about this book...'
+								placeholder='Share your experience with this seller...'
 								value={comment}
 								onChange={e => setComment(e.target.value)}
 								rows={4}
@@ -266,26 +289,36 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 			<div className='space-y-4'>
 				{reviews.length === 0 ? (
 					<div className='text-center py-12 text-muted-foreground'>
-						<p>No reviews yet. Be the first to review this book!</p>
+						<p>No reviews yet for this listing.</p>
 					</div>
 				) : (
-					reviews.map((review: any) => {
-						const isOwner = user && hasHydrated && review.userId === user.id
+					reviews.map((review: Review) => {
+						const isOwner = review.isCurrentUserReview
 						return (
 							<div key={review.id} className='border rounded-lg p-6'>
 								{/* Review Header */}
 								<div className='flex items-start justify-between mb-3'>
 									<div className='flex-1'>
 										<div className='flex items-center gap-3 mb-2'>
-											<div className='w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-semibold'>
-												{review.userName.charAt(0).toUpperCase()}
-											</div>
+											{/* Avatar */}
+											{review.reviewerAvatarUrl ? (
+												<img 
+													src={review.reviewerAvatarUrl} 
+													alt={review.reviewerName}
+													className='w-10 h-10 rounded-full object-cover'
+												/>
+											) : (
+												<div className='w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-semibold'>
+													{review.reviewerInitials}
+												</div>
+											)}
 											<div>
-												<p className='font-semibold'>{review.userName}</p>
+												<p className='font-semibold'>{review.reviewerName}</p>
 												<div className='flex items-center gap-2'>
 													{renderStars(review.rating)}
-													{review.verified && (
-														<span className='text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded'>
+													{review.verifiedPurchase && (
+														<span className='text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded flex items-center gap-1'>
+															<CheckCircle2 className='h-3 w-3' />
 															Verified Purchase
 														</span>
 													)}
@@ -344,11 +377,18 @@ export default function BookReviews({ bookId }: { bookId: string }) {
 								{/* Helpful Button */}
 								<div className='flex items-center gap-4'>
 									<button
-										onClick={() => markHelpful({ bookId, reviewId: review.id })}
-										className='flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition'
+										onClick={() => handleHelpfulClick(review)}
+										disabled={review.isCurrentUserReview}
+										className={`flex items-center gap-2 text-sm transition ${
+											review.userHasVotedHelpful
+												? 'text-blue-600'
+												: review.isCurrentUserReview
+												? 'text-gray-400 cursor-not-allowed'
+												: 'text-muted-foreground hover:text-foreground'
+										}`}
 									>
-										<ThumbsUp className='h-4 w-4' />
-										<span>Helpful ({review.helpful})</span>
+										<ThumbsUp className={`h-4 w-4 ${review.userHasVotedHelpful ? 'fill-current' : ''}`} />
+										<span>Helpful ({review.helpfulCount})</span>
 									</button>
 								</div>
 							</div>

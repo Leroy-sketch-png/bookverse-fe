@@ -1,28 +1,41 @@
 /**
- * Review types — Vision 2.0
+ * Review types — Transaction-Based (Marketplace Model)
+ * 
+ * Reviews are on ORDER ITEMS (verified purchases), NOT on books.
+ * They build SELLER TRUST in the marketplace.
+ * 
+ * See: vision/API_CONTRACTS.md §7 Reviews (Transaction-Based)
  */
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Review Entity
+// Review Entity (Transaction-Based)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface Review {
 	id: number
-	user: {
-		id: number
-		username: string
-		avatar?: string
-	}
 	rating: number
 	comment: string
+	verifiedPurchase: boolean // Always true - only delivered orders can review
 	helpfulCount: number
-	verifiedPurchase: boolean
 	createdAt: string
 	updatedAt: string
+
+	// Reviewer info (privacy-safe)
+	reviewerName: string // "John D." format
+	reviewerInitials: string // "JD" for avatar placeholder
+	reviewerAvatarUrl?: string
+
+	// Links to marketplace entities
+	listingId: number
+	sellerId: number
+
+	// Current user context
+	isCurrentUserReview: boolean
+	userHasVotedHelpful: boolean
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Review Stats (for listing/book pages)
+// Review Stats (Seller/Listing ratings)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface ReviewStats {
@@ -41,11 +54,15 @@ export interface ReviewStats {
 // API Requests
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Create review for a delivered order item.
+ * orderId and orderItemId are path params, not body.
+ * 
+ * Endpoint: POST /orders/:orderId/items/:orderItemId/review
+ */
 export interface CreateReviewDto {
-	listingId: number
-	orderId: number
-	rating: number
-	comment: string
+	rating: number // 1-5
+	comment: string // min 10, max 1000 chars
 }
 
 export interface UpdateReviewDto {
@@ -53,12 +70,12 @@ export interface UpdateReviewDto {
 	comment?: string
 }
 
-// Aliases for backwards compatibility with existing code
+// Aliases for backwards compatibility
 export type CreateReviewRequest = CreateReviewDto
 export type UpdateReviewRequest = UpdateReviewDto
 
 // ─────────────────────────────────────────────────────────────────────────────
-// API Responses
+// API Responses (wrapped in ApiResponse)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface ReviewResponse {
@@ -69,7 +86,19 @@ export interface ReviewResponse {
 export interface ReviewsListResponse {
 	code: number
 	result: {
-		reviews: Review[]
-		stats: ReviewStats
+		data: Review[]
+		meta: {
+			page: number
+			limit: number
+			totalItems: number
+			totalPages: number
+			hasNext: boolean
+			hasPrev: boolean
+		}
 	}
+}
+
+export interface ReviewStatsResponse {
+	code: number
+	result: ReviewStats
 }

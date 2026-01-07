@@ -3,7 +3,7 @@ export const queryKeys = {
 	cart: ['cart'],
 	book: {
 		detail: (id: string) => ['book-detail', id],
-		reviews: (bookId: string) => ['book-reviews', bookId],
+		reviews: (bookId: string) => ['book-reviews', bookId], // Legacy - use listings.reviews
 	},
 	seller: {
 		listings: 'seller-listings',
@@ -20,6 +20,9 @@ export const queryKeys = {
 			'seller-profile-reviews',
 			sellerSlug,
 		],
+		// Transaction-based reviews for seller
+		reviews: (sellerId: number) => ['seller-reviews', sellerId],
+		rating: (sellerId: number) => ['seller-rating', sellerId],
 		analytics: {
 			stats: (period: string) => ['seller-stats', period],
 			topProducts: (period: string) => ['seller-top-products', period],
@@ -40,7 +43,7 @@ export const queryKeys = {
 	},
 	orders: {
 		all: ['orders'],
-		detail: (orderId: string) => ['order', orderId],
+		detail: (orderId: number | string) => ['order', orderId],
 		list: ['orders'],
 		myOrders: (params?: object) => ['my-orders', params],
 	},
@@ -51,6 +54,9 @@ export const queryKeys = {
 		popular: 'listings-popular',
 		recommended: 'listings-recommended',
 		byCategory: (categoryId: number) => ['listings-category', categoryId],
+		// Transaction-based reviews for listing
+		reviews: (listingId: number) => ['listing-reviews', listingId],
+		rating: (listingId: number) => ['listing-rating', listingId],
 	},
 	authors: {
 		all: 'authors',

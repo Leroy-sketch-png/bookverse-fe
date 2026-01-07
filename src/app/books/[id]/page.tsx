@@ -5,7 +5,7 @@ import routes from '@/configs/routes'
 import { useAddToCart } from '@/hooks/use-cart'
 import { useListing } from '@/hooks/use-listing'
 import { useRecommendedBooks } from '@/hooks/use-recommend-books'
-import { useGetBookReviews } from '@/hooks/use-reviews'
+import { useGetListingRatingStats } from '@/hooks/use-reviews'
 import { useWishlistStatus, useToggleWishlist } from '@/hooks/use-wishlist'
 import { ImageLightbox } from '@/components/ImageLightbox'
 import { ArrowLeft, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
@@ -22,6 +22,7 @@ interface BookDetailPageProps {
 
 const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { id } = use(params)
+	const listingId = Number(id)
 	const router = useRouter()
 	const [quantity, setQuantity] = useState(1)
 	const [activeTab, setActiveTab] = useState<'description' | 'reviews'>(
@@ -29,16 +30,14 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	)
 
 	const { listings: recommendedListings, loading: recommendedLoading } = useRecommendedBooks(true)
-	const { data: reviewsData } = useGetBookReviews(id)
 	const { data: listing, isLoading, isError } = useListing(id)
+	const { data: reviewStats } = useGetListingRatingStats(listingId)
 	const addToCart = useAddToCart()
 	
 	// Wishlist state
-	const { data: wishlistStatus } = useWishlistStatus(Number(id))
+	const { data: wishlistStatus } = useWishlistStatus(listingId)
 	const { toggle: toggleWishlist, isPending: isWishlistPending } = useToggleWishlist()
 	const isInWishlist = wishlistStatus?.isWishlisted ?? false
-
-	const reviewStats = reviewsData?.result?.stats
 
 	const handleAddToCart = () => {
 		if (!listing) return
@@ -422,7 +421,9 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 								)}
 							</div>
 						)}
-						{activeTab === 'reviews' && <BookReviews bookId={id} />}
+						{activeTab === 'reviews' && listing && (
+							<BookReviews listingId={listingId} sellerId={listing.seller.id} />
+						)}
 					</div>
 				</div>
 
