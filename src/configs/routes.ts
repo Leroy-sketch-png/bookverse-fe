@@ -33,6 +33,12 @@ const routes = {
 		dashboard: '/admin',
 		proApplications: '/admin?tab=pro-applications',
 	},
+	moderation: {
+		dashboard: '/moderation',
+		listings: '/moderation?tab=listings',
+		reports: '/moderation?tab=reports',
+		disputes: '/moderation?tab=disputes',
+	},
 }
 
 export default routes

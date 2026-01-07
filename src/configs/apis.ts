@@ -136,4 +136,19 @@ export const apiEndpoints = {
 			reject: (id: number) => `/admin/pro-applications/${id}/reject`,
 		},
 	},
+	moderation: {
+		summary: '/moderation/summary',
+		listings: {
+			list: '/moderation/listings',
+			review: (flagId: number) => `/moderation/listings/${flagId}/review`,
+		},
+		reports: {
+			list: '/moderation/reports',
+			action: (reportId: number) => `/moderation/reports/${reportId}/action`,
+		},
+		disputes: {
+			list: '/moderation/disputes',
+			resolve: (disputeId: number) => `/moderation/disputes/${disputeId}/resolve`,
+		},
+	},
 }
