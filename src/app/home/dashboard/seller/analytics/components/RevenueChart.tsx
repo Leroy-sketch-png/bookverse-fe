@@ -29,7 +29,6 @@ ChartJS.register(
 )
 
 interface RevenueChartProps {
-	sellerId: number
 	period: AnalyticsPeriod
 }
 
@@ -41,12 +40,11 @@ const periodOptions: { label: string; value: AnalyticsPeriod }[] = [
 ]
 
 export default function RevenueChart({
-	sellerId,
 	period: initialPeriod,
 }: RevenueChartProps) {
 	const [selectedPeriod, setSelectedPeriod] =
 		useState<AnalyticsPeriod>(initialPeriod)
-	const { data, isLoading } = useGetRevenueTrend(sellerId, selectedPeriod)
+	const { data, isLoading } = useGetRevenueTrend(selectedPeriod)
 
 	const revenueData = data?.result
 

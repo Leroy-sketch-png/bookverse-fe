@@ -29,7 +29,7 @@ function AnalyticsDashboardContent() {
 		return <NotFoundPage />
 	}
 
-	return <AnalyticsDashboardClient sellerId={user.id} />
+	return <AnalyticsDashboardClient />
 }
 
 export default function AnalyticsPage() {

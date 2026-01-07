@@ -13,12 +13,11 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { AnalyticsPeriod } from '@/lib/@types'
 
 interface StatsGridProps {
-	sellerId: number
 	period: AnalyticsPeriod
 }
 
-export default function StatsGrid({ sellerId, period }: StatsGridProps) {
-	const { data: statsData, isLoading } = useGetSellerStats(sellerId, period)
+export default function StatsGrid({ period }: StatsGridProps) {
+	const { data: statsData, isLoading } = useGetSellerStats(period)
 
 	if (isLoading) {
 		return (

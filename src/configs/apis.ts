@@ -85,15 +85,12 @@ export const apiEndpoints = {
 			delete: (id: number) => `/seller/promotions/${id}`,
 		},
 		analytics: {
-			stats: (sellerId: number) => `/seller/${sellerId}/stats`,
-			topProducts: (sellerId: number) => `/seller/${sellerId}/top-products`,
-			trafficSources: (sellerId: number) =>
-				`/seller/${sellerId}/traffic-sources`,
-			conversionFunnel: (sellerId: number) =>
-				`/seller/${sellerId}/conversion-funnel`,
-			customerInsights: (sellerId: number) =>
-				`/seller/${sellerId}/customer-insights`,
-			revenueTrend: (sellerId: number) => `/seller/${sellerId}/revenue-trend`,
+			stats: '/seller/dashboard/stats',
+			topProducts: '/seller/analytics/products',
+			trafficSources: '/seller/analytics/traffic',
+			conversionFunnel: '/seller/analytics/conversion',
+			customerInsights: '/seller/analytics/customers',
+			revenueTrend: '/seller/analytics/revenue',
 		},
 		profile: {
 			info: (sellerSlug: string) => `/seller/${sellerSlug}/profile`,

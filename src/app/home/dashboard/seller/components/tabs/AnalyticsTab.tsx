@@ -26,13 +26,13 @@ const AnalyticsTab = () => {
 	const { user } = useUserStore()
 	const isPro = user?.accountType === 'PRO_SELLER'
 
-	// Fetch real seller stats
-	const { data: statsData, isLoading } = useGetSellerStats(user?.id || 0, '30d')
+	// Fetch real seller stats (uses auth context - no sellerId needed)
+	const { data: statsData, isLoading } = useGetSellerStats('30d')
 	const stats = statsData?.result
 
 	// Fetch top products (real data from API)
 	const { data: topProductsData, isLoading: isLoadingProducts } =
-		useGetTopProducts(user?.id || 0, '30d')
+		useGetTopProducts('30d')
 	const topProducts = topProductsData?.result?.slice(0, 3) || []
 
 	// Fetch recent orders (real data from API) - limit to 4 most recent

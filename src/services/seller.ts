@@ -34,6 +34,17 @@ import {
 } from '@/lib/@types'
 import { api } from '@/lib/axios'
 
+// Helper to convert period string to days number (BE uses 'days' param)
+const periodToDays = (period: AnalyticsPeriod): number => {
+	switch (period) {
+		case '7d': return 7
+		case '30d': return 30
+		case '90d': return 90
+		case '1y': return 365
+		default: return 30
+	}
+}
+
 export const registerAsSeller = async (
 	data: SellerRegistrationDto,
 ): Promise<SellerRegistrationResponse> => {
@@ -202,80 +213,74 @@ export const updateOrderStatus = async (
 	return response.data
 }
 
-// Analytics Services
+// Analytics Services (BE uses auth to identify seller)
 export const getSellerStats = async (
-	sellerId: number,
 	period: AnalyticsPeriod = '30d',
 ): Promise<SellerStatsResponse> => {
 	const response = await api.get<SellerStatsResponse>(
-		apiEndpoints.seller.analytics.stats(sellerId),
+		apiEndpoints.seller.analytics.stats,
 		{
-			params: { period },
+			params: { days: periodToDays(period) },
 		},
 	)
 	return response.data
 }
 
 export const getTopProducts = async (
-	sellerId: number,
 	period: AnalyticsPeriod = '30d',
 ): Promise<TopProductsResponse> => {
 	const response = await api.get<TopProductsResponse>(
-		apiEndpoints.seller.analytics.topProducts(sellerId),
+		apiEndpoints.seller.analytics.topProducts,
 		{
-			params: { period },
+			params: { days: periodToDays(period) },
 		},
 	)
 	return response.data
 }
 
 export const getTrafficSources = async (
-	sellerId: number,
 	period: AnalyticsPeriod = '30d',
 ): Promise<TrafficSourcesResponse> => {
 	const response = await api.get<TrafficSourcesResponse>(
-		apiEndpoints.seller.analytics.trafficSources(sellerId),
+		apiEndpoints.seller.analytics.trafficSources,
 		{
-			params: { period },
+			params: { days: periodToDays(period) },
 		},
 	)
 	return response.data
 }
 
 export const getConversionFunnel = async (
-	sellerId: number,
 	period: AnalyticsPeriod = '30d',
 ): Promise<ConversionFunnelResponse> => {
 	const response = await api.get<ConversionFunnelResponse>(
-		apiEndpoints.seller.analytics.conversionFunnel(sellerId),
+		apiEndpoints.seller.analytics.conversionFunnel,
 		{
-			params: { period },
+			params: { days: periodToDays(period) },
 		},
 	)
 	return response.data
 }
 
 export const getCustomerInsights = async (
-	sellerId: number,
 	period: AnalyticsPeriod = '30d',
 ): Promise<CustomerInsightsResponse> => {
 	const response = await api.get<CustomerInsightsResponse>(
-		apiEndpoints.seller.analytics.customerInsights(sellerId),
+		apiEndpoints.seller.analytics.customerInsights,
 		{
-			params: { period },
+			params: { days: periodToDays(period) },
 		},
 	)
 	return response.data
 }
 
 export const getRevenueTrend = async (
-	sellerId: number,
 	period: AnalyticsPeriod = '30d',
 ): Promise<RevenueTrendResponse> => {
 	const response = await api.get<RevenueTrendResponse>(
-		apiEndpoints.seller.analytics.revenueTrend(sellerId),
+		apiEndpoints.seller.analytics.revenueTrend,
 		{
-			params: { period },
+			params: { days: periodToDays(period) },
 		},
 	)
 	return response.data

@@ -8,7 +8,6 @@ import {
 	Settings,
 } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useUserStore } from '@/store'
 import { useGetSellerStats } from '@/hooks/use-seller'
 import { cn } from '@/lib/utils'
 
@@ -26,8 +25,7 @@ const SideBar = () => {
 	const currentTab = searchParams.get('tab') || 'analytics'
 	const [activeTab, setActiveTab] = useState(currentTab)
 
-	const { user } = useUserStore()
-	const { data: statsData } = useGetSellerStats(user?.id || 0, '30d')
+	const { data: statsData } = useGetSellerStats('30d')
 	const pendingOrdersCount = statsData?.result?.orders?.pending || 0
 
 	useEffect(() => {

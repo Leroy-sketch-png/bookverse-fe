@@ -17,23 +17,17 @@ import {
 import { toast } from 'react-toastify'
 import { AnalyticsPeriod } from '@/lib/@types'
 
-interface AnalyticsDashboardClientProps {
-	sellerId: number
-}
-
-export default function AnalyticsDashboardClient({
-	sellerId,
-}: AnalyticsDashboardClientProps) {
+export default function AnalyticsDashboardClient() {
 	const [period, setPeriod] = useState<AnalyticsPeriod>('30d')
 	const [category, setCategory] = useState<string>('all')
 
-	// Fetch all analytics data
-	const { data: statsData } = useGetSellerStats(sellerId, period)
-	const { data: topProductsData } = useGetTopProducts(sellerId, period)
-	const { data: trafficData } = useGetTrafficSources(sellerId, period)
-	const { data: conversionData } = useGetConversionFunnel(sellerId, period)
-	const { data: customerData } = useGetCustomerInsights(sellerId, period)
-	const { data: revenueData } = useGetRevenueTrend(sellerId, period)
+	// Fetch all analytics data (uses auth context - no sellerId needed)
+	const { data: statsData } = useGetSellerStats(period)
+	const { data: topProductsData } = useGetTopProducts(period)
+	const { data: trafficData } = useGetTrafficSources(period)
+	const { data: conversionData } = useGetConversionFunnel(period)
+	const { data: customerData } = useGetCustomerInsights(period)
+	const { data: revenueData } = useGetRevenueTrend(period)
 
 	const handleExportCSV = () => {
 		try {
@@ -180,11 +174,11 @@ export default function AnalyticsDashboardClient({
 					onCategoryChange={setCategory}
 				/>
 
-				<StatsGrid sellerId={sellerId} period={period} />
+				<StatsGrid period={period} />
 
-				<RevenueChart sellerId={sellerId} period={period} />
+				<RevenueChart period={period} />
 
-				<AnalyticsInsights sellerId={sellerId} period={period} />
+				<AnalyticsInsights period={period} />
 			</div>
 		</div>
 	)

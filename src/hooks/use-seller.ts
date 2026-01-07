@@ -151,70 +151,46 @@ export function useUpdateOrderStatus() {
 	})
 }
 
-// Analytics Hooks
-export function useGetSellerStats(
-	sellerId: number,
-	period: AnalyticsPeriod = '30d',
-) {
+// Analytics Hooks (BE uses auth to identify seller, no sellerId needed)
+export function useGetSellerStats(period: AnalyticsPeriod = '30d') {
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.stats(period),
-		queryFn: () => getSellerStats(sellerId, period),
-		enabled: !!sellerId,
+		queryFn: () => getSellerStats(period),
 	})
 }
 
-export function useGetTopProducts(
-	sellerId: number,
-	period: AnalyticsPeriod = '30d',
-) {
+export function useGetTopProducts(period: AnalyticsPeriod = '30d') {
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.topProducts(period),
-		queryFn: () => getTopProducts(sellerId, period),
-		enabled: !!sellerId,
+		queryFn: () => getTopProducts(period),
 	})
 }
 
-export function useGetTrafficSources(
-	sellerId: number,
-	period: AnalyticsPeriod = '30d',
-) {
+export function useGetTrafficSources(period: AnalyticsPeriod = '30d') {
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.trafficSources(period),
-		queryFn: () => getTrafficSources(sellerId, period),
-		enabled: !!sellerId,
+		queryFn: () => getTrafficSources(period),
 	})
 }
 
-export function useGetConversionFunnel(
-	sellerId: number,
-	period: AnalyticsPeriod = '30d',
-) {
+export function useGetConversionFunnel(period: AnalyticsPeriod = '30d') {
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.conversionFunnel(period),
-		queryFn: () => getConversionFunnel(sellerId, period),
-		enabled: !!sellerId,
+		queryFn: () => getConversionFunnel(period),
 	})
 }
 
-export function useGetCustomerInsights(
-	sellerId: number,
-	period: AnalyticsPeriod = '30d',
-) {
+export function useGetCustomerInsights(period: AnalyticsPeriod = '30d') {
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.customerInsights(period),
-		queryFn: () => getCustomerInsights(sellerId, period),
-		enabled: !!sellerId,
+		queryFn: () => getCustomerInsights(period),
 	})
 }
 
-export function useGetRevenueTrend(
-	sellerId: number,
-	period: AnalyticsPeriod = '30d',
-) {
+export function useGetRevenueTrend(period: AnalyticsPeriod = '30d') {
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.revenueTrend(period),
-		queryFn: () => getRevenueTrend(sellerId, period),
-		enabled: !!sellerId,
+		queryFn: () => getRevenueTrend(period),
 	})
 }
 

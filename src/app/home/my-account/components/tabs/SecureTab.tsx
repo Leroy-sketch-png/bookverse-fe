@@ -52,6 +52,8 @@ const getPasswordStrength = (password: string): { score: number; label: string; 
 	if (score <= 3) return { score, label: 'Fair', color: 'bg-yellow-500' }
 	if (score <= 4) return { score, label: 'Good', color: 'bg-emerald-400' }
 	return { score, label: 'Strong', color: 'bg-emerald-600' }
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Main Component
 // ─────────────────────────────────────────────────────────────────────────────
@@ -135,7 +137,7 @@ const SecureTab = () => {
 										Current Password
 									</Label>
 									<Link
-										href={routes.forgotPassword}
+										href={routes.forgetPassword}
 										className='text-xs text-blue-600 hover:text-blue-700 hover:underline'
 									>
 										Forgot password?
@@ -256,9 +258,9 @@ const SecureTab = () => {
 								</Button>
 							</div>
 						</form>
-					)}
-				</CardContent>
-			</Card>
+					</CardContent>
+				</Card>
+			)}
 		</section>
 	)
 }

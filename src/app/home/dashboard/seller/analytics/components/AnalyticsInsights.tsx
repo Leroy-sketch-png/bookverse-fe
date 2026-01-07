@@ -6,18 +6,16 @@ import { AnalyticsPeriod } from '@/lib/@types'
 import Image from 'next/image'
 
 interface AnalyticsInsightsProps {
-	sellerId: number
 	period: AnalyticsPeriod
 }
 
 export default function AnalyticsInsights({
-	sellerId,
 	period,
 }: AnalyticsInsightsProps) {
 	const { data: topProductsData, isLoading: loadingProducts } =
-		useGetTopProducts(sellerId, period)
+		useGetTopProducts(period)
 	const { data: customerData, isLoading: loadingCustomers } =
-		useGetCustomerInsights(sellerId, period)
+		useGetCustomerInsights(period)
 
 	const topProducts = topProductsData?.result || []
 	const insights = customerData?.result
