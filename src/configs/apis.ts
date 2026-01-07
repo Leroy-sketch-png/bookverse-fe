@@ -113,7 +113,7 @@ export const apiEndpoints = {
 	orders: {
 		get: (orderId: string) => `/orders/${orderId}`,
 		list: '/orders',
-		myOrders: '/users/me/orders',
+		myOrders: '/orders', // Same as list - BE uses auth to filter
 		cancel: (orderId: string) => `/orders/${orderId}/cancel`,
 	},
 	payments: {
