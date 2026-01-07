@@ -103,45 +103,32 @@ const ProductsTab = () => {
 	// Extract listings from paginated response
 	const listings = useMemo((): BookListing[] => {
 		if (!data?.result) return []
-		// Paginated response has listings array
-		if ('listings' in data.result && Array.isArray(data.result.listings)) {
-			return data.result.listings
+		// PagedResponse has data array
+		if ('data' in data.result && Array.isArray(data.result.data)) {
+			return data.result.data
 		}
 		return []
 	}, [data])
 
-	// Extract pagination info
-	const pagination = useMemo(() => {
+	// Extract pagination info from BE PagedResponse.meta
+	const paginationMeta = useMemo(() => {
 		if (!data?.result) return null
-		const raw = 'pagination' in data.result ? (data.result as any).pagination : null
+		
+		// BE PagedResponse returns: { data: [], meta: { page, totalPages, totalItems, limit, hasNext, hasPrev } }
+		const meta = 'meta' in data.result ? (data.result as any).meta : null
 
-		// Prefer backend-provided pagination when present.
-		// Support both:
-		// - New format: { page, pageSize, totalItems, totalPages, hasNext, hasPrev }
-		// - Legacy format: { total, limit, has_next, page }
-		if (raw) {
-			if (
-				typeof raw.totalItems === 'number' &&
-				typeof raw.totalPages === 'number' &&
-				typeof raw.pageSize === 'number'
-			) {
-				return raw
-			}
-			if (typeof raw.total === 'number' && typeof raw.limit === 'number') {
-				const derivedTotalPages = Math.max(1, Math.ceil(raw.total / raw.limit))
-				const currentPage = typeof raw.page === 'number' ? raw.page : 1
-				return {
-					page: currentPage,
-					pageSize: raw.limit,
-					totalItems: raw.total,
-					totalPages: derivedTotalPages,
-					hasNext: Boolean(raw.has_next) || currentPage < derivedTotalPages,
-					hasPrev: currentPage > 1,
-				}
+		if (meta && typeof meta.totalItems === 'number' && typeof meta.totalPages === 'number') {
+			return {
+				page: meta.page ?? 1,
+				pageSize: meta.limit ?? pageSize,
+				totalItems: meta.totalItems,
+				totalPages: meta.totalPages,
+				hasNext: meta.hasNext ?? false,
+				hasPrev: meta.hasPrev ?? false,
 			}
 		}
 
-		// Fallback pagination when backend doesn't support it yet
+		// Fallback pagination when backend doesn't provide meta
 		const derivedTotalPages = Math.max(1, Math.ceil(listings.length / pageSize))
 		return {
 			page: 1,
@@ -153,6 +140,7 @@ const ProductsTab = () => {
 		}
 	}, [data, listings.length, pageSize])
 
+	const pagination = paginationMeta
 	const totalPages = pagination?.totalPages ?? 1
 
 	// Stats calculation

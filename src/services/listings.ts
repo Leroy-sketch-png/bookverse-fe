@@ -7,7 +7,8 @@ import { api } from '@/lib/axios'
 export type ListingPhoto = {
 	id: number
 	url: string
-	sortOrder: number
+	position: number
+	createdAt?: string
 }
 
 export type ListingItem = {
@@ -43,17 +44,24 @@ export type ListingItem = {
 	photos: ListingPhoto[]
 }
 
-export type ListingsPagination = {
-	total: number
+/**
+ * Pagination metadata matching BE PagedResponse.PaginationMeta
+ */
+export type ListingsPaginationMeta = {
 	page: number
+	totalPages: number
+	totalItems: number
 	limit: number
 	hasNext: boolean
-	totalPages: number
+	hasPrev: boolean
 }
 
+/**
+ * Paginated listings response matching BE PagedResponse<ListingResponse>
+ */
 export type ListingsPagedResponse = {
 	data: ListingItem[]
-	pagination: ListingsPagination
+	meta: ListingsPaginationMeta
 }
 
 export type GetListingsParams = {

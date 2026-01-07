@@ -25,12 +25,13 @@ export function useListings(params?: GetListingsParams) {
 
 	return {
 		listings: data?.data ?? [],
-		pagination: data?.pagination ?? {
-			total: 0,
+		meta: data?.meta ?? {
 			page: 0,
+			totalPages: 0,
+			totalItems: 0,
 			limit: 20,
 			hasNext: false,
-			totalPages: 0,
+			hasPrev: false,
 		},
 		isLoading,
 		isFetching,

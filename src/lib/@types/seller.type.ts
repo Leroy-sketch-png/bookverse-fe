@@ -238,6 +238,9 @@ export type PaginatedBookListingsResponse = {
 			page: number
 			totalPages: number
 			totalItems: number
+			limit: number
+			hasNext: boolean
+			hasPrev: boolean
 		}
 	}
 }
