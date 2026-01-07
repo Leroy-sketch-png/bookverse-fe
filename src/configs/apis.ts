@@ -12,6 +12,8 @@ export const apiEndpoints = {
 	},
 	user: {
 		me: '/me',
+		updateProfile: '/me', // PUT
+		updateAvatar: '/me/avatar', // PATCH with multipart/form-data
 		changePassword: '/users/me/password', // Vision: POST /api/v1/auth/change-password (authenticated)
 	},
 	cart: {

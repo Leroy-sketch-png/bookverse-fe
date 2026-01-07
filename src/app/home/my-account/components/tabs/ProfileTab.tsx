@@ -46,7 +46,7 @@ const ProfileTab = () => {
 		setIsSaving(true)
 		try {
 			// Update profile API expects flat fields per Vision
-			await api.put(apiEndpoints.user.me, formData)
+			await api.put(apiEndpoints.user.updateProfile, formData)
 			toast.success('Profile updated successfully!')
 			setIsEditing(false)
 			refetch()
@@ -95,7 +95,7 @@ const ProfileTab = () => {
 			const formDataUpload = new FormData()
 			formDataUpload.append('file', file)
 
-			const response = await api.patch('/user/me/avatar', formDataUpload, {
+			const response = await api.patch(apiEndpoints.user.updateAvatar, formDataUpload, {
 				headers: { 'Content-Type': 'multipart/form-data' },
 			})
 
