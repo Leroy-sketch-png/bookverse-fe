@@ -27,6 +27,8 @@ export type ListingItem = {
 	// Listing details
 	titleOverride?: string
 	price: number
+	originalPrice?: number
+	finalPrice: number    // Actual selling price (per Vision API_CONTRACTS.md)
 	currency: string
 	condition: 'NEW' | 'LIKE_NEW' | 'GOOD' | 'ACCEPTABLE'
 	quantity: number
