@@ -1,4 +1,5 @@
 import { Listing } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 import { BadgeCheck } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -17,9 +18,6 @@ const NewReleaseCard = ({ listing, book }: Props) => {
 
 	const authorName = item.book?.authors?.[0]?.name ?? 'Unknown author'
 	const categoryName = item.category?.name
-
-	const formatPrice = (price: number) =>
-		`$${price.toLocaleString(undefined, { minimumFractionDigits: 2 })}`
 
 	const hasDiscount = item.originalPrice && item.originalPrice > item.price
 	const discountPercent = hasDiscount
@@ -100,11 +98,11 @@ const NewReleaseCard = ({ listing, book }: Props) => {
 						<div>
 							{hasDiscount && (
 								<p className='text-xs text-slate-400 line-through'>
-									{formatPrice(item.originalPrice!)}
+									{formatCurrency(item.originalPrice!)}
 								</p>
 							)}
 							<p className='text-lg font-bold text-indigo-600'>
-								{formatPrice(item.finalPrice || item.price)}
+								{formatCurrency(item.finalPrice || item.price)}
 							</p>
 						</div>
 

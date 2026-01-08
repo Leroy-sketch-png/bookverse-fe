@@ -15,6 +15,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { useCart, useUpdateCartItem, useRemoveCartItem, useApplyVoucher, useRemoveVoucher } from '@/hooks/use-cart'
 import type { CartItem } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 
 const CartPage = () => {
 	const { data: cart, isLoading, error } = useCart()
@@ -177,7 +178,7 @@ const CartPage = () => {
 															Sold by {item.listing.seller.name}
 														</p>
 														<p className="text-indigo-600 font-bold text-base sm:text-lg">
-															${item.listing.finalPrice?.toLocaleString()}
+															{formatCurrency(item.listing.finalPrice)}
 														</p>
 
 														{/* Mobile quantity controls */}
@@ -281,22 +282,14 @@ const CartPage = () => {
 									<div className="flex justify-between text-slate-600 text-sm sm:text-base">
 										<span>Subtotal ({getTotalItems()} items)</span>
 										<span>
-											$
-											{cart?.summary.subtotal.toLocaleString(undefined, {
-												minimumFractionDigits: 2,
-												maximumFractionDigits: 2,
-											})}
+											{formatCurrency(cart?.summary.subtotal)}
 										</span>
 									</div>
 									{(cart?.summary.discount ?? 0) > 0 && (
 										<div className="flex justify-between text-green-600 text-sm sm:text-base">
 											<span>Discount</span>
 											<span>
-												-$
-												{cart?.summary.discount.toLocaleString(undefined, {
-													minimumFractionDigits: 2,
-													maximumFractionDigits: 2,
-												})}
+												-{formatCurrency(cart?.summary.discount)}
 											</span>
 										</div>
 									)}
@@ -310,11 +303,7 @@ const CartPage = () => {
 									<div className="flex justify-between items-center text-base sm:text-lg font-semibold text-slate-800">
 										<span>Total</span>
 										<span>
-											$
-											{cart?.summary.total.toLocaleString(undefined, {
-												minimumFractionDigits: 2,
-												maximumFractionDigits: 2,
-											})}
+											{formatCurrency(cart?.summary.total)}
 										</span>
 									</div>
 								</div>
@@ -330,7 +319,7 @@ const CartPage = () => {
 													(
 													{cart.voucher.discountType === 'PERCENTAGE'
 														? `${cart.voucher.discountValue}% off`
-														: `$${cart.voucher.discountValue} off`}
+														: `${formatCurrency(cart.voucher.discountValue)} off`}
 													)
 												</span>
 											</div>

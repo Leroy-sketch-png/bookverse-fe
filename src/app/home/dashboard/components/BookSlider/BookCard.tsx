@@ -2,6 +2,7 @@
 
 import routes from '@/configs/routes'
 import { Listing } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -59,10 +60,10 @@ const BookCard = ({ listing, book }: BookCardProps) => {
 					{hasDiscount ? (
 						<>
 							<span className='text-lg font-bold text-indigo-600'>
-								${(item.finalPrice || item.price).toFixed(2)}
+								{formatCurrency(item.finalPrice || item.price)}
 							</span>
 							<span className='text-sm text-gray-400 line-through'>
-								${item.originalPrice!.toFixed(2)}
+								{formatCurrency(item.originalPrice!)}
 							</span>
 							<span className='text-xs bg-red-100 text-red-600 px-1.5 py-0.5 rounded'>
 								-{discountPercent}%
@@ -70,7 +71,7 @@ const BookCard = ({ listing, book }: BookCardProps) => {
 						</>
 					) : (
 						<span className='text-lg font-bold text-indigo-600'>
-							${item.price.toFixed(2)}
+							{formatCurrency(item.price)}
 						</span>
 					)}
 				</div>

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { useBulkUploadBooks } from '@/hooks/use-seller'
 import { BulkBookUploadDto } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 import { AlertCircle, CheckCircle, Upload, XCircle } from 'lucide-react'
 import Papa from 'papaparse'
 import { useState } from 'react'
@@ -277,7 +278,7 @@ export default function BulkUploadForm() {
 										<td className='px-3 py-2'>{row.rowNumber}</td>
 										<td className='px-3 py-2'>{row.data.title}</td>
 										<td className='px-3 py-2'>{row.data.author}</td>
-										<td className='px-3 py-2'>${row.data.price}</td>
+										<td className='px-3 py-2'>{formatCurrency(row.data.price)}</td>
 										<td className='px-3 py-2'>{row.data.stock}</td>
 										<td className='px-3 py-2'>
 											{row.isValid ? (

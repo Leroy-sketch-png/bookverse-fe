@@ -20,7 +20,7 @@ import {
 import routes from '@/configs/routes'
 import { Button } from '@/components/ui/button'
 import { LoadingButton } from '@/components/ui/loading-button'
-import { cn } from '@/lib/utils'
+import { cn, formatCurrency } from '@/lib/utils'
 
 interface SellerProfilePageProps {
 	params: Promise<{ sellerId: string }>
@@ -272,7 +272,7 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 															{listing.title}
 														</p>
 														<p className='text-2xl font-bold text-slate-900'>
-															${listing.price.toFixed(2)}
+														{formatCurrency(listing.price)}
 														</p>
 														<div className='flex items-center justify-between text-xs text-gray-500'>
 															<span>{listing.condition}</span>

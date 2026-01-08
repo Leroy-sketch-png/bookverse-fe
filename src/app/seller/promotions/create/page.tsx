@@ -11,6 +11,7 @@ import { useCreatePromotion, useGetSellerListings } from '@/hooks/use-seller'
 import MultiSelect from '@/components/ui/multi-select'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { CreatePromotionDto } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 
 const CreatePromotionPage = () => {
 	const { mutate: createPromotion, isPending } = useCreatePromotion()
@@ -78,7 +79,7 @@ const CreatePromotionPage = () => {
 	const bookOptions = listings
 		.filter(listing => listing.status === 'ACTIVE')
 		.map(listing => ({
-			label: `${listing.title} - $${listing.price}`,
+			label: `${listing.title} - ${formatCurrency(listing.price)}`,
 			value: listing.id,
 		}))
 

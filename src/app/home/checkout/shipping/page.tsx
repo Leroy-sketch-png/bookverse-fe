@@ -46,8 +46,9 @@ export default function ShippingPage() {
 		} else {
 			createSession.mutate(undefined, {
 				onSuccess: (data) => {
-					setSessionId(data.sessionId)
-					sessionStorage.setItem('checkoutSessionId', data.sessionId)
+					const sessionIdStr = String(data.sessionId)
+					setSessionId(sessionIdStr)
+					sessionStorage.setItem('checkoutSessionId', sessionIdStr)
 					if (data.selectedAddressId) {
 						setSelectedAddressId(data.selectedAddressId)
 					}

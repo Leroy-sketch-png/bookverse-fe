@@ -34,8 +34,8 @@ export function useCreateCheckoutSession() {
 	return useMutation({
 		mutationFn: createCheckoutSession,
 		onSuccess: (session) => {
-			// Cache the session
-			queryClient.setQueryData(queryKeys.checkout.session(session.sessionId), session)
+			// Cache the session (convert to string for consistent key)
+			queryClient.setQueryData(queryKeys.checkout.session(String(session.sessionId)), session)
 		},
 		onError: (error) => handleAxiosError(error),
 	})

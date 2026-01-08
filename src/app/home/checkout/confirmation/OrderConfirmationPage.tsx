@@ -12,6 +12,7 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 import { useOrder } from '@/hooks/use-checkout'
+import { formatCurrency } from '@/lib/utils'
 
 export default function OrderConfirmationPage() {
 	const searchParams = useSearchParams()
@@ -51,19 +52,29 @@ export default function OrderConfirmationPage() {
 	}
 
 	const formatDate = (dateStr: string) => {
-		return new Date(dateStr).toLocaleDateString('en-US', {
+		return new Date(dateStr).toLocaleDateString('vi-VN', {
 			year: 'numeric',
 			month: 'long',
 			day: 'numeric',
 		})
 	}
 
-	const estimatedDelivery = () => {
-		const start = new Date()
+	const formatEstimatedDelivery = () => {
+		// Use order.estimatedDelivery from backend if available
+		if (order.estimatedDelivery) {
+			return new Date(order.estimatedDelivery).toLocaleDateString('vi-VN', {
+				month: 'short',
+				day: 'numeric',
+				year: 'numeric',
+			})
+		}
+		// Fallback: 3-5 business days from order date
+		const orderDate = new Date(order.createdAt)
+		const start = new Date(orderDate)
 		start.setDate(start.getDate() + 3)
-		const end = new Date()
+		const end = new Date(orderDate)
 		end.setDate(end.getDate() + 5)
-		return `${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+		return `${start.toLocaleDateString('vi-VN', { month: 'short', day: 'numeric' })} – ${end.toLocaleDateString('vi-VN', { month: 'short', day: 'numeric', year: 'numeric' })}`
 	}
 
 	return (
@@ -126,14 +137,14 @@ export default function OrderConfirmationPage() {
 						{order.summary?.discount > 0 && (
 							<div className='flex justify-between text-sm text-green-600'>
 								<span>Discount</span>
-								<span>-${order.summary.discount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+								<span>-{formatCurrency(order.summary.discount)}</span>
 							</div>
 						)}
 						<hr />
 						<div className='flex justify-between text-base font-semibold'>
 							<span>Total</span>
 							<span className='text-indigo-600'>
-								${(order.summary?.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+								{formatCurrency(order.summary?.total || 0)}
 							</span>
 						</div>
 					</div>
@@ -148,7 +159,7 @@ export default function OrderConfirmationPage() {
 						</h2>
 						<p className='text-sm text-gray-600 mb-1'>
 							<strong>Estimated delivery:</strong>{' '}
-							{estimatedDelivery()}
+							{formatEstimatedDelivery()}
 						</p>
 						{order.shipping?.address && (
 							<div className='text-sm text-gray-600'>
@@ -192,7 +203,7 @@ export default function OrderConfirmationPage() {
 									</div>
 									<div className='text-right'>
 										<span className='font-medium'>
-											${(item.priceAtPurchase * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+											{formatCurrency(item.priceAtPurchase * item.quantity)}
 										</span>
 									</div>
 								</li>

@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import React from 'react'
 import { ListingItem } from '@/services/listings'
 import { Badge } from '@/components/ui/badge'
-import { cn } from '@/lib/utils'
+import { cn, formatCurrency } from '@/lib/utils'
 
 interface ListingCardProps {
 	listing: ListingItem
@@ -19,13 +19,6 @@ interface ListingCardProps {
  */
 const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 	const router = useRouter()
-
-	const formatPrice = (price: number) => {
-		return new Intl.NumberFormat('en-US', {
-			style: 'currency',
-			currency: listing.currency || 'USD',
-		}).format(price)
-	}
 
 	const coverImage =
 		listing.photos?.[0]?.url ||
@@ -114,7 +107,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 				{/* Price - anchored to bottom */}
 				<div className='mt-auto pt-2'>
 					<span className='text-lg font-bold text-indigo-600'>
-						{formatPrice(listing.price)}
+						{formatCurrency(listing.price)}
 					</span>
 				</div>
 			</div>

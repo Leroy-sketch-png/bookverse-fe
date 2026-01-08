@@ -13,6 +13,7 @@ import Image from 'next/image'
 import SalesChart from '../SalesChart'
 import routes from '@/configs/routes'
 import { Button } from '@/components/ui/button'
+import { formatCurrency } from '@/lib/utils'
 import { useUserStore } from '@/store'
 import {
 	useGetSellerStats,
@@ -246,7 +247,7 @@ const AnalyticsTab = () => {
 									</div>
 									<div className='text-right'>
 										<p className='text-sm font-semibold'>
-											${order.totalPrice.toFixed(2)}
+											{formatCurrency(order.totalPrice)}
 										</p>
 										<p
 											className={`text-xs font-medium capitalize ${getStatusClass(order.status)}`}

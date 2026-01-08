@@ -24,6 +24,7 @@ import {
 	useGetSellerListingsPaginated,
 } from '@/hooks/use-seller'
 import { BookListing, SellerListingsParams } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 import { useUserStore } from '@/store'
 import {
 	AlertTriangle,
@@ -262,16 +263,16 @@ const ProductsTab = () => {
 			ISBN: listing.isbn || '',
 			Category: listing.category,
 			Condition: listing.condition.replace('_', ' '),
-			'Selling Price': `$${listing.price.toFixed(2)}`,
+			'Selling Price': formatCurrency(listing.price),
 			'Original Price': listing.originalPrice
-				? `$${listing.originalPrice.toFixed(2)}`
+				? formatCurrency(listing.originalPrice)
 				: '',
 			Stock: listing.stock,
 			Sold: listing.sold,
 			Views: listing.views ?? 0,
 			Favorites: listing.favorites ?? 0,
 			Status: listing.status.replace('_', ' '),
-			'Created At': new Date(listing.createdAt).toLocaleDateString('en-US'),
+			'Created At': new Date(listing.createdAt).toLocaleDateString('vi-VN'),
 			Publisher: listing.publisher || '',
 			'Publish Year': listing.publishYear || '',
 		}))
@@ -650,7 +651,7 @@ const ProductsTab = () => {
 										{/* Price and Stock Row */}
 										<div className='flex items-center gap-4 mt-2'>
 											<span className='text-lg font-bold text-primary'>
-												${listing.price.toFixed(2)}
+												{formatCurrency(listing.price)}
 											</span>
 											<span
 												className={`text-sm flex items-center gap-1 ${
@@ -840,7 +841,7 @@ const ProductsTab = () => {
 												{listing.condition.replace('_', ' ')}
 											</td>
 											<td className='px-4 py-4 text-sm font-medium'>
-												${listing.price.toFixed(2)}
+												{formatCurrency(listing.price)}
 											</td>
 											<td className='px-4 py-4 text-sm'>
 												<span

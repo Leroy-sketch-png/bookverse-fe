@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useFlaggedListings, useReviewFlaggedListing } from '@/hooks/use-moderation'
+import { formatCurrency } from '@/lib/utils'
 import type {
     FlaggedListing,
     FlagStatus,
@@ -222,7 +223,7 @@ export default function FlaggedListingsQueue() {
                                                         {flag.listing.title}
                                                     </p>
                                                     <p className='text-xs text-slate-400'>
-                                                        ${flag.listing.price} ·{' '}
+                                                        {formatCurrency(flag.listing.price)} ·{' '}
                                                         {flag.listing.seller
                                                             .name}
                                                     </p>
@@ -381,7 +382,7 @@ export default function FlaggedListingsQueue() {
                                         {selectedListing.listing.title}
                                     </h3>
                                     <p className='text-slate-400'>
-                                        ${selectedListing.listing.price}
+                                        {formatCurrency(selectedListing.listing.price)}
                                     </p>
                                     <p className='text-sm text-slate-500 mt-2'>
                                         Seller:{' '}

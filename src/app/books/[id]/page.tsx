@@ -8,6 +8,7 @@ import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { useGetListingRatingStats } from '@/hooks/use-reviews'
 import { useWishlistStatus, useToggleWishlist } from '@/hooks/use-wishlist'
 import { ImageLightbox } from '@/components/ImageLightbox'
+import { formatCurrency } from '@/lib/utils'
 import { ArrowLeft, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -165,13 +166,13 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 							{/* PRICE */}
 							<div className='flex items-end gap-3'>
 								<p className='text-3xl font-bold text-red-500'>
-									${listing.finalPrice.toLocaleString()}
+									{formatCurrency(listing.finalPrice)}
 								</p>
 
 								{hasDiscount && (
 									<>
 										<p className='line-through text-gray-400'>
-											${listing.originalPrice!.toLocaleString()}
+											{formatCurrency(listing.originalPrice!)}
 										</p>
 
 										<span className='rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-600'>

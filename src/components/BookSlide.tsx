@@ -6,6 +6,7 @@ import {
 	TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { Listing } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 import { BadgeCheck, Eye } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -24,8 +25,6 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 	const item = listing || book
 	
 	if (!item) return null
-
-	const formatPrice = (price: number) => `$${price?.toLocaleString(undefined, { minimumFractionDigits: 2 })}`
 
 	const hasDiscount = item.originalPrice && item.originalPrice > item.price
 
@@ -91,11 +90,11 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 					<div>
 						{hasDiscount && (
 							<p className='text-xs text-slate-400 line-through'>
-								{formatPrice(item.originalPrice!)}
+								{formatCurrency(item.originalPrice!)}
 							</p>
 						)}
 						<p className='text-lg font-bold text-indigo-600'>
-							{formatPrice(item.finalPrice || item.price)}
+							{formatCurrency(item.finalPrice || item.price)}
 						</p>
 					</div>
 

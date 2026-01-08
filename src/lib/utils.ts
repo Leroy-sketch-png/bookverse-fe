@@ -61,3 +61,33 @@ export const decodeJWT = (token: string) => {
 		return { exp: 0 }
 	}
 }
+
+/**
+ * Format a number as Vietnamese Dong (VND) currency.
+ * Bookverse is a Vietnamese marketplace - all prices are in VND.
+ * 
+ * @param price - The price value to format
+ * @param options - Optional formatting options
+ * @returns Formatted currency string (e.g., "₫1,234,567" or "1.234.567 ₫")
+ */
+export const formatCurrency = (
+	price: number | null | undefined,
+	options?: {
+		/** Show full format with "VND" instead of "₫" symbol */
+		showFullCurrency?: boolean
+		/** Return "Free" for zero values instead of "₫0" */
+		showFreeForZero?: boolean
+	}
+): string => {
+	if (price == null || isNaN(price)) return '—'
+	
+	if (options?.showFreeForZero && price === 0) return 'Free'
+	
+	// Vietnamese Dong - no decimal places (smallest unit is 1 VND)
+	return new Intl.NumberFormat('vi-VN', {
+		style: 'currency',
+		currency: 'VND',
+		currencyDisplay: options?.showFullCurrency ? 'code' : 'symbol',
+		maximumFractionDigits: 0,
+	}).format(price)
+}

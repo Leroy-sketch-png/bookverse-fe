@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import type { CheckoutSession } from '@/lib/@types/checkout.type'
 import type { Cart } from '@/lib/@types/cart.type'
+import { formatCurrency } from '@/lib/utils'
 
 interface OrderSummaryProps {
 	cart: Cart | CheckoutSession['cart'] | null
@@ -66,11 +67,7 @@ export default function OrderSummary({ cart, discount = 0, showItems = true }: O
 							</div>
 							<div className="text-sm font-semibold text-slate-800">
 								{/* Vision 2.0: item.listing.price or item.listing.finalPrice */}
-								$
-								{((item.listing?.finalPrice || item.listing?.price || 0) * item.quantity).toLocaleString(
-									undefined,
-									{ minimumFractionDigits: 2, maximumFractionDigits: 2 }
-								)}
+								{formatCurrency((item.listing?.finalPrice || item.listing?.price || 0) * item.quantity)}
 							</div>
 						</div>
 					))}
@@ -81,15 +78,14 @@ export default function OrderSummary({ cart, discount = 0, showItems = true }: O
 				<div className="flex justify-between text-slate-600 text-sm">
 					<span>Subtotal ({getTotalItems()} items)</span>
 					<span>
-						${subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+						{formatCurrency(subtotal)}
 					</span>
 				</div>
 				{finalDiscount > 0 && (
 					<div className="flex justify-between text-green-600 text-sm">
 						<span>Discount</span>
 						<span>
-							-$
-							{finalDiscount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+							-{formatCurrency(finalDiscount)}
 						</span>
 					</div>
 				)}
@@ -98,7 +94,7 @@ export default function OrderSummary({ cart, discount = 0, showItems = true }: O
 					<span>
 						{shippingFee === 0
 							? 'Free'
-							: `$${shippingFee.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+							: formatCurrency(shippingFee)}
 					</span>
 				</div>
 			</div>
@@ -107,7 +103,7 @@ export default function OrderSummary({ cart, discount = 0, showItems = true }: O
 				<div className="flex justify-between items-center text-lg font-semibold text-slate-800">
 					<span>Total</span>
 					<span>
-						${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+						{formatCurrency(total)}
 					</span>
 				</div>
 			</div>

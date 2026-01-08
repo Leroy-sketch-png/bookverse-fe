@@ -14,6 +14,7 @@ import {
 import routes from '@/configs/routes'
 import { useWishlistItems, useRemoveFromWishlist } from '@/hooks/use-wishlist'
 import { WishlistItem } from '@/lib/@types/wishlist.type'
+import { formatCurrency } from '@/lib/utils'
 import { Heart, ShoppingCart, Trash2 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -146,12 +147,12 @@ export default function WishlistTab() {
 
 								<div className="flex items-center gap-2 mt-3">
 									<span className="text-xl font-bold text-primary">
-										${item.listing.price.toFixed(2)}
+										{formatCurrency(item.listing.price)}
 									</span>
 								</div>
 
 								<p className="text-xs text-muted-foreground mt-2">
-									Added {new Date(item.addedAt).toLocaleDateString()}
+									Added {new Date(item.addedAt).toLocaleDateString('vi-VN')}
 								</p>
 							</div>
 

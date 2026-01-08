@@ -42,7 +42,7 @@ export type UpdateShippingAddressRequest = Partial<CreateShippingAddressRequest>
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type CheckoutSession = {
-	sessionId: string
+	sessionId: number
 	cart: Cart
 	shippingAddresses: ShippingAddressData[]
 	selectedAddressId?: number | null
@@ -52,7 +52,7 @@ export type CheckoutSession = {
 
 export type AppliedVoucher = {
 	code: string
-	discountType: 'PERCENT' | 'FIXED'
+	discountType: 'PERCENTAGE' | 'FIXED_AMOUNT'
 	discountValue: number
 	discountAmount: number
 }
@@ -132,6 +132,8 @@ export type OrderConfirmation = {
 	}
 	paymentStatus: PaymentStatus
 	createdAt: string
+	/** Estimated delivery date (ISO string). If not provided, fallback to createdAt + 3-5 days. */
+	estimatedDelivery?: string
 }
 
 export type OrderConfirmationResponse = {

@@ -13,6 +13,7 @@ import {
 	useUpdateOrderStatus,
 } from '@/hooks/use-seller'
 import { SellerOrder, SellerOrdersParams } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 import {
 	AlertTriangle,
 	ArrowDown,
@@ -305,10 +306,10 @@ const OrdersTab = () => {
 		const csvData = orders.map(order => ({
 			'Order Number': order.orderNumber,
 			Status: order.status,
-			'Order Date': new Date(order.createdAt).toLocaleDateString('en-US'),
+			'Order Date': new Date(order.createdAt).toLocaleDateString('vi-VN'),
 			'Buyer Name': order.buyer.name,
 			'Shipping Address': `${order.shippingAddress.addressLine1}, ${order.shippingAddress.city}${order.shippingAddress.postalCode ? ` ${order.shippingAddress.postalCode}` : ''}`,
-			'Total Amount': `$${order.summary.total.toFixed(2)}`,
+			'Total Amount': formatCurrency(order.summary.total),
 			'Items Count': order.items.reduce((sum, item) => sum + item.quantity, 0),
 			Books: order.items.map(item => `${item.listing.book.title} (x${item.quantity})`).join('; '),
 		}))
@@ -762,7 +763,7 @@ const OrdersTab = () => {
 												<div className='min-w-0'>
 													<p className='font-medium truncate'>{item.listing.book.title}</p>
 													<p className='text-sm text-muted-foreground'>
-														Qty: {item.quantity} × ${item.priceAtPurchase.toFixed(2)}
+														Qty: {item.quantity} × {formatCurrency(item.priceAtPurchase)}
 													</p>
 												</div>
 											</div>

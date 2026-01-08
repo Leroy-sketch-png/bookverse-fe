@@ -53,6 +53,7 @@ import {
 
 import { useOrderDetail, useCancelOrder } from '@/hooks/use-orders'
 import { useCreateReview } from '@/hooks/use-reviews'
+import { formatCurrency } from '@/lib/utils'
 import type { OrderStatus, OrderItem } from '@/lib/@types/order.type'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
@@ -184,9 +185,6 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 			minute: '2-digit',
 		})
 	}
-
-	const formatPrice = (price: number) =>
-		`$${price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 	const canCancel = order && ['PENDING', 'PROCESSING'].includes(order.status)
 
@@ -367,44 +365,44 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 									)}
 								</div>
 								<div className='text-right'>
-									<p className='font-semibold'>{formatPrice(item.priceAtPurchase)}</p>
-									{item.quantity > 1 && (
-										<p className='text-xs text-muted-foreground'>
-											{formatPrice(item.priceAtPurchase / item.quantity)} each
-										</p>
-									)}
-								</div>
+								<p className='font-semibold'>{formatCurrency(item.priceAtPurchase)}</p>
+								{item.quantity > 1 && (
+									<p className='text-xs text-muted-foreground'>
+										{formatCurrency(item.priceAtPurchase / item.quantity)} each
+									</p>
+								)}
 							</div>
-							)
-						})}
-					</div>
+						</div>
+						)
+					})}
+				</div>
 
-					<Separator className='my-4' />
+				<Separator className='my-4' />
 
-					{/* Order Summary */}
-					<div className='space-y-2'>
-						<div className='flex justify-between text-sm'>
-							<span className='text-muted-foreground'>Subtotal</span>
-							<span>{formatPrice(order.summary.subtotal)}</span>
-						</div>
-						<div className='flex justify-between text-sm'>
-							<span className='text-muted-foreground'>Shipping</span>
-							<span>{formatPrice(order.summary.shipping)}</span>
-						</div>
-						{order.summary.discount > 0 && (
-							<div className='flex justify-between text-sm text-green-600'>
-								<span>Discount</span>
-								<span>-{formatPrice(order.summary.discount)}</span>
-							</div>
-						)}
-						<Separator />
-						<div className='flex justify-between font-semibold text-lg'>
-							<span>Total</span>
-							<span>{formatPrice(order.summary.total)}</span>
-						</div>
+				{/* Order Summary */}
+				<div className='space-y-2'>
+					<div className='flex justify-between text-sm'>
+						<span className='text-muted-foreground'>Subtotal</span>
+						<span>{formatCurrency(order.summary.subtotal)}</span>
 					</div>
-				</CardContent>
-			</Card>
+					<div className='flex justify-between text-sm'>
+						<span className='text-muted-foreground'>Shipping</span>
+						<span>{formatCurrency(order.summary.shipping, { showFreeForZero: true })}</span>
+					</div>
+					{order.summary.discount > 0 && (
+						<div className='flex justify-between text-sm text-green-600'>
+							<span>Discount</span>
+							<span>-{formatCurrency(order.summary.discount)}</span>
+						</div>
+					)}
+					<Separator />
+					<div className='flex justify-between font-semibold text-lg'>
+						<span>Total</span>
+						<span>{formatCurrency(order.summary.total)}</span>
+					</div>
+				</div>
+			</CardContent>
+		</Card>
 
 			{/* Shipping Address */}
 			<Card>

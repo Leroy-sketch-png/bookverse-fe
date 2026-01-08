@@ -31,6 +31,7 @@ import {
 } from '@/hooks/use-seller'
 import { useUserStore } from '@/store'
 import { Promotion } from '@/lib/@types'
+import { formatCurrency } from '@/lib/utils'
 
 type DeleteConfirmation = { id: number; name: string } | null
 
@@ -223,16 +224,16 @@ const PromotionsPage = () => {
 											<p className='font-medium text-sm'>{promotion.name}</p>
 											{promotion.totalRevenue !== undefined && (
 												<p className='text-xs text-muted-foreground mt-1'>
-													${promotion.totalRevenue.toFixed(2)} revenue •{' '}
-													{promotion.itemsSold} sold
-												</p>
-											)}
-										</td>
-										<td className='px-4 py-4'>
-											<span className='font-semibold text-orange-600'>
-												{promotion.type === 'PERCENTAGE'
-													? `${promotion.value}% OFF`
-													: `$${promotion.value} OFF`}
+												{formatCurrency(promotion.totalRevenue)} revenue •{' '}
+												{promotion.itemsSold} sold
+											</p>
+										)}
+									</td>
+									<td className='px-4 py-4'>
+										<span className='font-semibold text-orange-600'>
+											{promotion.type === 'PERCENTAGE'
+												? `${promotion.value}% OFF`
+												: `${formatCurrency(promotion.value)} OFF`}
 											</span>
 										</td>
 										<td className='px-4 py-4 text-sm hidden md:table-cell'>
