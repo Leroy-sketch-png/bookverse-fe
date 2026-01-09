@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowLeftIcon, CreditCardIcon, ShieldCheckIcon, LockIcon } from 'lucide-react'
+import { ArrowLeftIcon, CreditCardIcon, ShieldCheckIcon, LockIcon, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
@@ -13,13 +13,25 @@ import {
 	useShippingAddresses,
 } from '@/hooks/use-checkout'
 import { useCart } from '@/hooks/use-cart'
+import { useAuthStore } from '@/store'
+import routes from '@/configs/routes'
 
 export default function PaymentPage() {
 	const router = useRouter()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const [sessionId, setSessionId] = useState<string | null>(null)
+
+	// Auth guard - redirect guests to login
+	useEffect(() => {
+		if (hasHydrated && !isLoggedIn) {
+			router.push(routes.logIn)
+		}
+	}, [hasHydrated, isLoggedIn, router])
 
 	// Get session from sessionStorage
 	useEffect(() => {
+		if (!hasHydrated || !isLoggedIn) return
+		
 		const storedSessionId = sessionStorage.getItem('checkoutSessionId')
 		if (storedSessionId) {
 			setSessionId(storedSessionId)
@@ -27,7 +39,7 @@ export default function PaymentPage() {
 			// No session - redirect back to shipping
 			router.push('/home/checkout/shipping')
 		}
-	}, [router])
+	}, [router, hasHydrated, isLoggedIn])
 
 	const { data: session, isLoading: sessionLoading } = useCheckoutSession(sessionId)
 	const { data: cart, isLoading: cartLoading } = useCart()
@@ -57,10 +69,19 @@ export default function PaymentPage() {
 	const isLoading = sessionLoading || cartLoading || !sessionId
 	const isProcessing = completeCheckout.isPending || confirmPayment.isPending
 
+	// Show loading while auth is hydrating or redirecting
+	if (!hasHydrated || !isLoggedIn) {
+		return (
+			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
+				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			</div>
+		)
+	}
+
 	if (isLoading) {
 		return (
 			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<div className='animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600'></div>
+				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
 			</div>
 		)
 	}

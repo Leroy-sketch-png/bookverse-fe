@@ -1,6 +1,6 @@
 'use client'
 
-import { TruckIcon, ArrowLeftIcon, PlusIcon, CheckIcon } from 'lucide-react'
+import { TruckIcon, ArrowLeftIcon, PlusIcon, CheckIcon, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
@@ -13,10 +13,13 @@ import {
 	useUpdateCheckout,
 } from '@/hooks/use-checkout'
 import { useCart } from '@/hooks/use-cart'
+import { useAuthStore } from '@/store'
+import routes from '@/configs/routes'
 import type { CreateShippingAddressRequest } from '@/lib/@types/checkout.type'
 
 export default function ShippingPage() {
 	const router = useRouter()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const [sessionId, setSessionId] = useState<string | null>(null)
 	const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
 	const [showNewAddressForm, setShowNewAddressForm] = useState(false)
@@ -38,8 +41,17 @@ export default function ShippingPage() {
 	const { data: cart, isLoading: cartLoading } = useCart()
 	const updateCheckout = useUpdateCheckout(sessionId || '')
 
-	// Create session on mount
+	// Auth guard - redirect guests to login
 	useEffect(() => {
+		if (hasHydrated && !isLoggedIn) {
+			router.push(routes.logIn)
+		}
+	}, [hasHydrated, isLoggedIn, router])
+
+	// Create session on mount (only for authenticated users)
+	useEffect(() => {
+		if (!hasHydrated || !isLoggedIn) return
+		
 		const storedSessionId = sessionStorage.getItem('checkoutSessionId')
 		if (storedSessionId) {
 			setSessionId(storedSessionId)
@@ -56,7 +68,7 @@ export default function ShippingPage() {
 			})
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [])
+	}, [hasHydrated, isLoggedIn])
 
 	// Set default address when addresses load
 	useEffect(() => {
@@ -128,10 +140,19 @@ export default function ShippingPage() {
 
 	const isLoading = createSession.isPending || sessionLoading || addressesLoading || cartLoading
 
+	// Show loading while auth is hydrating or redirecting
+	if (!hasHydrated || !isLoggedIn) {
+		return (
+			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
+				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			</div>
+		)
+	}
+
 	if (isLoading) {
 		return (
 			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<div className='animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600'></div>
+				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
 			</div>
 		)
 	}
