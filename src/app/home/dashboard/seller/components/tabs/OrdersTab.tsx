@@ -19,6 +19,7 @@ import {
 	ArrowDown,
 	ArrowUp,
 	ArrowUpDown,
+	CheckCircle2,
 	CheckSquare,
 	Clock,
 	Download,
@@ -239,6 +240,16 @@ const OrdersTab = () => {
 			updateStatus({
 				id: orderId,
 				data: { status: 'PROCESSING' },
+			})
+		},
+		[updateStatus],
+	)
+
+	const handleMarkAsDelivered = useCallback(
+		(orderId: number) => {
+			updateStatus({
+				id: orderId,
+				data: { status: 'DELIVERED' },
 			})
 		},
 		[updateStatus],
@@ -808,8 +819,13 @@ const OrdersTab = () => {
 								)}
 								{order.status === 'SHIPPED' && (
 									<div className='flex flex-wrap gap-2 mt-4'>
-										<Button size='sm' variant='outline' disabled>
-											Awaiting Delivery
+										<Button
+											size='sm'
+											onClick={() => handleMarkAsDelivered(order.id)}
+											className='bg-green-600 hover:bg-green-700'
+										>
+											<CheckCircle2 className='h-4 w-4 mr-2' />
+											Mark as Delivered
 										</Button>
 									</div>
 								)}

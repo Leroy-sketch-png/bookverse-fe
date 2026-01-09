@@ -123,7 +123,7 @@ const CartPage = () => {
 						</p>
 						<div className="flex flex-col sm:flex-row gap-3 justify-center">
 							<Link
-								href={routes.signIn}
+								href={routes.logIn}
 								className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors duration-200 text-sm sm:text-base"
 							>
 								<LogInIcon className="w-4 h-4" />

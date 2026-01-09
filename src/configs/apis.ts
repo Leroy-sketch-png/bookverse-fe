@@ -36,6 +36,8 @@ export const apiEndpoints = {
 	book: {
 		getBooks: '/books',
 		getById: (id: string) => `/listings/${id}`,
+		// ISBN lookup - returns enriched book data from OpenLibrary + Google Books (no DB write)
+		lookupByIsbn: (isbn: string) => `/books/lookup/${isbn}`,
 	},
 
 	// ─────────────────────────────────────────────────────────────────────────
@@ -82,9 +84,10 @@ export const apiEndpoints = {
 			`/wishlist/collections/${collectionId}/books/${bookId}`,
 	},
 	seller: {
-		register: '/seller/register',
-		listings: '/seller/listings',
-		listing: (id: number) => `/seller/listings/${id}`,
+		register: '/user-profile/me/upgrade-to-seller',
+		createListing: '/listings/simple',  // POST multipart form data for creating listings
+		listing: (id: number) => `/listings/${id}`,
+		sellerListings: '/seller/listings', // GET seller's own listings
 		bulkUpload: '/seller/listings/bulk-upload',
 		orders: '/seller/orders',
 		order: (id: number) => `/seller/orders/${id}`,

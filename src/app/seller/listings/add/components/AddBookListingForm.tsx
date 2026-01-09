@@ -14,16 +14,19 @@ import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { Textarea } from '@/components/ui/textarea'
 import { ConditionSelector } from '@/components/ui/condition-selector'
+import { BookPreviewCard } from '@/components/ui/book-preview-card'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Upload, X, Save, Percent } from 'lucide-react'
+import { Upload, X, Save, Percent, Search, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useState, useRef, useMemo } from 'react'
+import { useState, useRef, useMemo, useEffect, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useCreateBookListing } from '@/hooks/use-seller'
+import { useBookLookup } from '@/hooks/use-book-lookup'
 import { ListingStatus } from '@/lib/enums'
+import { useDebounce } from '@/hooks/use-debounce'
 
 const bookCategories = [
 	{ value: 'fiction', label: 'Fiction' },
@@ -138,6 +141,60 @@ export default function AddBookListingForm() {
 			publisher: '',
 		},
 	})
+
+	// ─────────────────────────────────────────────────────────────────────────
+	// ISBN Auto-Fill Feature
+	// ─────────────────────────────────────────────────────────────────────────
+	const watchedIsbn = form.watch('isbn')
+	const debouncedIsbn = useDebounce(watchedIsbn || '', 500)
+	const [hasAppliedLookup, setHasAppliedLookup] = useState(false)
+	
+	const { data: lookupResult, isLoading: isLookingUp, isFetching } = useBookLookup(
+		debouncedIsbn,
+		{ enabled: !hasAppliedLookup } // Don't re-lookup after applying
+	)
+
+	// Reset applied state when ISBN changes
+	useEffect(() => {
+		if (watchedIsbn !== debouncedIsbn) {
+			setHasAppliedLookup(false)
+		}
+	}, [watchedIsbn, debouncedIsbn])
+
+	// Apply looked up data to form
+	const applyLookupData = useCallback(() => {
+		if (!lookupResult?.found || !lookupResult.data) return
+		
+		const data = lookupResult.data
+		
+		// Apply all available fields
+		if (data.title) form.setValue('title', data.title)
+		if (data.authors.length > 0) form.setValue('author', data.authors.join(', '))
+		if (data.publisher) form.setValue('publisher', data.publisher)
+		if (data.publishedDate) {
+			const year = parseInt(data.publishedDate.substring(0, 4), 10)
+			if (!isNaN(year) && year >= 1800 && year <= new Date().getFullYear()) {
+				form.setValue('publishYear', year)
+			}
+		}
+		if (data.description && data.description.length >= 50) {
+			form.setValue('description', data.description.substring(0, 2000))
+		}
+		
+		// Map category if we have one
+		if (data.categories.length > 0) {
+			const validCategories = ['fiction', 'non_fiction', 'science', 'history', 'biography', 'self_help', 'technology', 'art', 'children', 'comics'] as const
+			const matchedCategory = data.categories.find(cat => 
+				validCategories.includes(cat as typeof validCategories[number])
+			)
+			if (matchedCategory) {
+				form.setValue('category', matchedCategory as typeof validCategories[number])
+			}
+		}
+		
+		setHasAppliedLookup(true)
+		toast.success('Book data applied! Review and complete the remaining fields.')
+	}, [lookupResult, form])
 
 	// Calculate discount percentage
 	const watchedPrice = form.watch('price')
@@ -323,17 +380,63 @@ export default function AddBookListingForm() {
 							control={form.control}
 							name='isbn'
 							render={({ field }) => (
-								<FormItem>
-									<FormLabel>ISBN</FormLabel>
+								<FormItem className='md:col-span-2'>
+									<FormLabel className='flex items-center gap-2'>
+										ISBN
+										{(isLookingUp || isFetching) && (
+											<Loader2 className='h-3 w-3 animate-spin text-muted-foreground' />
+										)}
+									</FormLabel>
 									<FormControl>
-										<Input
-											placeholder='e.g., 9780061120084'
-											{...field}
-											maxLength={13}
-										/>
+										<div className='relative'>
+											<Input
+												placeholder='e.g., 9780061120084 - Enter ISBN for auto-fill!'
+												{...field}
+												maxLength={13}
+												className='pr-10'
+											/>
+											<Search className='absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none' />
+										</div>
 									</FormControl>
-									<FormDescription>10 or 13 digits (optional)</FormDescription>
+									<FormDescription>
+										Enter ISBN-10 or ISBN-13 to auto-fill book details from OpenLibrary + Google Books
+									</FormDescription>
 									<FormMessage />
+									
+									{/* Loading State */}
+									{(isLookingUp || isFetching) && debouncedIsbn.length >= 10 && (
+										<BookPreviewCard
+											data={null}
+											isLoading={true}
+											className='mt-3'
+										/>
+									)}
+									
+									{/* Found State - Show Preview */}
+									{lookupResult?.found && lookupResult.data && !hasAppliedLookup && !isFetching && (
+										<BookPreviewCard
+											data={lookupResult.data}
+											qualityScore={lookupResult.qualityScore}
+											onApply={applyLookupData}
+											className='mt-3'
+										/>
+									)}
+									
+									{/* Not Found State - Important feedback! */}
+									{lookupResult && !lookupResult.found && !isFetching && debouncedIsbn.length >= 10 && (
+										<div className='mt-3 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-4'>
+											<div className='flex items-start gap-3'>
+												<Search className='h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5' />
+												<div>
+													<p className='font-medium text-amber-800 dark:text-amber-200'>Book not found in external databases</p>
+													<p className='text-sm text-amber-700 dark:text-amber-300 mt-1'>
+														This ISBN wasn&apos;t found in OpenLibrary or Google Books. 
+														No problem — just fill in the book details manually below.
+													</p>
+												</div>
+											</div>
+										</div>
+									)}
 								</FormItem>
 							)}
 						/>

@@ -157,6 +157,16 @@ export default function ShippingPage() {
 		)
 	}
 
+	// Empty cart guard - redirect to cart if no items
+	if (!cart?.cartItems || cart.cartItems.length === 0) {
+		router.push('/home/cart')
+		return (
+			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
+				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			</div>
+		)
+	}
+
 	return (
 		<>
 			<div className='md:hidden mb-4'>

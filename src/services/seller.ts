@@ -48,16 +48,25 @@ const periodToDays = (period: AnalyticsPeriod): number => {
 export const registerAsSeller = async (
 	data: SellerRegistrationDto,
 ): Promise<SellerRegistrationResponse> => {
-	const response = await api.post<SellerRegistrationResponse>(
+	// Map FE fields to BE expected format
+	const payload = {
+		acceptTerms: true, // Always true when form is submitted (termsAccepted validation in form)
+		shopName: data.shopName,
+		shopDescription: data.shopDescription,
+		returnPolicy: data.returnPolicy,
+		shippingPolicy: data.shippingPolicy,
+		responseTime: data.responseTime,
+	}
+	const response = await api.patch<SellerRegistrationResponse>(
 		apiEndpoints.seller.register,
-		data,
+		payload,
 	)
 	return response.data
 }
 
 export const getSellerListings = async (): Promise<BookListingsResponse> => {
 	const response = await api.get<BookListingsResponse>(
-		apiEndpoints.seller.listings,
+		apiEndpoints.seller.sellerListings,
 	)
 	return response.data
 }
@@ -77,8 +86,8 @@ export const getSellerListingsPaginated = async (
 
 	const queryString = queryParams.toString()
 	const url = queryString
-		? `${apiEndpoints.seller.listings}?${queryString}`
-		: apiEndpoints.seller.listings
+		? `${apiEndpoints.seller.sellerListings}?${queryString}`
+		: apiEndpoints.seller.sellerListings
 
 	const response = await api.get<PaginatedBookListingsResponse>(url)
 	return response.data
@@ -96,6 +105,7 @@ export const createBookListing = async (
 	if (data.publishYear) formData.append('publishYear', data.publishYear.toString())
 	formData.append('category', data.category)
 	formData.append('condition', data.condition)
+	if (data.conditionNotes) formData.append('conditionNotes', data.conditionNotes)
 	formData.append('price', data.price.toString())
 	if (data.originalPrice) formData.append('originalPrice', data.originalPrice.toString())
 	formData.append('stock', data.stock.toString())
@@ -107,7 +117,7 @@ export const createBookListing = async (
 	})
 
 	const response = await api.post<BookListingResponse>(
-		apiEndpoints.seller.listings,
+		apiEndpoints.seller.createListing,
 		formData,
 		{
 			headers: {
