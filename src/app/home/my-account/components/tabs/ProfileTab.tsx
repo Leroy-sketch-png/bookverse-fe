@@ -7,23 +7,22 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Edit3, User, Phone, MapPin, Loader2, Camera, Store, ArrowRight, Sparkles } from 'lucide-react'
-import { useUserStore } from '@/store'
 import { useGetMe } from '@/hooks'
+import { useUpdateProfile, useUpdateAvatar } from '@/hooks/use-setup-profile'
 import { useState, useEffect, useRef } from 'react'
 import { toast } from 'react-toastify'
-import { api } from '@/lib/axios'
-import { apiEndpoints } from '@/configs/apis'
 import Link from 'next/link'
 
 const ProfileTab = () => {
-	const { user, setUser } = useUserStore()
-	const { data: profileData, isLoading, refetch } = useGetMe(true)
+	const { data: profileData, isLoading } = useGetMe(true)
 	const userData = profileData?.result
 	const fileInputRef = useRef<HTMLInputElement>(null)
 
+	// Use proper hooks instead of inline API calls
+	const { mutate: updateProfile, isPending: isSaving } = useUpdateProfile()
+	const { mutate: uploadAvatar, isPending: isUploadingAvatar } = useUpdateAvatar()
+
 	const [isEditing, setIsEditing] = useState(false)
-	const [isSaving, setIsSaving] = useState(false)
-	const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
 	const [formData, setFormData] = useState({
 		displayName: '',
 		phone: '',
@@ -43,19 +42,12 @@ const ProfileTab = () => {
 		}
 	}, [userData])
 
-	const handleSave = async () => {
-		setIsSaving(true)
-		try {
-			// Update profile API expects flat fields per Vision
-			await api.put(apiEndpoints.user.updateProfile, formData)
-			toast.success('Profile updated successfully!')
-			setIsEditing(false)
-			refetch()
-		} catch {
-			toast.error('Failed to update profile')
-		} finally {
-			setIsSaving(false)
-		}
+	const handleSave = () => {
+		updateProfile(formData, {
+			onSuccess: () => {
+				setIsEditing(false)
+			},
+		})
 	}
 
 	const handleCancel = () => {
@@ -75,7 +67,7 @@ const ProfileTab = () => {
 		fileInputRef.current?.click()
 	}
 
-	const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+	const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const file = e.target.files?.[0]
 		if (!file) return
 
@@ -91,37 +83,14 @@ const ProfileTab = () => {
 			return
 		}
 
-		setIsUploadingAvatar(true)
-		try {
-			const formDataUpload = new FormData()
-			formDataUpload.append('file', file)
-
-			const response = await api.patch(apiEndpoints.user.updateAvatar, formDataUpload, {
-				headers: { 'Content-Type': 'multipart/form-data' },
-			})
-
-			toast.success('Avatar updated successfully!')
-			refetch()
-
-			// Update store with new avatar (Vision: result.avatarUrl)
-			if (response.data?.result?.avatarUrl && user) {
-				setUser({
-					...user,
-					profile: {
-						...user.profile,
-						avatar: response.data.result.avatarUrl,
-					},
-				})
-			}
-		} catch {
-			toast.error('Failed to upload avatar')
-		} finally {
-			setIsUploadingAvatar(false)
-			// Reset input so same file can be selected again
-			if (fileInputRef.current) {
-				fileInputRef.current.value = ''
-			}
-		}
+		uploadAvatar(file, {
+			onSettled: () => {
+				// Reset input so same file can be selected again
+				if (fileInputRef.current) {
+					fileInputRef.current.value = ''
+				}
+			},
+		})
 	}
 
 	const getInitials = () => {

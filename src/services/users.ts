@@ -40,3 +40,17 @@ export const changePasswordAuth = async (
 	const response = await api.patch(apiEndpoints.user.changePassword, request)
 	return response.data
 }
+
+/**
+ * Update avatar for authenticated user
+ * PATCH /api/me/avatar with multipart/form-data
+ */
+export const updateAvatar = async (file: File): Promise<{ avatarUrl: string }> => {
+	const formData = new FormData()
+	formData.append('file', file)
+	
+	const response = await api.patch(apiEndpoints.user.updateAvatar, formData, {
+		headers: { 'Content-Type': 'multipart/form-data' },
+	})
+	return response.data.result
+}

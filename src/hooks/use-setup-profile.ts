@@ -1,7 +1,8 @@
 import queryKeys from '@/configs/query-keys'
 import { handleAxiosError } from '@/lib/utils'
-import { setupProfile, updateProfile } from '@/services'
+import { setupProfile, updateProfile, updateAvatar } from '@/services'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'react-toastify'
 
 export const useSetupProfile = () => {
 	return useMutation({
@@ -22,7 +23,26 @@ export const useUpdateProfile = () => {
 		mutationKey: ['updateProfile'],
 		mutationFn: updateProfile,
 		onSuccess: () => {
+			toast.success('Profile updated successfully!')
 			// Invalidate user data to refetch updated profile
+			queryClient.invalidateQueries({ queryKey: queryKeys.me })
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+
+/**
+ * Hook to update user avatar
+ * Calls PATCH /api/me/avatar with multipart/form-data
+ */
+export const useUpdateAvatar = () => {
+	const queryClient = useQueryClient()
+	
+	return useMutation({
+		mutationKey: ['updateAvatar'],
+		mutationFn: updateAvatar,
+		onSuccess: () => {
+			toast.success('Avatar updated successfully!')
 			queryClient.invalidateQueries({ queryKey: queryKeys.me })
 		},
 		onError: error => handleAxiosError(error),
