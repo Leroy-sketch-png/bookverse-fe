@@ -79,7 +79,7 @@ const PopularBooks = () => {
 					delay: 3500,
 					disableOnInteraction: false,
 				}}
-				loop
+				loop={listings.length >= 5} // Only enable loop when we have enough slides
 				breakpoints={{
 					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },

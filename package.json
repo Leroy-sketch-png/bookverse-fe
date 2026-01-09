@@ -12,10 +12,10 @@
 		]
 	},
 	"scripts": {
-		"dev": "dotenvx run -- next dev --turbopack",
-		"build": "dotenvx run -- next build",
-		"start": "dotenvx run -- next start",
-		"lint": "dotenvx run -- eslint",
+		"dev": "dotenvx run --convention nextjs -- next dev --turbopack",
+		"build": "dotenvx run --convention nextjs -- next build",
+		"start": "dotenvx run --convention nextjs -- next start",
+		"lint": "dotenvx run --convention nextjs -- eslint",
 		"type-check": "tsc --noEmit",
 		"test": "jest",
 		"test:ci": "jest --ci --passWithNoTests",

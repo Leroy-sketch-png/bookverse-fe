@@ -13,6 +13,9 @@ import 'swiper/css/pagination'
 import Modal from '@/components/Modal'
 import { Author } from '@/lib/@types'
 
+// Default avatar for authors without images
+const DEFAULT_AUTHOR_AVATAR = 'https://ui-avatars.com/api/?background=6366f1&color=fff&name='
+
 interface AuthorsListProps {
 	authors: Author[]
 }
@@ -97,7 +100,7 @@ const AuthorsSlider: React.FC<AuthorsListProps> = ({ authors }) => {
 							{/* Avatar */}
 							<div className='w-24 h-24 relative mb-3'>
 								<Image
-									src={author.avatar}
+									src={author.avatar || `${DEFAULT_AUTHOR_AVATAR}${encodeURIComponent(author.name)}`}
 									alt={author.name}
 									fill
 									className='rounded-full object-cover transition-transform duration-300 select-none'
@@ -152,7 +155,7 @@ const AuthorsSlider: React.FC<AuthorsListProps> = ({ authors }) => {
 					<div className='flex flex-col items-center'>
 						<div className='w-32 h-32 relative mb-2'>
 							<Image
-								src={selectedAuthor.avatar}
+								src={selectedAuthor.avatar || `${DEFAULT_AUTHOR_AVATAR}${encodeURIComponent(selectedAuthor.name)}`}
 								alt={selectedAuthor.name}
 								fill
 								className='rounded-full object-cover select-none cursor-pointer'

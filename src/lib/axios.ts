@@ -24,7 +24,9 @@ const processQueue = (error: unknown, token: string | null = null) => {
 }
 
 export const api = axios.create({
-	baseURL: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000/api',
+	// NEXT_PUBLIC_BASE_URL must include /api suffix (e.g., http://localhost:8080/api)
+	// Fallback points to backend API, not frontend
+	baseURL: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:8080/api',
 	headers: {
 		'Content-Type': 'application/json',
 	},
