@@ -3,16 +3,20 @@
 import { useRouter } from 'next/navigation'
 
 const categories = [
-	{ name: 'Fiction', icon: '📚', desc: 'Stories & imagination' },
-	{ name: 'Non-fiction', icon: '📖', desc: 'Real stories & knowledge' },
-	{ name: 'Science', icon: '🔬', desc: 'Discover the world' },
-	{ name: 'Technology', icon: '💻', desc: 'Digital & innovation' },
-	{ name: 'Business', icon: '📈', desc: 'Leadership & growth' },
-	{ name: 'Self-Help', icon: '🌟', desc: 'Personal development' },
+	{ name: 'Fiction', slug: 'fiction', icon: '📚', desc: 'Stories & imagination' },
+	{ name: 'Non-fiction', slug: 'non-fiction', icon: '📖', desc: 'Real stories & knowledge' },
+	{ name: 'Science', slug: 'science', icon: '🔬', desc: 'Discover the world' },
+	{ name: 'Technology', slug: 'technology', icon: '💻', desc: 'Digital & innovation' },
+	{ name: 'Business', slug: 'business', icon: '📈', desc: 'Leadership & growth' },
+	{ name: 'Self-Help', slug: 'self-help', icon: '🌟', desc: 'Personal development' },
 ]
 
 const CategoriesSection = () => {
 	const router = useRouter()
+
+	const handleCategoryClick = (slug: string) => {
+		router.push(`/home/dashboard/search?category=${slug}`)
+	}
 
 	return (
 		<section
@@ -33,15 +37,16 @@ const CategoriesSection = () => {
 				{/* Grid */}
 				<div className='grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6'>
 					{categories.map(cat => (
-						<div
+						<button
 							key={cat.name}
-							className='group rounded-xl border bg-gray-50 p-5
-							hover:bg-white hover:shadow-sm transition cursor-pointer'
+							onClick={() => handleCategoryClick(cat.slug)}
+							className='group rounded-xl border bg-gray-50 p-5 text-left
+							hover:bg-white hover:shadow-md hover:border-indigo-200 transition-all cursor-pointer'
 						>
 							<div className='text-3xl mb-3'>{cat.icon}</div>
-							<h3 className='font-semibold text-gray-900 mb-1'>{cat.name}</h3>
+							<h3 className='font-semibold text-gray-900 mb-1 group-hover:text-indigo-600 transition-colors'>{cat.name}</h3>
 							<p className='text-sm text-gray-500'>{cat.desc}</p>
-						</div>
+						</button>
 					))}
 				</div>
 

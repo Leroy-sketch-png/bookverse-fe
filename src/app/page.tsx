@@ -119,6 +119,7 @@ const LandingPage = () => {
 					</div>
 
 					<div className='flex flex-col sm:flex-row gap-4'>
+						{/* Primary CTA: Browse Books (for everyone) */}
 						<Button
 							className='group h-12 px-8 rounded-xl 
         bg-gradient-to-r from-blue-600 to-cyan-500
@@ -127,13 +128,26 @@ const LandingPage = () => {
         transition-all duration-300'
 							asChild
 						>
-							<Link href={`${isLoggedIn ? routes.dashboard : routes.logIn}`}>
+							<Link href={routes.dashboard}>
 								<span className='flex items-center gap-2 font-semibold'>
-									{isLoggedIn ? 'Go to Dashboard' : 'Get Started Free'}
+									Browse Books
 									<ArrowRight className='w-5 h-5 transition-transform group-hover:translate-x-1' />
 								</span>
 							</Link>
 						</Button>
+						{/* Secondary CTA: Get Started (guests only) */}
+						{!isLoggedIn && (
+							<Button
+								variant='outline'
+								className='h-12 px-8 rounded-xl border-2 border-blue-600 text-blue-600 
+								hover:bg-blue-50 transition-all duration-300'
+								asChild
+							>
+								<Link href={routes.signUp}>
+									<span className='font-semibold'>Create Account</span>
+								</Link>
+							</Button>
+						)}
 					</div>
 				</div>
 

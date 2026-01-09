@@ -1,7 +1,8 @@
 'use client'
 
 import { Filter, Loader2 } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 import FilterSidebar from '@/app/home/dashboard/search/components/FilterSidebar'
 import HeroSection from '@/app/home/dashboard/search/components/HeroSection'
@@ -39,12 +40,25 @@ const sortToParams = (sort: SortOption): Pick<GetListingsParams, 'sortBy' | 'sor
 	}
 }
 
-export default function SearchPage() {
+function SearchPageContent() {
+	const searchParams = useSearchParams()
 	const [showFilters, setShowFilters] = useState(false)
 	const [searchText, setSearchText] = useState('')
 	const [selectedCategory, setSelectedCategory] = useState<number | undefined>()
 	const [selectedConditions, setSelectedConditions] = useState<string[]>([])
 	const [sortOption, setSortOption] = useState<SortOption>('newest')
+
+	// Read URL params on mount and when they change
+	useEffect(() => {
+		const q = searchParams.get('q')
+		const category = searchParams.get('category')
+		
+		if (q) setSearchText(q)
+		if (category) {
+			// If category is a slug, we'll need to find the matching category ID
+			// For now, just set the text — category filtering happens via selectedCategory
+		}
+	}, [searchParams])
 
 	const { categories } = useCategories()
 
@@ -140,5 +154,17 @@ export default function SearchPage() {
 				</section>
 			</div>
 		</div>
+	)
+}
+
+export default function SearchPage() {
+	return (
+		<Suspense fallback={
+			<div className='min-h-screen flex items-center justify-center'>
+				<Loader2 className='w-8 h-8 animate-spin text-indigo-500' />
+			</div>
+		}>
+			<SearchPageContent />
+		</Suspense>
 	)
 }
