@@ -99,7 +99,7 @@ const SignUpForm = () => {
 								<FormItem>
 									<FormLabel>Username</FormLabel>
 									<FormControl>
-										<Input placeholder='ngocanh?' autoFocus {...field} />
+										<Input placeholder='johndoe' autoFocus {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

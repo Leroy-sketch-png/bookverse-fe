@@ -1,27 +1,8 @@
 'use client'
 
-import { Input } from '@/components/ui/input'
-import { Send, Mail, Phone, MapPin } from 'lucide-react'
-import { useState } from 'react'
+import { Mail, Phone, MapPin, Bell } from 'lucide-react'
 
 const ContactSection = () => {
-	const [email, setEmail] = useState('')
-	const [loading, setLoading] = useState(false)
-	const [submitted, setSubmitted] = useState(false)
-
-	const handleSubmit = async (e: React.FormEvent) => {
-		e.preventDefault()
-		if (!email) return
-		setLoading(true)
-
-		// Giả lập API call
-		await new Promise(r => setTimeout(r, 1200))
-
-		setLoading(false)
-		setSubmitted(true)
-		setEmail('')
-	}
-
 	return (
 		<section
 			id='contact'
@@ -36,44 +17,21 @@ const ContactSection = () => {
 				{/* Header */}
 				<div className='text-center mb-10'>
 					<h2 className='text-3xl md:text-4xl font-bold mb-2'>
-						Subscribe to <span className='text-white/90'>Our Newsletter</span>
+						Stay <span className='text-white/90'>Connected</span>
 					</h2>
 					<p className='text-white/80 max-w-2xl mx-auto'>
-						Stay updated with new books, exclusive offers, and curated
-						recommendations directly in your inbox.
+						We&apos;re building something special. Newsletter subscriptions coming soon!
 					</p>
 				</div>
 
-				{/* Form */}
-				<div className='flex flex-col md:flex-row md:items-center md:justify-center gap-6 mb-10'>
-					<form
-						onSubmit={handleSubmit}
-						className='w-full md:w-auto flex flex-col sm:flex-row gap-3 justify-center'
-					>
-						<Input
-							type='email'
-							required
-							value={email}
-							onChange={e => setEmail(e.target.value)}
-							placeholder='Enter your email'
-							disabled={loading || submitted}
-							className='w-full sm:w-72 rounded-2xl text-black 
-							placeholder:text-gray-400'
-						/>
-
-						<button
-							type='submit'
-							disabled={loading || submitted}
-							className='px-6 py-3 rounded-xl bg-white text-indigo-600 font-semibold hover:bg-indigo-50 transition shadow-md flex items-center justify-center gap-2'
-						>
-							{loading
-								? 'Subscribing...'
-								: submitted
-									? 'Subscribed!'
-									: 'Subscribe'}
-							{!loading && <Send className='w-4 h-4' />}
-						</button>
-					</form>
+				{/* Coming Soon Notice */}
+				<div className='flex flex-col items-center justify-center gap-4 mb-10'>
+					<div className='flex items-center gap-3 px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm'>
+						<Bell className='w-5 h-5 text-white/80' />
+						<span className='text-white/90 font-medium'>
+							Newsletter feature coming soon
+						</span>
+					</div>
 				</div>
 
 				{/* Contact info */}

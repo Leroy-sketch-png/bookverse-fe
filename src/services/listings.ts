@@ -67,6 +67,7 @@ export type ListingsPagedResponse = {
 }
 
 export type GetListingsParams = {
+	q?: string // Full-text search query (searches title, author, description)
 	sellerId?: number
 	bookId?: number
 	categoryId?: number

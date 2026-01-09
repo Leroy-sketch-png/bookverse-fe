@@ -68,9 +68,9 @@ const NewReleasesSection = () => {
 				}}
 				onBeforeInit={swiper => {
 					if (typeof swiper.params.navigation !== 'boolean') {
-						// @ts-expect-error adad
+						// @ts-expect-error Swiper types don't account for ref assignment at init time
 						swiper.params.navigation.prevEl = prevRef.current
-						// @ts-expect-error adada
+						// @ts-expect-error Swiper types don't account for ref assignment at init time
 						swiper.params.navigation.nextEl = nextRef.current
 					}
 					swiper.navigation.init()

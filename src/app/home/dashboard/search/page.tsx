@@ -1,7 +1,7 @@
 'use client'
 
 import { Filter, Loader2 } from 'lucide-react'
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect, Suspense, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 import FilterSidebar from '@/app/home/dashboard/search/components/FilterSidebar'
@@ -14,6 +14,7 @@ import SortSelect from '@/app/home/dashboard/search/components/SortSelect'
 import { useListings } from '@/hooks/use-listings'
 import { useCategories } from '@/hooks/use-get-categories'
 import { GetListingsParams } from '@/services/listings'
+import { useDebounce } from '@/hooks/use-debounce'
 
 type SortOption = 'newest' | 'oldest' | 'price-asc' | 'price-desc' | 'popular'
 
@@ -50,6 +51,9 @@ function SearchPageContent() {
 
 	const { categories } = useCategories()
 
+	// Debounce search text to avoid excessive API calls
+	const debouncedSearchText = useDebounce(searchText, 300)
+
 	// Read URL params on mount and when they change
 	useEffect(() => {
 		const q = searchParams.get('q')
@@ -68,41 +72,19 @@ function SearchPageContent() {
 		}
 	}, [searchParams, categories])
 
+	// Server-side search: pass query to API
 	const { listings, isLoading, isFetching } = useListings({
+		q: debouncedSearchText || undefined,
 		categoryId: selectedCategory,
 		...sortToParams(sortOption),
-		size: 20,
+		size: 50, // Larger page since search is now server-side
 	})
 
-	/**
-	 * ⚠️ KNOWN LIMITATION (Jan 9, 2026):
-	 * Text search is client-side only. Backend GET /api/listings does not support ?q= parameter.
-	 * This means search only works on the current page (20 items).
-	 * 
-	 * TODO: Add ?q= support to backend ListingController.getListings() with full-text search
-	 * on book.title, book.authors, and listing.description.
-	 * 
-	 * Vision spec (API_CONTRACTS.md line 344) specifies: ?q=haruki murakami
-	 */
-	const filteredListings = listings.filter(listing => {
-		// Text search
-		if (searchText) {
-			const search = searchText.toLowerCase()
-			const matchesTitle = listing.bookTitle.toLowerCase().includes(search)
-			const matchesSeller = listing.sellerName.toLowerCase().includes(search)
-			const matchesAuthor = listing.authors?.some(a => 
-				a.name.toLowerCase().includes(search)
-			)
-			if (!matchesTitle && !matchesSeller && !matchesAuthor) return false
-		}
-		
-		// Condition filter
-		if (selectedConditions.length > 0) {
-			if (!selectedConditions.includes(listing.condition)) return false
-		}
-		
-		return true
-	})
+	// Client-side condition filter (conditions not in backend yet)
+	const filteredListings = useMemo(() => {
+		if (selectedConditions.length === 0) return listings
+		return listings.filter(listing => selectedConditions.includes(listing.condition))
+	}, [listings, selectedConditions])
 
 	return (
 		<div className='min-h-screen px-4 md:py-6'>
@@ -125,6 +107,11 @@ function SearchPageContent() {
 						<div className='flex items-center gap-2'>
 							<h2 className='text-xl font-semibold'>
 								{filteredListings.length} results
+								{debouncedSearchText && (
+									<span className='text-muted-foreground font-normal'>
+										{' '}for &quot;{debouncedSearchText}&quot;
+									</span>
+								)}
 							</h2>
 							{isFetching && (
 								<Loader2 className='w-4 h-4 animate-spin text-indigo-500' />

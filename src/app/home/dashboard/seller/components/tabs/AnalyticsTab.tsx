@@ -183,17 +183,42 @@ const AnalyticsTab = () => {
 
 			<div className='bg-card border border-border rounded-lg shadow-sm p-5'>
 				<h2 className='text-lg font-semibold mb-3'>Sales Overview</h2>
-				<div className='text-sm text-muted-foreground md:mb-3 mb-2'>
-					<p>
-						This week&apos;s sales increased by{' '}
-						<span className='text-green-600'>12%</span> compared to last week.
-						You&apos;re on track to exceed your monthly goal!
-					</p>
-				</div>
-				<SalesChart
-					data={[50, 70, 40, 90, 60, 80, 100]}
-					labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
-				/>
+				{stats?.revenue?.byDay && stats.revenue.byDay.length > 0 ? (
+					<>
+						<div className='text-sm text-muted-foreground md:mb-3 mb-2'>
+							<p>
+								{stats.revenue.trend >= 0 ? (
+									<>
+										Revenue is up by{' '}
+										<span className='text-green-600'>
+											{stats.revenue.trend.toFixed(1)}%
+										</span>{' '}
+										compared to the previous period.
+									</>
+								) : (
+									<>
+										Revenue is down by{' '}
+										<span className='text-red-600'>
+											{Math.abs(stats.revenue.trend).toFixed(1)}%
+										</span>{' '}
+										compared to the previous period.
+									</>
+								)}
+							</p>
+						</div>
+						<SalesChart
+							data={stats.revenue.byDay.map(d => d.amount)}
+							labels={stats.revenue.byDay.map(d =>
+								new Date(d.date).toLocaleDateString('en-US', { weekday: 'short' }),
+							)}
+						/>
+					</>
+				) : (
+					<div className='text-center py-8 text-muted-foreground'>
+						<BarChart3 className='h-8 w-8 mx-auto mb-2' />
+						<p className='text-sm'>No sales data available yet</p>
+					</div>
+				)}
 			</div>
 
 			{/* Recent Orders + Top Products */}

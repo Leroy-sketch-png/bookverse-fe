@@ -32,12 +32,6 @@ const HomePage = () => {
 		}
 	}, [error, router])
 
-	// useEffect(() => {
-	// 	if (!isLoggedIn && hasHydrated) {
-	// 		router.push(routes.logIn)
-	// 	}
-	// }, [isLoggedIn, router, hasHydrated])
-
 	if (!hasHydrated || isLoading) return <Loading />
 
 	return (
