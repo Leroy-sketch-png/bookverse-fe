@@ -1,5 +1,4 @@
 'use client'
-import FacebookIcon from '@/assets/icons/facebook'
 import { SocialLoginButton } from '@/components/ui/social-login-button'
 import routes from '@/configs/routes'
 import { useGoogle } from '@/hooks'
@@ -14,13 +13,11 @@ import { toast } from 'react-toastify'
 
 interface SocialLoginFormProps {
 	googleButtonText?: string
-	facebookButtonText?: string
 	setIsPendingGoogleLogin: (isPendingGoogleLogin: boolean) => void
 }
 
 const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 	googleButtonText = 'Sign In with Google',
-	facebookButtonText = 'Sign In with Facebook',
 	setIsPendingGoogleLogin,
 }) => {
 	const { setIsLoggedIn } = useAuthStore()
@@ -64,13 +61,7 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 				className='cursor-pointer'
 				onClick={() => googleLogin()}
 			/>
-
-			<SocialLoginButton
-				icon={<FacebookIcon />}
-				label={facebookButtonText}
-				className='cursor-pointer'
-				onClick={() => {}}
-			/>
+			{/* Facebook OAuth removed - only show when backend support exists */}
 		</div>
 	)
 }

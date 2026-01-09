@@ -49,7 +49,6 @@ const SignUpPage = () => {
 						<DividerOr className='md:mt-3 mt-2' />
 						<SocialLoginForm
 							googleButtonText='Sign Up with Google'
-							facebookButtonText='Sign Up with Facebook'
 							setIsPendingGoogleLogin={setIsPendingGoogleLogin}
 						/>
 						<div

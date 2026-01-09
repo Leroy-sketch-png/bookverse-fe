@@ -7,9 +7,8 @@ import Link from 'next/link'
 import {
 	MapPin,
 	ShieldCheck,
-	Star,
 	ShoppingBag,
-	MessageCircle,
+	Star,
 	Clock,
 } from 'lucide-react'
 import {
@@ -18,7 +17,6 @@ import {
 	useGetSellerProfileReviews,
 } from '@/hooks/use-seller'
 import routes from '@/configs/routes'
-import { Button } from '@/components/ui/button'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { cn, formatCurrency } from '@/lib/utils'
 
@@ -181,14 +179,7 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 								</div>
 							</div>
 
-							<div className='flex flex-col sm:flex-row gap-2'>
-								<Button size='lg' className='flex-1'>
-									<MessageCircle className='h-4 w-4 mr-2' /> Contact Seller
-								</Button>
-								<Button size='lg' variant='outline' className='flex-1'>
-									<ShoppingBag className='h-4 w-4 mr-2' /> Follow Shop
-								</Button>
-							</div>
+							{/* Contact/Follow buttons removed until messaging & follow features implemented - see vision/SPRINT_3_POLISH.md */}
 						</div>
 					</div>
 

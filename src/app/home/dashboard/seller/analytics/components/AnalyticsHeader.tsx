@@ -4,25 +4,16 @@ import { Button } from '@/components/ui/button'
 import { Download, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import routes from '@/configs/routes'
-import { toast } from 'react-toastify'
 import ProBadge from '@/components/ProBadge'
 import { useUserStore } from '@/store'
 
 interface AnalyticsHeaderProps {
-	onExport?: () => void
+	onExport: () => void
 }
 
 export default function AnalyticsHeader({ onExport }: AnalyticsHeaderProps) {
 	const { user } = useUserStore()
 	const isPro = user?.accountType === 'PRO_SELLER'
-
-	const handleExport = () => {
-		if (onExport) {
-			onExport()
-		} else {
-			toast.info('Export feature will be available soon!')
-		}
-	}
 
 	return (
 		<div className='bg-gradient-to-r from-orange-500 to-orange-600 text-white sticky top-0 z-10 shadow-lg'>
@@ -47,7 +38,7 @@ export default function AnalyticsHeader({ onExport }: AnalyticsHeaderProps) {
 						</p>
 					</div>
 					<Button
-						onClick={handleExport}
+						onClick={onExport}
 						className='bg-white text-orange-600 hover:bg-white/90'
 					>
 						<Download className='h-4 w-4 mr-2' />

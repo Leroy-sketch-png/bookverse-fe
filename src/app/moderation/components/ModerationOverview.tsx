@@ -1,7 +1,7 @@
 'use client'
 
 import { useModerationSummary } from '@/hooks/use-moderation'
-import { Flag, AlertTriangle, Scale, TrendingUp, AlertCircle } from 'lucide-react'
+import { Flag, AlertTriangle, Scale, TrendingUp, AlertCircle, Clock, CheckCircle, XCircle, AlertOctagon } from 'lucide-react'
 import Loading from '@/components/ui/loading'
 
 export default function ModerationOverview() {
@@ -46,12 +46,37 @@ export default function ModerationOverview() {
         },
     ]
 
-    const getColorClasses = (color: string) => ({
-        bg: `bg-${color}-500/10`,
-        border: `border-${color}-500/20`,
-        icon: `text-${color}-400`,
-        badge: `bg-${color}-500`,
-    })
+    const getActionIcon = (type: string) => {
+        switch (type) {
+            case 'APPROVE':
+                return <CheckCircle className='w-4 h-4 text-emerald-400' />
+            case 'REJECT':
+            case 'REMOVE':
+            case 'BAN':
+                return <XCircle className='w-4 h-4 text-red-400' />
+            case 'WARN':
+            case 'ESCALATE':
+                return <AlertOctagon className='w-4 h-4 text-amber-400' />
+            case 'DISMISS':
+                return <XCircle className='w-4 h-4 text-slate-400' />
+            default:
+                return <Clock className='w-4 h-4 text-slate-400' />
+        }
+    }
+
+    const formatTimeAgo = (timestamp: string) => {
+        const date = new Date(timestamp)
+        const now = new Date()
+        const diffMs = now.getTime() - date.getTime()
+        const diffMins = Math.floor(diffMs / 60000)
+        
+        if (diffMins < 1) return 'just now'
+        if (diffMins < 60) return `${diffMins}m ago`
+        const diffHours = Math.floor(diffMins / 60)
+        if (diffHours < 24) return `${diffHours}h ago`
+        const diffDays = Math.floor(diffHours / 24)
+        return `${diffDays}d ago`
+    }
 
     return (
         <div className='space-y-8'>
@@ -171,14 +196,47 @@ export default function ModerationOverview() {
                 </div>
             </div>
 
-            {/* Activity Feed placeholder */}
+            {/* Recent Activity Feed - REAL DATA */}
             <div className='bg-slate-800/50 border border-slate-700/50 rounded-xl p-6'>
                 <h3 className='text-lg font-semibold text-white mb-4'>
                     Recent Activity
                 </h3>
-                <p className='text-slate-400 text-center py-8'>
-                    Activity feed coming soon...
-                </p>
+                {summary?.recentActions && summary.recentActions.length > 0 ? (
+                    <div className='space-y-3'>
+                        {summary.recentActions.map((action, index) => (
+                            <div
+                                key={index}
+                                className='flex items-center gap-4 p-3 bg-slate-700/30 rounded-lg hover:bg-slate-700/50 transition-colors'
+                            >
+                                <div className='p-2 rounded-full bg-slate-600/50'>
+                                    {getActionIcon(action.type)}
+                                </div>
+                                <div className='flex-1 min-w-0'>
+                                    <p className='text-sm text-white truncate'>
+                                        <span className='font-medium'>{action.moderatorName}</span>
+                                        {' '}{action.description}
+                                    </p>
+                                    <p className='text-xs text-slate-400'>
+                                        {action.targetType.replace('_', ' ')}
+                                    </p>
+                                </div>
+                                <span className='text-xs text-slate-500 whitespace-nowrap'>
+                                    {formatTimeAgo(action.timestamp)}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className='text-center py-8'>
+                        <Clock className='w-8 h-8 text-slate-500 mx-auto mb-2' />
+                        <p className='text-slate-400 text-sm'>
+                            No recent moderation actions
+                        </p>
+                        <p className='text-slate-500 text-xs mt-1'>
+                            Actions will appear here as moderators review items
+                        </p>
+                    </div>
+                )}
             </div>
         </div>
     )

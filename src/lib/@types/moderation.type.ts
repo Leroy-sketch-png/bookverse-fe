@@ -53,10 +53,20 @@ export type QueueStats = {
     critical: number
 }
 
+export type RecentAction = {
+    type: string
+    targetType: string
+    targetId: number
+    moderatorName: string
+    timestamp: string
+    description: string
+}
+
 export type ModerationSummary = {
     flaggedListings: QueueStats
     reports: QueueStats
     disputes: QueueStats
+    recentActions: RecentAction[]
 }
 
 // ============ Flagged Listings ============
