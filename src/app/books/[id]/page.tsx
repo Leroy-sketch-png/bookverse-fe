@@ -115,6 +115,10 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 		? Math.round(((listing.originalPrice! - listing.finalPrice) / listing.originalPrice!) * 100)
 		: 0
 
+	// Cover image with fallback
+	const coverImage = listing.book.coverImage || 
+		`https://covers.openlibrary.org/b/isbn/${listing.book.isbn}-L.jpg`
+
 	return (
 		<div className='min-h-screen bg-slate-50'>
 			<div className='mx-auto max-w-7xl px-4 sm:px-8 py-10'>
@@ -131,9 +135,9 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 				<div className='grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12'>
 					{/* COVER */}
 					<div className='flex justify-center self-start'>
-						<ImageLightbox src={listing.book.coverImage} alt={listing.book.title}>
+						<ImageLightbox src={coverImage} alt={listing.book.title}>
 							<Image
-								src={listing.book.coverImage}
+								src={coverImage}
 								alt={listing.book.title}
 								width={380}
 								height={560}
