@@ -48,19 +48,25 @@ function SearchPageContent() {
 	const [selectedConditions, setSelectedConditions] = useState<string[]>([])
 	const [sortOption, setSortOption] = useState<SortOption>('newest')
 
+	const { categories } = useCategories()
+
 	// Read URL params on mount and when they change
 	useEffect(() => {
 		const q = searchParams.get('q')
-		const category = searchParams.get('category')
+		const categorySlug = searchParams.get('category')
 		
 		if (q) setSearchText(q)
-		if (category) {
-			// If category is a slug, we'll need to find the matching category ID
-			// For now, just set the text — category filtering happens via selectedCategory
+		if (categorySlug && categories.length > 0) {
+			// Find category ID by slug
+			const matchedCategory = categories.find(
+				cat => cat.slug?.toLowerCase() === categorySlug.toLowerCase() ||
+				       cat.name.toLowerCase() === categorySlug.toLowerCase()
+			)
+			if (matchedCategory) {
+				setSelectedCategory(matchedCategory.id)
+			}
 		}
-	}, [searchParams])
-
-	const { categories } = useCategories()
+	}, [searchParams, categories])
 
 	const { listings, isLoading, isFetching } = useListings({
 		categoryId: selectedCategory,
