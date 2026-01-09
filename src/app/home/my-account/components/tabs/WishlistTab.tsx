@@ -118,7 +118,7 @@ export default function WishlistTab() {
 							<Link href={routes.books.detail(String(item.listing.id))}>
 								<div className="relative w-24 h-32 flex-shrink-0">
 									<Image
-										src={item.listing.book.coverImage || '/images/book-placeholder.png'}
+										src={item.listing.book.coverImage || '/images/book-placeholder.svg'}
 										alt={item.listing.book.title}
 										fill
 										className="object-cover rounded"

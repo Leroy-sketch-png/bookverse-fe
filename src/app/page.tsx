@@ -84,10 +84,9 @@ const LandingPage = () => {
 
 					<div className='space-y-4'>
 						<p className='md:text-lg text-base text-gray-600 leading-relaxed'>
-							BookVerse is a smart e-commerce platform designed to make
-							discovering, buying, and enjoying books easier than ever.
-							Experience a new way of reading with our intelligent
-							recommendation system and seamless shopping experience.
+							BookVerse is a marketplace for book lovers — buy and sell
+							new and pre-loved books with confidence. Discover your next
+							great read from trusted sellers in our community.
 						</p>
 
 						<div className='w-20 h-[2px] bg-[#11DCE8] my-6 mx-auto md:mx-0 rounded-full' />
@@ -99,20 +98,20 @@ const LandingPage = () => {
 								</div>
 								<div>
 									<div className='font-semibold text-gray-900'>
-										Curated Library
+										Growing Library
 									</div>
-									<div className='text-sm text-gray-500'>10K+ books</div>
+									<div className='text-sm text-gray-500'>Quality listings</div>
 								</div>
 							</div>
 
 							<div className='flex items-center gap-3'>
 								<div className='w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center'>
-									<span className='text-purple-600 text-lg'>✨</span>
+									<span className='text-purple-600 text-lg'>🛡️</span>
 								</div>
 								<div>
-									<div className='font-semibold text-gray-900'>Smart AI</div>
+									<div className='font-semibold text-gray-900'>Trusted Sellers</div>
 									<div className='text-sm text-gray-500'>
-										Personalized picks
+										Verified reviews
 									</div>
 								</div>
 							</div>

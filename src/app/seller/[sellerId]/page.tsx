@@ -44,7 +44,7 @@ const SellerProfilePage = ({ params }: SellerProfilePageProps) => {
 
 	const isLoading = isProfileLoading && !profile
 
-	const coverImage = profile?.coverImageUrl || '/images/stack-of-books.png'
+	const coverImage = profile?.coverImageUrl || '/images/stack-of-books.svg'
 	const avatarImage = profile?.avatarUrl || '/images/logo.png'
 
 	const renderStats = () => {

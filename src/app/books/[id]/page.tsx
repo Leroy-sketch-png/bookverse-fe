@@ -277,7 +277,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 							<div className='flex items-center justify-between gap-6'>
 								<div className='flex items-center gap-4'>
 									<Image
-										src={listing.seller.avatar ?? '/avatar-placeholder.png'}
+										src={listing.seller.avatar ?? '/images/avatar-placeholder.svg'}
 										alt={listing.seller.name}
 										width={56}
 										height={56}

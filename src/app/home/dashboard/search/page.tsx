@@ -54,7 +54,16 @@ export default function SearchPage() {
 		size: 20,
 	})
 
-	// Client-side filtering for search text and conditions (API doesn't support text search on listings)
+	/**
+	 * ⚠️ KNOWN LIMITATION (Jan 9, 2026):
+	 * Text search is client-side only. Backend GET /api/listings does not support ?q= parameter.
+	 * This means search only works on the current page (20 items).
+	 * 
+	 * TODO: Add ?q= support to backend ListingController.getListings() with full-text search
+	 * on book.title, book.authors, and listing.description.
+	 * 
+	 * Vision spec (API_CONTRACTS.md line 344) specifies: ?q=haruki murakami
+	 */
 	const filteredListings = listings.filter(listing => {
 		// Text search
 		if (searchText) {

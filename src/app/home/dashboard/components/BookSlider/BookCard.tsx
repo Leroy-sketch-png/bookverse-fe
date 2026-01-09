@@ -31,7 +31,7 @@ const BookCard = ({ listing, book }: BookCardProps) => {
 			{/* Book Cover */}
 			<div className='relative h-52 overflow-hidden'>
 				<Image
-					src={item.book?.coverImage || item.photos?.[0] || '/images/book-placeholder.png'}
+					src={item.book?.coverImage || item.photos?.[0] || '/images/book-placeholder.svg'}
 					alt={item.book?.title || 'Book'}
 					fill
 					className='object-cover transition-transform duration-500 group-hover:scale-105'

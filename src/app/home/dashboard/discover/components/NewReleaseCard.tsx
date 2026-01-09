@@ -37,7 +37,7 @@ const NewReleaseCard = ({ listing, book }: Props) => {
 				{/* ================= COVER ================= */}
 				<div className='relative h-56 bg-slate-100 rounded-t-2xl overflow-hidden'>
 					<Image
-						src={item.book?.coverImage || item.photos?.[0] || '/images/book-placeholder.png'}
+						src={item.book?.coverImage || item.photos?.[0] || '/images/book-placeholder.svg'}
 						alt={item.book?.title || 'Book'}
 						fill
 						className='object-cover group-hover:scale-105 transition-transform duration-300'
