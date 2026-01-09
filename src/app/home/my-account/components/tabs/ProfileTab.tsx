@@ -6,13 +6,14 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Edit3, User, Phone, MapPin, Loader2, Camera } from 'lucide-react'
+import { Edit3, User, Phone, MapPin, Loader2, Camera, Store, ArrowRight, Sparkles } from 'lucide-react'
 import { useUserStore } from '@/store'
 import { useGetMe } from '@/hooks'
 import { useState, useEffect, useRef } from 'react'
 import { toast } from 'react-toastify'
 import { api } from '@/lib/axios'
 import { apiEndpoints } from '@/configs/apis'
+import Link from 'next/link'
 
 const ProfileTab = () => {
 	const { user, setUser } = useUserStore()
@@ -337,6 +338,90 @@ const ProfileTab = () => {
 					</div>
 				</CardContent>
 			</Card>
+
+			{/* Start Selling CTA - Only show for BUYER accounts */}
+			{userData?.accountType === 'BUYER' && (
+				<Card className="border-2 border-dashed border-indigo-200 bg-gradient-to-br from-indigo-50 to-purple-50 shadow-sm hover:shadow-md transition-all duration-300 hover:border-indigo-300">
+					<CardContent className="p-6 md:p-8">
+						<div className="flex flex-col md:flex-row items-center gap-6">
+							{/* Icon */}
+							<div className="flex-shrink-0">
+								<div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+									<Store className="w-8 h-8 md:w-10 md:h-10 text-white" />
+								</div>
+							</div>
+							
+							{/* Content */}
+							<div className="flex-1 text-center md:text-left space-y-2">
+								<div className="flex items-center justify-center md:justify-start gap-2">
+									<h3 className="text-xl font-bold text-neutral-800">Start Selling Books</h3>
+									<Sparkles className="w-5 h-5 text-amber-500" />
+								</div>
+								<p className="text-neutral-600 text-sm md:text-base max-w-lg">
+									Turn your bookshelf into income! List books in under 2 minutes, 
+									reach thousands of book lovers, and join our community of sellers.
+								</p>
+								<ul className="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-1 text-xs text-neutral-500 pt-1">
+									<li className="flex items-center gap-1">
+										<span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+										Free to list
+									</li>
+									<li className="flex items-center gap-1">
+										<span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+										ISBN auto-fill
+									</li>
+									<li className="flex items-center gap-1">
+										<span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+										Secure payments
+									</li>
+								</ul>
+							</div>
+							
+							{/* CTA Button */}
+							<div className="flex-shrink-0">
+								<Link href="/onboarding/seller">
+									<Button 
+										size="lg"
+										className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 
+										text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 
+										px-6 py-3 group"
+									>
+										Start Selling
+										<ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+									</Button>
+								</Link>
+							</div>
+						</div>
+					</CardContent>
+				</Card>
+			)}
+
+			{/* Already a Seller - Show dashboard link */}
+			{(userData?.accountType === 'CASUAL_SELLER' || userData?.accountType === 'PRO_SELLER') && (
+				<Card className="border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 shadow-sm">
+					<CardContent className="p-4 md:p-6">
+						<div className="flex items-center justify-between gap-4">
+							<div className="flex items-center gap-3">
+								<div className="w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center">
+									<Store className="w-5 h-5 text-white" />
+								</div>
+								<div>
+									<p className="font-semibold text-neutral-800">
+										{userData?.accountType === 'PRO_SELLER' ? 'PRO Seller' : 'Seller Account'}
+									</p>
+									<p className="text-sm text-neutral-600">Manage your listings and orders</p>
+								</div>
+							</div>
+							<Link href="/home/dashboard/seller">
+								<Button variant="outline" className="border-green-300 text-green-700 hover:bg-green-100">
+									Go to Dashboard
+									<ArrowRight className="w-4 h-4 ml-2" />
+								</Button>
+							</Link>
+						</div>
+					</CardContent>
+				</Card>
+			)}
 
 			{/* Additional Info */}
 			{userData?.profile?.joinedAt && (

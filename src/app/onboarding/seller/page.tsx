@@ -19,13 +19,26 @@ export default function SellerOnboardingPage() {
 		}
 	}, [hasHydrated, isLoggedIn, router])
 
+	// Already a seller? Redirect to seller dashboard
+	useEffect(() => {
+		if (hasHydrated && user && (user.accountType === 'CASUAL_SELLER' || user.accountType === 'PRO_SELLER')) {
+			router.replace('/home/dashboard/seller')
+		}
+	}, [hasHydrated, user, router])
+
 	if (!hasHydrated) return <Loading />
 
-	// Only allow access if user exists, is logged in, and has SELLER account type
-	if (!user || !isLoggedIn || (user.accountType !== 'CASUAL_SELLER' && user.accountType !== 'PRO_SELLER')) {
+	// Must be logged in
+	if (!user || !isLoggedIn) {
 		return <NotFoundPage />
 	}
 
+	// Already a seller - show loading while redirecting
+	if (user.accountType === 'CASUAL_SELLER' || user.accountType === 'PRO_SELLER') {
+		return <Loading />
+	}
+
+	// BUYER accounts can access to become sellers
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center p-4 sm:p-6 lg:p-8'>
 			<div className='w-full max-w-2xl'>

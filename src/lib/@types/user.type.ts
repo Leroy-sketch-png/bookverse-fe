@@ -73,4 +73,24 @@ export interface SetupProfileDto {
 
 export type SetupProfileResponse = GetMeResponse
 
+/**
+ * Profile update request - all fields optional (PATCH semantics)
+ * Backend: ProfileUpdateRequest.java
+ */
+export interface ProfileUpdateRequest {
+	fullName?: string
+	displayName?: string
+	avatarUrl?: string
+	phoneNumber?: string
+	location?: string
+	bio?: string
+	preferences?: string
+}
+
+export interface ProfileUpdateResponse {
+	code: number
+	message?: string
+	result: UserProfile
+}
+
 

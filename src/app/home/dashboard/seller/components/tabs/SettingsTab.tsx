@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { useUserStore } from '@/store'
+import { useUpdateProfile } from '@/hooks/use-setup-profile'
 import { toast } from 'react-toastify'
 
 // Settings storage key
@@ -97,7 +98,8 @@ const defaultSettings: SellerSettings = {
 }
 
 const SettingsTab = () => {
-	const { user } = useUserStore()
+	const { user, setUser } = useUserStore()
+	const updateProfileMutation = useUpdateProfile()
 	const [settings, setSettings] = useState<SellerSettings>(defaultSettings)
 	const [isSaving, setIsSaving] = useState(false)
 	const [hasChanges, setHasChanges] = useState(false)
@@ -148,18 +150,26 @@ const SettingsTab = () => {
 	const handleSave = async () => {
 		setIsSaving(true)
 		try {
-			// Save to localStorage (would be API call in production)
-			localStorage.setItem(SELLER_SETTINGS_KEY, JSON.stringify(settings))
+			// Save profile fields to backend API
+			await updateProfileMutation.mutateAsync({
+				displayName: settings.shop.shopName || undefined,
+				bio: settings.shop.shopDescription || undefined,
+				location: settings.shop.location || undefined,
+				phoneNumber: settings.shop.contactPhone || undefined,
+			})
+			
+			// Save seller-specific settings to localStorage
+			// (shipping, notifications, privacy - not in backend yet)
+			localStorage.setItem(SELLER_SETTINGS_KEY, JSON.stringify({
+				shipping: settings.shipping,
+				notifications: settings.notifications,
+				privacy: settings.privacy,
+			}))
 
-			// TODO: When backend is ready, call API here
-			// await updateSellerSettings(settings)
-
-			await new Promise(resolve => setTimeout(resolve, 500)) // Simulate API delay
 			toast.success('Settings saved successfully!')
 			setHasChanges(false)
 		} catch (error) {
 			toast.error('Failed to save settings')
-			console.error(error)
 		} finally {
 			setIsSaving(false)
 		}

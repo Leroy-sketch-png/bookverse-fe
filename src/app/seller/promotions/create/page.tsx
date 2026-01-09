@@ -4,16 +4,30 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import routes from '@/configs/routes'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Crown } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useCreatePromotion, useGetSellerListings } from '@/hooks/use-seller'
 import MultiSelect from '@/components/ui/multi-select'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { CreatePromotionDto } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
+import { useUserStore, useAuthStore } from '@/store'
+import { useRouter } from 'next/navigation'
+import Loading from '@/components/ui/loading'
 
 const CreatePromotionPage = () => {
+	const { user } = useUserStore()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
+	const router = useRouter()
+
+	// Auth guard - redirect to login if not authenticated
+	useEffect(() => {
+		if (hasHydrated && !isLoggedIn) {
+			router.push(routes.logIn)
+		}
+	}, [hasHydrated, isLoggedIn, router])
+
 	const { mutate: createPromotion, isPending } = useCreatePromotion()
 	const { data: listingsData, isLoading: loadingListings } =
 		useGetSellerListings()
@@ -32,6 +46,40 @@ const CreatePromotionPage = () => {
 	const [errors, setErrors] = useState<
 		Partial<Record<keyof CreatePromotionDto, string>>
 	>({})
+
+	// Loading state while hydrating
+	if (!hasHydrated) return <Loading />
+
+	// PRO seller guard - show upgrade prompt for non-PRO sellers
+	if (!user || user.accountType !== 'PRO_SELLER') {
+		return (
+			<div className='container mx-auto px-4 py-8 max-w-3xl'>
+				<div className='mb-6'>
+					<Link href={routes.seller.promotions}>
+						<Button variant='ghost' size='sm'>
+							<ArrowLeft className='mr-2 h-4 w-4' />
+							Back to Promotions
+						</Button>
+					</Link>
+				</div>
+
+				<div className='text-center py-16 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-200'>
+					<Crown className='w-16 h-16 mx-auto mb-4 text-amber-500' />
+					<h2 className='text-2xl font-bold mb-2'>PRO Feature</h2>
+					<p className='text-muted-foreground mb-6 max-w-md mx-auto'>
+						Creating promotions is a PRO seller feature. Upgrade to PRO to run discounts, 
+						boost sales, and access advanced seller tools.
+					</p>
+					<Link href={routes.seller.upgradeToPro}>
+						<Button className='bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600'>
+							<Crown className='mr-2 h-4 w-4' />
+							Upgrade to PRO
+						</Button>
+					</Link>
+				</div>
+			</div>
+		)
+	}
 
 	const validateForm = (): boolean => {
 		const newErrors: Partial<Record<keyof CreatePromotionDto, string>> = {}

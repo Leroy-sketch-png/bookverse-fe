@@ -195,14 +195,14 @@ export default function StatsOverview() {
 					label='Moderation Queue'
 					count={stats.issues.moderation}
 					color='orange'
-					disabled
+					href='/moderation?tab=listings'
 				/>
 				<QuickAction
 					icon={Scale}
 					label='Open Disputes'
 					count={stats.issues.disputes}
 					color='red'
-					disabled
+					href='/moderation?tab=disputes'
 				/>
 			</div>
 

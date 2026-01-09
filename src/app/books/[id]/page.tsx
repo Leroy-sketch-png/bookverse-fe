@@ -8,14 +8,16 @@ import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { useGetListingRatingStats } from '@/hooks/use-reviews'
 import { useWishlistStatus, useToggleWishlist } from '@/hooks/use-wishlist'
 import { ImageLightbox } from '@/components/ImageLightbox'
+import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { formatCurrency } from '@/lib/utils'
 import { ArrowLeft, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { notFound } from 'next/navigation'
 import { use, useState } from 'react'
 import BookReviews from './components/BookReviews'
+import { useAuthStore } from '@/store'
 
 interface BookDetailPageProps {
 	params: Promise<{ id: string }>
@@ -25,10 +27,15 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { id } = use(params)
 	const listingId = Number(id)
 	const router = useRouter()
+	const pathname = usePathname()
+	const { isLoggedIn } = useAuthStore()
+	
 	const [quantity, setQuantity] = useState(1)
 	const [activeTab, setActiveTab] = useState<'description' | 'reviews'>(
 		'description',
 	)
+	const [authModalOpen, setAuthModalOpen] = useState(false)
+	const [authModalAction, setAuthModalAction] = useState<'cart' | 'wishlist'>('cart')
 
 	const { listings: recommendedListings, loading: recommendedLoading } = useRecommendedBooks(true)
 	const { data: listing, isLoading, isError } = useListing(id)
@@ -42,11 +49,27 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 	const handleAddToCart = () => {
 		if (!listing) return
+		
+		// Check auth before adding to cart
+		if (!isLoggedIn) {
+			setAuthModalAction('cart')
+			setAuthModalOpen(true)
+			return
+		}
+		
 		addToCart.mutate({ listingId: listing.id, quantity })
 	}
 
 	const handleBuyNow = () => {
 		if (!listing) return
+		
+		// Check auth before buying
+		if (!isLoggedIn) {
+			setAuthModalAction('cart')
+			setAuthModalOpen(true)
+			return
+		}
+		
 		// Add to cart then navigate to checkout
 		addToCart.mutate(
 			{ listingId: listing.id, quantity },
@@ -56,6 +79,19 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 				},
 			}
 		)
+	}
+	
+	const handleWishlistToggle = () => {
+		if (!listing) return
+		
+		// Check auth before wishlist action
+		if (!isLoggedIn) {
+			setAuthModalAction('wishlist')
+			setAuthModalOpen(true)
+			return
+		}
+		
+		toggleWishlist(listing.id, isInWishlist)
 	}
 
 	// Loading state
@@ -123,7 +159,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 								</div>
 
 								<button
-									onClick={() => toggleWishlist(listing.id, isInWishlist)}
+									onClick={handleWishlistToggle}
 									disabled={isWishlistPending}
 									className={`p-2 rounded-full border transition-colors ${
 										isInWishlist
@@ -430,6 +466,14 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 				<RecommendedBooks listings={recommendedListings} loading={recommendedLoading} />
 			</div>
+			
+			{/* Auth Required Modal for guests */}
+			<AuthRequiredModal
+				open={authModalOpen}
+				onOpenChange={setAuthModalOpen}
+				action={authModalAction}
+				returnTo={pathname}
+			/>
 		</div>
 	)
 }

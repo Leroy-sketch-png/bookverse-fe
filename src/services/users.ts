@@ -1,6 +1,12 @@
 'use client'
 import { apiEndpoints } from '@/configs/apis'
-import { AuthChangePasswordRequest, AuthChangePasswordResponse, SetupProfileDto } from '@/lib/@types'
+import { 
+	AuthChangePasswordRequest, 
+	AuthChangePasswordResponse, 
+	SetupProfileDto,
+	ProfileUpdateRequest,
+	ProfileUpdateResponse 
+} from '@/lib/@types'
 import { api } from '@/lib/axios'
 
 export const getMe = async () => {
@@ -10,6 +16,17 @@ export const getMe = async () => {
 
 export const setupProfile = async (setupProfileDto: SetupProfileDto) => {
 	const response = await api.post(apiEndpoints.user.me, setupProfileDto)
+	return response.data
+}
+
+/**
+ * Update profile for authenticated user
+ * PUT /api/me
+ */
+export const updateProfile = async (
+	request: ProfileUpdateRequest
+): Promise<ProfileUpdateResponse> => {
+	const response = await api.put(apiEndpoints.user.updateProfile, request)
 	return response.data
 }
 
