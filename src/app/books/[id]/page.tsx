@@ -205,7 +205,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 								<span
 									className='rounded-full bg-slate-100 px-3 py-1'
 								>
-									📚 {listing.category.name}
+									📚 {listing.category?.name ?? 'Uncategorized'}
 								</span>
 
 								{reviewStats?.totalReviews ? (
@@ -321,7 +321,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 
 										<p className='text-xs text-gray-500'>
 											{listing.seller.totalSales?.toLocaleString() ?? 0} sales · ⭐{' '}
-											{listing.seller.rating.toFixed(1)}
+											{listing.seller.rating?.toFixed(1) ?? 'N/A'}
 										</p>
 
 										{listing.seller.responseTime && (

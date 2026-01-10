@@ -17,9 +17,9 @@ const AvailableBooks = () => {
 
 	const { books: apiBooks } = useBooks({
 		q: searchText || undefined,
-		category_id: selectedCategory,
+		categoryId: selectedCategory,
 		page: 0,
-		limit: 20,
+		size: 20,
 	})
 
 	return (

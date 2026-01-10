@@ -1,70 +1,23 @@
 import { apiEndpoints } from '@/configs/apis'
-import { ApiResponse, Author, Category } from '@/lib/@types'
+import { ApiResponse, Listing, PaginationMeta } from '@/lib/@types'
 import { ListingStatus } from '@/lib/enums'
 import { api } from '@/lib/axios'
 
-// Types matching backend PagedResponse<ListingResponse>
-export type ListingPhoto = {
-	id: number
-	url: string
-	position: number
-	createdAt?: string
-}
-
-export type ListingItem = {
-	id: number
-	// Book information
-	bookMetaId: number
-	bookTitle: string
-	authors: Author[]
-	bookCoverImage: string | null
-	isbn: string
-	// Category
-	category: Category | null
-	// Seller
-	sellerId: number
-	sellerName: string
-	// Listing details
-	titleOverride?: string
-	price: number
-	originalPrice?: number
-	finalPrice: number    // Actual selling price (per Vision API_CONTRACTS.md)
-	currency: string
-	condition: 'NEW' | 'LIKE_NEW' | 'GOOD' | 'ACCEPTABLE'
-	quantity: number
-	location: string
-	status: ListingStatus
-	visibility: boolean
-	// Stats
-	views: number
-	likes: number
-	soldCount: number
-	// Timestamps
-	createdAt: string
-	updatedAt: string
-	// Photos
-	photos: ListingPhoto[]
-}
-
-/**
- * Pagination metadata matching BE PagedResponse.PaginationMeta
- */
-export type ListingsPaginationMeta = {
-	page: number
-	totalPages: number
-	totalItems: number
-	limit: number
-	hasNext: boolean
-	hasPrev: boolean
-}
-
 /**
  * Paginated listings response matching BE PagedResponse<ListingResponse>
+ * Uses canonical Listing type from lib/@types (nested structure).
+ * 
+ * Backend returns: book.title, seller.name, stats.views, photos: string[]
  */
 export type ListingsPagedResponse = {
-	data: ListingItem[]
-	meta: ListingsPaginationMeta
+	data: Listing[]
+	meta: PaginationMeta
 }
+
+// Re-export Listing for backward compatibility during migration
+export type { Listing } from '@/lib/@types'
+/** @deprecated Use Listing from @/lib/@types instead */
+export type ListingItem = Listing
 
 export type GetListingsParams = {
 	q?: string // Full-text search query (searches title, author, description)

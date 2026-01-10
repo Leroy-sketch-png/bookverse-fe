@@ -1,15 +1,26 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Listing, GetListingsParams, PaginationMeta } from '@/lib/@types'
-import { getBooks } from '@/services/books'
+import { Listing, PaginationMeta } from '@/lib/@types'
+import { getListings, GetListingsParams } from '@/services/listings'
 
+/**
+ * Hook to fetch listings (books for sale) from the API.
+ * 
+ * IMPORTANT: This fetches LISTINGS (seller offers), not abstract BookMeta.
+ * Each listing has: book info, seller info, price, condition, stats.
+ */
 export const useBooks = ({
 	q,
-	category_id,
+	categoryId,
 	page = 0,
-	limit = 20,
-}: GetListingsParams = {}) => {
+	size = 20,
+}: {
+	q?: string
+	categoryId?: number
+	page?: number
+	size?: number
+} = {}) => {
 	const [books, setBooks] = useState<Listing[]>([])
 	const [pagination, setPagination] = useState<PaginationMeta | null>(null)
 	const [loading, setLoading] = useState(true)
@@ -19,12 +30,13 @@ export const useBooks = ({
 		const fetchBooks = async () => {
 			try {
 				setLoading(true)
-				const res = await getBooks({
+				const params: GetListingsParams = {
 					q,
-					category_id,
+					categoryId,
 					page,
-					limit,
-				})
+					size,
+				}
+				const res = await getListings(params)
 
 				setBooks(res.data)
 				setPagination(res.meta)
@@ -36,7 +48,7 @@ export const useBooks = ({
 		}
 
 		fetchBooks()
-	}, [q, category_id, page, limit])
+	}, [q, categoryId, page, size])
 
 	return {
 		books,

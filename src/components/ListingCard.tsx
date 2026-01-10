@@ -4,25 +4,32 @@ import { Eye, ShoppingCart } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React from 'react'
-import { ListingItem } from '@/services/listings'
+import { Listing } from '@/lib/@types'
 import { Badge } from '@/components/ui/badge'
 import { cn, formatCurrency } from '@/lib/utils'
 
 interface ListingCardProps {
-	listing: ListingItem
+	listing: Listing
 	className?: string
 }
 
 /**
  * Card component for displaying a listing item.
- * Used in homepage sections like New Releases, Trending, Popular.
+ * Uses nested structure matching backend ListingResponse.
+ * 
+ * Expected shape:
+ * - listing.book.title, listing.book.coverImage, listing.book.authors
+ * - listing.seller.name
+ * - listing.stats.views, listing.stats.soldCount
+ * - listing.photos: string[]
  */
 const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 	const router = useRouter()
 
+	// Photos are string[] in API, not objects
 	const coverImage =
-		listing.photos?.[0]?.url ||
-		listing.bookCoverImage ||
+		listing.photos?.[0] ||
+		listing.book?.coverImage ||
 		'https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg'
 
 	const conditionColors: Record<string, string> = {
@@ -50,7 +57,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-slate-100'>
 				<Image
 					src={coverImage}
-					alt={listing.titleOverride || listing.bookTitle}
+					alt={listing.book?.title || 'Book'}
 					fill
 					className='object-cover transition-transform duration-300 hover:scale-105'
 				/>
@@ -67,17 +74,17 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 			<div className='p-4 flex flex-col h-[180px]'>
 				{/* Title */}
 				<h3 className='font-semibold text-slate-800 truncate hover:text-indigo-600'>
-					{listing.titleOverride || listing.bookTitle}
+					{listing.book?.title || 'Untitled'}
 				</h3>
 
 				{/* Author */}
 				<p className='text-sm text-slate-500 truncate mt-0.5'>
-					{listing.authors?.[0]?.name || 'Unknown author'}
+					{listing.book?.authors?.[0]?.name || 'Unknown author'}
 				</p>
 
 				{/* Seller */}
 				<p className='text-xs text-slate-400 truncate'>
-					Sold by {listing.sellerName}
+					Sold by {listing.seller?.name || 'Unknown seller'}
 				</p>
 
 				{/* Condition Badge */}
@@ -96,18 +103,18 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 				<div className='flex items-center gap-3 mt-2 text-xs text-slate-400'>
 					<span className='flex items-center gap-1'>
 						<Eye className='w-3.5 h-3.5' />
-						{listing.views}
+						{listing.stats?.views ?? 0}
 					</span>
 					<span className='flex items-center gap-1'>
 						<ShoppingCart className='w-3.5 h-3.5' />
-						{listing.soldCount} sold
+						{listing.stats?.soldCount ?? 0} sold
 					</span>
 				</div>
 
 				{/* Price - anchored to bottom */}
 				<div className='mt-auto pt-2'>
 					<span className='text-lg font-bold text-indigo-600'>
-						{formatCurrency(listing.price)}
+						{formatCurrency(listing.finalPrice ?? listing.price)}
 					</span>
 				</div>
 			</div>

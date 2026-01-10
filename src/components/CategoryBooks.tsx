@@ -20,9 +20,9 @@ const CategoryBooks = ({ categoryId }: CategoryBooksProps) => {
 	const nextRef = useRef<HTMLButtonElement>(null)
 
 	const { books, loading } = useBooks({
-		category_id: categoryId,
+		categoryId: categoryId,
 		page: 0,
-		limit: 20,
+		size: 20,
 	})
 
 	if (loading) {
