@@ -214,19 +214,29 @@ export default function OrderConfirmationPage() {
 					<hr />
 
 					{/* Actions */}
-					<div className='p-6 flex flex-col sm:flex-row gap-4'>
+					<div className='p-6 flex flex-col gap-4'>
+						{/* Primary action: View this specific order */}
 						<Link
-							href='/home/my-account?tab=orders'
-							className='flex-1 text-center rounded-lg bg-indigo-600 px-6 py-3 text-white font-semibold hover:bg-indigo-700'
+							href={`/home/orders/${order.id}`}
+							className='text-center rounded-lg bg-indigo-600 px-6 py-3 text-white font-semibold hover:bg-indigo-700'
 						>
-							View My Orders
+							View Order Details
 						</Link>
-						<Link
-							href='/home/dashboard'
-							className='flex-1 text-center rounded-lg border border-indigo-600 px-6 py-3 font-semibold text-indigo-600 hover:bg-indigo-50'
-						>
-							Continue Shopping
-						</Link>
+						{/* Secondary actions */}
+						<div className='flex flex-col sm:flex-row gap-4'>
+							<Link
+								href='/home/my-account?tab=orders'
+								className='flex-1 text-center rounded-lg border border-indigo-600 px-6 py-3 font-semibold text-indigo-600 hover:bg-indigo-50'
+							>
+								View All Orders
+							</Link>
+							<Link
+								href='/home/dashboard'
+								className='flex-1 text-center rounded-lg border border-slate-300 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50'
+							>
+								Continue Shopping
+							</Link>
+						</div>
 					</div>
 				</div>
 			</div>
