@@ -10,6 +10,9 @@ import {
 	FileSearch,
 	RefreshCw,
 	XCircle,
+	Send,
+	Eye,
+	Award,
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -116,6 +119,135 @@ export default function ProApplicationStatus({
 						<p className='text-gray-600'>{config.description}</p>
 					</div>
 				</div>
+			</div>
+
+			{/* Progress Timeline */}
+			<div className='bg-white rounded-lg border border-gray-200 p-6'>
+				<h4 className='font-semibold text-gray-900 mb-6'>Application Progress</h4>
+				
+				<div className='relative'>
+					{/* Progress Line */}
+					<div className='absolute left-[18px] top-6 bottom-6 w-0.5 bg-gray-200' />
+					
+					{/* Step 1: Submitted */}
+					<div className='relative flex gap-4 pb-8'>
+						<div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
+							status !== 'REJECTED' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
+						}`}>
+							<Send className='w-4 h-4' />
+						</div>
+						<div className='flex-1 pt-1'>
+							<div className='flex items-center justify-between'>
+								<p className='font-medium text-gray-900'>Application Submitted</p>
+								<span className='text-xs text-gray-500'>{formatDate(submittedAt)}</span>
+							</div>
+							<p className='text-sm text-gray-500 mt-0.5'>Your application has been received</p>
+						</div>
+					</div>
+					
+					{/* Step 2: Under Review */}
+					<div className='relative flex gap-4 pb-8'>
+						<div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
+							status === 'UNDER_REVIEW' 
+								? 'bg-blue-100 text-blue-600 ring-4 ring-blue-50' 
+								: status === 'APPROVED'
+									? 'bg-green-100 text-green-600'
+									: status === 'REJECTED'
+										? 'bg-red-100 text-red-600'
+										: 'bg-gray-100 text-gray-400'
+						}`}>
+							<Eye className='w-4 h-4' />
+						</div>
+						<div className='flex-1 pt-1'>
+							<div className='flex items-center justify-between'>
+								<p className={`font-medium ${
+									status === 'PENDING' ? 'text-gray-400' : 'text-gray-900'
+								}`}>Under Review</p>
+								{reviewStartedAt && (
+									<span className='text-xs text-gray-500'>{formatDate(reviewStartedAt)}</span>
+								)}
+							</div>
+							<p className={`text-sm mt-0.5 ${
+								status === 'PENDING' ? 'text-gray-400' : 'text-gray-500'
+							}`}>
+								{status === 'PENDING' 
+									? 'Waiting in queue (typically 2-3 business days)'
+									: status === 'UNDER_REVIEW'
+										? 'Our team is reviewing your documents'
+										: 'Review completed'
+								}
+							</p>
+							{status === 'UNDER_REVIEW' && (
+								<div className='mt-2 flex items-center gap-2'>
+									<div className='flex gap-1'>
+										<span className='w-2 h-2 rounded-full bg-blue-600 animate-pulse' />
+										<span className='w-2 h-2 rounded-full bg-blue-600 animate-pulse delay-100' />
+										<span className='w-2 h-2 rounded-full bg-blue-600 animate-pulse delay-200' />
+									</div>
+									<span className='text-xs text-blue-600'>In progress</span>
+								</div>
+							)}
+						</div>
+					</div>
+					
+					{/* Step 3: Decision */}
+					<div className='relative flex gap-4'>
+						<div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
+							status === 'APPROVED' 
+								? 'bg-green-100 text-green-600 ring-4 ring-green-50' 
+								: status === 'REJECTED'
+									? 'bg-red-100 text-red-600 ring-4 ring-red-50'
+									: 'bg-gray-100 text-gray-400'
+						}`}>
+							{status === 'REJECTED' ? (
+								<XCircle className='w-4 h-4' />
+							) : (
+								<Award className='w-4 h-4' />
+							)}
+						</div>
+						<div className='flex-1 pt-1'>
+							<div className='flex items-center justify-between'>
+								<p className={`font-medium ${
+									status === 'APPROVED' 
+										? 'text-green-600' 
+										: status === 'REJECTED'
+											? 'text-red-600'
+											: 'text-gray-400'
+								}`}>
+									{status === 'APPROVED' 
+										? 'Approved! 🎉' 
+										: status === 'REJECTED'
+											? 'Not Approved'
+											: 'Decision'
+									}
+								</p>
+								{reviewedAt && (
+									<span className='text-xs text-gray-500'>{formatDate(reviewedAt)}</span>
+								)}
+							</div>
+							<p className={`text-sm mt-0.5 ${
+								status === 'APPROVED' || status === 'REJECTED' ? 'text-gray-500' : 'text-gray-400'
+							}`}>
+								{status === 'APPROVED' 
+									? 'Welcome to PRO! Access all premium features now'
+									: status === 'REJECTED'
+										? 'See details below for next steps'
+										: 'Pending review completion'
+								}
+							</p>
+						</div>
+					</div>
+				</div>
+				
+				{/* Estimated Timeline for Pending */}
+				{status === 'PENDING' && (
+					<div className='mt-6 pt-4 border-t border-gray-100'>
+						<div className='flex items-center gap-2 text-sm text-gray-500'>
+							<Clock className='w-4 h-4' />
+							<span>Estimated decision: <strong className='text-gray-700'>2-3 business days</strong></span>
+						</div>
+					</div>
+				)}
 			</div>
 
 			{/* Application Details */}
