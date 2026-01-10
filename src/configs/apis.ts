@@ -74,14 +74,6 @@ export const apiEndpoints = {
 		remove: (listingId: number) => `/wishlists/${listingId}`,
 		check: (listingId: number) => `/wishlists/check/${listingId}`,
 		count: '/wishlists/wishlist-count',
-		// Legacy collection-based (deprecated)
-		getWishlist: '/wishlist',
-		createCollection: '/wishlist/collections',
-		clearAllCollections: '/wishlist/collections/all',
-		deleteCollection: (id: number) => `/wishlist/collections/${id}`,
-		getCollectionOfWishlist: (id: number) => `/wishlist/collections/${id}`,
-		deleteBookOfCollection: (collectionId: number, bookId: number) =>
-			`/wishlist/collections/${collectionId}/books/${bookId}`,
 	},
 	seller: {
 		register: '/user-profile/me/upgrade-to-seller',
@@ -160,6 +152,7 @@ export const apiEndpoints = {
 		},
 		reports: {
 			list: '/moderation/reports',
+			create: '/reports', // Public endpoint for users to submit reports
 			action: (reportId: number) => `/moderation/reports/${reportId}/action`,
 		},
 		disputes: {
