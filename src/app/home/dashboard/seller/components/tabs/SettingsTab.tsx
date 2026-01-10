@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import {
 	Bell,
+	ExternalLink,
 	Lock,
 	Store,
 	Save,
@@ -22,6 +23,8 @@ import { Switch } from '@/components/ui/switch'
 import { useUserStore } from '@/store'
 import { useUpdateProfile } from '@/hooks/use-setup-profile'
 import { toast } from 'react-toastify'
+import routes from '@/configs/routes'
+import Link from 'next/link'
 
 // Settings storage key
 const SELLER_SETTINGS_KEY = 'bookverse-seller-settings'
@@ -185,23 +188,34 @@ const SettingsTab = () => {
 						Manage your seller account preferences
 					</p>
 				</div>
-				<Button
-					onClick={handleSave}
-					disabled={!hasChanges || isSaving}
-					className='bg-orange-600 hover:bg-orange-700 text-white'
-				>
-					{isSaving ? (
-						<>
-							<span className='animate-spin mr-2'>⏳</span>
-							Saving...
-						</>
-					) : (
-						<>
-							<Save className='h-4 w-4 mr-2' />
-							Save Changes
-						</>
+				<div className='flex gap-2'>
+					{user && (
+						<Link href={routes.seller.publicProfile(String(user.id))} target='_blank'>
+							<Button variant='outline' className='gap-2'>
+								<Eye className='h-4 w-4' />
+								Preview Shop
+								<ExternalLink className='h-3 w-3' />
+							</Button>
+						</Link>
 					)}
-				</Button>
+					<Button
+						onClick={handleSave}
+						disabled={!hasChanges || isSaving}
+						className='bg-orange-600 hover:bg-orange-700 text-white'
+					>
+						{isSaving ? (
+							<>
+								<span className='animate-spin mr-2'>⏳</span>
+								Saving...
+							</>
+						) : (
+							<>
+								<Save className='h-4 w-4 mr-2' />
+								Save Changes
+							</>
+						)}
+					</Button>
+				</div>
 			</div>
 
 			{/* Shop Profile Section */}
