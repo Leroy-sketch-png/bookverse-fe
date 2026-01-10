@@ -84,7 +84,7 @@ const Modal = ({
 						style={{ scrollbarGutter: 'stable' }} // giữ chỗ scrollbar, tránh nhảy layout
 					>
 						{/* ===== HEADER ===== */}
-						<div className='px-6 pt-6 pb-4 border-b min-h-[64px] flex items-center'>
+						<div className='px-6 pt-6 pb-4 border-b min-h-16 flex items-center'>
 							{title && <h2 className='text-lg font-semibold'>{title}</h2>}
 						</div>
 

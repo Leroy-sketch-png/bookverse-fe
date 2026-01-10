@@ -18,6 +18,7 @@ import {
 	SearchIcon,
 	ShoppingCartIcon,
 	StoreIcon,
+	UsersIcon,
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -67,6 +68,11 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			name: 'Discover',
 			icon: CompassIcon,
 			href: '/home/dashboard/discover',
+		},
+		{
+			name: 'Authors',
+			icon: UsersIcon,
+			href: '/authors',
 		},
 		{
 			name: 'Wishlist',

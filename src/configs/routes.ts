@@ -13,6 +13,10 @@ const routes = {
 	books: {
 		detail: (id: string) => `/books/${id}`,
 	},
+	authors: {
+		list: '/authors',
+		detail: (id: number | string) => `/authors/${id}`,
+	},
 	seller: {
 		onboarding: '/onboarding/seller',
 		dashboard: '/home/dashboard/seller?tab=analytics',

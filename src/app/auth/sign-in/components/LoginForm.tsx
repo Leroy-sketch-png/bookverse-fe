@@ -98,7 +98,7 @@ const LoginForm = () => {
 									<Alignment align='right'>
 										<p
 											onClick={handleForgotPassword}
-											className='text-[#11DCE8] font-medium
+											className='text-cyan-400 font-medium
 											hover:underline text-xs cursor-pointer'
 										>
 											Forgot Password?
@@ -113,7 +113,7 @@ const LoginForm = () => {
 					) : (
 						<Button
 							className='w-full mt-8 cursor-pointer 
-						bg-[#11DCE8] hover:bg-[#1ac0c9]'
+							bg-cyan-400 hover:bg-cyan-500'
 							size='lg'
 						>
 							Sign In

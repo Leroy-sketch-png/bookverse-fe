@@ -187,7 +187,7 @@ export default function Step2({
 
 				<div className='flex flex-col items-center justify-center mt-2'>
 					<Button
-						className='cursor-pointer bg-[#11DCE8] hover:bg-[#1ac0c9]
+						className='cursor-pointer bg-cyan-400 hover:bg-cyan-500
                     md:w-[50%] w-full'
 					>
 						Submit

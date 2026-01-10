@@ -178,7 +178,18 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 										{listing.book.title}
 									</h1>
 									<p className='text-gray-500 italic mt-1'>
-										by {listing.book.authors.map(a => a.name).join(', ')}
+										by{' '}
+										{listing.book.authors.map((a, idx) => (
+											<span key={a.id}>
+												{idx > 0 && ', '}
+												<Link
+													href={routes.authors.detail(a.id)}
+													className='text-primary hover:underline'
+												>
+													{a.name}
+												</Link>
+											</span>
+										))}
 									</p>
 								</div>
 

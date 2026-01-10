@@ -440,13 +440,72 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 							Tracking Information
 						</CardTitle>
 					</CardHeader>
-					<CardContent>
-						<div className='text-sm space-y-1'>
+					<CardContent className='space-y-4'>
+						<div className='text-sm space-y-2'>
+							{order.shipping.carrier && (
+								<p>
+									<span className='text-muted-foreground'>Carrier:</span>{' '}
+									<span className='font-medium'>{order.shipping.carrier}</span>
+								</p>
+							)}
 							<p>
 								<span className='text-muted-foreground'>Tracking #:</span>{' '}
 								<span className='font-mono'>{order.shipping.trackingNumber}</span>
 							</p>
+							{order.estimatedDelivery && (
+								<p>
+									<span className='text-muted-foreground'>Estimated Delivery:</span>{' '}
+									<span className='font-medium'>
+										{new Date(order.estimatedDelivery).toLocaleDateString(undefined, {
+											weekday: 'long',
+											year: 'numeric',
+											month: 'long',
+											day: 'numeric',
+										})}
+									</span>
+								</p>
+							)}
+							{order.shipping.trackingUrl && (
+								<a
+									href={order.shipping.trackingUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+									className='inline-flex items-center gap-1 text-primary hover:underline mt-2'
+								>
+									Track on Carrier Website →
+								</a>
+							)}
 						</div>
+
+						{/* Order Timeline */}
+						{order.timeline && order.timeline.length > 0 && (
+							<div className='border-t pt-4 mt-4'>
+								<h4 className='font-medium mb-3'>Shipping Updates</h4>
+								<div className='space-y-3'>
+									{order.timeline.map((event, index) => (
+										<div key={index} className='flex gap-3'>
+											<div className='flex flex-col items-center'>
+												<div className={`w-2.5 h-2.5 rounded-full ${
+													index === 0 ? 'bg-primary' : 'bg-slate-300'
+												}`} />
+												{index < order.timeline!.length - 1 && (
+													<div className='w-0.5 h-full bg-slate-200 my-1' />
+												)}
+											</div>
+											<div className='pb-3'>
+												<p className='font-medium text-sm'>{event.status}</p>
+												{event.note && (
+													<p className='text-sm text-muted-foreground'>{event.note}</p>
+												)}
+												<p className='text-xs text-muted-foreground'>
+													{new Date(event.timestamp).toLocaleString()}
+												</p>
+											</div>
+										</div>
+									))}
+								</div>
+							</div>
+						)}
 					</CardContent>
 				</Card>
 			)}

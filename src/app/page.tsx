@@ -89,7 +89,7 @@ const LandingPage = () => {
 							great read from trusted sellers in our community.
 						</p>
 
-						<div className='w-20 h-[2px] bg-[#11DCE8] my-6 mx-auto md:mx-0 rounded-full' />
+						<div className='w-20 h-0.5 bg-cyan-400 my-6 mx-auto md:mx-0 rounded-full' />
 
 						<div className='grid grid-cols-2 gap-3 pt-4'>
 							<div className='flex items-center gap-3'>

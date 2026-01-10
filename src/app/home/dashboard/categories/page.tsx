@@ -28,6 +28,7 @@ const CategoryPage = () => {
 				<CategoryBooksSection
 					key={category.id}
 					categoryId={category.id}
+					categorySlug={category.slug}
 					title={category.name}
 					description={category.description}
 				/>

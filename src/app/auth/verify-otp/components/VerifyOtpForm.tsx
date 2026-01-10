@@ -129,7 +129,7 @@ const VerifyOtpForm = () => {
 					) : (
 						<Button
 							className='md:w-[80%] w-full cursor-pointer 
-                        bg-[#11DCE8] hover:bg-[#1ac0c9]'
+                        bg-cyan-400 hover:bg-cyan-500'
 							size='lg'
 						>
 							Submit
@@ -146,7 +146,7 @@ const VerifyOtpForm = () => {
 				<Link
 					href={routes.logIn}
 					onClick={() => localStorage.removeItem('resendOtpTime')}
-					className='hover:underline cursor-pointer text-[#11DCE8]'
+					className='hover:underline cursor-pointer text-cyan-400'
 				>
 					Sign in
 				</Link>

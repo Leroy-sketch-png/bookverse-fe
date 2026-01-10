@@ -74,7 +74,7 @@ export function BookverseNavbar() {
 
 				<span
 					ref={indicatorRef}
-					className='absolute bottom-0 left-0 h-[2px] rounded-full
+					className='absolute bottom-0 left-0 h-0.5 rounded-full
             bg-indigo-600 transition-all duration-300'
 				/>
 			</NavigationMenuList>

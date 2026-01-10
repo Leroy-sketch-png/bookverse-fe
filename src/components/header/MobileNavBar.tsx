@@ -66,7 +66,7 @@ export function MobileNav() {
 								className='
 									flex items-center gap-3 px-4 py-3 rounded-lg
 									text-base font-medium text-slate-700
-									hover:bg-slate-100 hover:text-[#11DCE8]
+									hover:bg-slate-100 hover:text-cyan-400
 									transition-colors
 								'
 							>
@@ -87,7 +87,7 @@ export function MobileNav() {
 										className='
 											flex items-center gap-3 px-4 py-3 rounded-lg
 											text-base font-medium text-slate-700
-											hover:bg-slate-100 hover:text-[#11DCE8]
+											hover:bg-slate-100 hover:text-cyan-400
 											transition-colors
 										'
 									>
@@ -108,7 +108,7 @@ export function MobileNav() {
 												className='
 													flex items-center gap-3 px-4 py-3 rounded-lg
 													text-base font-medium text-slate-700
-													hover:bg-slate-100 hover:text-[#11DCE8]
+													hover:bg-slate-100 hover:text-cyan-400
 													transition-colors
 												'
 											>

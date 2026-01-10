@@ -58,7 +58,7 @@ const SignUpPage = () => {
 							<p>Already have an account?</p>
 							<Link
 								href={routes.logIn}
-								className='hover:underline cursor-pointer text-[#11DCE8]'
+								className='hover:underline cursor-pointer text-cyan-400'
 							>
 								Sign in
 							</Link>

@@ -1,5 +1,5 @@
 import { queryKeys } from '@/configs/query-keys'
-import { getAuthors, searchAuthorsByName } from '@/services/authors'
+import { getAuthors, getAuthorById, searchAuthorsByName } from '@/services/authors'
 import { useQuery } from '@tanstack/react-query'
 
 /**
@@ -15,6 +15,24 @@ export function useAuthors(enabled: boolean = true) {
 
 	return {
 		authors: data ?? [],
+		loading: isLoading,
+		error,
+	}
+}
+
+/**
+ * Hook to fetch a single author by ID
+ */
+export function useAuthor(id: string | number, enabled: boolean = true) {
+	const { data, isLoading, error } = useQuery({
+		queryKey: queryKeys.authors.detail(String(id)),
+		queryFn: () => getAuthorById(String(id)),
+		enabled: enabled && !!id,
+		staleTime: 10 * 60 * 1000, // 10 minutes
+	})
+
+	return {
+		author: data,
 		loading: isLoading,
 		error,
 	}

@@ -14,7 +14,7 @@ const VerifySessionExpired = () => {
 
 			<Button
 				className='md:w-[80%] w-full md:mt-4 mt-2 cursor-pointer 
-                        bg-[#11DCE8] hover:bg-[#1ac0c9]'
+                        bg-cyan-400 hover:bg-cyan-500'
 				size='lg'
 			>
 				<Link href={routes.signUp}>Sign Up Again</Link>
