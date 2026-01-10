@@ -48,8 +48,8 @@ export function useRegisterSeller() {
 	return useMutation({
 		mutationFn: registerAsSeller,
 		onSuccess: () => {
-			toast.success('Successfully registered as a seller!')
-			router.push(routes.seller.dashboard)
+			// Redirect to celebration page instead of plain toast
+			router.push('/onboarding/seller/success')
 		},
 		onError: error => handleAxiosError(error),
 	})
