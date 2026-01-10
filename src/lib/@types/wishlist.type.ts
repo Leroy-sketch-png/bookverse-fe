@@ -1,26 +1,47 @@
 /**
  * Wishlist types — Vision 2.0
+ * 
+ * NOTE: Backend returns ListingSummaryResponse (FLAT structure)
+ * NOT ListingResponse (nested structure). Don't confuse these!
  */
 
-import { BookCondition } from '@/lib/enums'
+import { BookCondition, ListingStatus } from '@/lib/enums'
+import { Category } from './category.type'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Wishlist Item
+// Listing Summary (FLAT structure from backend WishlistItemDTO.listing)
+// Renamed to WishlistListingSummary to avoid collision with moderation.type
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface WishlistListingSummary {
+	id: number
+	displayTitle: string      // Pre-resolved title (titleOverride || bookTitle)
+	price: number
+	currency: string
+	mainPhotoUrl: string | null  // First photo URL
+	condition: BookCondition
+	sellerName: string
+	sellerId: number
+	category: Category | null
+	status: ListingStatus
+	inStock: boolean
+	likes: number
+	soldCount: number
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Wishlist Item (matches backend WishlistItemDTO)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface WishlistItem {
 	id: number
-	listing: {
-		id: number
-		book: {
-			title: string
-			coverImage: string
-		}
-		price: number
-		condition: BookCondition
-		quantity: number
-	}
+	listing: WishlistListingSummary
 	addedAt: string
+	priceAtAddition: number
+	currentPrice: number
+	priceDrop: number
+	priceDropPercentage: number
+	inStock: boolean
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

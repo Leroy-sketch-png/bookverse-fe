@@ -318,11 +318,11 @@ const OrdersTab = () => {
 			'Order Number': order.orderNumber,
 			Status: order.status,
 			'Order Date': new Date(order.createdAt).toLocaleDateString('vi-VN'),
-			'Buyer Name': order.buyer.name,
+			'Buyer Name': order.buyerName,
 			'Shipping Address': `${order.shippingAddress.addressLine1}, ${order.shippingAddress.city}${order.shippingAddress.postalCode ? ` ${order.shippingAddress.postalCode}` : ''}`,
-			'Total Amount': formatCurrency(order.summary.total),
-			'Items Count': order.items.reduce((sum, item) => sum + item.quantity, 0),
-			Books: order.items.map(item => `${item.listing.book.title} (x${item.quantity})`).join('; '),
+			'Total Amount': formatCurrency(order.totalPrice),
+			'Items Count': order.books.reduce((sum, item) => sum + item.quantity, 0),
+			Books: order.books.map(item => `${item.title} (x${item.quantity})`).join('; '),
 		}))
 
 		const csv = Papa.unparse(csvData)
@@ -752,7 +752,7 @@ const OrdersTab = () => {
 										</div>
 									</div>
 									<p className='text-lg font-bold'>
-										${order.summary.total.toFixed(2)}
+										${order.totalPrice.toFixed(2)}
 									</p>
 								</div>
 
@@ -760,21 +760,21 @@ const OrdersTab = () => {
 								<div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-4'>
 									{/* Book Info */}
 									<div className='space-y-3'>
-										{order.items.map((item, index) => (
+										{order.books.map((item, index) => (
 											<div key={index} className='flex items-start gap-4'>
 												<div className='w-12 h-16 sm:w-16 sm:h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
 													<Image
-														src={item.listing.book.coverImage || '/images/placeholder-book.jpg'}
-														alt={item.listing.book.title}
+														src={item.image || '/images/placeholder-book.jpg'}
+														alt={item.title}
 														fill
 														className='object-cover'
 														sizes='64px'
 													/>
 												</div>
 												<div className='min-w-0'>
-													<p className='font-medium truncate'>{item.listing.book.title}</p>
+													<p className='font-medium truncate'>{item.title}</p>
 													<p className='text-sm text-muted-foreground'>
-														Qty: {item.quantity} × {formatCurrency(item.priceAtPurchase)}
+														Qty: {item.quantity} × {formatCurrency(item.price)}
 													</p>
 												</div>
 											</div>
@@ -784,7 +784,7 @@ const OrdersTab = () => {
 									{/* Buyer Info */}
 									<div className='space-y-1'>
 										<p className='text-sm font-semibold'>Buyer Information</p>
-										<p className='text-sm'>{order.buyer.name}</p>
+										<p className='text-sm'>{order.buyerName}</p>
 										<p className='text-sm text-muted-foreground'>
 											{order.shippingAddress.addressLine1},{' '}
 											{order.shippingAddress.city}

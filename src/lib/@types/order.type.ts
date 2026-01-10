@@ -42,20 +42,18 @@ export interface OrderSummary {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Order Item
+// Backend: OrderItemResponse.java returns FLAT structure (no nested listing.book)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface OrderItem {
 	id: number
-	listing: {
-		id: number
-		book: {
-			title: string
-			coverImage: string
-		}
-		condition: string
-	}
+	listingId: number
+	title: string
+	author: string
+	coverImage: string
 	quantity: number
-	priceAtPurchase: number
+	price: number
+	subtotal: number
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -106,21 +104,36 @@ export interface Order {
 	updatedAt?: string
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Order Item
+// Backend: SellerOrderItemResponse.java - FLAT structure
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface SellerOrderItem {
+	listingId: string
+	title: string
+	image: string
+	quantity: number
+	price: number
+}
+
 /**
  * Order for seller view
+ * Backend: SellerOrderResponse.java
  */
 export interface SellerOrder {
 	id: number
 	orderNumber: string
 	status: OrderStatus
-	buyer: {
-		id: number
-		name: string
-	}
-	items: OrderItem[]
-	summary: OrderSummary
+	buyerName: string
+	buyerEmail: string
+	books: SellerOrderItem[]
+	totalPrice: number
+	trackingNumber?: string
+	shippedAt?: string
 	shippingAddress: ShippingAddress
 	createdAt: string
+	updatedAt?: string
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -13,6 +13,7 @@ import {
 	ViewsData,
 } from '@/lib/@types'
 import { ListingStatus } from '@/lib/enums'
+import { type SellerOrder } from './order.type'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PRO Seller Application (Vision 2.0)
@@ -313,41 +314,18 @@ export type UpdateOrderStatusResponse = {
 	}
 }
 
-// Paginated seller orders (alias to SellerOrdersResponse)
+// Paginated seller orders - matches backend SellerOrderResponse structure
 export type PaginatedSellerOrdersResponse = {
 	code: number
 	result: {
-		data: Array<{
-			id: number
-			orderNumber: string
-			status: OrderStatus
-			buyer: { id: number; name: string }
-			items: Array<{
-				id: number
-				listing: {
-					id: number
-					book: { title: string; coverImage: string }
-					condition: string
-				}
-				quantity: number
-				priceAtPurchase: number
-			}>
-			summary: { subtotal: number; shipping: number; discount: number; total: number }
-			shippingAddress: {
-				fullName: string
-				phone: string
-				addressLine1: string
-				addressLine2?: string
-				city: string
-				postalCode?: string
-				country?: string
-			}
-			createdAt: string
-		}>
+		data: SellerOrder[]
 		meta: {
 			page: number
 			totalPages: number
 			totalItems: number
+			limit: number
+			hasNext: boolean
+			hasPrev: boolean
 		}
 	}
 }

@@ -114,23 +114,23 @@ export default function WishlistTab() {
 				<div className="space-y-4">
 					{items.map((item) => (
 						<div key={item.id} className="flex gap-4 p-4 border rounded-lg hover:shadow-sm transition">
-							{/* Book Cover - Vision 2.0: item.listing.id, item.listing.book.coverImage */}
+							{/* Book Cover - Backend: ListingSummaryResponse (flat) */}
 							<Link href={routes.books.detail(String(item.listing.id))}>
 								<div className="relative w-24 h-32 flex-shrink-0">
 									<Image
-										src={item.listing.book.coverImage || '/images/book-placeholder.svg'}
-										alt={item.listing.book.title}
+										src={item.listing.mainPhotoUrl || '/images/book-placeholder.svg'}
+										alt={item.listing.displayTitle}
 										fill
 										className="object-cover rounded"
 									/>
 								</div>
 							</Link>
 
-							{/* Book Details - Vision 2.0: nested listing.book.* */}
+							{/* Book Details - Backend: ListingSummaryResponse (flat) */}
 							<div className="flex-1 min-w-0">
 								<Link href={routes.books.detail(String(item.listing.id))}>
 									<h3 className="font-semibold text-lg hover:text-primary transition line-clamp-2">
-										{item.listing.book.title}
+										{item.listing.displayTitle}
 									</h3>
 								</Link>
 
@@ -138,7 +138,7 @@ export default function WishlistTab() {
 									<span className="text-sm px-2 py-0.5 bg-gray-100 rounded text-gray-700">
 										{item.listing.condition}
 									</span>
-									{item.listing.quantity > 0 ? (
+									{item.inStock ? (
 										<span className="text-sm text-green-600">In Stock</span>
 									) : (
 										<span className="text-sm text-red-600">Out of Stock</span>
@@ -161,7 +161,7 @@ export default function WishlistTab() {
 								<Button
 									size="sm"
 									onClick={() => handleAddToCart(item.listing.id)}
-									disabled={isAddingToCart || item.listing.quantity === 0}
+									disabled={isAddingToCart || !item.inStock}
 								>
 									<ShoppingCart className="w-4 h-4 mr-1" />
 									Add to Cart
@@ -188,7 +188,7 @@ export default function WishlistTab() {
 					<AlertDialogHeader>
 						<AlertDialogTitle>Remove from Wishlist?</AlertDialogTitle>
 						<AlertDialogDescription>
-							Are you sure you want to remove &quot;{itemToRemove?.listing.book.title}&quot; from your
+							Are you sure you want to remove &quot;{itemToRemove?.listing.displayTitle}&quot; from your
 							wishlist?
 						</AlertDialogDescription>
 					</AlertDialogHeader>
