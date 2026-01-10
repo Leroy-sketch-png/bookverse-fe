@@ -149,6 +149,15 @@ export type UserReport = {
 
 // ============ Disputes ============
 
+// Request type for filing a dispute (buyer-facing)
+export type DisputeRequest = {
+    orderId: number
+    reason: string
+    description: string
+    disputedAmount?: number
+    evidenceUrls?: string[]
+}
+
 export type OrderInfo = {
     id: number
     orderNumber: string

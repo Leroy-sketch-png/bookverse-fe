@@ -18,6 +18,9 @@ import {
 	Check,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+
+// Feature flags
+const MESSAGING_ENABLED = false // Messaging system not yet implemented (Post-MVP)
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { useUserStore } from '@/store'
@@ -531,20 +534,22 @@ const SettingsTab = () => {
 									}
 								/>
 							</div>
-							<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
-								<div>
-									<p className='font-medium'>Customer Messages</p>
-									<p className='text-sm text-muted-foreground'>
-										Get notified when customers send messages
-									</p>
+							{MESSAGING_ENABLED && (
+								<div className='flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors'>
+									<div>
+										<p className='font-medium'>Customer Messages</p>
+										<p className='text-sm text-muted-foreground'>
+											Get notified when customers send messages
+										</p>
+									</div>
+									<Switch
+										checked={settings.notifications.pushMessages}
+										onCheckedChange={checked =>
+											updateSettings('notifications', { pushMessages: checked })
+										}
+									/>
 								</div>
-								<Switch
-									checked={settings.notifications.pushMessages}
-									onCheckedChange={checked =>
-										updateSettings('notifications', { pushMessages: checked })
-									}
-								/>
-							</div>
+							)}
 						</div>
 					</div>
 				</div>
@@ -583,23 +588,25 @@ const SettingsTab = () => {
 						/>
 					</div>
 
-					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
-						<div className='flex items-start gap-3'>
-							<MessageSquare className='h-5 w-5 text-muted-foreground mt-0.5' />
-							<div>
-								<p className='font-medium'>Allow Customer Messages</p>
-								<p className='text-sm text-muted-foreground'>
-									Let customers send you direct messages
-								</p>
+					{MESSAGING_ENABLED && (
+						<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
+							<div className='flex items-start gap-3'>
+								<MessageSquare className='h-5 w-5 text-muted-foreground mt-0.5' />
+								<div>
+									<p className='font-medium'>Allow Customer Messages</p>
+									<p className='text-sm text-muted-foreground'>
+										Let customers send you direct messages
+									</p>
+								</div>
 							</div>
+							<Switch
+								checked={settings.privacy.allowMessages}
+								onCheckedChange={checked =>
+									updateSettings('privacy', { allowMessages: checked })
+								}
+							/>
 						</div>
-						<Switch
-							checked={settings.privacy.allowMessages}
-							onCheckedChange={checked =>
-								updateSettings('privacy', { allowMessages: checked })
-							}
-						/>
-					</div>
+					)}
 
 					<div className='flex items-center justify-between p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors'>
 						<div className='flex items-start gap-3'>

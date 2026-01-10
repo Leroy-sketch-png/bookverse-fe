@@ -86,6 +86,20 @@ export const takeActionOnReport = async (
     return data
 }
 
+/**
+ * Get reports submitted by the current user.
+ */
+export const getMyReports = async (
+    page: number = 1,
+    limit: number = 10
+): Promise<UserReportsPagedResponse> => {
+    const { data } = await api.get<UserReportsPagedResponse>(
+        apiEndpoints.moderation.reports.my,
+        { params: { page, limit } }
+    )
+    return data
+}
+
 // ============ Disputes ============
 
 export const getDisputes = async (
@@ -109,6 +123,38 @@ export const resolveDispute = async (
     const { data } = await api.post<DisputeResponse>(
         apiEndpoints.moderation.disputes.resolve(disputeId),
         request
+    )
+    return data
+}
+
+// ============ Buyer-facing Dispute Services ============
+
+import type { DisputeRequest } from '@/lib/@types/moderation.type'
+
+/**
+ * File a new dispute for an order.
+ * Only the buyer of the order can file a dispute.
+ */
+export const createDispute = async (
+    request: DisputeRequest
+): Promise<DisputeResponse> => {
+    const { data } = await api.post<DisputeResponse>(
+        apiEndpoints.disputes.create,
+        request
+    )
+    return data
+}
+
+/**
+ * Get disputes filed by the current user.
+ */
+export const getMyDisputes = async (
+    page: number = 1,
+    limit: number = 10
+): Promise<DisputesPagedResponse> => {
+    const { data } = await api.get<DisputesPagedResponse>(
+        apiEndpoints.disputes.my,
+        { params: { page, limit } }
     )
     return data
 }

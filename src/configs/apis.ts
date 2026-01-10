@@ -143,6 +143,24 @@ export const apiEndpoints = {
 			approve: (id: number) => `/admin/pro-applications/${id}/approve`,
 			reject: (id: number) => `/admin/pro-applications/${id}/reject`,
 		},
+		payouts: {
+			pending: '/admin/payouts/pending',
+			approve: (id: number) => `/admin/payouts/${id}/approve`,
+			reject: (id: number) => `/admin/payouts/${id}/reject`,
+			pendingCount: '/admin/payouts/pending/count',
+		},
+		users: {
+			list: '/admin/users',
+			assignRole: (userId: number) => `/admin/users/${userId}/roles`,
+			removeRole: (userId: number, roleName: string) => `/admin/users/${userId}/roles/${roleName}`,
+			suspend: (userId: number) => `/admin/users/${userId}/suspend`,
+			reactivate: (userId: number) => `/admin/users/${userId}/reactivate`,
+		},
+	},
+	payouts: {
+		balance: '/sellers/me/payouts/balance',
+		list: '/sellers/me/payouts',
+		request: '/sellers/me/payouts',
 	},
 	moderation: {
 		summary: '/moderation/summary',
@@ -153,11 +171,17 @@ export const apiEndpoints = {
 		reports: {
 			list: '/moderation/reports',
 			create: '/reports', // Public endpoint for users to submit reports
+			my: '/reports/my', // Get user's own reports
 			action: (reportId: number) => `/moderation/reports/${reportId}/action`,
 		},
 		disputes: {
 			list: '/moderation/disputes',
 			resolve: (disputeId: number) => `/moderation/disputes/${disputeId}/resolve`,
 		},
+	},
+	// Buyer-facing dispute endpoints
+	disputes: {
+		create: '/disputes',
+		my: '/disputes/my',
 	},
 }

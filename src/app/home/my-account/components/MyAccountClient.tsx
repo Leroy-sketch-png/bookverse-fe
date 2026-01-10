@@ -6,13 +6,14 @@ import OrderHistory from './tabs/OrderTab'
 import AddressTab from './tabs/AddressTab'
 import WishlistTab from './tabs/WishlistTab'
 import SecureTab from '@/app/home/my-account/components/tabs/SecureTab'
+import ReportsTab from './tabs/ReportsTab'
 
 export default function MyAccountClient() {
 	const searchParams = useSearchParams()
 	const router = useRouter()
 	const tab = searchParams.get('tab')
 
-	const validTabs = ['profile', 'orders', 'addresses', 'wishlist', 'security']
+	const validTabs = ['profile', 'orders', 'addresses', 'wishlist', 'reports', 'security']
 	const isValid = validTabs.includes(tab ?? '')
 
 	useEffect(() => {
@@ -31,6 +32,7 @@ export default function MyAccountClient() {
 			{activeTab === 'orders' && <OrderHistory />}
 			{activeTab === 'addresses' && <AddressTab />}
 			{activeTab === 'wishlist' && <WishlistTab />}
+			{activeTab === 'reports' && <ReportsTab />}
 			{activeTab === 'security' && <SecureTab />}
 		</div>
 	)

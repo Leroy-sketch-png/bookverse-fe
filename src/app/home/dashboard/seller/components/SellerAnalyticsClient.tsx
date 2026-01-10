@@ -5,6 +5,7 @@ import AnalyticsTab from './tabs/AnalyticsTab'
 // import MessagesTab from './tabs/MessagesTab' // Hidden until messaging feature is implemented
 import OrdersTab from './tabs/OrdersTab'
 import ProductsTab from './tabs/ProductsTab'
+import PayoutsTab from './tabs/PayoutsTab'
 import SettingsTab from './tabs/SettingsTab'
 
 export default function SellerAnalyticsClient() {
@@ -12,7 +13,7 @@ export default function SellerAnalyticsClient() {
 	const router = useRouter()
 	const tab = searchParams.get('tab')
 
-	const validTabs = ['analytics', 'orders', 'products', 'settings'] // 'messages' hidden until implemented
+	const validTabs = ['analytics', 'orders', 'products', 'payouts', 'settings'] // 'messages' hidden until implemented
 	const isValid = validTabs.includes(tab ?? '')
 
 	useEffect(() => {
@@ -30,6 +31,7 @@ export default function SellerAnalyticsClient() {
 			{activeTab === 'analytics' && <AnalyticsTab />}
 			{activeTab === 'orders' && <OrdersTab />}
 			{activeTab === 'products' && <ProductsTab />}
+			{activeTab === 'payouts' && <PayoutsTab />}
 			{/* {activeTab === 'messages' && <MessagesTab />} */}
 			{activeTab === 'settings' && <SettingsTab />}
 		</div>

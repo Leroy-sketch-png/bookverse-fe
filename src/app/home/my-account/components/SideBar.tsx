@@ -1,7 +1,7 @@
 'use client'
 
 import { useGetSellerStats } from '@/hooks/use-seller'
-import { Heart, MapPin, Shield, ShoppingCart, User } from 'lucide-react'
+import { Heart, MapPin, Shield, ShoppingCart, User, FileWarning } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
@@ -10,6 +10,7 @@ const tabs = [
 	{ name: 'Orders', value: 'orders', icon: ShoppingCart, showBadge: true },
 	{ name: 'Wishlist', value: 'wishlist', icon: Heart },
 	{ name: 'Addresses', value: 'addresses', icon: MapPin },
+	{ name: 'Reports', value: 'reports', icon: FileWarning },
 	{ name: 'Security', value: 'security', icon: Shield },
 ]
 

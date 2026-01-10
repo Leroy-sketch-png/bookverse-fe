@@ -319,3 +319,39 @@ export function useGetSellerProfileReviews(sellerSlug: string) {
 		enabled: !!sellerSlug,
 	})
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Payout Hooks (Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { getSellerBalance, getPayoutHistory, requestPayout } from '@/services/seller'
+import type { PayoutRequest } from '@/lib/@types/seller.type'
+
+export function useGetSellerBalance() {
+	return useQuery({
+		queryKey: queryKeys.seller.balance,
+		queryFn: getSellerBalance,
+	})
+}
+
+export function useGetPayoutHistory(page = 1, limit = 10) {
+	return useQuery({
+		queryKey: queryKeys.seller.payoutHistory(page, limit),
+		queryFn: () => getPayoutHistory(page, limit),
+	})
+}
+
+export function useRequestPayout() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: (data: PayoutRequest) => requestPayout(data),
+		onSuccess: () => {
+			toast.success('Payout request submitted successfully!')
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.balance })
+			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.payoutHistory] })
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+

@@ -426,3 +426,26 @@ export const getSellerProfileReviews = async (
 	)
 	return response.data
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Payout Services (Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { BalanceResponse, PayoutRequest, PayoutResponse, PayoutsListResponse } from '@/lib/@types/seller.type'
+
+export const getSellerBalance = async (): Promise<BalanceResponse> => {
+	const response = await api.get<BalanceResponse>(apiEndpoints.payouts.balance)
+	return response.data
+}
+
+export const getPayoutHistory = async (page = 1, limit = 10): Promise<PayoutsListResponse> => {
+	const response = await api.get<PayoutsListResponse>(apiEndpoints.payouts.list, {
+		params: { page, limit },
+	})
+	return response.data
+}
+
+export const requestPayout = async (data: PayoutRequest): Promise<PayoutResponse> => {
+	const response = await api.post<PayoutResponse>(apiEndpoints.payouts.request, data)
+	return response.data
+}

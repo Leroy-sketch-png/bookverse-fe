@@ -57,6 +57,7 @@ import { formatCurrency } from '@/lib/utils'
 import type { OrderStatus, OrderItem } from '@/lib/@types/order.type'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
+import FileDisputeModal from '@/components/modals/FileDisputeModal'
 
 interface OrderDetailPageProps {
 	params: Promise<{ id: string }>
@@ -69,6 +70,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 	const { mutate: createReview, isPending: isSubmittingReview } = useCreateReview()
 	
 	const [cancelReason, setCancelReason] = useState('Changed my mind')
+	const [isDisputeModalOpen, setIsDisputeModalOpen] = useState(false)
 	
 	// Review modal state
 	const [reviewItem, setReviewItem] = useState<OrderItem | null>(null)
@@ -508,6 +510,45 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 					</CardContent>
 				</Card>
 			)}
+
+			{/* File Dispute - Only for SHIPPED or DELIVERED orders */}
+			{order && ['SHIPPED', 'DELIVERED'].includes(order.status) && (
+				<Card className='border-amber-200 bg-amber-50'>
+					<CardContent className='pt-6'>
+						<div className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
+							<div>
+								<h3 className='font-medium text-amber-800'>Having an issue with this order?</h3>
+								<p className='text-sm text-amber-600'>
+									File a dispute if you haven&apos;t received your items or they&apos;re not as described.
+								</p>
+							</div>
+							<Button 
+								variant='outline' 
+								size='sm'
+								className='border-amber-600 text-amber-700 hover:bg-amber-100'
+								onClick={() => setIsDisputeModalOpen(true)}
+							>
+								<AlertTriangle className='w-4 h-4 mr-2' />
+								File Dispute
+							</Button>
+						</div>
+					</CardContent>
+				</Card>
+			)}
+
+			{/* File Dispute Modal */}
+			<FileDisputeModal
+				isOpen={isDisputeModalOpen}
+				onClose={() => setIsDisputeModalOpen(false)}
+				orderId={parseInt(id, 10)}
+				orderNumber={order?.orderNumber || ''}
+				orderTotal={order?.summary?.total || 0}
+				onSuccess={() => {
+					setIsDisputeModalOpen(false)
+					toast.success('Dispute filed successfully. Our team will review it within 48 hours.')
+					refetch()
+				}}
+			/>
 
 			{/* Review Modal */}
 			<Dialog open={!!reviewItem} onOpenChange={(open) => !open && handleCloseReviewModal()}>

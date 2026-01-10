@@ -77,3 +77,118 @@ export const rejectProApplication = async (
 	)
 	return response.data
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Admin Payout Management (Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { PayoutResponse, PayoutsListResponse } from '@/lib/@types/seller.type'
+
+/**
+ * Get pending payouts for admin approval.
+ */
+export const getPendingPayouts = async (
+	page: number = 1,
+	limit: number = 10,
+): Promise<PayoutsListResponse> => {
+	const response = await api.get<PayoutsListResponse>(
+		apiEndpoints.admin.payouts.pending,
+		{ params: { page, limit } },
+	)
+	return response.data
+}
+
+/**
+ * Approve a payout request.
+ */
+export const approvePayout = async (payoutId: number): Promise<PayoutResponse> => {
+	const response = await api.post<PayoutResponse>(
+		apiEndpoints.admin.payouts.approve(payoutId),
+	)
+	return response.data
+}
+
+/**
+ * Reject a payout request.
+ */
+export const rejectPayout = async (payoutId: number): Promise<PayoutResponse> => {
+	const response = await api.post<PayoutResponse>(
+		apiEndpoints.admin.payouts.reject(payoutId),
+	)
+	return response.data
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Admin User Management (Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+import type { UsersListResponse, AdminUserResponse, RoleName } from '@/lib/@types/admin.type'
+
+export interface GetUsersParams {
+	page?: number
+	limit?: number
+	search?: string
+	role?: RoleName
+}
+
+/**
+ * Get paginated list of users for admin management.
+ */
+export const getUsers = async (params: GetUsersParams = {}): Promise<UsersListResponse> => {
+	const response = await api.get<UsersListResponse>(
+		apiEndpoints.admin.users.list,
+		{ params },
+	)
+	return response.data
+}
+
+/**
+ * Assign a role to a user.
+ */
+export const assignRole = async (
+	userId: number,
+	role: RoleName,
+): Promise<AdminUserResponse> => {
+	const response = await api.post<AdminUserResponse>(
+		apiEndpoints.admin.users.assignRole(userId),
+		{ role },
+	)
+	return response.data
+}
+
+/**
+ * Remove a role from a user.
+ */
+export const removeRole = async (
+	userId: number,
+	role: RoleName,
+): Promise<AdminUserResponse> => {
+	const response = await api.delete<AdminUserResponse>(
+		apiEndpoints.admin.users.removeRole(userId, role),
+	)
+	return response.data
+}
+
+/**
+ * Suspend a user account.
+ */
+export const suspendUser = async (
+	userId: number,
+	reason?: string,
+): Promise<AdminUserResponse> => {
+	const response = await api.post<AdminUserResponse>(
+		apiEndpoints.admin.users.suspend(userId),
+		{ reason },
+	)
+	return response.data
+}
+
+/**
+ * Reactivate a suspended user account.
+ */
+export const reactivateUser = async (userId: number): Promise<AdminUserResponse> => {
+	const response = await api.post<AdminUserResponse>(
+		apiEndpoints.admin.users.reactivate(userId),
+	)
+	return response.data
+}

@@ -329,3 +329,63 @@ export type PaginatedSellerOrdersResponse = {
 		}
 	}
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Payout Types (Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type PayoutStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED'
+
+export type Payout = {
+	id: number
+	amount: number
+	status: PayoutStatus
+	method: string
+	externalReference: string | null
+	createdAt: string
+	paidAt: string | null
+	// Seller info (populated for admin view)
+	sellerId?: number
+	sellerUsername?: string
+	sellerDisplayName?: string | null
+	sellerEmail?: string
+}
+
+export type SellerBalance = {
+	totalEarnings: number
+	pendingBalance: number
+	processingPayouts: number
+	completedPayouts: number
+	availableForPayout: number
+	commissionRate: number
+}
+
+export type PayoutRequest = {
+	amount: number
+	method: string
+}
+
+export type BalanceResponse = {
+	code: number
+	result: SellerBalance
+}
+
+export type PayoutResponse = {
+	code: number
+	result: Payout
+}
+
+export type PayoutsListResponse = {
+	code: number
+	result: {
+		data: Payout[]
+		meta: {
+			page: number
+			totalPages: number
+			totalItems: number
+			limit: number
+			hasNext: boolean
+			hasPrev: boolean
+		}
+	}
+}

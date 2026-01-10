@@ -11,10 +11,12 @@ import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import StatsOverview from './components/StatsOverview'
 import ProApplicationsTab from './components/ProApplicationsTab'
-import { LayoutDashboard, FileCheck, ArrowLeft } from 'lucide-react'
+import PayoutsTab from './components/PayoutsTab'
+import UsersTab from './components/UsersTab'
+import { LayoutDashboard, FileCheck, ArrowLeft, Wallet, Users } from 'lucide-react'
 import Link from 'next/link'
 
-type AdminTab = 'overview' | 'pro-applications'
+type AdminTab = 'overview' | 'pro-applications' | 'payouts' | 'users'
 
 function AdminDashboardContent() {
 	const searchParams = useSearchParams()
@@ -44,6 +46,8 @@ function AdminDashboardContent() {
 		[
 			{ id: 'overview', label: 'Overview', icon: LayoutDashboard },
 			{ id: 'pro-applications', label: 'PRO Applications', icon: FileCheck },
+			{ id: 'payouts', label: 'Payouts', icon: Wallet },
+			{ id: 'users', label: 'Users', icon: Users },
 		]
 
 	return (
@@ -114,6 +118,8 @@ function AdminDashboardContent() {
 			<div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
 				{activeTab === 'overview' && <StatsOverview />}
 				{activeTab === 'pro-applications' && <ProApplicationsTab />}
+				{activeTab === 'payouts' && <PayoutsTab />}
+				{activeTab === 'users' && <UsersTab />}
 			</div>
 		</div>
 	)

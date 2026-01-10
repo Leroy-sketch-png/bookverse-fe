@@ -23,6 +23,9 @@ export const queryKeys = {
 		// Transaction-based reviews for seller
 		reviews: (sellerId: number) => ['seller-reviews', sellerId],
 		rating: (sellerId: number) => ['seller-rating', sellerId],
+		// Payout
+		balance: ['seller-balance'],
+		payoutHistory: (page: number, limit: number) => ['seller-payouts', page, limit],
 		analytics: {
 			stats: (period: string) => ['seller-stats', period],
 			topProducts: (period: string) => ['seller-top-products', period],

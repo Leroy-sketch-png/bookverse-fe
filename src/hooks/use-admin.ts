@@ -9,9 +9,18 @@ import {
 	getProApplications,
 	getPlatformStats,
 	rejectProApplication,
+	getPendingPayouts,
+	approvePayout,
+	rejectPayout,
+	getUsers,
+	assignRole,
+	removeRole,
+	suspendUser,
+	reactivateUser,
+	GetUsersParams,
 } from '@/services/admin'
 import { handleAxiosError } from '@/lib/utils'
-import { ProApplicationsParams, ReviewApplicationRequest } from '@/lib/@types'
+import { ProApplicationsParams, ReviewApplicationRequest, RoleName } from '@/lib/@types'
 import { toast } from 'react-toastify'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -74,5 +83,110 @@ export function useRejectProApplication() {
 			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
 		},
 		onError: (error: any) => handleAxiosError(error),
+	})
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Admin Payout Management (Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export function usePendingPayouts(page: number = 1, limit: number = 10) {
+	return useQuery({
+		queryKey: ['admin', 'payouts', 'pending', page, limit],
+		queryFn: () => getPendingPayouts(page, limit),
+	})
+}
+
+export function useApprovePayout() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: (payoutId: number) => approvePayout(payoutId),
+		onSuccess: () => {
+			toast.success('Payout approved and marked as completed!')
+			queryClient.invalidateQueries({ queryKey: ['admin', 'payouts'] })
+			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
+		},
+		onError: (error: any) => handleAxiosError(error),
+	})
+}
+
+export function useRejectPayout() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: (payoutId: number) => rejectPayout(payoutId),
+		onSuccess: () => {
+			toast.success('Payout request rejected.')
+			queryClient.invalidateQueries({ queryKey: ['admin', 'payouts'] })
+			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
+		},
+		onError: (error: any) => handleAxiosError(error),
+	})
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Admin User Management (Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export function useAdminUsers(params: GetUsersParams = {}) {
+	return useQuery({
+		queryKey: ['admin', 'users', params],
+		queryFn: () => getUsers(params),
+	})
+}
+
+export function useAssignRole() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: ({ userId, role }: { userId: number; role: RoleName }) =>
+			assignRole(userId, role),
+		onSuccess: (_, variables) => {
+			toast.success(`Role ${variables.role.replace('ROLE_', '')} assigned successfully!`)
+			queryClient.invalidateQueries({ queryKey: ['admin', 'users'] })
+		},
+		onError: (error: unknown) => handleAxiosError(error),
+	})
+}
+
+export function useRemoveRole() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: ({ userId, role }: { userId: number; role: RoleName }) =>
+			removeRole(userId, role),
+		onSuccess: (_, variables) => {
+			toast.success(`Role ${variables.role.replace('ROLE_', '')} removed successfully!`)
+			queryClient.invalidateQueries({ queryKey: ['admin', 'users'] })
+		},
+		onError: (error: unknown) => handleAxiosError(error),
+	})
+}
+
+export function useSuspendUser() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: ({ userId, reason }: { userId: number; reason?: string }) =>
+			suspendUser(userId, reason),
+		onSuccess: () => {
+			toast.success('User account suspended.')
+			queryClient.invalidateQueries({ queryKey: ['admin', 'users'] })
+		},
+		onError: (error: unknown) => handleAxiosError(error),
+	})
+}
+
+export function useReactivateUser() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: (userId: number) => reactivateUser(userId),
+		onSuccess: () => {
+			toast.success('User account reactivated.')
+			queryClient.invalidateQueries({ queryKey: ['admin', 'users'] })
+		},
+		onError: (error: unknown) => handleAxiosError(error),
 	})
 }
