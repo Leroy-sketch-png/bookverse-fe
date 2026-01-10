@@ -10,6 +10,7 @@ import ListingsGrid from '@/app/home/dashboard/search/components/ListingsGrid'
 import SearchBar from '@/app/home/dashboard/search/components/SearchBar'
 import SectionIntro from '@/app/home/dashboard/search/components/SectionIntro'
 import SortSelect from '@/app/home/dashboard/search/components/SortSelect'
+import { Pagination, PaginationInfo } from '@/components/ui/pagination'
 
 import { useListings } from '@/hooks/use-listings'
 import { useCategories } from '@/hooks/use-get-categories'
@@ -48,6 +49,7 @@ function SearchPageContent() {
 	const [selectedCategory, setSelectedCategory] = useState<number | undefined>()
 	const [selectedConditions, setSelectedConditions] = useState<string[]>([])
 	const [sortOption, setSortOption] = useState<SortOption>('newest')
+	const [currentPage, setCurrentPage] = useState(1)
 
 	const { categories } = useCategories()
 
@@ -73,12 +75,18 @@ function SearchPageContent() {
 	}, [searchParams, categories])
 
 	// Server-side search: pass query to API
-	const { listings, isLoading, isFetching } = useListings({
+	const { listings, meta, isLoading, isFetching } = useListings({
 		q: debouncedSearchText || undefined,
 		categoryId: selectedCategory,
 		...sortToParams(sortOption),
-		size: 50, // Larger page since search is now server-side
+		page: currentPage,
+		size: 20, // Standard page size for search results
 	})
+
+	// Reset to page 1 when filters change
+	useEffect(() => {
+		setCurrentPage(1)
+	}, [debouncedSearchText, selectedCategory, sortOption])
 
 	// Client-side condition filter (conditions not in backend yet)
 	const filteredListings = useMemo(() => {
@@ -142,7 +150,25 @@ function SearchPageContent() {
 							<Loader2 className='w-8 h-8 animate-spin text-indigo-500' />
 						</div>
 					) : (
-						<ListingsGrid listings={filteredListings} />
+						<>
+							<ListingsGrid listings={filteredListings} />
+							
+							{/* Pagination */}
+							{meta.totalPages > 1 && (
+								<div className='mt-8 flex flex-col items-center gap-4'>
+									<Pagination
+										currentPage={currentPage}
+										totalPages={meta.totalPages}
+										onPageChange={setCurrentPage}
+									/>
+									<PaginationInfo
+										currentPage={currentPage}
+										pageSize={meta.limit}
+										totalItems={meta.totalItems}
+									/>
+								</div>
+							)}
+						</>
 					)}
 				</section>
 			</div>
