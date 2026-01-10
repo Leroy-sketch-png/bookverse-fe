@@ -1,5 +1,6 @@
 'use client'
 
+import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
 import RecommendedBooks from '@/app/books/[id]/components/RecommendedBooks'
 import routes from '@/configs/routes'
 import { useAddToCart } from '@/hooks/use-cart'
@@ -9,15 +10,17 @@ import { useGetListingRatingStats } from '@/hooks/use-reviews'
 import { useWishlistStatus, useToggleWishlist } from '@/hooks/use-wishlist'
 import { ImageLightbox } from '@/components/ImageLightbox'
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
+import { ReportListingModal } from '@/components/modals/ReportListingModal'
 import { formatCurrency } from '@/lib/utils'
-import { ArrowLeft, Crown, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
+import { ArrowLeft, Crown, Flag, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { notFound } from 'next/navigation'
-import { use, useState } from 'react'
+import { use, useState, useEffect } from 'react'
 import BookReviews from './components/BookReviews'
 import { useAuthStore } from '@/store'
+import { useRecentlyViewedStore } from '@/store/recentlyViewedStore'
 
 interface BookDetailPageProps {
 	params: Promise<{ id: string }>
@@ -36,6 +39,7 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	)
 	const [authModalOpen, setAuthModalOpen] = useState(false)
 	const [authModalAction, setAuthModalAction] = useState<'cart' | 'wishlist'>('cart')
+	const [reportModalOpen, setReportModalOpen] = useState(false)
 
 	const { listings: recommendedListings, loading: recommendedLoading } = useRecommendedBooks(true)
 	const { data: listing, isLoading, isError } = useListing(id)
@@ -46,6 +50,22 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 	const { data: wishlistStatus } = useWishlistStatus(listingId)
 	const { toggle: toggleWishlist, isPending: isWishlistPending } = useToggleWishlist()
 	const isInWishlist = wishlistStatus?.isWishlisted ?? false
+
+	// Track recently viewed
+	const addToRecentlyViewed = useRecentlyViewedStore((state) => state.addBook)
+	
+	useEffect(() => {
+		if (listing) {
+			addToRecentlyViewed({
+				id: listing.book.id,
+				listingId: listing.id,
+				title: listing.book.title,
+				author: listing.book.authors.map((a) => a.name).join(', '),
+				imageUrl: listing.book.coverImage,
+				price: listing.finalPrice,
+			})
+		}
+	}, [listing, addToRecentlyViewed])
 
 	const handleAddToCart = () => {
 		if (!listing) return
@@ -319,6 +339,21 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 									>
 										View shop
 									</Link>
+									<button
+										onClick={() => {
+											if (!isLoggedIn) {
+												setAuthModalAction('cart') // Reuse for report action
+												setAuthModalOpen(true)
+												return
+											}
+											setReportModalOpen(true)
+										}}
+										className='rounded-full border border-red-200 text-red-600 px-3 py-1.5 text-sm font-medium hover:bg-red-50 flex items-center gap-1.5'
+										title='Report this listing'
+									>
+										<Flag className='w-3.5 h-3.5' />
+										Report
+									</button>
 								</div>
 							</div>
 						</div>
@@ -469,6 +504,11 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 				</div>
 
 				<RecommendedBooks listings={recommendedListings} loading={recommendedLoading} />
+
+				{/* Recently Viewed Section */}
+				<div className='mt-12'>
+					<RecentlyViewedBooks excludeListingId={listingId} maxItems={6} />
+				</div>
 			</div>
 			
 			{/* Auth Required Modal for guests */}
@@ -478,6 +518,16 @@ const BookDetailPage = ({ params }: BookDetailPageProps) => {
 				action={authModalAction}
 				returnTo={pathname}
 			/>
+			
+			{/* Report Listing Modal */}
+			{listing && (
+				<ReportListingModal
+					open={reportModalOpen}
+					onOpenChange={setReportModalOpen}
+					listingId={listing.id}
+					listingTitle={listing.book.title}
+				/>
+			)}
 		</div>
 	)
 }
