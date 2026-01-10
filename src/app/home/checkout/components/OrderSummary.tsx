@@ -1,17 +1,36 @@
 'use client'
 
 import Image from 'next/image'
-import type { CheckoutSession } from '@/lib/@types/checkout.type'
+import type { CheckoutSession, ShippingAddressData } from '@/lib/@types/checkout.type'
 import type { Cart } from '@/lib/@types/cart.type'
 import { formatCurrency } from '@/lib/utils'
+import { useShippingFee } from '@/hooks/use-shipping'
+import { Loader2 } from 'lucide-react'
 
 interface OrderSummaryProps {
 	cart: Cart | CheckoutSession['cart'] | null
 	discount?: number
 	showItems?: boolean
+	/** Selected shipping address for calculating shipping fee */
+	shippingAddress?: ShippingAddressData | null
+	/** Override shipping fee (if already calculated) */
+	shippingFeeOverride?: number
 }
 
-export default function OrderSummary({ cart, discount = 0, showItems = true }: OrderSummaryProps) {
+export default function OrderSummary({ 
+	cart, 
+	discount = 0, 
+	showItems = true,
+	shippingAddress,
+	shippingFeeOverride,
+}: OrderSummaryProps) {
+	// Calculate shipping fee from GHN if we have address with districtId and wardCode
+	const { data: shippingRate, isLoading: shippingLoading } = useShippingFee({
+		toDistrictId: shippingAddress?.districtId ?? null,
+		toWardCode: shippingAddress?.wardCode ?? null,
+		quantity: cart?.cartItems?.reduce((sum, item) => sum + item.quantity, 0) ?? 1,
+	})
+	
 	if (!cart) {
 		return (
 			<div className="bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 sticky top-4 sm:top-8">
@@ -29,7 +48,11 @@ export default function OrderSummary({ cart, discount = 0, showItems = true }: O
 	const subtotal = cart.summary?.subtotal || 0
 	const cartDiscount = cart.summary?.discount || 0
 	const finalDiscount = discount || cartDiscount
-	const shippingFee: number = 0 // Free shipping
+	
+	// Use override if provided, otherwise use calculated rate, fallback to 0
+	const shippingFee = shippingFeeOverride ?? (shippingRate?.fee ?? 0)
+	const hasShippingAddress = shippingAddress && shippingAddress.districtId && shippingAddress.wardCode
+	
 	const total = subtotal - finalDiscount + shippingFee
 
 	const getTotalItems = () => {
@@ -92,9 +115,15 @@ export default function OrderSummary({ cart, discount = 0, showItems = true }: O
 				<div className="flex justify-between text-slate-600 text-sm">
 					<span>Shipping</span>
 					<span>
-						{shippingFee === 0
-							? 'Free'
-							: formatCurrency(shippingFee)}
+						{shippingLoading ? (
+							<Loader2 className="h-4 w-4 animate-spin" />
+						) : !hasShippingAddress ? (
+							<span className="text-slate-400">Select address</span>
+						) : shippingFee === 0 ? (
+							'Free'
+						) : (
+							formatCurrency(shippingFee)
+						)}
 					</span>
 				</div>
 			</div>

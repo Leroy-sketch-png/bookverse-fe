@@ -41,6 +41,7 @@ import { formatCurrency, cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import type { PayoutStatus } from '@/lib/@types/seller.type'
 import Loading from '@/components/ui/loading'
+import ConnectOnboardingCard from './ConnectOnboardingCard'
 
 const statusConfig: Record<PayoutStatus, { label: string; color: string; icon: typeof Clock }> = {
 	PENDING: { label: 'Pending', color: 'bg-amber-500/10 text-amber-600', icon: Clock },
@@ -158,6 +159,9 @@ const PayoutsTab = () => {
 					</CardContent>
 				</Card>
 			</div>
+
+			{/* Connect Onboarding Card */}
+			<ConnectOnboardingCard />
 
 			{/* Request Payout Button */}
 			<div className='flex justify-between items-center'>

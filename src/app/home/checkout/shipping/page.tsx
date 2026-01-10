@@ -366,7 +366,11 @@ export default function ShippingPage() {
 				</div>
 
 				<div className='lg:col-span-1'>
-					<OrderSummary cart={cart || null} discount={cart?.summary?.discount} />
+					<OrderSummary 
+						cart={cart || null} 
+						discount={cart?.summary?.discount} 
+						shippingAddress={addresses?.find(a => a.id === selectedAddressId)}
+					/>
 				</div>
 			</div>
 		</>

@@ -67,6 +67,13 @@ export const queryKeys = {
 		search: (query: string) => ['authors-search', query],
 	},
 	shippingAddresses: ['shipping-addresses'],
+	shipping: {
+		provinces: () => ['shipping', 'provinces'],
+		districts: (provinceId: number) => ['shipping', 'districts', provinceId],
+		wards: (districtId: number) => ['shipping', 'wards', districtId],
+		fee: (params: object) => ['shipping', 'fee', params],
+		services: (params: object) => ['shipping', 'services', params],
+	},
 }
 
 export default queryKeys

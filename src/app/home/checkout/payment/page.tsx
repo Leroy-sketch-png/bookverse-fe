@@ -201,7 +201,11 @@ export default function PaymentPage() {
 
 				{/* Order Summary */}
 				<div className='lg:col-span-1'>
-					<OrderSummary cart={cart || null} discount={cart?.summary?.discount} />
+					<OrderSummary 
+						cart={cart || null} 
+						discount={cart?.summary?.discount} 
+						shippingAddress={selectedAddress}
+					/>
 				</div>
 			</div>
 		</>

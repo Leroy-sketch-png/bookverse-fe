@@ -17,8 +17,14 @@ export type ShippingAddressData = {
 	addressLine1: string
 	addressLine2?: string | null
 	city: string
+	provinceId?: number | null
+	district?: string | null
+	districtId?: number | null
+	ward?: string | null
+	wardCode?: string | null
 	postalCode: string
 	country: string
+	note?: string | null
 	isDefault: boolean
 	createdAt: string
 	updatedAt: string
@@ -30,8 +36,14 @@ export type CreateShippingAddressRequest = {
 	addressLine1: string
 	addressLine2?: string
 	city: string
+	provinceId?: number
+	district?: string
+	districtId?: number
+	ward?: string
+	wardCode?: string
 	postalCode: string
 	country: string
+	note?: string
 	isDefault?: boolean
 }
 

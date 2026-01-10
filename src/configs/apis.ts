@@ -136,6 +136,14 @@ export const apiEndpoints = {
 		delete: (id: number) => `/shipping-addresses/${id}`,
 		setDefault: (id: number) => `/shipping-addresses/${id}/default`,
 	},
+	shipping: {
+		calculate: '/shipping/calculate',
+		services: '/shipping/services',
+		track: (trackingNumber: string) => `/shipping/track/${trackingNumber}`,
+		provinces: '/shipping/provinces',
+		districts: (provinceId: number) => `/shipping/provinces/${provinceId}/districts`,
+		wards: (districtId: number) => `/shipping/districts/${districtId}/wards`,
+	},
 	admin: {
 		stats: '/admin/stats',
 		proApplications: {
@@ -161,6 +169,19 @@ export const apiEndpoints = {
 		balance: '/sellers/me/payouts/balance',
 		list: '/sellers/me/payouts',
 		request: '/sellers/me/payouts',
+	},
+	subscription: {
+		status: '/seller/subscription/status',
+		upgrade: '/seller/subscription/upgrade',
+		cancel: '/seller/subscription/cancel',
+		resume: '/seller/subscription/resume',
+		billingPortal: '/seller/subscription/billing-portal',
+	},
+	connect: {
+		status: '/seller/subscription/connect/status',
+		onboard: '/seller/subscription/connect/onboard',
+		refreshOnboard: '/seller/subscription/connect/refresh-onboard',
+		dashboard: '/seller/subscription/connect/dashboard',
 	},
 	moderation: {
 		summary: '/moderation/summary',
