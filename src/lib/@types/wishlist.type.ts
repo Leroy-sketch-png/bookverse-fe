@@ -63,7 +63,6 @@ export interface RemoveFromWishlistResponse {
 // Type Aliases (for service layer compatibility)
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type GetWishlistResponse = WishlistResponse
 export type WishlistApiResponse = WishlistResponse
 export type WishlistItemApiResponse = AddToWishlistResponse
 export type WishlistCheckResponse = {
@@ -77,49 +76,4 @@ export type WishlistCountResponse = {
 	result: {
 		count: number
 	}
-}
-
-// Collection types (for service compatibility)
-export type CreateCollectionDto = {
-	name: string
-	description?: string
-}
-export type CreateCollectionResponse = {
-	code: number
-	result: {
-		id: number
-		name: string
-		description?: string
-		createdAt: string
-	}
-}
-export type DeleteCollectionDto = {
-	collectionId: number
-}
-export type DeleteCollectionResponse = {
-	code: number
-	message: string
-}
-export type DeleteBookOfCollectionDto = {
-	collectionId: number
-	listingId: number
-}
-export type DeleteBookOfCollectionResponse = {
-	code: number
-	message: string
-}
-export type GetCollectionOfWishlistDto = {
-	collectionId: number
-}
-export type GetCollectionOfWishlistResponse = {
-	code: number
-	result: {
-		id: number
-		name: string
-		items: WishlistItem[]
-	}
-}
-export type ClearAllCollectionResponse = {
-	code: number
-	message: string
 }
