@@ -26,7 +26,7 @@ export type GetListingsParams = {
 	categoryId?: number
 	categorySlug?: string
 	status?: ListingStatus
-	sortBy?: 'createdAt' | 'price' | 'viewCount' | 'soldCount'
+	sortBy?: 'createdAt' | 'price' | 'viewCount' | 'soldCount' | 'publishedDate'
 	sortOrder?: 'asc' | 'desc'
 	page?: number
 	size?: number

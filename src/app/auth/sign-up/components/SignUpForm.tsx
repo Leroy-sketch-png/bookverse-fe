@@ -20,18 +20,33 @@ import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
 
+/**
+ * P0 Security Fix #4 & #9: Strong password and username validation.
+ * Matches backend validation exactly.
+ */
 const formSchema = z
 	.object({
 		email: z.email('Invalid email.'),
+		// P0 #4: Strong password requirements
 		password: z
 			.string()
 			.min(1, "Password can't be empty.")
-			.min(6, 'Password must be at least 6 characters.'),
+			.min(8, 'Password must be at least 8 characters.')
+			.regex(
+				/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]).{8,}$/,
+				'Password must contain uppercase, lowercase, number, and special character'
+			),
 		confirmPassword: z.string().min(1, "Confirm password can't be empty."),
+		// P0 #9: Username validation - alphanumeric + underscore only
 		username: z
 			.string()
 			.min(1, "Username can't be empty.")
-			.min(6, 'Username must be at least 6 characters.'),
+			.min(3, 'Username must be at least 3 characters.')
+			.max(50, 'Username must not exceed 50 characters.')
+			.regex(
+				/^[a-zA-Z0-9_]+$/,
+				'Username can only contain letters, numbers, and underscores'
+			),
 	})
 	.refine(data => data.password === data.confirmPassword, {
 		message: 'Password do not match',

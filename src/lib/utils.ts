@@ -1,7 +1,5 @@
-import app from '@/configs/app'
 import { AxiosError } from 'axios'
 import { clsx, type ClassValue } from 'clsx'
-import crypto from 'crypto'
 import { toast } from 'react-toastify'
 import { twMerge } from 'tailwind-merge'
 
@@ -28,27 +26,45 @@ export function handleAxiosError(error: any) {
 	}
 }
 
+/**
+ * P0 Security Fix #1: Replaced AES encryption with simple base64 encoding.
+ * 
+ * IMPORTANT: This is NOT encryption - it's just data encoding for URL-safe transmission.
+ * 
+ * Previous implementation used AES-256-CBC with NEXT_PUBLIC_SECRET_KEY, but that key
+ * was exposed in client-side JavaScript, making the "encryption" meaningless.
+ * 
+ * The actual security for verification flows is handled server-side:
+ * - OTP validation happens on the backend
+ * - Email verification status is stored in the User entity
+ * - Success pages are cosmetic UI - they don't grant any access
+ * 
+ * This encoding is just for passing non-sensitive data between pages.
+ * NEVER use this for secrets or sensitive data.
+ */
 export const encryptPayload = (payload: Record<string, any>): string => {
-	const iv = crypto.randomBytes(app.IV_LENGTH)
-	const key = crypto.createHash('sha256').update(app.SECRET_KEY).digest()
-	const cipher = crypto.createCipheriv('aes-256-cbc', key, iv)
-	let encrypted = cipher.update(JSON.stringify(payload), 'utf8', 'base64')
-	encrypted += cipher.final('base64')
-	return iv.toString('base64') + ':' + encrypted
+	try {
+		// Simple base64 encoding - NOT encryption
+		const jsonString = JSON.stringify(payload)
+		return Buffer.from(jsonString, 'utf8').toString('base64url')
+	} catch {
+		return ''
+	}
 }
 
+/**
+ * Decode a base64url-encoded payload.
+ * Returns null if decoding fails or data is invalid.
+ */
 export function decryptPayload(token: string): Record<string, any> | null {
 	try {
-		const [ivB64, encryptedData] = token.split(':')
-		if (!ivB64 || !encryptedData) return null
-		const iv = Buffer.from(ivB64, 'base64')
-		const key = crypto.createHash('sha256').update(app.SECRET_KEY).digest()
-		const decipher = crypto.createDecipheriv('aes-256-cbc', key, iv)
-		let decrypted = decipher.update(encryptedData, 'base64', 'utf8')
-		decrypted += decipher.final('utf8')
-		return JSON.parse(decrypted)
-		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	} catch (_error) {
+		if (!token || token.trim() === '') return null
+		const jsonString = Buffer.from(token, 'base64url').toString('utf8')
+		const parsed = JSON.parse(jsonString)
+		// Basic validation - must be an object
+		if (typeof parsed !== 'object' || parsed === null) return null
+		return parsed
+	} catch {
 		return null
 	}
 }

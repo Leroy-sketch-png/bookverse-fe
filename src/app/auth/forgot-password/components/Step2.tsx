@@ -25,12 +25,19 @@ import { toast } from 'react-toastify'
 import { useCountdown } from 'usehooks-ts'
 import { z } from 'zod'
 
+/**
+ * P0 Security Fix #4: Strong password validation matching backend requirements.
+ */
 const formSchema = z
 	.object({
 		newPassword: z
 			.string()
 			.min(1, 'Password cannot be empty.')
-			.min(6, 'Password must be at least 6 characters long.'),
+			.min(8, 'Password must be at least 8 characters long.')
+			.regex(
+				/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]).{8,}$/,
+				'Password must contain uppercase, lowercase, number, and special character'
+			),
 		otpCode: z
 			.string()
 			.min(1, 'OTP code cannot be empty.')
