@@ -21,6 +21,7 @@ import Link from 'next/link'
 import { useAddToCart } from '@/hooks/use-cart'
 import { toast } from 'react-toastify'
 import { useState } from 'react'
+import { EmptyWishlist } from '@/components/EmptyState'
 
 export default function WishlistTab() {
 	const { data: wishlistData, isLoading, error } = useWishlistItems()
@@ -102,14 +103,7 @@ export default function WishlistTab() {
 			</h2>
 
 			{items.length === 0 ? (
-				<div className="text-center py-16">
-					<Heart className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-					<h3 className="text-lg font-semibold mb-2">Your wishlist is empty</h3>
-					<p className="text-muted-foreground mb-6">Start adding books you love to save them for later</p>
-					<Link href={routes.home}>
-						<Button>Browse Books</Button>
-					</Link>
-				</div>
+				<EmptyWishlist />
 			) : (
 				<div className="space-y-4">
 					{items.map((item) => (

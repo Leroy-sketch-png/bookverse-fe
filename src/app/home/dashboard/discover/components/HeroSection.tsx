@@ -25,7 +25,7 @@ const HeroSection = () => {
 						Discover books worth your time
 					</h1>
 					<p className='mt-4 max-w-md text-white/90'>
-						Trending titles, hand-picked collections, and hidden gems waiting
+						Trending titles, popular categories, and hidden gems waiting
 						for you.
 					</p>
 

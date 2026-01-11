@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { HeartIcon, Search, Sparkles } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import type { User } from '@/lib/@types/user.type'
 
 interface WelcomeSectionProps {
@@ -16,8 +17,24 @@ const getGreeting = () => {
 	return 'Good evening'
 }
 
+const VISIT_KEY = 'bookverse_has_visited'
+
 const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 	const router = useRouter()
+	const [isReturningUser, setIsReturningUser] = useState(false)
+
+	useEffect(() => {
+		// Check if user has visited before
+		const hasVisited = localStorage.getItem(VISIT_KEY)
+		if (hasVisited) {
+			setIsReturningUser(true)
+		}
+		// Mark this visit for next time
+		localStorage.setItem(VISIT_KEY, 'true')
+	}, [])
+
+	// Only show "Welcome back" if logged in AND returning visitor
+	const welcomeText = user && isReturningUser ? 'Welcome back,' : 'Welcome,'
 
 	return (
 		<motion.div
@@ -46,7 +63,7 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 					</div>
 
 					<h2 className='text-2xl font-semibold text-slate-900'>
-						Welcome back,{' '}
+						{welcomeText}{' '}
 						<span className='bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent'>
 						{user?.profile?.displayName || user?.username || 'Reader'}
 						</span>

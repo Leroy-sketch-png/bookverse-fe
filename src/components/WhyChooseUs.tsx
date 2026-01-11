@@ -8,16 +8,16 @@ const WhyChooseUs = () => {
 			<div className='grid sm:grid-cols-2 md:grid-cols-4 gap-6'>
 				<div className='bg-white p-6 rounded-xl border text-center'>
 					<div className='text-3xl mb-3'>📚</div>
-					<p className='font-medium text-gray-900'>Curated Library</p>
+					<p className='font-medium text-gray-900'>Vast Collection</p>
 					<p className='text-sm text-gray-500'>
-						Hand-picked books for every taste
+						Thousands of books across genres
 					</p>
 				</div>
 
 				<div className='bg-white p-6 rounded-xl border text-center'>
-					<div className='text-3xl mb-3'>🤖</div>
-					<p className='font-medium text-gray-900'>Smart AI</p>
-					<p className='text-sm text-gray-500'>Personalized recommendations</p>
+					<div className='text-3xl mb-3'>🔍</div>
+					<p className='font-medium text-gray-900'>Easy Discovery</p>
+					<p className='text-sm text-gray-500'>Browse by category and author</p>
 				</div>
 
 				<div className='bg-white p-6 rounded-xl border text-center'>

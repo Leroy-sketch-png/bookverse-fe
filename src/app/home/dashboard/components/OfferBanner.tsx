@@ -33,7 +33,7 @@ const OfferBanner = () => {
 					</h3>
 
 					<p className='text-white/90 max-w-lg mb-6'>
-						Hand-picked books you&apos;ll love. Browse our curated collections
+						Great books you&apos;ll love. Browse our featured collections
 						crafted just for BookVerse readers.
 					</p>
 

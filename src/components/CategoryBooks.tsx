@@ -66,6 +66,7 @@ const CategoryBooks = ({ categoryId }: CategoryBooksProps) => {
 			<Swiper
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
+				loop={books.length >= 5} // Only enable loop when we have enough slides
 				autoplay={{
 					delay: 3500,
 					disableOnInteraction: false,

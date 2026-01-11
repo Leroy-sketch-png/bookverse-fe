@@ -49,9 +49,10 @@ api.interceptors.response.use(
 	async error => {
 		const originalRequest = error.config
 
-		// Only attempt refresh on 401, and not for auth endpoints
+		// Only attempt refresh on 401, and not for auth endpoints or /me (guest browsing)
 		const isAuthEndpoint = originalRequest.url?.includes('/auth/')
-		if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint) {
+		const isMeEndpoint = originalRequest.url?.includes('/me')
+		if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint && !isMeEndpoint) {
 			originalRequest._retry = true
 			
 			// If already refreshing, queue this request

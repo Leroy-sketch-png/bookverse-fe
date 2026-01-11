@@ -23,6 +23,7 @@ export default function ShippingPage() {
 	const [sessionId, setSessionId] = useState<string | null>(null)
 	const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
 	const [showNewAddressForm, setShowNewAddressForm] = useState(false)
+	const [isRedirecting, setIsRedirecting] = useState(false)
 	const [newAddress, setNewAddress] = useState<CreateShippingAddressRequest>({
 		fullName: '',
 		phoneNumber: '',
@@ -41,12 +42,34 @@ export default function ShippingPage() {
 	const { data: cart, isLoading: cartLoading } = useCart()
 	const updateCheckout = useUpdateCheckout(sessionId || '')
 
-	// Auth guard - redirect guests to login
+	// Auth guard - redirect guests to login with return URL
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
-			router.push(routes.logIn)
+			setIsRedirecting(true)
+			// Store intended destination for post-login redirect
+			sessionStorage.setItem('redirectAfterLogin', '/home/checkout/shipping')
+			router.replace(routes.logIn)
 		}
 	}, [hasHydrated, isLoggedIn, router])
+
+	// Show loading while auth state is being determined
+	if (!hasHydrated || isRedirecting) {
+		return (
+			<div className='min-h-[60vh] flex items-center justify-center'>
+				<div className='flex flex-col items-center gap-4'>
+					<Loader2 className='w-10 h-10 animate-spin text-sky-500' />
+					<p className='text-slate-500 text-sm'>
+						{isRedirecting ? 'Redirecting to login...' : 'Loading...'}
+					</p>
+				</div>
+			</div>
+		)
+	}
+
+	// If not logged in after hydration, don't render (redirect is happening)
+	if (!isLoggedIn) {
+		return null
+	}
 
 	// Create session on mount (only for authenticated users)
 	useEffect(() => {

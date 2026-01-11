@@ -45,8 +45,8 @@ const AboutSection = () => {
 
 						<div className='bg-white p-5 rounded-xl border'>
 							<div className='text-2xl mb-2'>❤️</div>
-							<p className='font-medium text-gray-900'>Personalized</p>
-							<p className='text-sm text-gray-500'>Just for you</p>
+							<p className='font-medium text-gray-900'>For Book Lovers</p>
+							<p className='text-sm text-gray-500'>Built for readers</p>
 						</div>
 					</div>
 				</div>

@@ -55,6 +55,7 @@ const NewReleasesSection = () => {
 				modules={[Navigation]}
 				spaceBetween={20}
 				slidesPerView={1}
+				loop={listings.length >= 5} // Only enable loop when we have enough slides
 				breakpoints={{
 					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },

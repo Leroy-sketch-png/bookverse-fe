@@ -40,7 +40,14 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 							})
 							localStorage.setItem('accessToken', data.result.token)
 							setIsLoggedIn(true)
-							router.push(routes.dashboard)
+							// Check for redirect after login (e.g., from checkout)
+							const redirectUrl = sessionStorage.getItem('redirectAfterLogin')
+							if (redirectUrl) {
+								sessionStorage.removeItem('redirectAfterLogin')
+								router.push(redirectUrl)
+							} else {
+								router.push(routes.dashboard)
+							}
 						},
 					})
 				}

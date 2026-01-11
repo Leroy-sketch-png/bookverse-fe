@@ -3,10 +3,11 @@
 import { Eye, ShoppingCart } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import React, { useState } from 'react'
 import { Listing } from '@/lib/@types'
 import { Badge } from '@/components/ui/badge'
 import { cn, formatCurrency } from '@/lib/utils'
+import { getListingCover, DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 
 interface ListingCardProps {
 	listing: Listing
@@ -25,12 +26,12 @@ interface ListingCardProps {
  */
 const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 	const router = useRouter()
+	const [imgError, setImgError] = useState(false)
 
-	// Photos are string[] in API, not objects
-	const coverImage =
-		listing.photos?.[0] ||
-		listing.book?.coverImage ||
-		'https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg'
+	// Use centralized image fallback logic
+	const coverImage = imgError
+		? DEFAULT_BOOK_COVER
+		: getListingCover(listing.photos, listing.book?.coverImage, listing.book?.title)
 
 	const conditionColors: Record<string, string> = {
 		NEW: 'bg-green-100 text-green-700',
@@ -60,6 +61,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					alt={listing.book?.title || 'Book'}
 					fill
 					className='object-cover transition-transform duration-300 hover:scale-105'
+					onError={() => setImgError(true)}
 				/>
 
 				{/* Stock Badge */}

@@ -58,6 +58,7 @@ const AuthorsSlider: React.FC<AuthorsListProps> = ({ authors }) => {
 			<Swiper
 				modules={[Pagination, Navigation, Autoplay]}
 				spaceBetween={20}
+				loop={authors.length >= 5} // Only enable loop when we have enough slides
 				pagination={{
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',

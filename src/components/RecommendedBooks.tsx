@@ -31,7 +31,7 @@ const RecommendedBooks = () => {
 						Recommended for You
 					</h2>
 					<p className='mt-1 text-sm text-slate-500'>
-						Hand-picked books based on your reading taste
+						Books you might enjoy
 					</p>
 				</div>
 			</div>
@@ -63,6 +63,7 @@ const RecommendedBooks = () => {
 				modules={[Navigation, Autoplay]}
 				spaceBetween={16}
 				slidesPerView={1}
+				loop={listings.length >= 5} // Only enable loop when we have enough slides
 				breakpoints={{
 					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },

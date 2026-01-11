@@ -44,7 +44,14 @@ const LoginForm = () => {
 				toast.success('Login successful!', {
 					position: 'bottom-right',
 				})
-				router.push(routes.dashboard)
+				// Check for redirect after login (e.g., from checkout)
+				const redirectUrl = sessionStorage.getItem('redirectAfterLogin')
+				if (redirectUrl) {
+					sessionStorage.removeItem('redirectAfterLogin')
+					router.push(redirectUrl)
+				} else {
+					router.push(routes.dashboard)
+				}
 			},
 		})
 	}
@@ -61,7 +68,7 @@ const LoginForm = () => {
 			<div className='md:mb-8 mb-6 flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Welcome to Bookverse</h1>
 				<p className='md:text-sm text-xs text-gray-500'>
-					Sign in to get personalized recommendations.
+					Sign in to access your account.
 				</p>
 			</div>
 

@@ -7,10 +7,11 @@ import {
 } from '@/components/ui/tooltip'
 import { Listing } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
+import { getListingCover, DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import { BadgeCheck, Eye } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import React, { useState } from 'react'
 
 interface BookSlideProps {
 	listing: Listing
@@ -20,6 +21,7 @@ interface BookSlideProps {
 
 const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 	const router = useRouter()
+	const [imgError, setImgError] = useState(false)
 	
 	// Support legacy 'book' prop during migration
 	const item = listing || book
@@ -27,6 +29,11 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 	if (!item) return null
 
 	const hasDiscount = item.originalPrice && item.originalPrice > item.price
+
+	// Use centralized image fallback logic
+	const coverImage = imgError
+		? DEFAULT_BOOK_COVER
+		: getListingCover(item.photos, item.book?.coverImage, item.book?.title)
 
 	return (
 		<div
@@ -36,14 +43,11 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 			{/* Cover */}
 			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-slate-100'>
 				<Image
-					src={
-						item.book?.coverImage ||
-						item.photos?.[0] ||
-						'https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg'
-					}
+					src={coverImage}
 					alt={item.book?.title || 'Book'}
 					fill
 					className='object-cover transition-transform duration-300 hover:scale-105'
+					onError={() => setImgError(true)}
 				/>
 
 				{/* Discount Badge */}

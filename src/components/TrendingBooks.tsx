@@ -44,6 +44,7 @@ const TrendingBooks = () => {
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
 				slidesPerView={1}
+				loop={listings.length >= 5} // Only enable loop when we have enough slides
 				pagination={{
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',

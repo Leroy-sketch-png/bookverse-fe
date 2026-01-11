@@ -10,7 +10,7 @@ interface CategoryHeroSectionProps {
 
 const CategoryHeroSection = ({
 	title,
-	description = 'Explore hand-picked books and top titles in this category.',
+	description = 'Explore popular books and top titles in this category.',
 }: CategoryHeroSectionProps) => {
 	return (
 		<section

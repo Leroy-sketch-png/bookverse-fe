@@ -16,6 +16,7 @@ import {
 	HeartIcon,
 	HomeIcon,
 	SearchIcon,
+	ShieldIcon,
 	ShoppingCartIcon,
 	StoreIcon,
 	UsersIcon,
@@ -86,6 +87,16 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						icon: StoreIcon,
 						href: '/home/dashboard/seller?tab=analytics',
 						activeColor: 'text-green-600',
+					},
+				]
+			: []),
+		...(user?.roles?.some((role: any) => role.name === 'ADMIN')
+			? [
+					{
+						name: 'Admin',
+						icon: ShieldIcon,
+						href: '/admin',
+						activeColor: 'text-red-600',
 					},
 				]
 			: []),

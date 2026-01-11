@@ -54,11 +54,12 @@ export const getListings = async (
 }
 
 /**
- * Get new releases (newest listings first)
+ * Get new releases (newest books by published date, not listing creation)
+ * This shows books that were recently published, not recently listed
  */
 export const getNewReleases = async (limit = 10): Promise<ListingsPagedResponse> => {
 	return getListings({
-		sortBy: 'createdAt',
+		sortBy: 'publishedDate',
 		sortOrder: 'desc',
 		size: limit,
 	})

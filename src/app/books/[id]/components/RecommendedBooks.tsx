@@ -59,6 +59,7 @@ const RecommendedBooks = ({ listings, loading }: RecommendedBooksProps) => {
 			<Swiper
 				modules={[Pagination, Navigation]}
 				spaceBetween={20}
+				loop={listings.length >= 5} // Only enable loop when we have enough slides
 				pagination={{
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',

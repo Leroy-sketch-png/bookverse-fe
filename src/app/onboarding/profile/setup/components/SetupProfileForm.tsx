@@ -54,7 +54,7 @@ const SetupProfileForm = () => {
 			location: '',
 			accountType: AccountTypeEnum.BUYER,
 			phoneNumber: '',
-			bio: undefined,
+			bio: '',
 		},
 	})
 	const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -75,6 +75,7 @@ const SetupProfileForm = () => {
 		mutate(
 			{
 				...omit(values, ['bio']),
+				displayName: values.fullName, // Backend expects displayName for public-facing name
 				preferences: selectedBookGenres.join(','),
 				...(values?.bio?.trim() ? { bio: values.bio.trim() } : {}),
 			},

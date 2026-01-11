@@ -64,6 +64,7 @@ const BookSlider = ({ books, title, subtitle }: BookSliderProps) => {
 				modules={[Navigation, Pagination, Autoplay]}
 				spaceBetween={20}
 				slidesPerView={1}
+				loop={books.length >= 5} // Only enable loop when we have enough slides
 				breakpoints={{
 					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },

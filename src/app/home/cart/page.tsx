@@ -20,6 +20,7 @@ import type { CartItem } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
 import { useAuthStore } from '@/store'
 import routes from '@/configs/routes'
+import { EmptyCart } from '@/components/EmptyState'
 
 const CartPage = () => {
 	const { isLoggedIn, hasHydrated } = useAuthStore()
@@ -195,21 +196,8 @@ const CartPage = () => {
 				</div>
 
 				{cartItems.length === 0 ? (
-					<div className="bg-white rounded-lg sm:rounded-xl shadow-sm p-6 sm:p-8 md:p-12 text-center">
-						<div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-4 sm:mb-6 bg-slate-100 rounded-full flex items-center justify-center">
-							<ShoppingCartIcon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-slate-400" />
-						</div>
-						<h2 className="text-xl sm:text-2xl font-bold text-slate-800 mb-3 sm:mb-4">Your cart is empty</h2>
-						<p className="text-slate-600 mb-6 sm:mb-8 max-w-md mx-auto text-sm sm:text-base">
-							Looks like you haven&apos;t added any books to your cart yet. Start exploring our collection
-							to find your next great read!
-						</p>
-						<Link
-							href="/home/dashboard"
-							className="inline-flex items-center px-5 sm:px-6 py-2.5 sm:py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors duration-200 text-sm sm:text-base"
-						>
-							Continue Shopping
-						</Link>
+					<div className="bg-white rounded-lg sm:rounded-xl shadow-sm">
+						<EmptyCart />
 					</div>
 				) : (
 					<div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
