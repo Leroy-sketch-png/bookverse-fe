@@ -18,6 +18,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
 import patterns from '@/configs/patterns'
 import routes from '@/configs/routes'
 import { useSetupProfile } from '@/hooks'
@@ -159,7 +160,11 @@ const SetupProfileForm = () => {
 								<FormItem>
 									<FormLabel className='text-black'>Bio (Optional)</FormLabel>
 									<FormControl>
-										<Input placeholder='Software Engineer' {...field} />
+										<Textarea
+											placeholder='Tell us a bit about yourself...'
+											className='resize-none min-h-[80px]'
+											{...field}
+										/>
 									</FormControl>
 									<FormMessage />
 								</FormItem>

@@ -79,6 +79,25 @@ const VerifyOtpForm = () => {
 	}
 
 	/**
+	 * Journey 3 Fix #H1: Auto-submit when 6 digits are entered.
+	 * No need to click submit button — better UX.
+	 */
+	const handleOtpChange = (value: string) => {
+		form.setValue('otp', value)
+		if (value.length === 6) {
+			form.handleSubmit(onSubmit)()
+		}
+	}
+
+	/**
+	 * Journey 3 Fix #H2: Handle "wrong email?" - clear session and go back.
+	 */
+	const handleWrongEmail = () => {
+		localStorage.removeItem('resendOtpTime')
+		localStorage.removeItem('app-storage') // Clear persisted OTP email
+		router.push(routes.signUp)
+	}
+	/**
 	 * Journey 3 Fix #1 (continued): Wait for store hydration before checking session.
 	 * Before: Page showed "Session Expired" briefly before localStorage was read.
 	 * After: Show loading while hydrating, then check session state.
@@ -93,6 +112,13 @@ const VerifyOtpForm = () => {
 				<p className='md:text-sm text-xs text-gray-500'>
 					We&apos;ve sent a code to your email. Please enter it below.
 				</p>
+				<button
+					type='button'
+					onClick={handleWrongEmail}
+					className='text-xs text-primary hover:underline mt-1'
+				>
+					Wrong email? Go back
+				</button>
 			</div>
 
 			<Form {...form}>
@@ -109,7 +135,11 @@ const VerifyOtpForm = () => {
 								md:w-[80%] w-full flex-1'
 							>
 								<FormControl>
-									<InputOTP maxLength={6} {...field}>
+									<InputOTP
+										maxLength={6}
+										value={field.value}
+										onChange={handleOtpChange}
+									>
 										<InputOTPGroup>
 											<InputOTPSlot index={0} />
 											<InputOTPSlot index={1} />

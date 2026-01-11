@@ -12,6 +12,13 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { LoadingButton } from '@/components/ui/loading-button'
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -173,16 +180,21 @@ export default function SellerOnboardingForm() {
 									<FormLabel className='required'>
 										Typical Response Time
 									</FormLabel>
-									<FormControl>
-										<select
-											{...field}
-											className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring focus:border-input'
-										>
-											<option value='within_1_hour'>Within 1 hour</option>
-											<option value='within_6_hours'>Within 6 hours</option>
-											<option value='within_24_hours'>Within 24 hours</option>
-										</select>
-									</FormControl>
+									<Select
+										onValueChange={field.onChange}
+										defaultValue={field.value}
+									>
+										<FormControl>
+											<SelectTrigger className='w-full'>
+												<SelectValue placeholder='Select response time' />
+											</SelectTrigger>
+										</FormControl>
+										<SelectContent>
+											<SelectItem value='within_1_hour'>Within 1 hour</SelectItem>
+											<SelectItem value='within_6_hours'>Within 6 hours</SelectItem>
+											<SelectItem value='within_24_hours'>Within 24 hours</SelectItem>
+										</SelectContent>
+									</Select>
 									<FormDescription>
 										How quickly can customers expect responses?
 									</FormDescription>

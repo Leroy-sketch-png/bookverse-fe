@@ -26,6 +26,16 @@ export default function SellerOnboardingPage() {
 		}
 	}, [hasHydrated, user, router])
 
+	/**
+	 * Journey 3 Fix #11: Require profile completion before seller onboarding.
+	 * New Google OAuth users might navigate here directly without profile.
+	 */
+	useEffect(() => {
+		if (hasHydrated && user && !user.profile?.displayName) {
+			router.push(routes.setupProfile)
+		}
+	}, [hasHydrated, user, router])
+
 	if (!hasHydrated) return <Loading />
 
 	// Must be logged in
