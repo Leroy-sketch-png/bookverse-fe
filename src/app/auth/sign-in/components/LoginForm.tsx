@@ -15,8 +15,10 @@ import { PasswordInput } from '@/components/ui/password-input'
 import routes from '@/configs/routes'
 import { useSignIn } from '@/hooks'
 import { encryptPayload } from '@/lib/utils'
+import { useAppStore } from '@/store/appStore'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import z from 'zod'
@@ -29,6 +31,14 @@ const formSchema = z.object({
 const LoginForm = () => {
 	const { mutate, isPending } = useSignIn()
 	const router = useRouter()
+	
+	/**
+	 * Journey 3 P1 Fix: Pre-fill email after OTP verification.
+	 * emailOtpVerified contains the email from signup flow.
+	 * Clear it after use to prevent stale data.
+	 */
+	const { emailOtpVerified, clearEmailOtpVerified, hasHydrated } = useAppStore()
+	
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -36,11 +46,22 @@ const LoginForm = () => {
 			password: '',
 		},
 	})
+	
+	// Pre-fill email after store hydration
+	useEffect(() => {
+		if (hasHydrated && emailOtpVerified && !form.getValues('emailOrUsername')) {
+			form.setValue('emailOrUsername', emailOtpVerified)
+		}
+	}, [hasHydrated, emailOtpVerified, form])
+	
 	const emailOrUsername = form.getValues('emailOrUsername')
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		mutate(values, {
 			onSuccess: data => {
+				// Clear the pre-filled email from signup flow
+				clearEmailOtpVerified()
+				
 				toast.success('Login successful!', {
 					position: 'bottom-right',
 				})
