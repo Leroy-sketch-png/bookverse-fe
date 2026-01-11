@@ -14,6 +14,7 @@ import {
 	InputOTPSlot,
 } from '@/components/ui/input-otp'
 import { LoadingButton } from '@/components/ui/loading-button'
+import Loading from '@/components/ui/loading'
 import ResendOtpButton from '@/components/ui/resend-otp-button'
 import routes from '@/configs/routes'
 import { useSendOtp, useVerifyOtp } from '@/hooks'
@@ -37,7 +38,7 @@ const formSchema = z.object({
 const VerifyOtpForm = () => {
 	const router = useRouter()
 	const { mutate: mutateSendOtp } = useSendOtp()
-	const { emailOtpVerified } = useAppStore()
+	const { emailOtpVerified, hasHydrated } = useAppStore()
 	const { isPending, mutate } = useVerifyOtp()
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -77,6 +78,12 @@ const VerifyOtpForm = () => {
 		})
 	}
 
+	/**
+	 * Journey 3 Fix #1 (continued): Wait for store hydration before checking session.
+	 * Before: Page showed "Session Expired" briefly before localStorage was read.
+	 * After: Show loading while hydrating, then check session state.
+	 */
+	if (!hasHydrated) return <Loading />
 	if (!emailOtpVerified) return <VerifySessionExpired />
 
 	return (

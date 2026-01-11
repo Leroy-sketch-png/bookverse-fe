@@ -130,7 +130,7 @@ const SetupProfileForm = () => {
 								<FormItem>
 									<FormLabel className='text-black'>Phone number</FormLabel>
 									<FormControl>
-										<Input placeholder='+1 (555) 123-4567' autoFocus {...field} />
+										<Input placeholder='+1 (555) 123-4567' {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

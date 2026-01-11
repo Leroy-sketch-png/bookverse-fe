@@ -193,7 +193,11 @@ const SettingsTab = () => {
 				</div>
 				<div className='flex gap-2'>
 					{user && (
-						<Link href={routes.seller.publicProfile(String(user.id))} target='_blank'>
+						<Link
+							href={routes.seller.publicProfile(String(user.id))}
+							target='_blank'
+							rel='noopener noreferrer'
+						>
 							<Button variant='outline' className='gap-2'>
 								<Eye className='h-4 w-4' />
 								Preview Shop

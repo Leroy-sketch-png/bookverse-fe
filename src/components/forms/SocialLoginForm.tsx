@@ -4,6 +4,7 @@ import routes from '@/configs/routes'
 import { useGoogle } from '@/hooks'
 import { SignInGoogleResponse } from '@/lib/@types'
 import { handleAxiosError } from '@/lib/utils'
+import { getMe } from '@/services/users'
 import { useAuthStore } from '@/store'
 import { useGoogleLogin } from '@react-oauth/google'
 import { useRouter } from 'next/navigation'
@@ -40,13 +41,32 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 							})
 							localStorage.setItem('accessToken', data.result.token)
 							setIsLoggedIn(true)
+
 							// Check for redirect after login (e.g., from checkout)
 							const redirectUrl = sessionStorage.getItem('redirectAfterLogin')
 							if (redirectUrl) {
 								sessionStorage.removeItem('redirectAfterLogin')
 								router.push(redirectUrl)
-							} else {
+								return
+							}
+
+							/**
+							 * Journey 3 Fix #4: Check if profile exists before redirecting.
+							 * Before: Google OAuth → dashboard → flicker → profile setup.
+							 * After: Check profile, go directly to correct destination.
+							 */
+							try {
+								await getMe()
+								// Profile exists, go to dashboard
 								router.push(routes.dashboard)
+							} catch (err: any) {
+								if (err?.response?.data?.message === 'Profile not found') {
+									// New user, needs profile setup
+									router.push(routes.setupProfile)
+								} else {
+									// Other error, try dashboard anyway
+									router.push(routes.dashboard)
+								}
 							}
 						},
 					})

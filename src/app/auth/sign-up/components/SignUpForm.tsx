@@ -114,7 +114,7 @@ const SignUpForm = () => {
 								<FormItem>
 									<FormLabel>Username</FormLabel>
 									<FormControl>
-										<Input placeholder='johndoe' autoFocus {...field} />
+										<Input placeholder='johndoe' {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

@@ -4,10 +4,21 @@ import { setupProfile, updateProfile, updateAvatar } from '@/services'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 
+/**
+ * Journey 3 Fix #10: Invalidate user cache after profile setup.
+ * Before: Dashboard showed stale data ("Reader" instead of display name).
+ * After: Cache invalidated, fresh user data fetched immediately.
+ */
 export const useSetupProfile = () => {
+	const queryClient = useQueryClient()
+	
 	return useMutation({
 		mutationKey: queryKeys.me,
 		mutationFn: setupProfile,
+		onSuccess: () => {
+			// Invalidate user cache so dashboard fetches fresh profile
+			queryClient.invalidateQueries({ queryKey: queryKeys.me })
+		},
 		onError: error => handleAxiosError(error),
 	})
 }

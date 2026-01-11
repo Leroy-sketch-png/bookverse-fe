@@ -6,7 +6,7 @@ import DividerOr from '@/components/ui/divider-or'
 import Loading from '@/components/ui/loading'
 import Spinner from '@/components/ui/spinner'
 import routes from '@/configs/routes'
-import { useAuthStore, useUserStore } from '@/store'
+import { useAuthStore } from '@/store'
 import Link from 'next/link'
 import { useState } from 'react'
 import LoginForm from './components/LoginForm'
@@ -15,14 +15,16 @@ import RightImage from './components/RightImage'
 const SignInPage = () => {
 	const [isPendingGoogleLogin, setIsPendingGoogleLogin] =
 		useState<boolean>(false)
-	const { hasHydrated } = useAuthStore()
-	const { user } = useUserStore()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
 
 	if (!hasHydrated) {
 		return <Loading />
 	}
 
-	if (user) return <NotFoundPage />
+	// Journey 3 Fix #8: Use isLoggedIn, not user.
+	// New users have isLoggedIn=true but user=null (no profile yet).
+	// They should NOT see the login page.
+	if (isLoggedIn) return <NotFoundPage />
 
 	return (
 		<div className='flex h-screen items-stretch justify-center'>

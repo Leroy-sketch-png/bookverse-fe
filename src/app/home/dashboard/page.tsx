@@ -23,14 +23,19 @@ const HomePage = () => {
 		if (data) setUser(data.result)
 	}, [data, setUser])
 
-	useEffect(() => {
-		if (error) {
-			const axiosError = error as any
-			if (axiosError?.response?.data?.message === 'Profile not found') {
-				router.push(routes.setupProfile)
-			}
-		}
-	}, [error, router])
+	/**
+	 * Journey 3 Fix #3: Check profile error BEFORE rendering content.
+	 * Before: Dashboard rendered → API failed → redirect (jarring flicker).
+	 * After: Redirect happens during loading state, no content flicker.
+	 */
+	const profileNotFound =
+		(error as any)?.response?.data?.message === 'Profile not found'
+
+	// Redirect during loading phase — user never sees dashboard content
+	if (profileNotFound) {
+		router.push(routes.setupProfile)
+		return <Loading />
+	}
 
 	if (!hasHydrated || isLoading) return <Loading />
 
