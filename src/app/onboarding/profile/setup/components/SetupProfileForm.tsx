@@ -1,4 +1,5 @@
 'use client'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
 	Form,
@@ -22,11 +23,14 @@ import { Textarea } from '@/components/ui/textarea'
 import patterns from '@/configs/patterns'
 import routes from '@/configs/routes'
 import { useSetupProfile } from '@/hooks'
+import { useFormShortcut, ShortcutHint } from '@/hooks/use-form-shortcut'
+import { useUpdateAvatar } from '@/hooks/use-setup-profile'
 import { AccountTypeEnum } from '@/lib/enums'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Camera, Loader2 } from 'lucide-react'
 import { omit } from 'lodash'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import z from 'zod'
@@ -44,10 +48,13 @@ const formSchema = z.object({
 
 const SetupProfileForm = () => {
 	const [selectedBookGenres, setSelectedBookGenres] = useState<string[]>([])
+	const [avatarPreview, setAvatarPreview] = useState<string | null>(null)
+	const fileInputRef = useRef<HTMLInputElement>(null)
 	const router = useRouter()
 	const [isClickedSubmitButton, setIsClickedSubmitButton] =
 		useState<boolean>(false)
 	const { mutate, isPending } = useSetupProfile()
+	const { mutate: uploadAvatar, isPending: isUploadingAvatar } = useUpdateAvatar()
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -91,12 +98,67 @@ const SetupProfileForm = () => {
 					if (values.accountType === AccountTypeEnum.CASUAL_SELLER) {
 						router.push(routes.seller.onboarding)
 					} else {
-						router.push(routes.dashboard)
+						// Buyers get a welcome celebration page!
+						router.push(routes.welcome)
 					}
 				},
 			},
 		)
 	}
+
+	const handleAvatarClick = () => {
+		fileInputRef.current?.click()
+	}
+
+	const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0]
+		if (!file) return
+
+		// Validate file type
+		if (!file.type.startsWith('image/')) {
+			toast.error('Please select an image file')
+			return
+		}
+
+		// Validate file size (max 5MB)
+		if (file.size > 5 * 1024 * 1024) {
+			toast.error('Image must be less than 5MB')
+			return
+		}
+
+		// Create preview
+		const reader = new FileReader()
+		reader.onloadend = () => {
+			setAvatarPreview(reader.result as string)
+		}
+		reader.readAsDataURL(file)
+
+		// Upload immediately
+		uploadAvatar(file, {
+			onSuccess: () => {
+				toast.success('Avatar uploaded!', { position: 'bottom-right' })
+			},
+			onSettled: () => {
+				if (fileInputRef.current) {
+					fileInputRef.current.value = ''
+				}
+			},
+		})
+	}
+
+	const getInitials = () => {
+		const name = form.watch('fullName')
+		if (!name) return '?'
+		return name
+			.split(' ')
+			.map(n => n[0])
+			.join('')
+			.toUpperCase()
+			.slice(0, 2)
+	}
+
+	// Keyboard shortcut: Ctrl+Enter to submit
+	const { handleKeyDown } = useFormShortcut(() => form.handleSubmit(onSubmit)())
 
 	return (
 		<>
@@ -109,8 +171,48 @@ const SetupProfileForm = () => {
 			</div>
 
 			<Form {...form}>
-				<form onSubmit={form.handleSubmit(onSubmit)}>
+				<form onSubmit={form.handleSubmit(onSubmit)} onKeyDown={handleKeyDown}>
 					<div className='space-y-4'>
+						{/* Avatar Upload Section */}
+						<div className='flex flex-col items-center mb-6'>
+							<div className='relative'>
+								<Avatar 
+									className='w-24 h-24 cursor-pointer border-2 border-dashed border-muted-foreground/30 hover:border-primary transition-colors'
+									onClick={handleAvatarClick}
+								>
+									{avatarPreview ? (
+										<AvatarImage src={avatarPreview} alt='Profile' />
+									) : (
+										<AvatarFallback className='text-2xl bg-primary/10'>
+											{getInitials()}
+										</AvatarFallback>
+									)}
+								</Avatar>
+								<button
+									type='button'
+									onClick={handleAvatarClick}
+									disabled={isUploadingAvatar}
+									className='absolute bottom-0 right-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-primary-foreground shadow-lg hover:bg-primary/90 transition-colors disabled:opacity-50'
+								>
+									{isUploadingAvatar ? (
+										<Loader2 className='w-4 h-4 animate-spin' />
+									) : (
+										<Camera className='w-4 h-4' />
+									)}
+								</button>
+							</div>
+							<input
+								ref={fileInputRef}
+								type='file'
+								accept='image/*'
+								onChange={handleAvatarChange}
+								className='hidden'
+							/>
+							<p className='text-xs text-muted-foreground mt-2'>
+								Click to upload profile photo (optional)
+							</p>
+						</div>
+
 						<FormField
 							control={form.control}
 							name='fullName'

@@ -14,6 +14,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { PasswordInput } from '@/components/ui/password-input'
 import routes from '@/configs/routes'
 import { useSignIn } from '@/hooks'
+import { useFormShortcut } from '@/hooks/use-form-shortcut'
 import { encryptPayload } from '@/lib/utils'
 import { useAppStore } from '@/store/appStore'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -84,6 +85,9 @@ const LoginForm = () => {
 		router.push(`${routes.forgetPassword}/?token=${encodeURIComponent(token)}`)
 	}
 
+	// Keyboard shortcut: Ctrl+Enter to login
+	const { handleKeyDown } = useFormShortcut(() => form.handleSubmit(onSubmit)())
+
 	return (
 		<>
 			<div className='md:mb-8 mb-6 flex flex-col items-center justify-center text-center'>
@@ -94,7 +98,7 @@ const LoginForm = () => {
 			</div>
 
 			<Form {...form}>
-				<form onSubmit={form.handleSubmit(onSubmit)}>
+				<form onSubmit={form.handleSubmit(onSubmit)} onKeyDown={handleKeyDown}>
 					<div className='space-y-4'>
 						<FormField
 							control={form.control}
