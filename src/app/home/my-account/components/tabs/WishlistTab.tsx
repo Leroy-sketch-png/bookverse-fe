@@ -97,7 +97,7 @@ export default function WishlistTab() {
 				My Wishlist
 				{items.length > 0 && (
 					<span className="text-sm font-normal text-muted-foreground">
-						({items.length} {items.length === 1 ? 'item' : 'items'})
+						({items.length} {items.length === 1 ? 'listing' : 'listings'})
 					</span>
 				)}
 			</h2>

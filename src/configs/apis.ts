@@ -125,7 +125,8 @@ export const apiEndpoints = {
 		cancel: (orderId: string) => `/orders/${orderId}/cancel`,
 	},
 	payments: {
-		confirm: '/payments/confirm',
+		// P0 Fix: Backend is /transactions/verify, not /payments/confirm
+		verify: '/transactions/verify',
 	},
 	shippingAddresses: {
 		list: '/shipping-addresses',

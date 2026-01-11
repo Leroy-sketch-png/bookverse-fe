@@ -8,34 +8,40 @@ import {
 } from '@/services/wishlist'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
+import { useAuthStore } from '@/store'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Simple Wishlist Hooks (matches WishlistController)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const useWishlistItems = () => {
+	const { isLoggedIn } = useAuthStore()
 	return useQuery({
 		queryKey: ['wishlist', 'items'],
 		queryFn: getWishlistItems,
+		enabled: isLoggedIn, // P1 #9: Only fetch for authenticated users
 		refetchOnMount: true,
 		refetchOnWindowFocus: false,
 	})
 }
 
 export const useWishlistStatus = (listingId: number) => {
+	const { isLoggedIn } = useAuthStore()
 	return useQuery({
 		queryKey: ['wishlist', 'check', listingId],
 		queryFn: () => checkWishlistStatus(listingId),
-		enabled: listingId > 0,
+		enabled: listingId > 0 && isLoggedIn, // P1 #9: Prevent 401 for guests
 		refetchOnMount: true,
 		refetchOnWindowFocus: false,
 	})
 }
 
 export const useWishlistCount = () => {
+	const { isLoggedIn } = useAuthStore()
 	return useQuery({
 		queryKey: ['wishlist', 'count'],
 		queryFn: getWishlistCount,
+		enabled: isLoggedIn, // P1 #9: Only fetch for authenticated users
 		refetchOnWindowFocus: false,
 	})
 }

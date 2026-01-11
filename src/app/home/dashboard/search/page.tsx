@@ -53,8 +53,8 @@ function SearchPageContent() {
 
 	const { categories } = useCategories()
 
-	// Debounce search text to avoid excessive API calls
-	const debouncedSearchText = useDebounce(searchText, 300)
+	// Debounce search text to avoid excessive API calls (P1 #14: 500ms is standard)
+	const debouncedSearchText = useDebounce(searchText, 500)
 
 	// Read URL params on mount and when they change
 	useEffect(() => {
@@ -114,7 +114,13 @@ function SearchPageContent() {
 					<div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4'>
 						<div className='flex items-center gap-2'>
 							<h2 className='text-xl font-semibold'>
-								{filteredListings.length} results
+								{/* P2 #25: Show server total, indicate if client-filtered */}
+								{meta?.totalItems ?? filteredListings.length} results
+								{selectedConditions.length > 0 && filteredListings.length !== (meta?.totalItems ?? 0) && (
+									<span className='text-muted-foreground font-normal text-sm ml-1'>
+										({filteredListings.length} shown)
+									</span>
+								)}
 								{debouncedSearchText && (
 									<span className='text-muted-foreground font-normal'>
 										{' '}for &quot;{debouncedSearchText}&quot;

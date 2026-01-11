@@ -51,12 +51,17 @@ export default function PaymentPage() {
 		if (!sessionId) return
 
 		try {
-			// Complete checkout and get payment intent
+			// Step 1: Complete checkout and get payment intent
 			const result = await completeCheckout.mutateAsync({ paymentMethod: 'stripe' })
 
-			// In a real app, you'd use Stripe.js here to confirm payment
-			// For demo, we simulate successful payment
-			await confirmPayment.mutateAsync(result.paymentIntent.clientSecret)
+			// Step 2: In production, use Stripe.js confirmCardPayment() here
+			// For demo, we directly verify (simulating successful Stripe payment)
+			
+			// Step 3: Verify payment with backend (P0 Fix: use paymentIntent.id, NOT clientSecret)
+			await confirmPayment.mutateAsync({
+				paymentIntentId: result.paymentIntent.id,
+				orderId: result.orderId,
+			})
 
 			// Clear session and redirect to confirmation
 			sessionStorage.removeItem('checkoutSessionId')
@@ -90,6 +95,17 @@ export default function PaymentPage() {
 	if (session && !session.selectedAddressId) {
 		router.push('/home/checkout/shipping')
 		return null
+	}
+
+	// P0 #7: Check if session has expired
+	if (session && session.expiresAt) {
+		const expiresAt = new Date(session.expiresAt)
+		if (expiresAt < new Date()) {
+			// Session expired - clear and redirect
+			sessionStorage.removeItem('checkoutSessionId')
+			router.push('/home/cart')
+			return null
+		}
 	}
 
 	const selectedAddress = addresses?.find(

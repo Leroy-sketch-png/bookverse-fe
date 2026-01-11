@@ -49,7 +49,7 @@ export default function MyAccountLayout({ children }: MyAccountLayoutProps) {
 								>
 									<X className='w-5 h-5' />
 								</button>
-								<SideBar />
+								<SideBar onTabChange={() => setIsSidebarOpen(false)} />
 							</div>
 						</div>
 					)}

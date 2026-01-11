@@ -1,9 +1,9 @@
 'use client'
 
 import { format } from 'date-fns'
-import { useState } from 'react'
 import { PackageX, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -23,8 +23,34 @@ import type { OrderStatus } from '@/lib/@types/order.type'
 const PAGE_SIZE = 10
 
 export default function OrderHistory() {
-	const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all')
-	const [page, setPage] = useState(1)
+	const router = useRouter()
+	const searchParams = useSearchParams()
+	
+	// P2 #22: Persist status filter and page in URL
+	const statusFilter = (searchParams.get('status') as OrderStatus | null) || 'all'
+	const page = parseInt(searchParams.get('page') || '1', 10)
+
+	const updateParams = (updates: Record<string, string | null>) => {
+		const params = new URLSearchParams(searchParams.toString())
+		Object.entries(updates).forEach(([key, value]) => {
+			if (value === null || value === 'all' || value === '1') {
+				params.delete(key) // Remove default values from URL
+			} else {
+				params.set(key, value)
+			}
+		})
+		// Keep the tab parameter
+		params.set('tab', 'orders')
+		router.push(`?${params.toString()}`, { scroll: false })
+	}
+
+	const setStatusFilter = (value: OrderStatus | 'all') => {
+		updateParams({ status: value, page: '1' }) // Reset to page 1 on filter change
+	}
+
+	const setPage = (newPage: number) => {
+		updateParams({ page: newPage.toString() })
+	}
 
 	const { data, isLoading, error } = useMyOrders({
 		page,
@@ -128,10 +154,7 @@ export default function OrderHistory() {
 
 				<Select
 					value={statusFilter}
-					onValueChange={(v) => {
-						setStatusFilter(v as OrderStatus | 'all')
-						setPage(1) // Reset to page 1 on filter change
-					}}
+					onValueChange={(v) => setStatusFilter(v as OrderStatus | 'all')}
 				>
 					<SelectTrigger className='w-48'>
 						<SelectValue placeholder='All Statuses' />
@@ -281,7 +304,7 @@ export default function OrderHistory() {
 							size='sm'
 							variant='outline'
 							disabled={page === 1}
-							onClick={() => setPage((p) => p - 1)}
+							onClick={() => setPage(page - 1)}
 						>
 							<ChevronLeft className='w-4 h-4 mr-1' />
 							Previous
@@ -290,7 +313,7 @@ export default function OrderHistory() {
 							size='sm'
 							variant='outline'
 							disabled={page === totalPages}
-							onClick={() => setPage((p) => p + 1)}
+							onClick={() => setPage(page + 1)}
 						>
 							Next
 							<ChevronRight className='w-4 h-4 ml-1' />

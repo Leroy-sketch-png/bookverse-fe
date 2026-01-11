@@ -102,8 +102,12 @@ export type CompleteCheckoutRequest = {
 }
 
 export type PaymentIntent = {
+	id: string
 	clientSecret: string
 	amount: number
+	currency?: string
+	status?: string
+	publishableKey?: string
 }
 
 export type CompleteCheckoutResponse = {

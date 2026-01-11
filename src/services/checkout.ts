@@ -8,8 +8,6 @@ import type {
 	UpdateCheckoutResponse,
 	CompleteCheckoutRequest,
 	CompleteCheckoutResponse,
-	OrderConfirmation,
-	OrderConfirmationResponse,
 	ShippingAddressData,
 	ShippingAddressListResponse,
 	ShippingAddressResponse,
@@ -76,27 +74,28 @@ export const completeCheckout = async (
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Orders
+// Payment Verification (P0 Fix: matches TransactionController.verifyPayment)
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const getOrder = async (orderId: string): Promise<OrderConfirmation> => {
-	const { data } = await api.get<OrderConfirmationResponse>(
-		apiEndpoints.orders.get(orderId)
-	)
-	return data.result
+export interface VerifyPaymentRequest {
+	paymentIntentId: string
+	orderId: number
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Payments
-// ─────────────────────────────────────────────────────────────────────────────
+export interface VerifyPaymentResponse {
+	orderId: string
+	paymentStatus: string
+	transactionId: string | null
+	paidAt: string | null
+}
 
-export const confirmPayment = async (
-	paymentIntentId: string
-): Promise<{ success: boolean; orderId: string; orderNumber: string }> => {
+export const verifyPayment = async (
+	request: VerifyPaymentRequest
+): Promise<VerifyPaymentResponse> => {
 	const { data } = await api.post<{
 		code: number
-		result: { success: boolean; orderId: string; orderNumber: string }
-	}>(apiEndpoints.payments.confirm, { paymentIntentId })
+		result: VerifyPaymentResponse
+	}>(apiEndpoints.payments.verify, request)
 	return data.result
 }
 

@@ -14,7 +14,11 @@ const tabs = [
 	{ name: 'Security', value: 'security', icon: Shield },
 ]
 
-const SideBar = () => {
+interface SideBarProps {
+	onTabChange?: () => void // P2 #19: Close mobile sidebar after tab selection
+}
+
+const SideBar = ({ onTabChange }: SideBarProps) => {
 	const router = useRouter()
 	const searchParams = useSearchParams()
 	const currentTab = searchParams.get('tab') || 'profile'
@@ -30,6 +34,7 @@ const SideBar = () => {
 	const handleTabClick = (value: string) => {
 		setActiveTab(value)
 		router.push(`?tab=${value}`, { scroll: false })
+		onTabChange?.() // Close mobile sidebar
 	}
 
 	return (

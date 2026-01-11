@@ -35,7 +35,7 @@ export default function ShippingPage() {
 		isDefault: false,
 	})
 
-	// Create checkout session on mount
+	// ALL HOOKS MUST BE CALLED BEFORE ANY CONDITIONAL RETURNS (React rules)
 	const createSession = useCreateCheckoutSession()
 	const { data: session, isLoading: sessionLoading } = useCheckoutSession(sessionId)
 	const { data: addresses, isLoading: addressesLoading } = useShippingAddresses()
@@ -46,30 +46,10 @@ export default function ShippingPage() {
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			setIsRedirecting(true)
-			// Store intended destination for post-login redirect
 			sessionStorage.setItem('redirectAfterLogin', '/home/checkout/shipping')
 			router.replace(routes.logIn)
 		}
 	}, [hasHydrated, isLoggedIn, router])
-
-	// Show loading while auth state is being determined
-	if (!hasHydrated || isRedirecting) {
-		return (
-			<div className='min-h-[60vh] flex items-center justify-center'>
-				<div className='flex flex-col items-center gap-4'>
-					<Loader2 className='w-10 h-10 animate-spin text-sky-500' />
-					<p className='text-slate-500 text-sm'>
-						{isRedirecting ? 'Redirecting to login...' : 'Loading...'}
-					</p>
-				</div>
-			</div>
-		)
-	}
-
-	// If not logged in after hydration, don't render (redirect is happening)
-	if (!isLoggedIn) {
-		return null
-	}
 
 	// Create session on mount (only for authenticated users)
 	useEffect(() => {
@@ -103,7 +83,7 @@ export default function ShippingPage() {
 				setSelectedAddressId(addresses[0].id)
 			}
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// eslint-disable-next-line react-hooks-exhaustive-deps
 	}, [addresses])
 
 	// Sync with session
@@ -113,6 +93,35 @@ export default function ShippingPage() {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [session])
+
+	// P0 #7: Check session expiration
+	useEffect(() => {
+		if (session?.expiresAt) {
+			const expiresAt = new Date(session.expiresAt)
+			if (expiresAt < new Date()) {
+				sessionStorage.removeItem('checkoutSessionId')
+				router.replace('/home/cart')
+			}
+		}
+	}, [session, router])
+
+	// CONDITIONAL RETURNS AFTER ALL HOOKS
+	if (!hasHydrated || isRedirecting) {
+		return (
+			<div className='min-h-[60vh] flex items-center justify-center'>
+				<div className='flex flex-col items-center gap-4'>
+					<Loader2 className='w-10 h-10 animate-spin text-sky-500' />
+					<p className='text-slate-500 text-sm'>
+						{isRedirecting ? 'Redirecting to login...' : 'Loading...'}
+					</p>
+				</div>
+			</div>
+		)
+	}
+
+	if (!isLoggedIn) {
+		return null
+	}
 
 	const handleContinue = () => {
 		if (!sessionId || !selectedAddressId) return

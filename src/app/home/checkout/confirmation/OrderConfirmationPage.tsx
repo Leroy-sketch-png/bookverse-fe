@@ -11,7 +11,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
-import { useOrder } from '@/hooks/use-checkout'
+import { useOrderDetail } from '@/hooks/use-orders'
 import { formatCurrency } from '@/lib/utils'
 
 export default function OrderConfirmationPage() {
@@ -21,7 +21,7 @@ export default function OrderConfirmationPage() {
 	const orderId = searchParams.get('orderId')
 	const orderNumber = searchParams.get('orderNumber')
 
-	const { data: order, isLoading, error } = useOrder(orderId)
+	const { data: order, isLoading, error } = useOrderDetail(orderId)
 
 	useEffect(() => {
 		// Redirect if no order info
@@ -183,10 +183,10 @@ export default function OrderConfirmationPage() {
 							{order.items.map((item) => (
 								<li key={item.id} className='py-3 flex gap-4'>
 									<div className='w-12 h-16 bg-slate-200 rounded flex items-center justify-center overflow-hidden flex-shrink-0'>
-										{item.listing?.book?.coverImage ? (
+										{item.coverImage ? (
 											<Image
-												src={item.listing.book.coverImage}
-												alt={item.listing.book.title}
+												src={item.coverImage}
+												alt={item.title}
 												width={48}
 												height={64}
 												className='w-full h-full object-cover'
@@ -197,13 +197,13 @@ export default function OrderConfirmationPage() {
 									</div>
 									<div className='flex-1 min-w-0'>
 										<p className='font-medium text-slate-800 line-clamp-2'>
-											{item.listing?.book?.title || 'Book'}
+											{item.title || 'Book'}
 										</p>
 										<p className='text-sm text-slate-500'>Qty: {item.quantity}</p>
 									</div>
 									<div className='text-right'>
 										<span className='font-medium'>
-											{formatCurrency(item.priceAtPurchase * item.quantity)}
+											{formatCurrency(item.price * item.quantity)}
 										</span>
 									</div>
 								</li>

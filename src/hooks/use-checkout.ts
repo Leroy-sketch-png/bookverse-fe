@@ -7,8 +7,7 @@ import {
 	removeCheckoutVoucher,
 	updateCheckoutSession,
 	completeCheckout,
-	getOrder,
-	confirmPayment,
+	verifyPayment,
 	getShippingAddresses,
 	createShippingAddress,
 	updateShippingAddress,
@@ -21,6 +20,7 @@ import type {
 	CreateShippingAddressRequest,
 	UpdateShippingAddressRequest,
 } from '@/lib/@types/checkout.type'
+import type { VerifyPaymentRequest } from '@/services/checkout'
 import { toast } from 'react-toastify'
 import { handleAxiosError } from '@/lib/utils'
 
@@ -104,22 +104,14 @@ export function useCompleteCheckout(sessionId: string) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Order Hooks
+// Payment Hooks
 // ─────────────────────────────────────────────────────────────────────────────
-
-export function useOrder(orderId: string | null) {
-	return useQuery({
-		queryKey: queryKeys.orders.detail(orderId || ''),
-		queryFn: () => getOrder(orderId!),
-		enabled: !!orderId,
-	})
-}
 
 export function useConfirmPayment() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: confirmPayment,
+		mutationFn: (request: VerifyPaymentRequest) => verifyPayment(request),
 		onSuccess: (result) => {
 			toast.success('Payment confirmed!')
 			// Refetch order to get updated status

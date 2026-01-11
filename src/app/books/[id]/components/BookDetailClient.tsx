@@ -13,7 +13,7 @@ import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { ReportListingModal } from '@/components/modals/ReportListingModal'
 import { formatCurrency } from '@/lib/utils'
 import { getListingCover, DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
-import { ArrowLeft, Crown, Flag, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
+import { ArrowLeft, ChevronRight, Crown, Flag, Heart, Loader2, ShoppingCart, Star, Store } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
@@ -144,6 +144,28 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 	return (
 		<div className='min-h-screen bg-slate-50'>
 			<div className='mx-auto max-w-7xl px-4 sm:px-8 py-10'>
+				{/* P2 #23: Breadcrumb navigation */}
+				<nav className='flex items-center gap-2 text-sm text-slate-500 mb-6'>
+					<Link href={routes.dashboard} className='hover:text-slate-900 hover:underline'>
+						Shop
+					</Link>
+					{listing.category && (
+						<>
+							<ChevronRight className='w-4 h-4' />
+							<Link 
+								href={`${routes.search}?category=${listing.category.slug}`} 
+								className='hover:text-slate-900 hover:underline'
+							>
+								{listing.category.name}
+							</Link>
+						</>
+					)}
+					<ChevronRight className='w-4 h-4' />
+					<span className='text-slate-700 font-medium truncate max-w-[200px]' title={listing.book.title}>
+						{listing.book.title}
+					</span>
+				</nav>
+
 				{/* BACK */}
 				<Link
 					href={routes.dashboard}
