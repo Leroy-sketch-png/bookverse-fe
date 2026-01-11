@@ -66,17 +66,33 @@ const SetupProfileForm = () => {
 		},
 	})
 	const [errorMessage, setErrorMessage] = useState<string | null>(null)
+	const [hasInteractedWithGenres, setHasInteractedWithGenres] = useState(false)
+
+	// Handle genre changes with immediate validation
+	const handleGenreChange = (genres: string[]) => {
+		setSelectedBookGenres(genres)
+		setHasInteractedWithGenres(true)
+		
+		// Clear error immediately when user selects genres
+		if (genres.length > 0) {
+			setErrorMessage(null)
+		} else if (hasInteractedWithGenres || isClickedSubmitButton) {
+			// Show error if user cleared selection after interacting
+			setErrorMessage('Please select at least one book genre.')
+		}
+	}
 
 	useEffect(() => {
 		if (!selectedBookGenres?.length && isClickedSubmitButton)
-			setErrorMessage('Please select the book genres you are interested in.')
-		else setErrorMessage(null)
+			setErrorMessage('Please select at least one book genre.')
+		else if (selectedBookGenres?.length > 0)
+			setErrorMessage(null)
 	}, [selectedBookGenres, isClickedSubmitButton])
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		setIsClickedSubmitButton(true)
 		if (!selectedBookGenres.length) {
-			setErrorMessage('Please select the book genres you are interested in.')
+			setErrorMessage('Please select at least one book genre.')
 			return
 		}
 		setErrorMessage(null)
@@ -309,7 +325,7 @@ const SetupProfileForm = () => {
 							)}
 						/>
 						<MultiSelect
-							label='Select your favorite book genres'
+							label='Select your favorite book genres *'
 							options={[
 								{ label: 'Literature', value: 'literature' },
 								{ label: 'Science & Tech', value: 'science' },
@@ -318,7 +334,7 @@ const SetupProfileForm = () => {
 								{ label: 'Children', value: 'children' },
 							]}
 							value={selectedBookGenres}
-							onChange={setSelectedBookGenres}
+							onChange={handleGenreChange}
 							error={errorMessage ? errorMessage : undefined}
 						/>
 					</div>
