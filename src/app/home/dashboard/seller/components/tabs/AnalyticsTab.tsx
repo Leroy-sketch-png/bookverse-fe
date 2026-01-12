@@ -25,6 +25,7 @@ import {
 	RecentOrdersListSkeleton,
 	TopProductsListSkeleton,
 } from './AnalyticsSkeleton'
+import type { SellerOrder, ProductPerformance } from '@/lib/@types'
 
 const AnalyticsTab = () => {
 	const { user } = useUserStore()
@@ -246,7 +247,7 @@ const AnalyticsTab = () => {
 								<p className='text-sm'>No orders yet</p>
 							</div>
 						) : (
-							recentOrders.map((order: any) => (
+							recentOrders.map((order: SellerOrder) => (
 								<div
 									key={order.id}
 									className='flex items-center justify-between p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'
@@ -293,7 +294,7 @@ const AnalyticsTab = () => {
 								<p className='text-sm'>No products sold yet</p>
 							</div>
 						) : (
-							topProducts.map((product: any) => (
+							topProducts.map((product: ProductPerformance) => (
 								<div
 									key={product.productId}
 									className='flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'

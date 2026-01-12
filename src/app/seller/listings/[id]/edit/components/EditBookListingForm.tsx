@@ -171,11 +171,12 @@ export default function EditBookListingForm({
 			const listing = listingData.result
 
 			// Set form values
+			// Backend returns UPPERCASE condition (e.g., LIKE_NEW), but form uses lowercase
 			form.reset({
 				title: listing.title,
 				author: listing.author,
 				isbn: listing.isbn,
-				condition: listing.condition as EditBookListingFormData['condition'],
+				condition: listing.condition.toLowerCase() as EditBookListingFormData['condition'],
 				conditionNotes: listing.conditionNotes || '',
 				category: listing.category as EditBookListingFormData['category'],
 				price: listing.price,

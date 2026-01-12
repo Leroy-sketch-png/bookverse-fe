@@ -12,9 +12,10 @@ import {
 	Tooltip,
 	Legend,
 	Filler,
+	TooltipItem,
 } from 'chart.js'
 import { useGetRevenueTrend } from '@/hooks/use-seller'
-import { AnalyticsPeriod } from '@/lib/@types'
+import { AnalyticsPeriod, RevenueTrendDataPoint } from '@/lib/@types'
 
 // Register Chart.js components
 ChartJS.register(
@@ -50,7 +51,7 @@ export default function RevenueChart({
 
 	// Prepare chart data
 	const chartData = {
-		labels: revenueData?.data.map((d: any) => {
+		labels: revenueData?.data.map((d: RevenueTrendDataPoint) => {
 			const date = new Date(d.date)
 			return date.toLocaleDateString('en-US', {
 				month: 'short',
@@ -60,7 +61,7 @@ export default function RevenueChart({
 		datasets: [
 			{
 				label: 'Revenue',
-				data: revenueData?.data.map((d: any) => d.revenue),
+				data: revenueData?.data.map((d: RevenueTrendDataPoint) => d.revenue),
 				borderColor: 'rgb(249, 115, 22)', // Orange-500
 				backgroundColor: 'rgba(249, 115, 22, 0.1)',
 				fill: true,
@@ -89,7 +90,7 @@ export default function RevenueChart({
 				borderColor: 'rgba(249, 115, 22, 0.3)',
 				borderWidth: 1,
 				callbacks: {
-					label: (context: any) => {
+					label: (context: TooltipItem<'line'>) => {
 						const value = context.parsed.y
 						const index = context.dataIndex
 						const orders = revenueData?.data[index]?.orders || 0
@@ -119,13 +120,14 @@ export default function RevenueChart({
 						size: 11,
 					},
 					color: '#6b7280',
-					callback: (value: any) => {
-						if (value >= 1000000) {
-							return `${(value / 1000000).toFixed(1)}M đ`
-						} else if (value >= 1000) {
-							return `${(value / 1000).toFixed(0)}K đ`
+					callback: (value: string | number) => {
+						const numValue = typeof value === 'string' ? parseFloat(value) : value
+						if (numValue >= 1000000) {
+							return `${(numValue / 1000000).toFixed(1)}M đ`
+						} else if (numValue >= 1000) {
+							return `${(numValue / 1000).toFixed(0)}K đ`
 						}
-						return `${value} đ`
+						return `${numValue} đ`
 					},
 				},
 			},

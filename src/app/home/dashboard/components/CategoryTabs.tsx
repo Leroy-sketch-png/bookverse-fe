@@ -5,10 +5,10 @@ import { Category } from '@/lib/@types'
 import { useCategories } from '@/hooks/use-get-categories'
 
 interface CategoryTabsProps {
-	setSelectedCatrgory: (categoryId?: number) => void
+	setSelectedCategory: (categoryId?: number) => void
 }
 
-const CategoryTabs: React.FC<CategoryTabsProps> = ({ setSelectedCatrgory }) => {
+const CategoryTabs: React.FC<CategoryTabsProps> = ({ setSelectedCategory }) => {
 	const { categories, loading } = useCategories()
 	const [activeId, setActiveId] = useState<number | 'all'>('all')
 
@@ -32,7 +32,7 @@ const CategoryTabs: React.FC<CategoryTabsProps> = ({ setSelectedCatrgory }) => {
 				<button
 					onClick={() => {
 						setActiveId('all')
-						setSelectedCatrgory(undefined)
+						setSelectedCategory(undefined)
 					}}
 					className={`
 						px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap
@@ -56,7 +56,7 @@ const CategoryTabs: React.FC<CategoryTabsProps> = ({ setSelectedCatrgory }) => {
 							key={category.id}
 							onClick={() => {
 								setActiveId(category.id)
-								setSelectedCatrgory(category.id)
+								setSelectedCategory(category.id)
 							}}
 							className={`
 								px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap

@@ -9,6 +9,7 @@ import {
 	PopoverTrigger,
 } from '@/components/ui/popover'
 import { useUserStore } from '@/store'
+import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
 	CompassIcon,
@@ -90,7 +91,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					},
 				]
 			: []),
-		...(user?.roles?.some((role: any) => role.name === 'ADMIN')
+		...(user?.roles?.includes(RoleEnum.ADMIN)
 			? [
 					{
 						name: 'Admin',

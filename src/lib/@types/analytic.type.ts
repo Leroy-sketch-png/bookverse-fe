@@ -54,7 +54,7 @@ export type RatingData = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ProductPerformance = {
-	listingId: number // Changed from productId: string
+	productId: string // String from backend (listing ID as string)
 	title: string
 	imageUrl?: string
 	price: number

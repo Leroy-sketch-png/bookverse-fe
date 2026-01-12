@@ -45,7 +45,7 @@ const AvailableBooks = () => {
 			</div>
 
 			<div className='flex flex-col gap-3 md:flex-row md:items-center md:justify-between bg-slate-50 border border-slate-100 rounded-xl px-4 py-3'>
-				<CategoryTabs setSelectedCatrgory={setSelectedCategory} />
+				<CategoryTabs setSelectedCategory={setSelectedCategory} />
 				<SearchBar searchText={searchText} setSearchText={setSearchText} />
 			</div>
 

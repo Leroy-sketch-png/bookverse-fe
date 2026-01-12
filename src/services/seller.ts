@@ -104,7 +104,8 @@ export const createBookListing = async (
 	if (data.publisher) formData.append('publisher', data.publisher)
 	if (data.publishYear) formData.append('publishYear', data.publishYear.toString())
 	formData.append('category', data.category)
-	formData.append('condition', data.condition)
+	// Backend expects UPPERCASE enum: NEW, LIKE_NEW, VERY_GOOD, GOOD, ACCEPTABLE
+	formData.append('condition', data.condition.toUpperCase())
 	if (data.conditionNotes) formData.append('conditionNotes', data.conditionNotes)
 	formData.append('price', data.price.toString())
 	if (data.originalPrice) formData.append('originalPrice', data.originalPrice.toString())
@@ -149,7 +150,8 @@ export const updateBookListing = async (
 	if (data.publisher) formData.append('publisher', data.publisher)
 	if (data.publishYear) formData.append('publishYear', data.publishYear.toString())
 	formData.append('category', data.category)
-	formData.append('condition', data.condition)
+	// Backend expects UPPERCASE enum: NEW, LIKE_NEW, VERY_GOOD, GOOD, ACCEPTABLE
+	formData.append('condition', data.condition.toUpperCase())
 	formData.append('price', data.price.toString())
 	if (data.originalPrice) formData.append('originalPrice', data.originalPrice.toString())
 	formData.append('stock', data.stock.toString())

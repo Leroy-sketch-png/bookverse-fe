@@ -363,7 +363,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 															{formatCurrency(listing.price)}
 														</p>
 														<div className='flex items-center justify-between text-xs text-gray-500'>
-															<span>{listing.condition}</span>
+															<span>{listing.condition.replace('_', ' ')}</span>
 															<span>{listing.category}</span>
 														</div>
 													</div>
