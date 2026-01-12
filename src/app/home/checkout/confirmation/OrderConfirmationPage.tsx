@@ -183,10 +183,10 @@ export default function OrderConfirmationPage() {
 							{order.items.map((item) => (
 								<li key={item.id} className='py-3 flex gap-4'>
 									<div className='w-12 h-16 bg-slate-200 rounded flex items-center justify-center overflow-hidden flex-shrink-0'>
-										{item.coverImage ? (
+										{item.listing?.book?.coverImage ? (
 											<Image
-												src={item.coverImage}
-												alt={item.title}
+												src={item.listing.book.coverImage}
+												alt={item.listing.book.title}
 												width={48}
 												height={64}
 												className='w-full h-full object-cover'
@@ -197,13 +197,13 @@ export default function OrderConfirmationPage() {
 									</div>
 									<div className='flex-1 min-w-0'>
 										<p className='font-medium text-slate-800 line-clamp-2'>
-											{item.title || 'Book'}
+											{item.listing?.book?.title || 'Book'}
 										</p>
 										<p className='text-sm text-slate-500'>Qty: {item.quantity}</p>
 									</div>
 									<div className='text-right'>
 										<span className='font-medium'>
-											{formatCurrency(item.price * item.quantity)}
+											{formatCurrency(item.priceAtPurchase * item.quantity)}
 										</span>
 									</div>
 								</li>

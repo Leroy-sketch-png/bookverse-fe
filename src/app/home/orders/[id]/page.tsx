@@ -97,7 +97,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 			{
 				orderId: order.id,
 				orderItemId: reviewItem.id,
-				listingId: reviewItem.listingId,
+				listingId: reviewItem.listing.id,
 				sellerId: order.seller.id,
 				data: {
 					rating: reviewRating,
@@ -324,14 +324,15 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 				<CardContent>
 					<div className='divide-y'>
 						{order.items.map((item) => {
-							const primaryPhoto = item.coverImage
+							const primaryPhoto = item.listing?.book?.coverImage
+							const title = item.listing?.book?.title || 'Unknown Book'
 							return (
 							<div key={item.id} className='flex gap-4 py-4 first:pt-0 last:pb-0'>
 								<div className='relative w-16 h-20 bg-slate-100 rounded overflow-hidden flex-shrink-0'>
 									{primaryPhoto ? (
 										<Image
 											src={primaryPhoto}
-											alt={item.title}
+											alt={title}
 											fill
 											className='object-cover'
 										/>
@@ -343,10 +344,10 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 								</div>
 								<div className='flex-1 min-w-0'>
 									<Link
-										href={`/books/${item.listingId}`}
+										href={`/books/${item.listing?.id}`}
 										className='font-medium hover:text-primary transition-colors line-clamp-1'
 									>
-										{item.title}
+										{title}
 									</Link>
 									<p className='text-sm text-muted-foreground'>
 										Qty: {item.quantity}
@@ -374,10 +375,10 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 									)}
 								</div>
 								<div className='text-right'>
-								<p className='font-semibold'>{formatCurrency(item.price)}</p>
+								<p className='font-semibold'>{formatCurrency(item.priceAtPurchase)}</p>
 								{item.quantity > 1 && (
 									<p className='text-xs text-muted-foreground'>
-										{formatCurrency(item.price / item.quantity)} each
+										{formatCurrency(item.priceAtPurchase / item.quantity)} each
 									</p>
 								)}
 							</div>
@@ -625,7 +626,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 							Write a Review
 						</DialogTitle>
 						<DialogDescription>
-							Share your experience with &quot;{reviewItem?.title}&quot;
+							Share your experience with &quot;{reviewItem?.listing?.book?.title}&quot;
 						</DialogDescription>
 					</DialogHeader>
 					

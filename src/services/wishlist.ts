@@ -48,15 +48,3 @@ export const getWishlistCount = async (): Promise<number> => {
 
 /** @deprecated Use getWishlistItems instead */
 export const getWishlist = getWishlistItems
-
-/** @deprecated Collections feature is not yet implemented */
-export const clearAllCollections = async (): Promise<void> => {
-	// Collections feature planned for future. No-op for now.
-	console.warn('clearAllCollections is not yet implemented')
-}
-
-/** @deprecated Collections feature is not yet implemented */
-export const deleteBookOfCollection = async (_bookId: number): Promise<void> => {
-	// Collections feature planned for future. No-op for now.
-	console.warn('deleteBookOfCollection is not yet implemented')
-}

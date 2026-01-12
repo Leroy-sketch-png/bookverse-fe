@@ -42,18 +42,24 @@ export interface OrderSummary {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Order Item
-// Backend: OrderItemResponse.java returns FLAT structure (no nested listing.book)
+// Backend: OrderItemDTO.java returns NESTED structure (listing.book.title)
+// Vision: API_CONTRACTS.md line 794 confirms nested structure
 // ─────────────────────────────────────────────────────────────────────────────
+
+export interface OrderItemListing {
+	id: number
+	book: {
+		title: string
+		coverImage: string
+	}
+	condition: string
+}
 
 export interface OrderItem {
 	id: number
-	listingId: number
-	title: string
-	author: string
-	coverImage: string
+	listing: OrderItemListing
 	quantity: number
-	price: number
-	subtotal: number
+	priceAtPurchase: number
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

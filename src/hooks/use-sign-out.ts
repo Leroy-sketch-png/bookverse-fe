@@ -47,8 +47,11 @@ export const useSignOut = () => {
 			// This prevents the "logout failed silently" vulnerability
 			clearLocalState()
 			
-			// Show warning but still complete logout
-			console.warn('Backend logout failed, but local state cleared:', error)
+			// Silent failure is acceptable here - user is logged out locally
+			// Log for debugging in development only
+			if (process.env.NODE_ENV === 'development') {
+				console.warn('Backend logout failed, but local state cleared:', error)
+			}
 			toast.info('Session ended', {
 				position: 'bottom-right',
 			})
