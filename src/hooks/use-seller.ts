@@ -219,9 +219,13 @@ export function useGetProApplicationStatus() {
 	})
 }
 
+/**
+ * Bulk upload books mutation.
+ * Returns upload results without auto-navigating - the component should handle
+ * showing results and letting the user decide when to navigate.
+ */
 export function useBulkUploadBooks() {
 	const queryClient = useQueryClient()
-	const router = useRouter()
 
 	return useMutation({
 		mutationFn: bulkUploadBooks,
@@ -245,11 +249,7 @@ export function useBulkUploadBooks() {
 			}
 			
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
-			
-			// Only redirect if at least some books were uploaded
-			if (successCount > 0) {
-				router.push(routes.seller.listings)
-			}
+			// NOTE: No auto-navigation - let component show results modal first
 		},
 		onError: error => handleAxiosError(error),
 	})

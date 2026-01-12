@@ -2,10 +2,20 @@
 
 import { Button } from '@/components/ui/button'
 import { LoadingButton } from '@/components/ui/loading-button'
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from '@/components/ui/dialog'
 import { useBulkUploadBooks } from '@/hooks/use-seller'
-import { BulkBookUploadDto } from '@/lib/@types'
+import { BulkBookUploadDto, BulkBookUploadResponse } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
-import { AlertCircle, CheckCircle, Upload, XCircle } from 'lucide-react'
+import routes from '@/configs/routes'
+import { AlertCircle, CheckCircle, Download, Upload, XCircle } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 import Papa from 'papaparse'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
@@ -49,8 +59,11 @@ interface ParsedRow {
 }
 
 export default function BulkUploadForm() {
+	const router = useRouter()
 	const [file, setFile] = useState<File | null>(null)
 	const [parsedRows, setParsedRows] = useState<ParsedRow[]>([])
+	const [uploadResult, setUploadResult] = useState<BulkBookUploadResponse['result'] | null>(null)
+	const [showResultsModal, setShowResultsModal] = useState(false)
 	const { mutate: uploadBooks, isPending } = useBulkUploadBooks()
 
 	const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -167,10 +180,10 @@ export default function BulkUploadForm() {
 		}))
 
 		uploadBooks(books, {
-			onSuccess: () => {
-				// Reset form after success
-				setFile(null)
-				setParsedRows([])
+			onSuccess: (data) => {
+				// Show results modal instead of navigating immediately
+				setUploadResult(data.result)
+				setShowResultsModal(true)
 			},
 		})
 	}
@@ -344,6 +357,113 @@ export default function BulkUploadForm() {
 					</div>
 				</div>
 			)}
+
+			{/* Upload Results Modal */}
+			<Dialog open={showResultsModal} onOpenChange={setShowResultsModal}>
+				<DialogContent className='max-w-lg'>
+					<DialogHeader>
+						<DialogTitle className='flex items-center gap-2'>
+							{uploadResult?.failureCount === 0 ? (
+								<>
+									<CheckCircle className='h-5 w-5 text-green-600' />
+									Upload Complete
+								</>
+							) : uploadResult?.successCount === 0 ? (
+								<>
+									<XCircle className='h-5 w-5 text-red-600' />
+									Upload Failed
+								</>
+							) : (
+								<>
+									<AlertCircle className='h-5 w-5 text-amber-600' />
+									Partial Upload
+								</>
+							)}
+						</DialogTitle>
+						<DialogDescription>
+							{uploadResult?.successCount || 0} books uploaded successfully
+							{(uploadResult?.failureCount || 0) > 0 && `, ${uploadResult?.failureCount} failed`}
+						</DialogDescription>
+					</DialogHeader>
+
+					<div className='space-y-4 py-4'>
+						{/* Success/Failure Summary */}
+						<div className='grid grid-cols-2 gap-4'>
+							<div className='bg-green-50 rounded-lg p-4 text-center'>
+								<CheckCircle className='h-8 w-8 text-green-600 mx-auto mb-2' />
+								<p className='text-2xl font-bold text-green-800'>{uploadResult?.successCount || 0}</p>
+								<p className='text-sm text-green-700'>Succeeded</p>
+							</div>
+							<div className='bg-red-50 rounded-lg p-4 text-center'>
+								<XCircle className='h-8 w-8 text-red-600 mx-auto mb-2' />
+								<p className='text-2xl font-bold text-red-800'>{uploadResult?.failureCount || 0}</p>
+								<p className='text-sm text-red-700'>Failed</p>
+							</div>
+						</div>
+
+						{/* Error Details */}
+						{uploadResult?.errors && uploadResult.errors.length > 0 && (
+							<div className='space-y-2'>
+								<h4 className='font-medium text-sm'>Failed Items:</h4>
+								<div className='max-h-40 overflow-y-auto bg-muted rounded-lg p-3 text-sm space-y-2'>
+									{uploadResult.errors.map((error, idx) => (
+										<div key={idx} className='flex gap-2 text-red-700'>
+											<span className='font-medium shrink-0'>Row {error.rowNumber || idx + 1}:</span>
+											<span>{error.title ? `"${error.title}" - ` : ''}{error.message}</span>
+										</div>
+									))}
+								</div>
+								<Button
+									variant='outline'
+									size='sm'
+									onClick={() => {
+										const csvContent = 'Row,Title,Error\n' + 
+											uploadResult.errors!.map(e => `${e.rowNumber || 'N/A'},"${e.title || ''}","${e.message}"`).join('\n')
+										const blob = new Blob([csvContent], { type: 'text/csv' })
+										const url = URL.createObjectURL(blob)
+										const a = document.createElement('a')
+										a.href = url
+										a.download = 'upload-errors.csv'
+										a.click()
+										URL.revokeObjectURL(url)
+									}}
+									className='w-full'
+								>
+									<Download className='h-4 w-4 mr-2' />
+									Download Error Report
+								</Button>
+							</div>
+						)}
+					</div>
+
+					<DialogFooter className='flex gap-2'>
+						{(uploadResult?.failureCount || 0) > 0 && (uploadResult?.successCount || 0) === 0 && (
+							<Button
+								variant='outline'
+								onClick={() => {
+									setShowResultsModal(false)
+									setUploadResult(null)
+								}}
+							>
+								Fix & Retry
+							</Button>
+						)}
+						<Button
+							onClick={() => {
+								setShowResultsModal(false)
+								setUploadResult(null)
+								setFile(null)
+								setParsedRows([])
+								if ((uploadResult?.successCount || 0) > 0) {
+									router.push(routes.seller.listings)
+								}
+							}}
+						>
+							{(uploadResult?.successCount || 0) > 0 ? 'Go to Listings' : 'Close'}
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
 		</div>
 	)
 }
