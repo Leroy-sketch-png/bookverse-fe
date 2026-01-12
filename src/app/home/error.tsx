@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { AlertTriangle, Home, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 export default function HomeError({
 	error,
@@ -30,21 +31,29 @@ export default function HomeError({
 				</p>
 
 				<div className='flex flex-col sm:flex-row gap-3 justify-center'>
-					<button
-						onClick={reset}
-						className='inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition'
-					>
+					<Button onClick={reset} className='gap-2'>
 						<RotateCcw className='w-4 h-4' />
 						Try Again
-					</button>
-					<Link
-						href='/'
-						className='inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-100 text-gray-800 rounded-lg font-medium hover:bg-gray-200 transition'
-					>
-						<Home className='w-4 h-4' />
-						Go Home
+					</Button>
+					<Link href='/'>
+						<Button variant='outline' className='gap-2 w-full'>
+							<Home className='w-4 h-4' />
+							Go Home
+						</Button>
 					</Link>
 				</div>
+
+				{error.digest && (
+					<p className='mt-6 text-xs text-gray-400' title='This code helps our support team identify the issue'>
+						Error Reference: {error.digest}
+					</p>
+				)}
+
+				{process.env.NODE_ENV === 'development' && error.message && (
+					<pre className='mt-4 p-4 bg-slate-100 rounded-lg text-left text-sm text-red-600 max-w-full overflow-auto'>
+						{error.message}
+					</pre>
+				)}
 			</div>
 		</div>
 	)

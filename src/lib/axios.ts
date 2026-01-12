@@ -92,11 +92,41 @@ api.interceptors.response.use(
 				toast.error('Your session has expired. Please log in again.', {
 					position: 'bottom-right',
 				})
+				
+				// P0 Fix: Preserve current location for redirect after re-login
+				// This prevents losing checkout/order context on session expiry
+				if (typeof window !== 'undefined') {
+					const currentPath = window.location.pathname
+					// Only preserve meaningful paths (not login, not home)
+					const preservablePaths = ['/home/checkout', '/home/orders', '/seller/', '/account/']
+					if (preservablePaths.some(p => currentPath.startsWith(p))) {
+						sessionStorage.setItem('redirectAfterLogin', currentPath + window.location.search)
+					}
+				}
+				
 				window.location.href = routes.logIn
 				return Promise.reject(err)
 			} finally {
 				isRefreshing = false
 			}
+		}
+
+		// P0 Fix: Handle 429 Rate Limit responses with user-friendly message
+		if (error.response?.status === 429) {
+			const retryAfter = error.response.headers['retry-after']
+			let message = 'Too many requests. Please slow down.'
+			
+			if (retryAfter) {
+				const seconds = parseInt(retryAfter, 10)
+				if (!isNaN(seconds)) {
+					message = `Too many requests. Please wait ${seconds} second${seconds !== 1 ? 's' : ''} before trying again.`
+				}
+			}
+			
+			toast.warning(message, {
+				position: 'bottom-right',
+				autoClose: 5000,
+			})
 		}
 
 		return Promise.reject(error)

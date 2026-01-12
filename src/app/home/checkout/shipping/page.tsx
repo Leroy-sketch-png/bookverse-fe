@@ -4,6 +4,7 @@ import { TruckIcon, ArrowLeftIcon, PlusIcon, CheckIcon, Loader2 } from 'lucide-r
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
+import { toast } from 'react-toastify'
 import CheckoutSteps from '../components/CheckoutSteps'
 import OrderSummary from '../components/OrderSummary'
 import {
@@ -100,6 +101,9 @@ export default function ShippingPage() {
 			const expiresAt = new Date(session.expiresAt)
 			if (expiresAt < new Date()) {
 				sessionStorage.removeItem('checkoutSessionId')
+				toast.info('Your checkout session has expired. Please start again from your cart.', {
+					position: 'bottom-right',
+				})
 				router.replace('/home/cart')
 			}
 		}

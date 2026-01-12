@@ -1,9 +1,11 @@
 'use client'
 
-import { ArrowLeftIcon, CreditCardIcon, ShieldCheckIcon, LockIcon, Loader2 } from 'lucide-react'
+import { ArrowLeftIcon, CreditCardIcon, ShieldCheckIcon, LockIcon, Loader2, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
+import { toast } from 'react-toastify'
+import { AxiosError } from 'axios'
 import CheckoutSteps from '../components/CheckoutSteps'
 import OrderSummary from '../components/OrderSummary'
 import {
@@ -20,6 +22,7 @@ export default function PaymentPage() {
 	const router = useRouter()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const [sessionId, setSessionId] = useState<string | null>(null)
+	const [paymentError, setPaymentError] = useState<string | null>(null)
 
 	// Auth guard - redirect guests to login
 	useEffect(() => {
@@ -68,6 +71,46 @@ export default function PaymentPage() {
 			router.push(`/home/checkout/confirmation?orderId=${result.orderId}&orderNumber=${result.orderNumber}`)
 		} catch (error) {
 			console.error('Checkout failed:', error)
+			
+			// P0 Fix: Provide user-friendly error feedback instead of silent failure
+			let errorMessage = 'Payment failed. Please try again.'
+			
+			if (error instanceof AxiosError) {
+				const status = error.response?.status
+				const backendMessage = error.response?.data?.message
+				
+				switch (status) {
+					case 402:
+						// Card declined or payment failed
+						errorMessage = 'Your card was declined. Please check your card details or try a different payment method.'
+						break
+					case 409:
+						// Already processed (idempotency conflict)
+						errorMessage = 'This payment has already been processed. Please check your order history.'
+						break
+					case 400:
+						// Invalid session or request
+						errorMessage = backendMessage || 'Your checkout session is invalid. Please start again.'
+						// Clear invalid session
+						sessionStorage.removeItem('checkoutSessionId')
+						break
+					case 401:
+					case 403:
+						// Auth issue during payment
+						errorMessage = 'Your session has expired. Please log in again.'
+						break
+					case 503:
+					case 504:
+						// Payment provider temporarily unavailable
+						errorMessage = 'Payment service is temporarily unavailable. Please try again in a few minutes.'
+						break
+					default:
+						errorMessage = backendMessage || 'An unexpected error occurred. Please try again.'
+				}
+			}
+			
+			setPaymentError(errorMessage)
+			toast.error(errorMessage)
 		}
 	}
 
@@ -101,8 +144,11 @@ export default function PaymentPage() {
 	if (session && session.expiresAt) {
 		const expiresAt = new Date(session.expiresAt)
 		if (expiresAt < new Date()) {
-			// Session expired - clear and redirect
+			// Session expired - clear and redirect with explanation
 			sessionStorage.removeItem('checkoutSessionId')
+			toast.info('Your checkout session has expired. Please start again from your cart.', {
+				position: 'bottom-right',
+			})
 			router.push('/home/cart')
 			return null
 		}
@@ -192,6 +238,17 @@ export default function PaymentPage() {
 								Your card details are never stored on our servers.
 							</p>
 
+							{/* P0 Fix: Payment Error Display */}
+							{paymentError && (
+								<div className='flex items-start gap-3 p-4 mb-6 bg-red-50 border border-red-200 rounded-lg'>
+									<AlertCircle className='w-5 h-5 text-red-600 flex-shrink-0 mt-0.5' />
+									<div>
+										<p className='font-medium text-red-800'>Payment Failed</p>
+										<p className='text-sm text-red-700 mt-1'>{paymentError}</p>
+									</div>
+								</div>
+							)}
+
 							<div className='flex flex-col sm:flex-row gap-3'>
 								<Link
 									href='/home/checkout/shipping'
@@ -200,15 +257,20 @@ export default function PaymentPage() {
 									Back
 								</Link>
 								<button
-									onClick={handleStripeCheckout}
+									onClick={() => {
+										setPaymentError(null) // Clear previous error on retry
+										handleStripeCheckout()
+									}}
 									disabled={isProcessing}
 									className={`flex-1 px-6 py-3 cursor-pointer rounded-lg font-semibold text-white transition-colors ${
 										isProcessing
 											? 'bg-indigo-400 cursor-not-allowed'
-											: 'bg-indigo-600 hover:bg-indigo-700'
+											: paymentError
+												? 'bg-red-600 hover:bg-red-700'
+												: 'bg-indigo-600 hover:bg-indigo-700'
 									}`}
 								>
-									{isProcessing ? 'Processing...' : `Pay $${(cart?.summary?.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+									{isProcessing ? 'Processing...' : paymentError ? 'Try Again' : `Pay $${(cart?.summary?.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
 								</button>
 							</div>
 						</div>

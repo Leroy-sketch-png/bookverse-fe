@@ -222,20 +222,27 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 		)
 	}
 
-	// Error state
+	// Error state - differentiate 404 vs 403
 	if (error || !order) {
+		// P1 Fix: Differentiate between 404 (not found) and 403 (forbidden)
+		const status = (error as { response?: { status?: number } })?.response?.status
+		const is403 = status === 403
+		const is404 = status === 404 || !order
+		
 		return (
 			<div className='container max-w-4xl mx-auto py-8 px-4'>
 				<div className='flex flex-col items-center justify-center py-16 text-center'>
-					<AlertTriangle className='w-16 h-16 text-red-400 mb-4' />
+					<AlertTriangle className={`w-16 h-16 mb-4 ${is403 ? 'text-amber-400' : 'text-red-400'}`} />
 					<h2 className='text-xl font-semibold text-slate-800 mb-2'>
-						Order not found
+						{is403 ? 'Access Denied' : 'Order Not Found'}
 					</h2>
 					<p className='text-slate-600 mb-4'>
-						The order you&apos;re looking for doesn&apos;t exist or you don&apos;t have access.
+						{is403 
+							? "You don't have permission to view this order. It may belong to another account."
+							: "The order you're looking for doesn't exist or has been removed."}
 					</p>
 					<Link href='/home/my-account'>
-						<Button>Back to My Account</Button>
+						<Button>{is403 ? 'Go to My Orders' : 'Back to My Account'}</Button>
 					</Link>
 				</div>
 			</div>
