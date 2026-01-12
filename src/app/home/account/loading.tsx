@@ -1,5 +1,5 @@
-import PageLoading from '@/components/PageLoading'
+import { MyAccountSkeleton } from '@/components/PageLoading'
 
 export default function Loading() {
-	return <PageLoading message='Loading your account...' />
+	return <MyAccountSkeleton />
 }

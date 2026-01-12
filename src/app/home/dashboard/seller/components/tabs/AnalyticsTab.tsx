@@ -49,10 +49,10 @@ const AnalyticsTab = () => {
 			? ordersData.result.data.slice(0, 4)
 			: []
 
-	// Helper to format time ago
-	const getTimeAgo = (date: Date | string) => {
+	// Helper to format time ago - new Date() handles string, number, or Date
+	const getTimeAgo = (date: Date | string | number) => {
 		const now = new Date()
-		const orderDate = typeof date === 'string' ? new Date(date) : date
+		const orderDate = new Date(date)
 		const diffMs = now.getTime() - orderDate.getTime()
 		const diffMins = Math.floor(diffMs / (1000 * 60))
 		const diffHours = Math.floor(diffMs / (1000 * 60 * 60))

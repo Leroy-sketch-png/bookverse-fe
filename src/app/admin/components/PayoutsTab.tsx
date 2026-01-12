@@ -195,10 +195,14 @@ export default function PayoutsTab() {
 												</div>
 												<div>
 													<button
-														onClick={() => setHistoryView({
-															sellerId: payout.sellerId,
-															sellerName: payout.sellerDisplayName || payout.sellerUsername || 'Unknown Seller'
-														})}
+														onClick={() => {
+															if (payout.sellerId) {
+																setHistoryView({
+																	sellerId: payout.sellerId,
+																	sellerName: payout.sellerDisplayName || payout.sellerUsername || 'Unknown Seller'
+																})
+															}
+														}}
 														className='text-sm font-medium text-sky-400 hover:text-sky-300 hover:underline text-left flex items-center gap-1'
 													>
 														{payout.sellerDisplayName || payout.sellerUsername || 'Unknown Seller'}

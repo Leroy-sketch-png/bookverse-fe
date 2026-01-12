@@ -1,5 +1,5 @@
-import PageLoading from '@/components/PageLoading'
+import { CheckoutSkeleton } from '@/components/PageLoading'
 
 export default function Loading() {
-	return <PageLoading message='Preparing checkout...' />
+	return <CheckoutSkeleton />
 }

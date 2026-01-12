@@ -61,7 +61,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 				id: listing.book.id,
 				listingId: listing.id,
 				title: listing.book.title,
-				author: listing.book.authors.map((a) => a.name).join(', '),
+				author: (listing.book.authors || []).map((a) => a.name).join(', '),
 				imageUrl: listing.book.coverImage,
 				price: listing.finalPrice,
 			})
@@ -202,20 +202,22 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 									<h1 className='text-3xl font-bold leading-tight'>
 										{listing.book.title}
 									</h1>
-									<p className='text-gray-500 italic mt-1'>
-										by{' '}
-										{listing.book.authors.map((a, idx) => (
-											<span key={a.id}>
-												{idx > 0 && ', '}
-												<Link
-													href={routes.authors.detail(a.id)}
-													className='text-primary hover:underline'
-												>
-													{a.name}
-												</Link>
-											</span>
-										))}
-									</p>
+									{listing.book.authors && listing.book.authors.length > 0 && (
+										<p className='text-gray-500 italic mt-1'>
+											by{' '}
+											{listing.book.authors.map((a, idx) => (
+												<span key={a.id}>
+													{idx > 0 && ', '}
+													<Link
+														href={routes.authors.detail(a.id)}
+														className='text-primary hover:underline'
+													>
+														{a.name}
+													</Link>
+												</span>
+											))}
+										</p>
+									)}
 								</div>
 
 								<button

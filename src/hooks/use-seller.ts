@@ -137,17 +137,82 @@ export function useGetSellerOrdersPaginated(params: SellerOrdersParams) {
 	})
 }
 
+/**
+ * Update order status with optimistic updates.
+ * Optimistic updates make the UI feel instant while the network request is in flight.
+ * If the request fails, we rollback to the previous state.
+ */
 export function useUpdateOrderStatus() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
 		mutationFn: ({ id, data }: { id: number; data: UpdateOrderStatusDto }) =>
 			updateOrderStatus(id, data),
+		onMutate: async ({ id, data }) => {
+			// Cancel any outgoing refetches so they don't overwrite our optimistic update
+			await queryClient.cancelQueries({ queryKey: [queryKeys.seller.orders] })
+
+			// Snapshot the previous value for rollback on error
+			const previousOrders = queryClient.getQueriesData({
+				queryKey: [queryKeys.seller.orders],
+			})
+
+			// Optimistically update all seller order queries
+			queryClient.setQueriesData(
+				{ queryKey: [queryKeys.seller.orders] },
+				(old: unknown) => {
+					if (!old || typeof old !== 'object') return old
+
+					// Handle paginated response structure
+					const oldData = old as {
+						result?: {
+							data?: Array<{ id: number; status: string }>
+						}
+					}
+
+					if (oldData.result?.data && Array.isArray(oldData.result.data)) {
+						return {
+							...oldData,
+							result: {
+								...oldData.result,
+								data: oldData.result.data.map(order =>
+									order.id === id
+										? {
+												...order,
+												status: data.status,
+												...(data.trackingNumber && {
+													trackingNumber: data.trackingNumber,
+												}),
+											}
+										: order,
+								),
+							},
+						}
+					}
+
+					return old
+				},
+			)
+
+			// Return a context object with the snapshotted value
+			return { previousOrders }
+		},
 		onSuccess: () => {
 			toast.success('Order status updated successfully!')
+		},
+		onError: (error, _variables, context) => {
+			// Rollback to the previous value on error
+			if (context?.previousOrders) {
+				context.previousOrders.forEach(([queryKey, data]) => {
+					queryClient.setQueryData(queryKey, data)
+				})
+			}
+			handleAxiosError(error)
+		},
+		onSettled: () => {
+			// Always refetch after error or success to ensure server state
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.orders] })
 		},
-		onError: error => handleAxiosError(error),
 	})
 }
 

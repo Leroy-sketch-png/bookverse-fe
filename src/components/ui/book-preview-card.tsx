@@ -89,7 +89,7 @@ export function BookPreviewCard({
 				<div className='flex-1 min-w-0 space-y-2'>
 					<h3 className='font-semibold text-foreground line-clamp-2'>{data.title}</h3>
 					
-					{data.authors.length > 0 && (
+					{data.authors && data.authors.length > 0 && (
 						<div className='flex items-center gap-1.5 text-sm text-muted-foreground'>
 							<User className='h-3.5 w-3.5 flex-shrink-0' />
 							<span className='truncate'>{data.authors.join(', ')}</span>
@@ -124,7 +124,7 @@ export function BookPreviewCard({
 					</div>
 
 					{/* Categories */}
-					{data.categories.length > 0 && (
+					{data.categories && data.categories.length > 0 && (
 						<div className='flex flex-wrap gap-1'>
 							{data.categories.slice(0, 3).map((cat) => (
 								<Badge key={cat} variant='secondary' className='text-xs capitalize'>

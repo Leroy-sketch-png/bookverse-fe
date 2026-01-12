@@ -361,10 +361,10 @@ export default function UsersTab() {
 							</div>
 							<h3 className='text-lg font-semibold text-slate-700 mb-2'>No Users Found</h3>
 							<p className='text-slate-500 max-w-md'>
-								{debouncedSearch
-									? `No users match "${debouncedSearch}". Try a different search term.`
-									: params.role
-									? `No users with the ${params.role} role found.`
+								{search
+									? `No users match "${search}". Try a different search term.`
+									: roleFilter !== 'all'
+									? `No users with the ${ROLES.find(r => r.value === roleFilter)?.label || roleFilter} role found.`
 									: 'No users to display. Users will appear here once they sign up.'}
 							</p>
 						</div>
@@ -413,7 +413,7 @@ export default function UsersTab() {
 
 									{/* Roles */}
 									<div className='hidden md:flex items-center gap-1 flex-wrap'>
-										{user.roles.map((role) => getRoleBadge(role))}
+										{(user.roles || []).map((role) => getRoleBadge(role))}
 									</div>
 
 									{/* Actions */}
@@ -436,7 +436,7 @@ export default function UsersTab() {
 
 											{/* Add Role */}
 											{ROLES.filter(
-												(r) => !user.roles.includes(r.value)
+												(r) => !(user.roles || []).includes(r.value)
 											).map((role) => (
 												<DropdownMenuItem
 													key={role.value}
@@ -455,7 +455,7 @@ export default function UsersTab() {
 											))}
 
 											{/* Remove Role (except ROLE_USER) */}
-											{user.roles
+											{(user.roles || [])
 												.filter((r) => r !== 'ROLE_USER')
 												.map((role) => (
 													<DropdownMenuItem
@@ -679,19 +679,23 @@ export default function UsersTab() {
 									<Mail className='w-4 h-4 text-muted-foreground' />
 									<span>{detailUser.email}</span>
 								</div>
-								<div className='flex items-center gap-3'>
-									<Calendar className='w-4 h-4 text-muted-foreground' />
-									<span>Joined {format(new Date(detailUser.createdAt), 'PPP')}</span>
-								</div>
+								{detailUser.createdAt && (
+									<div className='flex items-center gap-3'>
+										<Calendar className='w-4 h-4 text-muted-foreground' />
+										<span>Joined {format(new Date(detailUser.createdAt), 'PPP')}</span>
+									</div>
+								)}
 							</div>
 
 							{/* Roles */}
-							<div>
-								<p className='text-sm font-medium mb-2'>Roles</p>
-								<div className='flex flex-wrap gap-2'>
-									{detailUser.roles.map((role) => getRoleBadge(role))}
+							{detailUser.roles && detailUser.roles.length > 0 && (
+								<div>
+									<p className='text-sm font-medium mb-2'>Roles</p>
+									<div className='flex flex-wrap gap-2'>
+										{detailUser.roles.map((role) => getRoleBadge(role))}
+									</div>
 								</div>
-							</div>
+							)}
 
 							{/* Account Type */}
 							{detailUser.profile?.accountType && (

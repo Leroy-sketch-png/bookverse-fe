@@ -37,6 +37,7 @@ import {
 	Eye,
 	Filter,
 	Heart,
+	Loader2,
 	MinusSquare,
 	Plus,
 	Search,
@@ -954,12 +955,13 @@ const ProductsTab = () => {
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
 						<AlertDialogAction 
 							onClick={confirmDelete} 
 							className='bg-red-600 hover:bg-red-700'
 							disabled={isDeleting}
 						>
+							{isDeleting && <Loader2 className='mr-2 h-4 w-4 animate-spin' />}
 							{isDeleting ? 'Deleting...' : 'Delete'}
 						</AlertDialogAction>
 					</AlertDialogFooter>
