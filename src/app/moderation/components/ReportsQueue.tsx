@@ -21,6 +21,18 @@ import {
 } from 'lucide-react'
 import Loading from '@/components/ui/loading'
 import { formatDistanceToNow } from 'date-fns'
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { EvidenceGrid } from './EvidenceItem'
+import { QueueSkeleton } from './QueueSkeleton'
 
 const priorityColors: Record<ReportPriority, string> = {
     LOW: 'bg-slate-500',
@@ -54,6 +66,11 @@ export default function ReportsQueue() {
     >()
     const [page, setPage] = useState(1)
     const [selectedReport, setSelectedReport] = useState<UserReport | null>(null)
+    const [confirmAction, setConfirmAction] = useState<{
+        reportId: number
+        action: ModerationActionRequest['action']
+        note: string
+    } | null>(null)
 
     const { data, isLoading, error } = useReports({
         status: statusFilter,
@@ -77,7 +94,7 @@ export default function ReportsQueue() {
         setSelectedReport(null)
     }
 
-    if (isLoading) return <Loading />
+    if (isLoading) return <QueueSkeleton count={5} />
 
     if (error) {
         return (
@@ -272,33 +289,7 @@ export default function ReportsQueue() {
                                         Evidence ({report.evidenceUrls.length}{' '}
                                         files)
                                     </p>
-                                    <div className='flex gap-2'>
-                                        {report.evidenceUrls
-                                            .slice(0, 4)
-                                            .map((url, idx) => (
-                                                <div
-                                                    key={idx}
-                                                    className='w-16 h-16 bg-slate-700 rounded overflow-hidden'
-                                                >
-                                                    <img
-                                                        src={url}
-                                                        alt={`Evidence ${
-                                                            idx + 1
-                                                        }`}
-                                                        className='w-full h-full object-cover'
-                                                    />
-                                                </div>
-                                            ))}
-                                        {report.evidenceUrls.length > 4 && (
-                                            <div className='w-16 h-16 bg-slate-700 rounded flex items-center justify-center'>
-                                                <span className='text-xs text-slate-400'>
-                                                    +
-                                                    {report.evidenceUrls.length -
-                                                        4}
-                                                </span>
-                                            </div>
-                                        )}
-                                    </div>
+                                    <EvidenceGrid urls={report.evidenceUrls} maxVisible={4} size='sm' />
                                 </div>
                             )}
                         </div>
@@ -443,27 +434,7 @@ export default function ReportsQueue() {
                                     <h4 className='text-sm font-medium text-white mb-2'>
                                         Evidence
                                     </h4>
-                                    <div className='grid grid-cols-3 gap-2'>
-                                        {selectedReport.evidenceUrls.map(
-                                            (url, idx) => (
-                                                <a
-                                                    key={idx}
-                                                    href={url}
-                                                    target='_blank'
-                                                    rel='noopener noreferrer'
-                                                    className='aspect-square bg-slate-700 rounded overflow-hidden hover:opacity-80 transition-opacity'
-                                                >
-                                                    <img
-                                                        src={url}
-                                                        alt={`Evidence ${
-                                                            idx + 1
-                                                        }`}
-                                                        className='w-full h-full object-cover'
-                                                    />
-                                                </a>
-                                            )
-                                        )}
-                                    </div>
+                                    <EvidenceGrid urls={selectedReport.evidenceUrls} size='md' />
                                 </div>
                             )}
 
@@ -485,15 +456,16 @@ export default function ReportsQueue() {
                                     </button>
                                     <button
                                         onClick={() =>
-                                            handleAction(
-                                                selectedReport.id,
-                                                'SUSPEND_USER',
-                                                'Account suspended'
-                                            )
+                                            setConfirmAction({
+                                                reportId: selectedReport.id,
+                                                action: 'SUSPEND_USER',
+                                                note: 'Account suspended',
+                                            })
                                         }
                                         disabled={actionMutation.isPending}
                                         className='flex-1 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors disabled:opacity-50'
                                     >
+                                        <AlertTriangle className='w-4 h-4 inline mr-1' />
                                         Suspend
                                     </button>
                                     <button
@@ -515,6 +487,45 @@ export default function ReportsQueue() {
                     </div>
                 </div>
             )}
+
+            {/* Confirmation Dialog for Destructive Actions */}
+            <AlertDialog open={!!confirmAction} onOpenChange={(open) => !open && setConfirmAction(null)}>
+                <AlertDialogContent className='bg-slate-800 border-slate-700'>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle className='text-white'>
+                            Confirm Suspension
+                        </AlertDialogTitle>
+                        <AlertDialogDescription className='text-slate-400'>
+                            Are you sure you want to suspend this user? This action will:
+                            <ul className='list-disc list-inside mt-2 space-y-1'>
+                                <li>Immediately suspend the user&apos;s account</li>
+                                <li>Hide all their active listings</li>
+                                <li>Notify the user via email</li>
+                            </ul>
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel className='bg-slate-700 text-white border-slate-600 hover:bg-slate-600'>
+                            Cancel
+                        </AlertDialogCancel>
+                        <AlertDialogAction
+                            onClick={() => {
+                                if (confirmAction) {
+                                    handleAction(
+                                        confirmAction.reportId,
+                                        confirmAction.action,
+                                        confirmAction.note
+                                    )
+                                    setConfirmAction(null)
+                                }
+                            }}
+                            className='bg-red-600 hover:bg-red-700 text-white'
+                        >
+                            Yes, Suspend User
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </div>
     )
 }

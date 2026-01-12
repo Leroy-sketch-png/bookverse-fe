@@ -36,11 +36,25 @@ function ModerationDashboardContent() {
     const { hasHydrated, isLoggedIn } = useAuthStore()
     const router = useRouter()
 
+    // F3: Sync activeTab when URL search params change (browser back/forward)
+    useEffect(() => {
+        const newTab = searchParams.get('tab') as ModerationTab
+        if (newTab && newTab !== activeTab) {
+            setActiveTab(newTab)
+        }
+    }, [searchParams, activeTab])
+
     useEffect(() => {
         if (hasHydrated && !isLoggedIn) {
             router.push(routes.logIn)
         }
     }, [hasHydrated, isLoggedIn, router])
+
+    // F3: Update URL when tab changes
+    const handleTabChange = (tab: ModerationTab) => {
+        setActiveTab(tab)
+        router.replace(`/moderation?tab=${tab}`, { scroll: false })
+    }
 
     if (!hasHydrated) return <Loading />
 
@@ -67,7 +81,7 @@ function ModerationDashboardContent() {
     const renderTabContent = () => {
         switch (activeTab) {
             case 'overview':
-                return <ModerationOverview />
+                return <ModerationOverview onTabChange={handleTabChange} />
             case 'listings':
                 return <FlaggedListingsQueue />
             case 'reports':
@@ -75,7 +89,7 @@ function ModerationDashboardContent() {
             case 'disputes':
                 return <DisputesQueue />
             default:
-                return <ModerationOverview />
+                return <ModerationOverview onTabChange={handleTabChange} />
         }
     }
 
@@ -129,7 +143,7 @@ function ModerationDashboardContent() {
                             return (
                                 <button
                                     key={tab.id}
-                                    onClick={() => setActiveTab(tab.id)}
+                                    onClick={() => handleTabChange(tab.id)}
                                     className={`
                                         relative px-4 py-3 text-sm font-medium transition-colors
                                         flex items-center gap-2

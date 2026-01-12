@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import Loading from '@/components/ui/loading'
 import { formatDistanceToNow } from 'date-fns'
+import { QueueSkeleton } from './QueueSkeleton'
 
 const severityColors: Record<FlagSeverity, string> = {
     LOW: 'bg-slate-500',
@@ -80,7 +81,7 @@ export default function FlaggedListingsQueue() {
         setSelectedListing(null)
     }
 
-    if (isLoading) return <Loading />
+    if (isLoading) return <QueueSkeleton count={5} />
 
     if (error) {
         return (

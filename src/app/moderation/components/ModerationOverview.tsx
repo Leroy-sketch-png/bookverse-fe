@@ -1,13 +1,19 @@
 'use client'
 
 import { useModerationSummary } from '@/hooks/use-moderation'
-import { Flag, AlertTriangle, Scale, TrendingUp, AlertCircle, Clock, CheckCircle, XCircle, AlertOctagon } from 'lucide-react'
-import Loading from '@/components/ui/loading'
+import { Flag, AlertTriangle, Scale, AlertCircle, Clock, CheckCircle, XCircle, AlertOctagon } from 'lucide-react'
+import { OverviewSkeleton } from './QueueSkeleton'
 
-export default function ModerationOverview() {
+type ModerationTab = 'overview' | 'listings' | 'reports' | 'disputes'
+
+interface ModerationOverviewProps {
+    onTabChange: (tab: ModerationTab) => void
+}
+
+export default function ModerationOverview({ onTabChange }: ModerationOverviewProps) {
     const { data, isLoading, error } = useModerationSummary()
 
-    if (isLoading) return <Loading />
+    if (isLoading) return <OverviewSkeleton />
 
     if (error) {
         return (
@@ -146,8 +152,11 @@ export default function ModerationOverview() {
                 <h3 className='text-lg font-semibold text-white mb-4'>
                     Quick Actions
                 </h3>
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
-                    <button className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'>
+                <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+                    <button 
+                        onClick={() => onTabChange('listings')}
+                        className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'
+                    >
                         <Flag className='w-5 h-5 text-amber-400' />
                         <div>
                             <p className='text-sm font-medium text-white'>
@@ -160,18 +169,10 @@ export default function ModerationOverview() {
                             </p>
                         </div>
                     </button>
-                    <button className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'>
-                        <TrendingUp className='w-5 h-5 text-emerald-400' />
-                        <div>
-                            <p className='text-sm font-medium text-white'>
-                                View Analytics
-                            </p>
-                            <p className='text-xs text-slate-400'>
-                                Moderation metrics
-                            </p>
-                        </div>
-                    </button>
-                    <button className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'>
+                    <button 
+                        onClick={() => onTabChange('reports')}
+                        className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'
+                    >
                         <AlertTriangle className='w-5 h-5 text-red-400' />
                         <div>
                             <p className='text-sm font-medium text-white'>
@@ -182,7 +183,10 @@ export default function ModerationOverview() {
                             </p>
                         </div>
                     </button>
-                    <button className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'>
+                    <button 
+                        onClick={() => onTabChange('disputes')}
+                        className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'
+                    >
                         <Scale className='w-5 h-5 text-purple-400' />
                         <div>
                             <p className='text-sm font-medium text-white'>

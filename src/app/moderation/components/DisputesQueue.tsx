@@ -18,9 +18,22 @@ import {
     Filter,
     Clock,
     MessageSquare,
+    AlertTriangle,
 } from 'lucide-react'
 import Loading from '@/components/ui/loading'
 import { formatDistanceToNow, format } from 'date-fns'
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { EvidenceGrid } from './EvidenceItem'
+import { QueueSkeleton } from './QueueSkeleton'
 
 const statusColors: Record<DisputeStatus, string> = {
     OPEN: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
@@ -44,6 +57,12 @@ export default function DisputesQueue() {
     )
     const [page, setPage] = useState(1)
     const [selectedDispute, setSelectedDispute] = useState<Dispute | null>(null)
+    const [confirmAction, setConfirmAction] = useState<{
+        disputeId: number
+        action: ModerationActionRequest['action']
+        note: string
+        refundBuyer?: boolean
+    } | null>(null)
 
     const { data, isLoading, error } = useDisputes({
         status: statusFilter,
@@ -66,7 +85,7 @@ export default function DisputesQueue() {
         setSelectedDispute(null)
     }
 
-    if (isLoading) return <Loading />
+    if (isLoading) return <QueueSkeleton count={5} />
 
     if (error) {
         return (
@@ -256,33 +275,7 @@ export default function DisputesQueue() {
                                         Evidence ({dispute.evidenceUrls.length}{' '}
                                         files)
                                     </p>
-                                    <div className='flex gap-2'>
-                                        {dispute.evidenceUrls
-                                            .slice(0, 4)
-                                            .map((url, idx) => (
-                                                <div
-                                                    key={idx}
-                                                    className='w-16 h-16 bg-slate-700 rounded overflow-hidden'
-                                                >
-                                                    <img
-                                                        src={url}
-                                                        alt={`Evidence ${
-                                                            idx + 1
-                                                        }`}
-                                                        className='w-full h-full object-cover'
-                                                    />
-                                                </div>
-                                            ))}
-                                        {dispute.evidenceUrls.length > 4 && (
-                                            <div className='w-16 h-16 bg-slate-700 rounded flex items-center justify-center'>
-                                                <span className='text-xs text-slate-400'>
-                                                    +
-                                                    {dispute.evidenceUrls.length -
-                                                        4}
-                                                </span>
-                                            </div>
-                                        )}
-                                    </div>
+                                    <EvidenceGrid urls={dispute.evidenceUrls} maxVisible={4} size='sm' />
                                 </div>
                             )}
                         </div>
@@ -474,27 +467,7 @@ export default function DisputesQueue() {
                                     <h4 className='text-sm font-medium text-white mb-2'>
                                         Evidence
                                     </h4>
-                                    <div className='grid grid-cols-4 gap-2'>
-                                        {selectedDispute.evidenceUrls.map(
-                                            (url, idx) => (
-                                                <a
-                                                    key={idx}
-                                                    href={url}
-                                                    target='_blank'
-                                                    rel='noopener noreferrer'
-                                                    className='aspect-square bg-slate-700 rounded overflow-hidden hover:opacity-80 transition-opacity'
-                                                >
-                                                    <img
-                                                        src={url}
-                                                        alt={`Evidence ${
-                                                            idx + 1
-                                                        }`}
-                                                        className='w-full h-full object-cover'
-                                                    />
-                                                </a>
-                                            )
-                                        )}
-                                    </div>
+                                    <EvidenceGrid urls={selectedDispute.evidenceUrls} size='md' />
                                 </div>
                             )}
 
@@ -552,16 +525,35 @@ export default function DisputesQueue() {
                                         </button>
                                         <button
                                             onClick={() =>
-                                                handleResolve(
-                                                    selectedDispute.id,
-                                                    'SUSPEND_USER',
-                                                    'Seller suspended for dispute pattern'
-                                                )
+                                                setConfirmAction({
+                                                    disputeId: selectedDispute.id,
+                                                    action: 'SUSPEND_USER',
+                                                    note: 'Seller suspended for dispute pattern',
+                                                })
                                             }
                                             disabled={resolveMutation.isPending}
                                             className='py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors disabled:opacity-50'
                                         >
+                                            <AlertTriangle className='w-4 h-4 inline mr-2' />
                                             Suspend Seller
+                                        </button>
+                                    </div>
+
+                                    {/* Escalate Option */}
+                                    <div className='mt-4 pt-4 border-t border-slate-700'>
+                                        <button
+                                            onClick={() =>
+                                                handleResolve(
+                                                    selectedDispute.id,
+                                                    'WARN_USER', // Using WARN as escalation marker
+                                                    'Escalated to senior moderator for review'
+                                                )
+                                            }
+                                            disabled={resolveMutation.isPending}
+                                            className='w-full py-2 border border-orange-500/50 text-orange-400 hover:bg-orange-500/10 rounded-lg font-medium transition-colors disabled:opacity-50'
+                                        >
+                                            <Scale className='w-4 h-4 inline mr-2' />
+                                            Escalate to Senior Moderator
                                         </button>
                                     </div>
                                 </div>
@@ -601,6 +593,46 @@ export default function DisputesQueue() {
                     </div>
                 </div>
             )}
+
+            {/* Confirmation Dialog for Destructive Actions */}
+            <AlertDialog open={!!confirmAction} onOpenChange={(open) => !open && setConfirmAction(null)}>
+                <AlertDialogContent className='bg-slate-800 border-slate-700'>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle className='text-white'>
+                            Confirm Suspension
+                        </AlertDialogTitle>
+                        <AlertDialogDescription className='text-slate-400'>
+                            Are you sure you want to suspend this seller? This action will:
+                            <ul className='list-disc list-inside mt-2 space-y-1'>
+                                <li>Immediately suspend the seller&apos;s account</li>
+                                <li>Hide all their active listings</li>
+                                <li>Notify the seller via email</li>
+                            </ul>
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel className='bg-slate-700 text-white border-slate-600 hover:bg-slate-600'>
+                            Cancel
+                        </AlertDialogCancel>
+                        <AlertDialogAction
+                            onClick={() => {
+                                if (confirmAction) {
+                                    handleResolve(
+                                        confirmAction.disputeId,
+                                        confirmAction.action,
+                                        confirmAction.note,
+                                        confirmAction.refundBuyer
+                                    )
+                                    setConfirmAction(null)
+                                }
+                            }}
+                            className='bg-red-600 hover:bg-red-700 text-white'
+                        >
+                            Yes, Suspend Seller
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </div>
     )
 }
