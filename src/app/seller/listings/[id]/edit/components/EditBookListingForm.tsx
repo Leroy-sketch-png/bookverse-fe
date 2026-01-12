@@ -18,13 +18,15 @@ import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Percent, Upload, X } from 'lucide-react'
+import { AlertCircle, Percent, Upload, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useGetBookListing, useUpdateBookListing } from '@/hooks/use-seller'
+import routes from '@/configs/routes'
 
 const bookCategories = [
 	{ value: 'fiction', label: 'Fiction' },
@@ -128,7 +130,7 @@ export default function EditBookListingForm({
 }) {
 	const router = useRouter()
 	const numericId = parseInt(listingId, 10)
-	const { data: listingData, isLoading } = useGetBookListing(numericId)
+	const { data: listingData, isLoading, isError, error } = useGetBookListing(numericId)
 	const { mutate: updateListing, isPending } = useUpdateBookListing()
 	const [images, setImages] = useState<ImageFile[]>([])
 
@@ -262,6 +264,22 @@ export default function EditBookListingForm({
 		return (
 			<div className='flex items-center justify-center min-h-[400px]'>
 				<LoadingButton text='Loading listing...' />
+			</div>
+		)
+	}
+
+	// Handle error state (404 or other errors)
+	if (isError || (!isLoading && !listingData?.result)) {
+		return (
+			<div className='flex flex-col items-center justify-center min-h-[400px] text-center'>
+				<AlertCircle className='w-16 h-16 text-red-500 mb-4' />
+				<h2 className='text-xl font-bold mb-2'>Listing Not Found</h2>
+				<p className='text-muted-foreground mb-6'>
+					This listing doesn&apos;t exist or you don&apos;t have permission to edit it.
+				</p>
+				<Link href={routes.seller.listings}>
+					<Button>Back to Products</Button>
+				</Link>
 			</div>
 		)
 	}

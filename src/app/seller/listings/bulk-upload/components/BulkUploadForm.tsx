@@ -159,7 +159,8 @@ export default function BulkUploadForm() {
 			publisher: row.data.publisher!,
 			publishYear: row.data.publishYear!,
 			category: row.data.category!,
-			condition: row.data.condition!,
+			// Convert condition to uppercase for backend BookCondition enum
+			condition: row.data.condition!.toUpperCase(),
 			price: row.data.price!,
 			stock: row.data.stock!,
 			description: row.data.description!,

@@ -279,6 +279,8 @@ export type BulkBookUploadResponse = {
 		listings: BookListing[]
 		errors?: Array<{
 			index: number
+			rowNumber: number
+			title: string
 			message: string
 		}>
 	}
@@ -388,4 +390,50 @@ export type PayoutsListResponse = {
 			hasPrev: boolean
 		}
 	}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Settings (Vision 2.0 - F2 Backend Migration)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type ShippingSettings = {
+	standardShipping: boolean
+	expressShipping: boolean
+	localPickup: boolean
+	freeShippingThreshold: number
+	freeShippingEnabled: boolean
+}
+
+export type NotificationSettings = {
+	emailNewOrder: boolean
+	emailOrderShipped: boolean
+	emailLowStock: boolean
+	emailWeeklyReport: boolean
+	pushNewOrder: boolean
+	pushMessages: boolean
+}
+
+export type PrivacySettings = {
+	showPhone: boolean
+	allowMessages: boolean
+	showStats: boolean
+}
+
+export type SellerSettingsDto = {
+	id?: number
+	shipping: ShippingSettings
+	notifications: NotificationSettings
+	privacy: PrivacySettings
+	updatedAt?: string
+}
+
+export type SellerSettingsUpdateRequest = {
+	shipping?: Partial<ShippingSettings>
+	notifications?: Partial<NotificationSettings>
+	privacy?: Partial<PrivacySettings>
+}
+
+export type SellerSettingsResponse = {
+	code: number
+	result: SellerSettingsDto
 }

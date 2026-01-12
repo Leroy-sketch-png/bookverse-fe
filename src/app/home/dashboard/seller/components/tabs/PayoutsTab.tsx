@@ -26,6 +26,12 @@ import {
 	DialogTrigger,
 } from '@/components/ui/dialog'
 import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from '@/components/ui/tooltip'
+import {
 	Select,
 	SelectContent,
 	SelectItem,
@@ -167,15 +173,28 @@ const PayoutsTab = () => {
 			<div className='flex justify-between items-center'>
 				<h2 className='text-lg font-semibold text-slate-800'>Payout History</h2>
 				<Dialog open={showRequestModal} onOpenChange={setShowRequestModal}>
-					<DialogTrigger asChild>
-						<Button
-							disabled={(balance?.availableForPayout ?? 0) < 10}
-							className='gap-2'
-						>
-							<DollarSign className='w-4 h-4' />
-							Request Payout
-						</Button>
-					</DialogTrigger>
+					<TooltipProvider>
+						<Tooltip>
+							<TooltipTrigger asChild>
+								<span>
+									<DialogTrigger asChild>
+										<Button
+											disabled={(balance?.availableForPayout ?? 0) < 10}
+											className='gap-2'
+										>
+											<DollarSign className='w-4 h-4' />
+											Request Payout
+										</Button>
+									</DialogTrigger>
+								</span>
+							</TooltipTrigger>
+							{(balance?.availableForPayout ?? 0) < 10 && (
+								<TooltipContent>
+									<p>Minimum payout is $10.00. Your current balance: {formatCurrency(balance?.availableForPayout ?? 0)}</p>
+								</TooltipContent>
+							)}
+						</Tooltip>
+					</TooltipProvider>
 					<DialogContent>
 						<DialogHeader>
 							<DialogTitle>Request Payout</DialogTitle>

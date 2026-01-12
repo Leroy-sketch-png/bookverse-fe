@@ -28,7 +28,7 @@ const AnalyticsTab = () => {
 	const isPro = user?.accountType === 'PRO_SELLER'
 
 	// Fetch real seller stats (uses auth context - no sellerId needed)
-	const { data: statsData, isLoading } = useGetSellerStats('30d')
+	const { data: statsData, isLoading, dataUpdatedAt } = useGetSellerStats('30d')
 	const stats = statsData?.result
 
 	// Fetch top products (real data from API)
@@ -82,7 +82,9 @@ const AnalyticsTab = () => {
 			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
 				<div>
 					<h1 className='text-2xl font-semibold'>Seller Analytics</h1>
-					<p className='text-sm text-muted-foreground mt-1'>Updated just now</p>
+					<p className='text-sm text-muted-foreground mt-1'>
+						{dataUpdatedAt ? `Updated ${getTimeAgo(dataUpdatedAt)}` : 'Loading...'}
+					</p>
 				</div>
 				<Link href={routes.seller.analytics}>
 					<Button

@@ -431,7 +431,7 @@ export const getSellerProfileReviews = async (
 // Seller Payout Services (Jan 2026)
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { BalanceResponse, PayoutRequest, PayoutResponse, PayoutsListResponse } from '@/lib/@types/seller.type'
+import { BalanceResponse, PayoutRequest, PayoutResponse, PayoutsListResponse, SellerSettingsResponse, SellerSettingsUpdateRequest } from '@/lib/@types/seller.type'
 
 export const getSellerBalance = async (): Promise<BalanceResponse> => {
 	const response = await api.get<BalanceResponse>(apiEndpoints.payouts.balance)
@@ -447,5 +447,21 @@ export const getPayoutHistory = async (page = 1, limit = 10): Promise<PayoutsLis
 
 export const requestPayout = async (data: PayoutRequest): Promise<PayoutResponse> => {
 	const response = await api.post<PayoutResponse>(apiEndpoints.payouts.request, data)
+	return response.data
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Settings Services (F2 Backend Migration - Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const getSellerSettings = async (): Promise<SellerSettingsResponse> => {
+	const response = await api.get<SellerSettingsResponse>(apiEndpoints.seller.settings)
+	return response.data
+}
+
+export const updateSellerSettings = async (
+	data: SellerSettingsUpdateRequest,
+): Promise<SellerSettingsResponse> => {
+	const response = await api.patch<SellerSettingsResponse>(apiEndpoints.seller.settings, data)
 	return response.data
 }

@@ -25,12 +25,10 @@ import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { useUserStore } from '@/store'
 import { useUpdateProfile } from '@/hooks/use-setup-profile'
+import { useGetSellerSettings, useUpdateSellerSettings } from '@/hooks/use-seller'
 import { toast } from 'react-toastify'
 import routes from '@/configs/routes'
 import Link from 'next/link'
-
-// Settings storage key
-const SELLER_SETTINGS_KEY = 'bookverse-seller-settings'
 
 // Types for settings
 interface ShopSettings {
@@ -104,31 +102,39 @@ const defaultSettings: SellerSettings = {
 }
 
 const SettingsTab = () => {
-	const { user, setUser } = useUserStore()
+	const { user } = useUserStore()
 	const updateProfileMutation = useUpdateProfile()
+	const updateSellerSettingsMutation = useUpdateSellerSettings()
+	const { data: sellerSettingsData } = useGetSellerSettings()
 	const [settings, setSettings] = useState<SellerSettings>(defaultSettings)
 	const [isSaving, setIsSaving] = useState(false)
 	const [hasChanges, setHasChanges] = useState(false)
 
-	// Load settings from localStorage on mount
+	// Load settings from backend API on mount
 	useEffect(() => {
-		const saved = localStorage.getItem(SELLER_SETTINGS_KEY)
-		if (saved) {
-			try {
-				const parsed = JSON.parse(saved)
-				setSettings(prev => ({
-					...prev,
-					...parsed,
-					shop: { ...prev.shop, ...parsed.shop },
-					shipping: { ...prev.shipping, ...parsed.shipping },
-					notifications: { ...prev.notifications, ...parsed.notifications },
-					privacy: { ...prev.privacy, ...parsed.privacy },
-				}))
-			} catch (e) {
-				console.error('Failed to parse settings:', e)
-			}
-		} else if (user) {
-			// Initialize with user data if available
+		if (sellerSettingsData?.result) {
+			const backendSettings = sellerSettingsData.result
+			setSettings(prev => ({
+				...prev,
+				// Merge backend shipping settings with defaults
+				shipping: {
+					...prev.shipping,
+					...(backendSettings.shipping as Partial<ShippingSettings> || {}),
+				},
+				// Merge backend notification settings with defaults
+				notifications: {
+					...prev.notifications,
+					...(backendSettings.notifications as Partial<NotificationSettings> || {}),
+				},
+				// Merge backend privacy settings with defaults
+				privacy: {
+					...prev.privacy,
+					...(backendSettings.privacy as Partial<PrivacySettings> || {}),
+				},
+			}))
+		}
+		// Initialize shop with user profile data
+		if (user) {
 			setSettings(prev => ({
 				...prev,
 				shop: {
@@ -138,7 +144,7 @@ const SettingsTab = () => {
 				},
 			}))
 		}
-	}, [user])
+	}, [sellerSettingsData, user])
 
 	// Track changes
 	const updateSettings = <K extends keyof SellerSettings>(
@@ -164,17 +170,16 @@ const SettingsTab = () => {
 				phoneNumber: settings.shop.contactPhone || undefined,
 			})
 			
-			// Save seller-specific settings to localStorage
-			// (shipping, notifications, privacy - not in backend yet)
-			localStorage.setItem(SELLER_SETTINGS_KEY, JSON.stringify({
+			// Save seller-specific settings to backend API
+			await updateSellerSettingsMutation.mutateAsync({
 				shipping: settings.shipping,
 				notifications: settings.notifications,
 				privacy: settings.privacy,
-			}))
+			})
 
 			toast.success('Settings saved successfully!')
 			setHasChanges(false)
-		} catch (error) {
+		} catch {
 			toast.error('Failed to save settings')
 		} finally {
 			setIsSaving(false)

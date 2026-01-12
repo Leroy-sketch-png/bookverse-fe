@@ -84,6 +84,7 @@ export const apiEndpoints = {
 		orders: '/seller/orders',
 		order: (id: number) => `/seller/orders/${id}`,
 		orderStatus: (id: number) => `/seller/orders/${id}/status`,
+		settings: '/seller/settings', // GET/PATCH seller settings
 		pro: {
 			apply: '/seller/pro-application',
 			status: '/seller/pro-application',

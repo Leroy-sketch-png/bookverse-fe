@@ -226,10 +226,30 @@ export function useBulkUploadBooks() {
 	return useMutation({
 		mutationFn: bulkUploadBooks,
 		onSuccess: data => {
-			const count = data.result?.successCount || 0
-			toast.success(`Successfully uploaded ${count} books!`)
+			const successCount = data.result?.successCount || 0
+			const failureCount = data.result?.failureCount || 0
+			
+			if (failureCount === 0) {
+				// All succeeded
+				toast.success(`Successfully uploaded ${successCount} books!`)
+			} else if (successCount === 0) {
+				// All failed
+				const firstError = data.result?.errors?.[0]?.message || 'Unknown error'
+				toast.error(`Upload failed. ${firstError}`)
+			} else {
+				// Partial success - show both counts
+				toast.warn(
+					`Uploaded ${successCount} books successfully. ${failureCount} failed.`,
+					{ autoClose: 5000 }
+				)
+			}
+			
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
-			router.push(routes.seller.listings)
+			
+			// Only redirect if at least some books were uploaded
+			if (successCount > 0) {
+				router.push(routes.seller.listings)
+			}
 		},
 		onError: error => handleAxiosError(error),
 	})
@@ -350,6 +370,33 @@ export function useRequestPayout() {
 			toast.success('Payout request submitted successfully!')
 			queryClient.invalidateQueries({ queryKey: queryKeys.seller.balance })
 			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.payoutHistory] })
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Seller Settings Hooks (F2 Backend Migration - Jan 2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { SellerSettingsUpdateRequest } from '@/lib/@types/seller.type'
+import { getSellerSettings, updateSellerSettings } from '@/services/seller'
+
+export function useGetSellerSettings() {
+	return useQuery({
+		queryKey: queryKeys.seller.settings,
+		queryFn: getSellerSettings,
+	})
+}
+
+export function useUpdateSellerSettings() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: (data: SellerSettingsUpdateRequest) => updateSellerSettings(data),
+		onSuccess: () => {
+			toast.success('Settings saved successfully!')
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.settings })
 		},
 		onError: error => handleAxiosError(error),
 	})

@@ -182,12 +182,15 @@ const CreatePromotionPage = () => {
 								min={5}
 								max={90}
 								value={formData.value}
-								onChange={e =>
+								onChange={e => {
+									// Clamp value between 0 and 100 to prevent invalid input
+									let value = parseInt(e.target.value) || 0
+									value = Math.max(0, Math.min(100, value))
 									setFormData({
 										...formData,
-										value: parseInt(e.target.value) || 0,
+										value,
 									})
-								}
+								}}
 								className={errors.value ? 'border-red-500' : ''}
 							/>
 							<span className='text-muted-foreground text-2xl font-bold'>
