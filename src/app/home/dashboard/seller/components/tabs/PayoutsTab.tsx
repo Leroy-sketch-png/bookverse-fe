@@ -46,7 +46,7 @@ import {
 import { formatCurrency, cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import type { PayoutStatus } from '@/lib/@types/seller.type'
-import Loading from '@/components/ui/loading'
+import { PayoutsTabSkeleton, PayoutsHistoryTableSkeleton } from './PayoutsSkeleton'
 import ConnectOnboardingCard from './ConnectOnboardingCard'
 
 const statusConfig: Record<PayoutStatus, { label: string; color: string; icon: typeof Clock }> = {
@@ -86,7 +86,7 @@ const PayoutsTab = () => {
 	}
 
 	if (balanceLoading) {
-		return <Loading />
+		return <PayoutsTabSkeleton />
 	}
 
 	return (
@@ -294,7 +294,7 @@ const PayoutsTab = () => {
 
 			{/* Payout History Table */}
 			{historyLoading ? (
-				<Loading />
+				<PayoutsHistoryTableSkeleton />
 			) : payouts.length === 0 ? (
 				<Card>
 					<CardContent className='py-12 text-center'>

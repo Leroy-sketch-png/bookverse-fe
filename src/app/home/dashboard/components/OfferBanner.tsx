@@ -3,8 +3,57 @@
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
+// Banner configuration - can be driven by API/CMS in future
+const BANNER_CONFIG = {
+	// Badge settings
+	badge: {
+		text: process.env.NEXT_PUBLIC_BANNER_BADGE || 'Featured collection',
+		show: true,
+	},
+	// Main content
+	title: process.env.NEXT_PUBLIC_BANNER_TITLE || 'Discover Your Next',
+	titleHighlight: process.env.NEXT_PUBLIC_BANNER_HIGHLIGHT || 'Favorite',
+	titleSuffix: 'Book',
+	description:
+		process.env.NEXT_PUBLIC_BANNER_DESCRIPTION ||
+		"Great books you'll love. Browse our featured collections crafted just for BookVerse readers.",
+	// CTA
+	ctaText: process.env.NEXT_PUBLIC_BANNER_CTA || 'Explore Books',
+	ctaLink: process.env.NEXT_PUBLIC_BANNER_CTA_LINK || '/home/dashboard/discover',
+	// Discount badge
+	discount: {
+		text: process.env.NEXT_PUBLIC_BANNER_DISCOUNT || '−25%',
+		show: process.env.NEXT_PUBLIC_BANNER_DISCOUNT_SHOW !== 'false', // Default true
+	},
+	// Featured books (could be fetched from API)
+	books: [
+		{
+			src: '/images/books/it/clean-coder.jpg',
+			alt: 'Clean Code',
+			position: 'left-0 top-6 rotate-[-12deg] opacity-90',
+			size: { width: 120, height: 170 },
+			zIndex: '',
+		},
+		{
+			src: '/images/books/it/pragmatic-programmer.jpg',
+			alt: 'Pragmatic Programmer',
+			position: 'left-16 top-2 rotate-[-2deg]',
+			size: { width: 130, height: 180 },
+			zIndex: 'z-10',
+		},
+		{
+			src: '/images/books/it/refactoring.jpg',
+			alt: 'Refactoring',
+			position: 'left-32 top-10 rotate-[10deg]',
+			size: { width: 120, height: 170 },
+			zIndex: '',
+		},
+	],
+}
+
 const OfferBanner = () => {
 	const router = useRouter()
+	const config = BANNER_CONFIG
 
 	return (
 		<div
@@ -21,21 +70,22 @@ const OfferBanner = () => {
 			<div className='relative z-10 flex flex-col md:flex-row items-center justify-between gap-8'>
 				{/* Left content */}
 				<div className='flex-1'>
-					<div className='inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 backdrop-blur rounded-full mb-4'>
-						<span className='w-2 h-2 bg-yellow-400 rounded-full animate-pulse' />
-						<span className='text-sm font-semibold text-white tracking-wide'>
-							Featured collection
-						</span>
-					</div>
+					{config.badge.show && (
+						<div className='inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 backdrop-blur rounded-full mb-4'>
+							<span className='w-2 h-2 bg-yellow-400 rounded-full animate-pulse' />
+							<span className='text-sm font-semibold text-white tracking-wide'>
+								{config.badge.text}
+							</span>
+						</div>
+					)}
 
 					<h3 className='text-3xl font-extrabold text-white leading-tight mb-2'>
-						Discover Your Next <span className='text-yellow-300'>Favorite</span> Book
+						{config.title}{' '}
+						<span className='text-yellow-300'>{config.titleHighlight}</span>{' '}
+						{config.titleSuffix}
 					</h3>
 
-					<p className='text-white/90 max-w-lg mb-6'>
-						Great books you&apos;ll love. Browse our featured collections
-						crafted just for BookVerse readers.
-					</p>
+					<p className='text-white/90 max-w-lg mb-6'>{config.description}</p>
 
 					<button
 						className='
@@ -46,9 +96,9 @@ const OfferBanner = () => {
             hover:scale-[1.03]
             transition-all cursor-pointer
           '
-						onClick={() => router.push('/home/dashboard/discover')}
+						onClick={() => router.push(config.ctaLink)}
 					>
-						Explore Books
+						{config.ctaText}
 						<svg
 							className='w-4 h-4 group-hover:translate-x-1 transition-transform'
 							fill='none'
@@ -70,45 +120,30 @@ const OfferBanner = () => {
 					{/* Glow */}
 					<div className='absolute inset-0 bg-white/20 rounded-2xl blur-xl scale-110' />
 
-					{/* Book 1 (back) */}
-					<div className='absolute left-0 top-6 rotate-[-12deg] opacity-90'>
-						<Image
-							src='/images/books/it/clean-coder.jpg'
-							alt='Clean Code'
-							width={120}
-							height={170}
-							className='rounded-lg shadow-lg'
-						/>
-					</div>
-
-					{/* Book 2 (middle) */}
-					<div className='absolute left-16 top-2 rotate-[-2deg] z-10'>
-						<Image
-							src='/images/books/it/pragmatic-programmer.jpg'
-							alt='Pragmatic Programmer'
-							width={130}
-							height={180}
-							className='rounded-lg shadow-xl'
-						/>
-					</div>
-
-					<div className='absolute left-32 top-10 rotate-[10deg]'>
-						<Image
-							src='/images/books/it/refactoring.jpg'
-							alt='Refactoring'
-							width={120}
-							height={170}
-							className='rounded-lg shadow-lg'
-						/>
-					</div>
+					{config.books.map((book, index) => (
+						<div
+							key={index}
+							className={`absolute ${book.position} ${book.zIndex}`}
+						>
+							<Image
+								src={book.src}
+								alt={book.alt}
+								width={book.size.width}
+								height={book.size.height}
+								className='rounded-lg shadow-lg'
+							/>
+						</div>
+					))}
 
 					{/* Discount badge */}
-					<div
-						className='absolute -top-1 right-11 bg-red-500 text-white 
+					{config.discount.show && (
+						<div
+							className='absolute -top-1 right-11 bg-red-500 text-white 
 				text-xs font-bold px-3 py-1 rounded-full shadow-lg z-10'
-					>
-						−25%
-					</div>
+						>
+							{config.discount.text}
+						</div>
+					)}
 				</div>
 			</div>
 		</div>

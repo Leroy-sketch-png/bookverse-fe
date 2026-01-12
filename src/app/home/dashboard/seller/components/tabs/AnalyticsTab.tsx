@@ -20,8 +20,11 @@ import {
 	useGetTopProducts,
 	useGetSellerOrdersPaginated,
 } from '@/hooks/use-seller'
-import { LoadingButton } from '@/components/ui/loading-button'
-import { Skeleton } from '@/components/ui/skeleton'
+import {
+	AnalyticsStatsSkeleton,
+	RecentOrdersListSkeleton,
+	TopProductsListSkeleton,
+} from './AnalyticsSkeleton'
 
 const AnalyticsTab = () => {
 	const { user } = useUserStore()
@@ -126,9 +129,7 @@ const AnalyticsTab = () => {
 			)}
 
 			{isLoading ? (
-				<div className='flex justify-center py-12'>
-					<LoadingButton text='Loading stats...' />
-				</div>
+				<AnalyticsStatsSkeleton />
 			) : (
 				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
 					<div className='bg-card p-4 rounded-lg shadow-sm border border-border flex items-center justify-between'>
@@ -238,23 +239,7 @@ const AnalyticsTab = () => {
 					</div>
 					<div className='space-y-3'>
 						{isLoadingOrders ? (
-							<>
-								{[1, 2, 3].map(i => (
-									<div
-										key={i}
-										className='flex items-center justify-between p-3 rounded-lg border border-border'
-									>
-										<div className='space-y-2'>
-											<Skeleton className='h-4 w-20' />
-											<Skeleton className='h-3 w-24' />
-										</div>
-										<div className='space-y-2 text-right'>
-											<Skeleton className='h-4 w-16 ml-auto' />
-											<Skeleton className='h-3 w-12 ml-auto' />
-										</div>
-									</div>
-								))}
-							</>
+							<RecentOrdersListSkeleton rows={3} />
 						) : recentOrders.length === 0 ? (
 							<div className='text-center py-8 text-muted-foreground'>
 								<Package className='h-8 w-8 mx-auto mb-2' />
@@ -301,21 +286,7 @@ const AnalyticsTab = () => {
 					</div>
 					<div className='space-y-3'>
 						{isLoadingProducts ? (
-							<>
-								{[1, 2, 3].map(i => (
-									<div
-										key={i}
-										className='flex items-center gap-3 p-3 rounded-lg border border-border'
-									>
-										<Skeleton className='h-12 w-10 rounded' />
-										<div className='flex-1 space-y-2'>
-											<Skeleton className='h-4 w-32' />
-											<Skeleton className='h-3 w-20' />
-										</div>
-										<Skeleton className='h-4 w-16' />
-									</div>
-								))}
-							</>
+							<TopProductsListSkeleton rows={3} />
 						) : topProducts.length === 0 ? (
 							<div className='text-center py-8 text-muted-foreground'>
 								<ShoppingBag className='h-8 w-8 mx-auto mb-2' />
