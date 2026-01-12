@@ -26,7 +26,7 @@ export function OfflineBanner() {
 		>
 			<WifiOff className="w-5 h-5" />
 			<span className="font-medium">
-				You're offline. Some features may be unavailable.
+				You&apos;re offline. Some features may be unavailable.
 			</span>
 			<button
 				onClick={() => window.location.reload()}

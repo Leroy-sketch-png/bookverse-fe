@@ -91,7 +91,7 @@ export default function RevenueChart({
 				borderWidth: 1,
 				callbacks: {
 					label: (context: TooltipItem<'line'>) => {
-						const value = context.parsed.y
+						const value = context.parsed.y ?? 0
 						const index = context.dataIndex
 						const orders = revenueData?.data[index]?.orders || 0
 						return [`Revenue: ${value.toLocaleString()} đ`, `Orders: ${orders}`]

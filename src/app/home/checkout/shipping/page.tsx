@@ -84,7 +84,7 @@ export default function ShippingPage() {
 				setSelectedAddressId(addresses[0].id)
 			}
 		}
-		// eslint-disable-next-line react-hooks-exhaustive-deps
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addresses])
 
 	// Sync with session

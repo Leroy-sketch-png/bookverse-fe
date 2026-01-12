@@ -54,19 +54,19 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 				className,
 			)}
 		>
-			{/* Cover */}
-			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-slate-100'>
+			{/* Cover - 2:3 aspect ratio for book covers */}
+			<div className='relative aspect-[2/3] rounded-t-2xl overflow-hidden bg-slate-100'>
 				<Image
 					src={coverImage}
 					alt={listing.book?.title || 'Book'}
 					fill
-					className='object-cover transition-transform duration-300 hover:scale-105'
+					className='object-contain transition-transform duration-300 hover:scale-105'
 					onError={() => setImgError(true)}
 				/>
 
-				{/* Stock Badge */}
+				{/* Stock Badge - positioned to not overlap title */}
 				{listing.quantity <= 3 && listing.quantity > 0 && (
-					<span className='absolute top-3 left-3 z-10 bg-amber-500 text-white text-xs font-semibold px-2 py-1 rounded-full'>
+					<span className='absolute top-2 left-2 z-10 bg-amber-500 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-sm'>
 						Only {listing.quantity} left
 					</span>
 				)}

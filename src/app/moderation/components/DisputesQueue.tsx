@@ -442,7 +442,7 @@ export default function DisputesQueue() {
                             {/* Description */}
                             <div>
                                 <h4 className='text-sm font-medium text-white mb-2'>
-                                    Buyer's Description
+                                    Buyer&apos;s Description
                                 </h4>
                                 <p className='text-slate-300 bg-slate-900/50 rounded-lg p-4'>
                                     {selectedDispute.description}
@@ -453,7 +453,7 @@ export default function DisputesQueue() {
                             {selectedDispute.sellerResponse && (
                                 <div>
                                     <h4 className='text-sm font-medium text-white mb-2'>
-                                        Seller's Response
+                                        Seller&apos;s Response
                                     </h4>
                                     <p className='text-slate-300 bg-slate-900/50 rounded-lg p-4'>
                                         {selectedDispute.sellerResponse}

@@ -109,11 +109,11 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 				className='sticky top-0 z-50 bg-white backdrop-blur-md border-b border-slate-200'
 				style={{ height: 'var(--header-height)' }}
 			>
-				<div className='flex items-center justify-between px-6 py-4 relative'>
+				<div className='max-w-7xl mx-auto flex items-center justify-between px-6 py-4 relative'>
 					<Logo />
 
 					{/* Desktop Nav */}
-					<nav className='items-center md:gap-10 gap-8 md:flex hidden'>
+						<nav className='items-center gap-6 md:flex hidden'>
 						{navItems.map(item => {
 							const Icon = item.icon
 							const active = isActive(item.href, item.exact)
@@ -193,7 +193,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			</header>
 
 			<main className='flex-1'>
-				<div className='mx-auto px-6'>{children}</div>
+				<div className='max-w-7xl mx-auto px-6'>{children}</div>
 			</main>
 		</div>
 	)

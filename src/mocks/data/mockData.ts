@@ -1,4 +1,5 @@
-// @ts-nocheck
+// @ts-nocheck - Mock data for development only, types intentionally loose
+/* eslint-disable @typescript-eslint/ban-ts-comment, @typescript-eslint/no-explicit-any */
 // Mock data for BookVerse API
 
 import {
@@ -207,7 +208,7 @@ export const mockCategories = [
 
 export const mockSellers: SellerProfile[] = [
 	{
-		id: 'seller_01',
+		id: 1,
 		username: 'bookworld',
 		displayName: 'BookWorld Store',
 		avatarUrl: 'https://i.pravatar.cc/100?img=12',
@@ -232,7 +233,7 @@ export const mockSellers: SellerProfile[] = [
 		},
 	},
 	{
-		id: 'seller_02',
+		id: 2,
 		username: 'fantasyhub',
 		displayName: 'Fantasy Hub',
 		avatarUrl: 'https://i.pravatar.cc/100?img=32',
@@ -253,7 +254,7 @@ export const mockSellers: SellerProfile[] = [
 		},
 	},
 	{
-		id: 'seller_03',
+		id: 3,
 		username: 'officialbooks',
 		displayName: 'Official Book Store',
 		avatarUrl: 'https://i.pravatar.cc/100?img=48',

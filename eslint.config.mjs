@@ -18,6 +18,7 @@ const eslintConfig = [
 			'out/**',
 			'build/**',
 			'next-env.d.ts',
+			'src/mocks/**', // Mock files are dev-only, exempt from strict typing
 		],
 	},
 	{

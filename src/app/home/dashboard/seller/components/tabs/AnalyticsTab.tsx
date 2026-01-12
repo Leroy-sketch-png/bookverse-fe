@@ -68,17 +68,17 @@ const AnalyticsTab = () => {
 	}
 
 	// Helper to get status styling
-	const getStatusClass = (
-		status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled',
-	) => {
-		const classes = {
-			pending: 'text-yellow-600',
-			processing: 'text-blue-600',
-			shipped: 'text-purple-600',
-			delivered: 'text-green-600',
-			cancelled: 'text-red-600',
+	const getStatusClass = (status: string) => {
+		const classes: Record<string, string> = {
+			PENDING: 'text-yellow-600',
+			CONFIRMED: 'text-blue-500',
+			PROCESSING: 'text-blue-600',
+			SHIPPED: 'text-purple-600',
+			DELIVERED: 'text-green-600',
+			CANCELLED: 'text-red-600',
+			REFUNDED: 'text-orange-600',
 		}
-		return classes[status]
+		return classes[status] || 'text-gray-600'
 	}
 
 	return (

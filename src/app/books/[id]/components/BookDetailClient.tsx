@@ -437,7 +437,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 								{listing.book.firstLine && (
 									<blockquote className='relative border-l-4 border-sky-300 pl-6 py-2 bg-sky-50/50 rounded-r-lg'>
 										<p className='text-lg italic text-gray-700'>
-											"{listing.book.firstLine}"
+											&ldquo;{listing.book.firstLine}&rdquo;
 										</p>
 										<cite className='text-sm text-gray-500 mt-2 block'>
 											— Opening line

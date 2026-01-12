@@ -25,27 +25,27 @@ const BANNER_CONFIG = {
 		text: process.env.NEXT_PUBLIC_BANNER_DISCOUNT || '−25%',
 		show: process.env.NEXT_PUBLIC_BANNER_DISCOUNT_SHOW !== 'false', // Default true
 	},
-	// Featured books (could be fetched from API)
+	// Featured books (could be fetched from API) - scaled up for visual balance
 	books: [
 		{
 			src: '/images/books/it/clean-coder.jpg',
 			alt: 'Clean Code',
-			position: 'left-0 top-6 rotate-[-12deg] opacity-90',
-			size: { width: 120, height: 170 },
+			position: 'left-0 top-4 rotate-[-12deg] opacity-90',
+			size: { width: 140, height: 200 },
 			zIndex: '',
 		},
 		{
 			src: '/images/books/it/pragmatic-programmer.jpg',
 			alt: 'Pragmatic Programmer',
-			position: 'left-16 top-2 rotate-[-2deg]',
-			size: { width: 130, height: 180 },
+			position: 'left-20 top-0 rotate-[-2deg]',
+			size: { width: 150, height: 210 },
 			zIndex: 'z-10',
 		},
 		{
 			src: '/images/books/it/refactoring.jpg',
 			alt: 'Refactoring',
-			position: 'left-32 top-10 rotate-[10deg]',
-			size: { width: 120, height: 170 },
+			position: 'left-40 top-6 rotate-[10deg]',
+			size: { width: 140, height: 200 },
 			zIndex: '',
 		},
 	],
@@ -67,9 +67,9 @@ const OfferBanner = () => {
 			<div className='absolute -top-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl' />
 			<div className='absolute -bottom-20 -right-20 w-72 h-72 bg-black/10 rounded-full blur-3xl' />
 
-			<div className='relative z-10 flex flex-col md:flex-row items-center justify-between gap-8'>
+			<div className='relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center'>
 				{/* Left content */}
-				<div className='flex-1'>
+				<div>
 					{config.badge.show && (
 						<div className='inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 backdrop-blur rounded-full mb-4'>
 							<span className='w-2 h-2 bg-yellow-400 rounded-full animate-pulse' />
@@ -115,8 +115,8 @@ const OfferBanner = () => {
 					</button>
 				</div>
 
-				{/* Right books stack */}
-				<div className='relative w-[260px] h-[200px] flex-shrink-0 md:block hidden'>
+				{/* Right books stack - scaled up for better visual balance */}
+				<div className='relative w-full h-[220px] flex-shrink-0 md:block hidden'>
 					{/* Glow */}
 					<div className='absolute inset-0 bg-white/20 rounded-2xl blur-xl scale-110' />
 

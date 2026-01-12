@@ -1,4 +1,5 @@
-// @ts-nocheck
+// @ts-nocheck - Mock handlers for development only
+/* eslint-disable @typescript-eslint/ban-ts-comment, @typescript-eslint/no-explicit-any */
 import { http, HttpResponse } from 'msw'
 import { wrapResponse, delay, notFoundResponse } from '../utils'
 import { mockBooks } from '../data/mockData'
