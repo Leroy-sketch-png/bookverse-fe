@@ -85,6 +85,16 @@ export const rejectProApplication = async (
 import { PayoutResponse, PayoutsListResponse } from '@/lib/@types/seller.type'
 
 /**
+ * Get pending payouts count for badge display.
+ */
+export const getPendingPayoutCount = async (): Promise<{ count: number }> => {
+	const response = await api.get<{ code: number; result: { count: number } }>(
+		apiEndpoints.admin.payouts.pendingCount,
+	)
+	return response.data.result
+}
+
+/**
  * Get pending payouts for admin approval.
  */
 export const getPendingPayouts = async (
@@ -109,11 +119,28 @@ export const approvePayout = async (payoutId: number): Promise<PayoutResponse> =
 }
 
 /**
- * Reject a payout request.
+ * Reject a payout request with mandatory reason for seller transparency.
  */
-export const rejectPayout = async (payoutId: number): Promise<PayoutResponse> => {
+export const rejectPayout = async (payoutId: number, reason: string): Promise<PayoutResponse> => {
 	const response = await api.post<PayoutResponse>(
 		apiEndpoints.admin.payouts.reject(payoutId),
+		{ reason },
+	)
+	return response.data
+}
+
+/**
+ * Get payout history for a specific seller (admin only).
+ * Used to view a seller's complete payout history from the admin payouts tab.
+ */
+export const getSellerPayoutHistory = async (
+	sellerId: number,
+	page = 1,
+	limit = 10,
+): Promise<PayoutsListResponse> => {
+	const response = await api.get<PayoutsListResponse>(
+		apiEndpoints.admin.payouts.sellerHistory(sellerId),
+		{ params: { page, limit } },
 	)
 	return response.data
 }

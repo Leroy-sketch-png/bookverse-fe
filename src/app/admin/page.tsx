@@ -15,19 +15,39 @@ import PayoutsTab from './components/PayoutsTab'
 import UsersTab from './components/UsersTab'
 import { LayoutDashboard, FileCheck, ArrowLeft, Wallet, Users } from 'lucide-react'
 import Link from 'next/link'
+import { usePendingPayoutCount } from '@/hooks/use-admin'
 
 type AdminTab = 'overview' | 'pro-applications' | 'payouts' | 'users'
 
 function AdminDashboardContent() {
 	const searchParams = useSearchParams()
-	const tabParam = searchParams.get('tab')
+	const router = useRouter()
+	const tabParam = searchParams.get('tab') as AdminTab | null
 	const [activeTab, setActiveTab] = useState<AdminTab>(
-		(tabParam as AdminTab) || 'overview',
+		tabParam || 'overview',
 	)
 
 	const { user } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
-	const router = useRouter()
+	
+	// Get pending payout count for badge
+	const { data: pendingPayoutData } = usePendingPayoutCount()
+	const pendingPayoutCount = pendingPayoutData?.count ?? 0
+
+	// Sync URL when tab changes
+	const handleTabChange = (tab: AdminTab) => {
+		setActiveTab(tab)
+		const url = tab === 'overview' ? '/admin' : `/admin?tab=${tab}`
+		router.replace(url, { scroll: false })
+	}
+
+	// Sync state when URL changes (e.g., back/forward navigation)
+	useEffect(() => {
+		const urlTab = tabParam || 'overview'
+		if (urlTab !== activeTab) {
+			setActiveTab(urlTab)
+		}
+	}, [tabParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
@@ -42,11 +62,11 @@ function AdminDashboardContent() {
 		return <NotFoundPage />
 	}
 
-	const tabs: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] =
+	const tabs: { id: AdminTab; label: string; icon: typeof LayoutDashboard; badge?: number }[] =
 		[
 			{ id: 'overview', label: 'Overview', icon: LayoutDashboard },
 			{ id: 'pro-applications', label: 'PRO Applications', icon: FileCheck },
-			{ id: 'payouts', label: 'Payouts', icon: Wallet },
+			{ id: 'payouts', label: 'Payouts', icon: Wallet, badge: pendingPayoutCount },
 			{ id: 'users', label: 'Users', icon: Users },
 		]
 
@@ -91,7 +111,7 @@ function AdminDashboardContent() {
 							return (
 								<button
 									key={tab.id}
-									onClick={() => setActiveTab(tab.id)}
+									onClick={() => handleTabChange(tab.id)}
 									className={`
                     relative px-4 py-3 text-sm font-medium transition-colors
                     flex items-center gap-2
@@ -104,6 +124,11 @@ function AdminDashboardContent() {
 								>
 									<Icon className='w-4 h-4' />
 									{tab.label}
+									{tab.badge && tab.badge > 0 && (
+										<span className='ml-1 px-1.5 py-0.5 text-xs font-semibold bg-amber-500 text-slate-900 rounded-full min-w-[20px] text-center'>
+											{tab.badge > 99 ? '99+' : tab.badge}
+										</span>
+									)}
 									{isActive && (
 										<span className='absolute bottom-0 left-0 right-0 h-0.5 bg-sky-500' />
 									)}

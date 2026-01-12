@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { usePlatformStats } from '@/hooks/use-admin'
 import {
 	Users,
@@ -14,16 +15,54 @@ import {
 	Shield,
 	Scale,
 	UserCheck,
-	Loader2,
+	Calendar,
 } from 'lucide-react'
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from '@/components/ui/select'
+import { Skeleton } from '@/components/ui/skeleton'
+
+const PERIOD_OPTIONS = [
+	{ value: '7', label: 'Last 7 days' },
+	{ value: '30', label: 'Last 30 days' },
+	{ value: '90', label: 'Last 90 days' },
+	{ value: '365', label: 'Last year' },
+]
 
 export default function StatsOverview() {
-	const { data, isLoading, error } = usePlatformStats(30)
+	const [period, setPeriod] = useState('30')
+	const { data, isLoading, error } = usePlatformStats(parseInt(period, 10))
 
 	if (isLoading) {
 		return (
-			<div className='flex items-center justify-center py-20'>
-				<Loader2 className='w-8 h-8 animate-spin text-slate-400' />
+			<div className='space-y-8'>
+				{/* Period selector skeleton */}
+				<div className='flex items-center gap-2'>
+					<Skeleton className='h-10 w-36 bg-slate-700 rounded-md' />
+				</div>
+				{/* Primary stats grid skeleton */}
+				<div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
+					{[1, 2, 3, 4].map((i) => (
+						<div key={i} className='bg-slate-800/50 border border-slate-700/50 rounded-xl p-6'>
+							<Skeleton className='h-4 w-24 bg-slate-700 mb-3' />
+							<Skeleton className='h-8 w-20 bg-slate-700 mb-2' />
+							<Skeleton className='h-3 w-16 bg-slate-700' />
+						</div>
+					))}
+				</div>
+				{/* Secondary stats grid skeleton */}
+				<div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
+					{[1, 2, 3, 4].map((i) => (
+						<div key={i} className='bg-slate-800/50 border border-slate-700/50 rounded-xl p-4'>
+							<Skeleton className='h-3 w-20 bg-slate-700 mb-2' />
+							<Skeleton className='h-6 w-16 bg-slate-700' />
+						</div>
+					))}
+				</div>
 			</div>
 		)
 	}
@@ -54,6 +93,26 @@ export default function StatsOverview() {
 
 	return (
 		<div className='space-y-8'>
+			{/* Period Selector */}
+			<div className='flex items-center justify-between'>
+				<h2 className='text-lg font-semibold text-white'>Platform Overview</h2>
+				<div className='flex items-center gap-2'>
+					<Calendar className='w-4 h-4 text-slate-400' />
+					<Select value={period} onValueChange={setPeriod}>
+						<SelectTrigger className='w-40 bg-slate-800 border-slate-700 text-white'>
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							{PERIOD_OPTIONS.map(opt => (
+								<SelectItem key={opt.value} value={opt.value}>
+									{opt.label}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				</div>
+			</div>
+
 			{/* Main Stats Grid */}
 			<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
 				{/* Users Card */}

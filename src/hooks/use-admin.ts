@@ -10,8 +10,10 @@ import {
 	getPlatformStats,
 	rejectProApplication,
 	getPendingPayouts,
+	getPendingPayoutCount,
 	approvePayout,
 	rejectPayout,
+	getSellerPayoutHistory,
 	getUsers,
 	assignRole,
 	removeRole,
@@ -97,6 +99,14 @@ export function usePendingPayouts(page: number = 1, limit: number = 10) {
 	})
 }
 
+export function usePendingPayoutCount() {
+	return useQuery({
+		queryKey: ['admin', 'payouts', 'pending-count'],
+		queryFn: getPendingPayoutCount,
+		staleTime: 60 * 1000, // 1 minute
+	})
+}
+
 export function useApprovePayout() {
 	const queryClient = useQueryClient()
 
@@ -115,13 +125,26 @@ export function useRejectPayout() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
-		mutationFn: (payoutId: number) => rejectPayout(payoutId),
+		mutationFn: ({ payoutId, reason }: { payoutId: number; reason: string }) => 
+			rejectPayout(payoutId, reason),
 		onSuccess: () => {
 			toast.success('Payout request rejected.')
 			queryClient.invalidateQueries({ queryKey: ['admin', 'payouts'] })
 			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
 		},
 		onError: (error: any) => handleAxiosError(error),
+	})
+}
+
+/**
+ * Get payout history for a specific seller (admin only).
+ * Used in PayoutsTab when clicking on a seller to view their full payout history.
+ */
+export function useSellerPayoutHistory(sellerId: number | null, page = 1, limit = 10) {
+	return useQuery({
+		queryKey: ['admin', 'seller-payouts', sellerId, page, limit],
+		queryFn: () => getSellerPayoutHistory(sellerId!, page, limit),
+		enabled: sellerId !== null,
 	})
 }
 

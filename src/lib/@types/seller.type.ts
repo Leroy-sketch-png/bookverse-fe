@@ -346,6 +346,7 @@ export type Payout = {
 	externalReference: string | null
 	createdAt: string
 	paidAt: string | null
+	rejectionReason?: string | null  // Admin-provided reason when payout is rejected
 	// Seller info (populated for admin view)
 	sellerId?: number
 	sellerUsername?: string

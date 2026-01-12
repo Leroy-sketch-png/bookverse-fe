@@ -134,7 +134,8 @@ export interface AdminUser {
 	username: string
 	email: string
 	enabled: boolean
-	roles: { id: number; name: RoleName }[]
+	isVerified: boolean
+	roles: RoleName[]  // Backend returns role name strings directly
 	profile?: {
 		displayName?: string
 		avatarUrl?: string

@@ -14,6 +14,10 @@ import {
 	Ban,
 	Check,
 	Loader2,
+	Eye,
+	Mail,
+	Calendar,
+	ShieldCheck,
 } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
@@ -40,6 +44,13 @@ import {
 	AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+} from '@/components/ui/dialog'
+import {
 	Select,
 	SelectContent,
 	SelectItem,
@@ -47,6 +58,7 @@ import {
 	SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { Checkbox } from '@/components/ui/checkbox'
 
 import {
 	useAdminUsers,
@@ -70,6 +82,10 @@ export default function UsersTab() {
 	const [search, setSearch] = useState('')
 	const [searchInput, setSearchInput] = useState('')
 	const [roleFilter, setRoleFilter] = useState<RoleName | 'all'>('all')
+	
+	// F10: Bulk selection
+	const [selectedUsers, setSelectedUsers] = useState<Set<number>>(new Set())
+	const [bulkActionInProgress, setBulkActionInProgress] = useState(false)
 
 	// Dialogs
 	const [suspendDialog, setSuspendDialog] = useState<{ open: boolean; user: AdminUser | null }>({
@@ -87,6 +103,7 @@ export default function UsersTab() {
 		action: 'add' | 'remove'
 		role: RoleName | null
 	}>({ open: false, user: null, action: 'add', role: null })
+	const [detailUser, setDetailUser] = useState<AdminUser | null>(null)
 
 	const { data, isLoading, error } = useAdminUsers({
 		page,
@@ -145,6 +162,66 @@ export default function UsersTab() {
 		}
 	}
 
+	// F10: Bulk selection helpers
+	const users = data?.result?.data || []
+	const meta = data?.result?.meta
+	
+	const toggleUserSelection = (userId: number) => {
+		setSelectedUsers(prev => {
+			const next = new Set(prev)
+			if (next.has(userId)) {
+				next.delete(userId)
+			} else {
+				next.add(userId)
+			}
+			return next
+		})
+	}
+	
+	const toggleSelectAll = () => {
+		if (selectedUsers.size === users.length) {
+			setSelectedUsers(new Set())
+		} else {
+			setSelectedUsers(new Set(users.map(u => u.id)))
+		}
+	}
+	
+	const clearSelection = () => setSelectedUsers(new Set())
+	
+	const handleBulkSuspend = async () => {
+		if (selectedUsers.size === 0) return
+		setBulkActionInProgress(true)
+		
+		const usersToSuspend = users.filter(u => selectedUsers.has(u.id) && u.enabled)
+		for (const user of usersToSuspend) {
+			try {
+				await suspendUserMutation.mutateAsync({ userId: user.id, reason: 'Bulk action by admin' })
+			} catch {
+				// Continue with remaining
+			}
+		}
+		
+		setBulkActionInProgress(false)
+		clearSelection()
+	}
+	
+	const handleBulkReactivate = async () => {
+		if (selectedUsers.size === 0) return
+		setBulkActionInProgress(true)
+		
+		const usersToReactivate = users.filter(u => selectedUsers.has(u.id) && !u.enabled)
+		for (const user of usersToReactivate) {
+			try {
+				await reactivateUserMutation.mutateAsync(user.id)
+			} catch {
+				// Continue with remaining
+			}
+		}
+		
+		setBulkActionInProgress(false)
+		clearSelection()
+	}
+
 	const getRoleBadge = (roleName: RoleName) => {
 		const role = ROLES.find((r) => r.value === roleName)
 		return role ? (
@@ -191,9 +268,6 @@ export default function UsersTab() {
 		)
 	}
 
-	const users = data?.result?.data || []
-	const meta = data?.result?.meta
-
 	return (
 		<div className='space-y-4'>
 			{/* Search & Filter */}
@@ -233,6 +307,39 @@ export default function UsersTab() {
 				</Select>
 			</div>
 
+			{/* F10: Bulk Actions Bar */}
+			{selectedUsers.size > 0 && (
+				<div className='flex items-center gap-4 p-3 bg-sky-50 border border-sky-200 rounded-lg'>
+					<span className='text-sm font-medium text-sky-700'>
+						{selectedUsers.size} user{selectedUsers.size > 1 ? 's' : ''} selected
+					</span>
+					<div className='flex-1' />
+					<Button
+						variant='outline'
+						size='sm'
+						onClick={handleBulkReactivate}
+						disabled={bulkActionInProgress}
+						className='text-green-600 border-green-300 hover:bg-green-50'
+					>
+						<Check className='w-4 h-4 mr-1' />
+						Reactivate
+					</Button>
+					<Button
+						variant='outline'
+						size='sm'
+						onClick={handleBulkSuspend}
+						disabled={bulkActionInProgress}
+						className='text-red-600 border-red-300 hover:bg-red-50'
+					>
+						<Ban className='w-4 h-4 mr-1' />
+						Suspend
+					</Button>
+					<Button variant='ghost' size='sm' onClick={clearSelection}>
+						Clear
+					</Button>
+				</div>
+			)}
+
 			{/* Users Table */}
 			<Card>
 				<CardHeader>
@@ -248,17 +355,44 @@ export default function UsersTab() {
 				</CardHeader>
 				<CardContent className='p-0'>
 					{users.length === 0 ? (
-						<div className='py-12 text-center'>
-							<Users className='w-12 h-12 text-slate-300 mx-auto mb-4' />
-							<p className='text-slate-500'>No users found</p>
+						<div className='flex flex-col items-center justify-center py-16 text-center'>
+							<div className='p-4 bg-slate-100 rounded-full mb-4'>
+								<Users className='w-10 h-10 text-slate-400' />
+							</div>
+							<h3 className='text-lg font-semibold text-slate-700 mb-2'>No Users Found</h3>
+							<p className='text-slate-500 max-w-md'>
+								{debouncedSearch
+									? `No users match "${debouncedSearch}". Try a different search term.`
+									: params.role
+									? `No users with the ${params.role} role found.`
+									: 'No users to display. Users will appear here once they sign up.'}
+							</p>
 						</div>
 					) : (
 						<div className='divide-y'>
+							{/* Select All Row */}
+							<div className='flex items-center gap-4 p-3 bg-slate-50 border-b'>
+								<Checkbox
+									checked={selectedUsers.size === users.length && users.length > 0}
+									onCheckedChange={toggleSelectAll}
+									className='ml-1'
+								/>
+								<span className='text-sm text-slate-500'>
+									{selectedUsers.size === users.length && users.length > 0 ? 'Deselect all' : 'Select all on this page'}
+								</span>
+							</div>
+							
 							{users.map((user) => (
 								<div
 									key={user.id}
-									className='flex items-center gap-4 p-4 hover:bg-slate-50 transition-colors'
+									className={`flex items-center gap-4 p-4 hover:bg-slate-50 transition-colors ${selectedUsers.has(user.id) ? 'bg-sky-50' : ''}`}
 								>
+									{/* F10: Selection Checkbox */}
+									<Checkbox
+										checked={selectedUsers.has(user.id)}
+										onCheckedChange={() => toggleUserSelection(user.id)}
+									/>
+
 									{/* Avatar */}
 									<div className='w-10 h-10 rounded-full bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center text-white font-medium'>
 										{user.username.slice(0, 2).toUpperCase()}
@@ -279,7 +413,7 @@ export default function UsersTab() {
 
 									{/* Roles */}
 									<div className='hidden md:flex items-center gap-1 flex-wrap'>
-										{user.roles.map((role) => getRoleBadge(role.name))}
+										{user.roles.map((role) => getRoleBadge(role))}
 									</div>
 
 									{/* Actions */}
@@ -292,10 +426,17 @@ export default function UsersTab() {
 										<DropdownMenuContent align='end'>
 											<DropdownMenuLabel>User Actions</DropdownMenuLabel>
 											<DropdownMenuSeparator />
+											
+											{/* View Details */}
+											<DropdownMenuItem onClick={() => setDetailUser(user)}>
+												<Eye className='w-4 h-4 mr-2' />
+												View Details
+											</DropdownMenuItem>
+											<DropdownMenuSeparator />
 
 											{/* Add Role */}
 											{ROLES.filter(
-												(r) => !user.roles.some((ur) => ur.name === r.value)
+												(r) => !user.roles.includes(r.value)
 											).map((role) => (
 												<DropdownMenuItem
 													key={role.value}
@@ -315,23 +456,23 @@ export default function UsersTab() {
 
 											{/* Remove Role (except ROLE_USER) */}
 											{user.roles
-												.filter((r) => r.name !== 'ROLE_USER')
+												.filter((r) => r !== 'ROLE_USER')
 												.map((role) => (
 													<DropdownMenuItem
-														key={`remove-${role.name}`}
+														key={`remove-${role}`}
 														onClick={() =>
 															setRoleDialog({
 																open: true,
 																user,
 																action: 'remove',
-																role: role.name,
+																role: role,
 															})
 														}
 														className='text-red-600'
 													>
 														<ShieldOff className='w-4 h-4 mr-2' />
 														Remove{' '}
-														{ROLES.find((r) => r.value === role.name)?.label || role.name}
+														{ROLES.find((r) => r.value === role)?.label || role}
 													</DropdownMenuItem>
 												))}
 
@@ -492,6 +633,109 @@ export default function UsersTab() {
 					</AlertDialogFooter>
 				</AlertDialogContent>
 			</AlertDialog>
+
+			{/* User Detail Dialog */}
+			<Dialog open={!!detailUser} onOpenChange={(open) => !open && setDetailUser(null)}>
+				<DialogContent className='sm:max-w-md'>
+					<DialogHeader>
+						<DialogTitle className='flex items-center gap-3'>
+							<div className='w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg'>
+								{detailUser?.username.slice(0, 2).toUpperCase()}
+							</div>
+							<div>
+								<span className='block'>{detailUser?.profile?.displayName || detailUser?.username}</span>
+								<span className='block text-sm font-normal text-muted-foreground'>@{detailUser?.username}</span>
+							</div>
+						</DialogTitle>
+						<DialogDescription className='sr-only'>
+							User account details for {detailUser?.username}
+						</DialogDescription>
+					</DialogHeader>
+					
+					{detailUser && (
+						<div className='space-y-4 pt-4'>
+							{/* Status Badges */}
+							<div className='flex flex-wrap gap-2'>
+								{!detailUser.enabled && (
+									<Badge variant='destructive'>
+										<Ban className='w-3 h-3 mr-1' />
+										Suspended
+									</Badge>
+								)}
+								{detailUser.isVerified && (
+									<Badge className='bg-green-100 text-green-700'>
+										<ShieldCheck className='w-3 h-3 mr-1' />
+										Email Verified
+									</Badge>
+								)}
+								{detailUser.profile?.isProSeller && (
+									<Badge className='bg-amber-100 text-amber-700'>PRO Seller</Badge>
+								)}
+							</div>
+
+							{/* Info Grid */}
+							<div className='space-y-3 text-sm'>
+								<div className='flex items-center gap-3'>
+									<Mail className='w-4 h-4 text-muted-foreground' />
+									<span>{detailUser.email}</span>
+								</div>
+								<div className='flex items-center gap-3'>
+									<Calendar className='w-4 h-4 text-muted-foreground' />
+									<span>Joined {format(new Date(detailUser.createdAt), 'PPP')}</span>
+								</div>
+							</div>
+
+							{/* Roles */}
+							<div>
+								<p className='text-sm font-medium mb-2'>Roles</p>
+								<div className='flex flex-wrap gap-2'>
+									{detailUser.roles.map((role) => getRoleBadge(role))}
+								</div>
+							</div>
+
+							{/* Account Type */}
+							{detailUser.profile?.accountType && (
+								<div>
+									<p className='text-sm font-medium mb-1'>Account Type</p>
+									<p className='text-sm text-muted-foreground capitalize'>
+										{detailUser.profile.accountType.toLowerCase().replace('_', ' ')}
+									</p>
+								</div>
+							)}
+
+							{/* Quick Actions */}
+							<div className='flex gap-2 pt-2 border-t'>
+								{detailUser.enabled ? (
+									<Button
+										variant='destructive'
+										size='sm'
+										onClick={() => {
+											setDetailUser(null)
+											setSuspendDialog({ open: true, user: detailUser })
+										}}
+									>
+										<Ban className='w-4 h-4 mr-2' />
+										Suspend
+									</Button>
+								) : (
+									<Button
+										variant='default'
+										size='sm'
+										className='bg-green-600 hover:bg-green-700'
+										onClick={() => {
+											setDetailUser(null)
+											setReactivateDialog({ open: true, user: detailUser })
+										}}
+									>
+										<Check className='w-4 h-4 mr-2' />
+										Reactivate
+									</Button>
+								)}
+							</div>
+						</div>
+					)}
+				</DialogContent>
+			</Dialog>
 		</div>
 	)
 }

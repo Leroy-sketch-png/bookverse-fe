@@ -22,8 +22,19 @@ import {
 	ChevronDown,
 	ChevronUp,
 	ExternalLink,
+	X,
+	Download,
+	FileImage,
 } from 'lucide-react'
 import Image from 'next/image'
+import {
+	Dialog,
+	DialogContent,
+	DialogHeader,
+	DialogTitle,
+	DialogDescription,
+} from '@/components/ui/dialog'
+import { Skeleton } from '@/components/ui/skeleton'
 
 export default function ProApplicationsTab() {
 	const [params, setParams] = useState<ProApplicationsParams>({
@@ -36,6 +47,7 @@ export default function ProApplicationsTab() {
 	const [expandedId, setExpandedId] = useState<number | null>(null)
 	const [rejectingId, setRejectingId] = useState<number | null>(null)
 	const [rejectReason, setRejectReason] = useState('')
+	const [previewDoc, setPreviewDoc] = useState<{ url: string; index: number } | null>(null)
 
 	const approveMutation = useApproveProApplication()
 	const rejectMutation = useRejectProApplication()
@@ -63,8 +75,32 @@ export default function ProApplicationsTab() {
 
 	if (isLoading) {
 		return (
-			<div className='flex items-center justify-center py-20'>
-				<Loader2 className='w-8 h-8 animate-spin text-slate-400' />
+			<div className='space-y-6'>
+				{/* Filter skeleton */}
+				<div className='flex flex-wrap gap-2'>
+					{[1, 2, 3, 4].map((i) => (
+						<Skeleton key={i} className='h-9 w-24 bg-slate-700 rounded-lg' />
+					))}
+				</div>
+				{/* Application cards skeleton */}
+				<div className='space-y-4'>
+					{[1, 2, 3].map((i) => (
+						<div key={i} className='bg-slate-800/50 border border-slate-700/50 rounded-xl p-6'>
+							<div className='flex items-start gap-4'>
+								<Skeleton className='h-12 w-12 rounded-full bg-slate-700' />
+								<div className='flex-1 space-y-3'>
+									<Skeleton className='h-5 w-48 bg-slate-700' />
+									<Skeleton className='h-4 w-64 bg-slate-700' />
+									<div className='flex gap-4'>
+										<Skeleton className='h-4 w-32 bg-slate-700' />
+										<Skeleton className='h-4 w-32 bg-slate-700' />
+									</div>
+								</div>
+								<Skeleton className='h-6 w-20 bg-slate-700 rounded-full' />
+							</div>
+						</div>
+					))}
+				</div>
 			</div>
 		)
 	}
@@ -105,9 +141,20 @@ export default function ProApplicationsTab() {
 
 			{/* Applications List */}
 			{applications.length === 0 ? (
-				<div className='bg-slate-800/50 border border-slate-700/50 rounded-xl p-12 text-center'>
-					<FileText className='w-12 h-12 text-slate-500 mx-auto mb-4' />
-					<p className='text-slate-400'>No applications found</p>
+				<div className='flex flex-col items-center justify-center py-16 text-center bg-slate-800/30 rounded-xl border border-slate-700/50'>
+					<div className='p-4 bg-slate-700/30 rounded-full mb-4'>
+						<FileText className='w-10 h-10 text-slate-400' />
+					</div>
+					<h3 className='text-lg font-semibold text-white mb-2'>No Applications Found</h3>
+					<p className='text-slate-400 max-w-md'>
+						{params.status === 'PENDING'
+							? 'There are no pending PRO seller applications. New applications will appear here.'
+							: params.status === 'APPROVED'
+							? 'No approved applications to display. Approved sellers appear here.'
+							: params.status === 'REJECTED'
+							? 'No rejected applications found.'
+							: 'No applications match your current filter.'}
+					</p>
 				</div>
 			) : (
 				<div className='space-y-4'>
@@ -131,6 +178,7 @@ export default function ProApplicationsTab() {
 							onRejectReasonChange={setRejectReason}
 							onConfirmReject={() => handleReject(app.id)}
 							isSubmittingReject={rejectMutation.isPending}
+							onPreviewDocument={(url, index) => setPreviewDoc({ url, index })}
 						/>
 					))}
 				</div>
@@ -158,6 +206,71 @@ export default function ProApplicationsTab() {
 					</button>
 				</div>
 			)}
+
+			{/* Document Preview Dialog */}
+			<Dialog open={!!previewDoc} onOpenChange={(open) => !open && setPreviewDoc(null)}>
+				<DialogContent className='max-w-4xl max-h-[90vh] p-0'>
+					<DialogHeader className='px-6 py-4 border-b'>
+						<DialogTitle className='flex items-center justify-between'>
+							<span>Document {previewDoc ? previewDoc.index + 1 : ''}</span>
+							<div className='flex items-center gap-2'>
+								<a
+									href={previewDoc?.url}
+									target='_blank'
+									rel='noopener noreferrer'
+									className='inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-slate-100 hover:bg-slate-200 rounded-md transition-colors'
+								>
+									<ExternalLink className='w-4 h-4' />
+									Open
+								</a>
+								<a
+									href={previewDoc?.url}
+									download
+									className='inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-slate-100 hover:bg-slate-200 rounded-md transition-colors'
+								>
+									<Download className='w-4 h-4' />
+									Download
+								</a>
+							</div>
+						</DialogTitle>
+						<DialogDescription className='sr-only'>
+							Preview of uploaded business document
+						</DialogDescription>
+					</DialogHeader>
+					{previewDoc && (
+						<div className='relative w-full h-[70vh] bg-slate-100'>
+							{/\.(jpg|jpeg|png|gif|webp)$/i.test(previewDoc.url) ? (
+								<Image
+									src={previewDoc.url}
+									alt={`Document ${previewDoc.index + 1}`}
+									fill
+									className='object-contain'
+									unoptimized
+								/>
+							) : /\.pdf$/i.test(previewDoc.url) ? (
+								<iframe
+									src={previewDoc.url}
+									className='w-full h-full border-0'
+									title={`Document ${previewDoc.index + 1}`}
+								/>
+							) : (
+								<div className='flex flex-col items-center justify-center h-full text-slate-500'>
+									<FileText className='w-16 h-16 mb-4' />
+									<p>Cannot preview this file type</p>
+									<a
+										href={previewDoc.url}
+										target='_blank'
+										rel='noopener noreferrer'
+										className='mt-4 px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600'
+									>
+										Open in New Tab
+									</a>
+								</div>
+							)}
+						</div>
+					)}
+				</DialogContent>
+			</Dialog>
 		</div>
 	)
 }
@@ -175,6 +288,7 @@ interface ApplicationCardProps {
 	onRejectReasonChange: (value: string) => void
 	onConfirmReject: () => void
 	isSubmittingReject: boolean
+	onPreviewDocument: (url: string, index: number) => void
 }
 
 function ApplicationCard({
@@ -190,6 +304,7 @@ function ApplicationCard({
 	onRejectReasonChange,
 	onConfirmReject,
 	isSubmittingReject,
+	onPreviewDocument,
 }: ApplicationCardProps) {
 	const statusColors = {
 		PENDING: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
@@ -336,20 +451,43 @@ function ApplicationCard({
 							<h4 className='text-sm font-semibold text-slate-300 uppercase tracking-wide mb-2'>
 								Uploaded Documents
 							</h4>
-							<div className='flex flex-wrap gap-2'>
-								{application.documentUrls.map((url, idx) => (
-									<a
-										key={idx}
-										href={url}
-										target='_blank'
-										rel='noopener noreferrer'
-										className='inline-flex items-center gap-2 px-3 py-2 bg-slate-900/50 rounded-lg text-sm text-sky-400 hover:text-sky-300 hover:bg-slate-900 transition-colors'
-									>
-										<FileText className='w-4 h-4' />
-										Document {idx + 1}
-										<ExternalLink className='w-3 h-3' />
-									</a>
-								))}
+							<div className='grid grid-cols-2 md:grid-cols-4 gap-3'>
+								{application.documentUrls.map((url, idx) => {
+									const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(url)
+									const isPdf = /\.pdf$/i.test(url)
+									
+									return (
+										<button
+											key={idx}
+											onClick={() => onPreviewDocument(url, idx)}
+											className='group relative aspect-[4/3] bg-slate-900/50 rounded-lg overflow-hidden hover:ring-2 hover:ring-sky-500 transition-all'
+										>
+											{isImage ? (
+												<Image
+													src={url}
+													alt={`Document ${idx + 1}`}
+													fill
+													className='object-cover'
+													unoptimized
+												/>
+											) : (
+												<div className='absolute inset-0 flex flex-col items-center justify-center text-slate-400'>
+													{isPdf ? (
+														<FileText className='w-8 h-8 mb-1' />
+													) : (
+														<FileImage className='w-8 h-8 mb-1' />
+													)}
+													<span className='text-xs'>Document {idx + 1}</span>
+												</div>
+											)}
+											<div className='absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center'>
+												<span className='text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity'>
+													Click to view
+												</span>
+											</div>
+										</button>
+									)
+								})}
 							</div>
 						</div>
 					)}

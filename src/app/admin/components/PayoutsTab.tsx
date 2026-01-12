@@ -1,9 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { usePendingPayouts, useApprovePayout, useRejectPayout } from '@/hooks/use-admin'
+import { usePendingPayouts, useApprovePayout, useRejectPayout, useSellerPayoutHistory } from '@/hooks/use-admin'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -15,6 +17,14 @@ import {
 	AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+} from '@/components/ui/dialog'
+import { Badge } from '@/components/ui/badge'
+import {
 	Wallet,
 	Check,
 	X,
@@ -25,6 +35,8 @@ import {
 	ChevronRight,
 	AlertCircle,
 	Banknote,
+	History,
+	Loader2,
 } from 'lucide-react'
 import { Payout } from '@/lib/@types/seller.type'
 import { format } from 'date-fns'
@@ -41,12 +53,25 @@ export default function PayoutsTab() {
 		type: 'approve' | 'reject'
 		payout: Payout
 	} | null>(null)
+	
+	// F4: Rejection reason state
+	const [rejectReason, setRejectReason] = useState('')
+	
+	// F8: Seller payout history
+	const [historyView, setHistoryView] = useState<{ sellerId: number; sellerName: string } | null>(null)
+	const [historyPage, setHistoryPage] = useState(1)
+	const { data: historyData, isLoading: historyLoading } = useSellerPayoutHistory(
+		historyView?.sellerId ?? null,
+		historyPage,
+		10
+	)
 
 	const handleApprove = (payout: Payout) => {
 		setConfirmAction({ type: 'approve', payout })
 	}
 
 	const handleReject = (payout: Payout) => {
+		setRejectReason('')  // Reset reason on new reject
 		setConfirmAction({ type: 'reject', payout })
 	}
 
@@ -56,7 +81,7 @@ export default function PayoutsTab() {
 		if (confirmAction.type === 'approve') {
 			approveMutation.mutate(confirmAction.payout.id)
 		} else {
-			rejectMutation.mutate(confirmAction.payout.id)
+			rejectMutation.mutate({ payoutId: confirmAction.payout.id, reason: rejectReason || 'No reason provided' })
 		}
 		setConfirmAction(null)
 	}
@@ -169,9 +194,16 @@ export default function PayoutsTab() {
 													<User className='w-5 h-5 text-slate-400' />
 												</div>
 												<div>
-													<p className='text-sm font-medium text-white'>
+													<button
+														onClick={() => setHistoryView({
+															sellerId: payout.sellerId,
+															sellerName: payout.sellerDisplayName || payout.sellerUsername || 'Unknown Seller'
+														})}
+														className='text-sm font-medium text-sky-400 hover:text-sky-300 hover:underline text-left flex items-center gap-1'
+													>
 														{payout.sellerDisplayName || payout.sellerUsername || 'Unknown Seller'}
-													</p>
+														<History className='w-3 h-3' />
+													</button>
 													<p className='text-xs text-slate-400'>
 														{payout.sellerEmail || 'No email'}
 													</p>
@@ -279,7 +311,7 @@ export default function PayoutsTab() {
 			)}
 
 			{/* Confirmation Dialog */}
-			<AlertDialog open={!!confirmAction} onOpenChange={() => setConfirmAction(null)}>
+			<AlertDialog open={!!confirmAction} onOpenChange={() => { setConfirmAction(null); setRejectReason(''); }}>
 				<AlertDialogContent className='bg-slate-800 border-slate-700'>
 					<AlertDialogHeader>
 						<AlertDialogTitle className='text-white'>
@@ -302,20 +334,39 @@ export default function PayoutsTab() {
 									This will mark the payout as completed. Ensure you have transferred the funds via {confirmAction.payout.method.replace('_', ' ')}.
 								</>
 							) : (
-								<>
-									Are you sure you want to reject this payout request of{' '}
-									<span className='font-bold text-red-400'>
-										${confirmAction?.payout.amount.toLocaleString('en-US', {
-											minimumFractionDigits: 2,
-											maximumFractionDigits: 2,
-										})}
-									</span>{' '}
-									from <span className='font-medium text-white'>
-										{confirmAction?.payout.sellerDisplayName || confirmAction?.payout.sellerUsername}
-									</span>?
-									<br /><br />
-									The amount will be returned to the seller&apos;s available balance.
-								</>
+								<div className='space-y-4'>
+									<p>
+										Are you sure you want to reject this payout request of{' '}
+										<span className='font-bold text-red-400'>
+											${confirmAction?.payout.amount.toLocaleString('en-US', {
+												minimumFractionDigits: 2,
+												maximumFractionDigits: 2,
+											})}
+										</span>{' '}
+										from <span className='font-medium text-white'>
+											{confirmAction?.payout.sellerDisplayName || confirmAction?.payout.sellerUsername}
+										</span>?
+									</p>
+									<p className='text-sm'>
+										The amount will be returned to the seller&apos;s available balance.
+									</p>
+									<div className='space-y-2'>
+										<Label htmlFor='reject-reason' className='text-white'>
+											Rejection Reason <span className='text-red-400'>*</span>
+										</Label>
+										<Textarea
+											id='reject-reason'
+											placeholder='e.g., Invalid bank details, suspicious activity, missing verification...'
+											value={rejectReason}
+											onChange={(e) => setRejectReason(e.target.value)}
+											className='bg-slate-700 border-slate-600 text-white placeholder:text-slate-400'
+											rows={3}
+										/>
+										<p className='text-xs text-slate-400'>
+											This reason will be shared with the seller.
+										</p>
+									</div>
+								</div>
 							)}
 						</AlertDialogDescription>
 					</AlertDialogHeader>
@@ -325,10 +376,11 @@ export default function PayoutsTab() {
 						</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={executeAction}
+							disabled={confirmAction?.type === 'reject' && !rejectReason.trim()}
 							className={
 								confirmAction?.type === 'approve'
 									? 'bg-green-600 hover:bg-green-700'
-									: 'bg-red-600 hover:bg-red-700'
+									: 'bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed'
 							}
 						>
 							{confirmAction?.type === 'approve' ? 'Approve Payout' : 'Reject Payout'}
@@ -336,6 +388,106 @@ export default function PayoutsTab() {
 					</AlertDialogFooter>
 				</AlertDialogContent>
 			</AlertDialog>
+
+			{/* F8: Seller Payout History Dialog */}
+			<Dialog open={!!historyView} onOpenChange={(open) => { if (!open) { setHistoryView(null); setHistoryPage(1); } }}>
+				<DialogContent className='max-w-2xl max-h-[80vh] overflow-y-auto'>
+					<DialogHeader>
+						<DialogTitle className='flex items-center gap-2'>
+							<History className='w-5 h-5 text-sky-400' />
+							Payout History: {historyView?.sellerName}
+						</DialogTitle>
+						<DialogDescription>
+							All payout requests from this seller
+						</DialogDescription>
+					</DialogHeader>
+
+					{historyLoading ? (
+						<div className='flex items-center justify-center py-8'>
+							<Loader2 className='w-6 h-6 animate-spin text-slate-400' />
+						</div>
+					) : !historyData?.result?.data?.length ? (
+						<div className='py-8 text-center text-slate-400'>
+							<Wallet className='w-8 h-8 mx-auto mb-2 opacity-50' />
+							<p>No payout history found</p>
+						</div>
+					) : (
+						<div className='space-y-3'>
+							{historyData.result.data.map((payout) => (
+								<div
+									key={payout.id}
+									className='flex items-center justify-between p-4 bg-slate-50 rounded-lg border'
+								>
+									<div className='flex items-center gap-4'>
+										<div className='text-center'>
+											<p className='text-lg font-bold text-slate-800'>
+												${payout.amount.toLocaleString('en-US', {
+													minimumFractionDigits: 2,
+													maximumFractionDigits: 2,
+												})}
+											</p>
+											<p className='text-xs text-slate-500 capitalize'>
+												{payout.method.replace('_', ' ')}
+											</p>
+										</div>
+										<div className='border-l pl-4'>
+											<p className='text-sm text-slate-600'>
+												{format(new Date(payout.createdAt), 'MMM d, yyyy')}
+											</p>
+											<p className='text-xs text-slate-400'>
+												{format(new Date(payout.createdAt), 'h:mm a')}
+											</p>
+										</div>
+									</div>
+									<div className='text-right'>
+										<Badge
+											className={
+												payout.status === 'COMPLETED'
+													? 'bg-green-100 text-green-700'
+													: payout.status === 'PENDING'
+														? 'bg-yellow-100 text-yellow-700'
+														: 'bg-red-100 text-red-700'
+											}
+										>
+											{payout.status}
+										</Badge>
+										{payout.rejectionReason && (
+											<p className='text-xs text-red-500 mt-1 max-w-[200px] truncate'>
+												{payout.rejectionReason}
+											</p>
+										)}
+									</div>
+								</div>
+							))}
+
+							{/* Pagination */}
+							{historyData.result.meta.totalPages > 1 && (
+								<div className='flex justify-center items-center gap-2 pt-4'>
+									<Button
+										variant='outline'
+										size='sm'
+										onClick={() => setHistoryPage((p) => Math.max(1, p - 1))}
+										disabled={!historyData.result.meta.hasPrev}
+									>
+										<ChevronLeft className='w-4 h-4' />
+									</Button>
+									<span className='text-sm text-slate-600'>
+										Page {historyData.result.meta.page} of {historyData.result.meta.totalPages}
+									</span>
+									<Button
+										variant='outline'
+										size='sm'
+										onClick={() => setHistoryPage((p) => p + 1)}
+										disabled={!historyData.result.meta.hasNext}
+									>
+										<ChevronRight className='w-4 h-4' />
+									</Button>
+								</div>
+							)}
+						</div>
+					)}
+				</DialogContent>
+			</Dialog>
 		</div>
 	)
 }

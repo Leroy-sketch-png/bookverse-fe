@@ -154,10 +154,12 @@ export const apiEndpoints = {
 			reject: (id: number) => `/admin/pro-applications/${id}/reject`,
 		},
 		payouts: {
+			base: '/admin/payouts',
 			pending: '/admin/payouts/pending',
 			approve: (id: number) => `/admin/payouts/${id}/approve`,
 			reject: (id: number) => `/admin/payouts/${id}/reject`,
 			pendingCount: '/admin/payouts/pending/count',
+			sellerHistory: (sellerId: number) => `/admin/payouts/seller/${sellerId}`,
 		},
 		users: {
 			list: '/admin/users',
