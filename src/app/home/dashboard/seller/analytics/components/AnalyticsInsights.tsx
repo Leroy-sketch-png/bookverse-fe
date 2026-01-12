@@ -48,7 +48,7 @@ export default function AnalyticsInsights({
 					<div className='space-y-3'>
 						{topProducts.slice(0, 5).map((product: ProductPerformance) => (
 							<div
-								key={product.productId}
+								key={product.listingId}
 								className='flex items-center gap-4 p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'
 							>
 								<div className='w-10 h-14 bg-muted rounded flex-shrink-0 flex items-center justify-center text-2xl relative'>

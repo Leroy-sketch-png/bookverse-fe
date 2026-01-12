@@ -296,7 +296,7 @@ const AnalyticsTab = () => {
 						) : (
 							topProducts.map((product: ProductPerformance) => (
 								<div
-									key={product.productId}
+									key={product.listingId}
 									className='flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'
 								>
 									<div className='w-10 h-12 bg-muted rounded overflow-hidden relative flex-shrink-0'>

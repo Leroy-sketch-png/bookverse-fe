@@ -51,10 +51,12 @@ export type RatingData = {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Product Performance (Vision 2.0)
+// NOTE: Uses listingId because the data comes from Listing entity.
+// "Product" is user-facing terminology, but the ID refers to a Listing.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ProductPerformance = {
-	productId: string // String from backend (listing ID as string)
+	listingId: string // ID of the Listing entity (not productId - there's no Product entity)
 	title: string
 	imageUrl?: string
 	price: number

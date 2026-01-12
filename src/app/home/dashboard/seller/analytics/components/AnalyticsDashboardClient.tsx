@@ -85,7 +85,7 @@ export default function AnalyticsDashboardClient() {
 				csvContent.push('Product ID,Title,Price,Sales,Revenue')
 				topProductsData.result.forEach((product: ProductPerformance) => {
 					csvContent.push(
-						`${product.productId},"${product.title}",${product.price},${product.sales},${product.revenue}`,
+						`${product.listingId},"${product.title}",${product.price},${product.sales},${product.revenue}`,
 					)
 				})
 				csvContent.push('')
