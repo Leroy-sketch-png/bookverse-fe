@@ -15,9 +15,10 @@ import { useAuthStore, useUserStore } from '@/store'
 import { useRecentlyViewedStore } from '@/store/recentlyViewedStore'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
-import { Clock, TrendingUp, Flame, Sparkles, Grid3X3, BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import OfferBanner from './components/OfferBanner'
+import { designTokens, categoryVisuals } from '@/lib/design-tokens'
+import { getCategoryIcon } from '@/components/icons/CategoryIcons'
 
 /**
  * Unified Home Page — Discovery + Personalization in ONE place
@@ -25,11 +26,9 @@ import OfferBanner from './components/OfferBanner'
  * Philosophy: No artificial split between "Home" and "Discover".
  * Users expect ONE surface for everything. This is it.
  * 
- * Design Principles (Steve Jobs / Tesla):
- * 1. Social proof builds trust — Platform stats front and center
- * 2. Every section earns its place — No filler content
- * 3. Visual richness — Gradients, animations, micro-interactions
- * 4. Personalization depth — Different experience for guests vs users
+ * Design Aesthetic: Literary marketplace. Powell's Books meets Strand.
+ * Warm tones, sophisticated typography, subtle textures.
+ * NO emojis. NO SaaS gradients. NO startup-speak.
  */
 const HomePage = () => {
 	const router = useRouter()
@@ -38,7 +37,7 @@ const HomePage = () => {
 	const { data, isLoading, error } = useGetMe(isLoggedIn === true)
 	const recentlyViewed = useRecentlyViewedStore(state => state.books)
 	const hasRecentlyViewed = recentlyViewed.length > 0
-	const { categories, loading: categoriesLoading } = useCategories()
+	const { data: categories = [], isLoading: categoriesLoading } = useCategories()
 
 	useEffect(() => {
 		if (data) setUser(data.result)
@@ -71,9 +70,14 @@ const HomePage = () => {
 			{/* 5. Continue Browsing (if has history) */}
 			{hasRecentlyViewed && (
 				<section>
-					<div className='flex items-center gap-2 mb-6'>
-						<Clock className='w-5 h-5 text-slate-600' />
-						<h2 className='text-xl font-semibold text-slate-900'>Continue Browsing</h2>
+					<div className='flex items-center gap-3 mb-6'>
+						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.walnut }} />
+						<h2 className='text-xl font-semibold' style={{ 
+							color: designTokens.colors.text.primary,
+							fontFamily: designTokens.typography.fontFamily.serif 
+						}}>
+							Continue Browsing
+						</h2>
 					</div>
 					<RecentlyViewedBooks showHeader={false} />
 				</section>
@@ -81,99 +85,185 @@ const HomePage = () => {
 
 			{/* 4. Trending Now — Social proof */}
 			<section>
-				<div className='flex items-center gap-2 mb-6'>
-					<TrendingUp className='w-5 h-5 text-orange-500' />
-					<h2 className='text-xl font-semibold text-slate-900'>Trending Now</h2>
+				<div className='flex items-center gap-3 mb-6'>
+					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.copper }} />
+					<h2 className='text-xl font-semibold' style={{ 
+						color: designTokens.colors.text.primary,
+						fontFamily: designTokens.typography.fontFamily.serif 
+					}}>
+						Trending Now
+					</h2>
 				</div>
 				<TrendingBookSection />
 			</section>
 
 			{/* 5. Best Sellers — Trust signal */}
 			<section>
-				<div className='flex items-center gap-2 mb-6'>
-					<Flame className='w-5 h-5 text-red-500' />
-					<h2 className='text-xl font-semibold text-slate-900'>Best Sellers</h2>
+				<div className='flex items-center gap-3 mb-6'>
+					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.burgundy }} />
+					<h2 className='text-xl font-semibold' style={{ 
+						color: designTokens.colors.text.primary,
+						fontFamily: designTokens.typography.fontFamily.serif 
+					}}>
+						Best Sellers
+					</h2>
 				</div>
 				<PopularBooks />
 			</section>
 
 			{/* 6. New Releases — Freshness */}
 			<section>
-				<div className='flex items-center gap-2 mb-6'>
-					<Sparkles className='w-5 h-5 text-emerald-500' />
-					<h2 className='text-xl font-semibold text-slate-900'>Just Added</h2>
+				<div className='flex items-center gap-3 mb-6'>
+					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.forest }} />
+					<h2 className='text-xl font-semibold' style={{ 
+						color: designTokens.colors.text.primary,
+						fontFamily: designTokens.typography.fontFamily.serif 
+					}}>
+						Just Added
+					</h2>
 				</div>
 				<NewReleasesSection />
 			</section>
 
-			{/* 7. Browse by Category — Quick filters */}
+			{/* 7. Browse by Category — Elegant grid with icons */}
 			<section>
 				<div className='flex items-center justify-between mb-6'>
-					<div className='flex items-center gap-2'>
-						<Grid3X3 className='w-5 h-5 text-indigo-500' />
-						<h2 className='text-xl font-semibold text-slate-900'>Browse Categories</h2>
+					<div className='flex items-center gap-3'>
+						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.navy }} />
+						<h2 className='text-xl font-semibold' style={{ 
+							color: designTokens.colors.text.primary,
+							fontFamily: designTokens.typography.fontFamily.serif 
+						}}>
+							Browse Categories
+						</h2>
 					</div>
 					<Link 
 						href={routes.search} 
-						className='text-sm text-indigo-600 hover:text-indigo-800 font-medium'
+						className='text-sm font-medium transition-colors hover:opacity-80'
+						style={{ color: designTokens.colors.navy }}
 					>
-						Search All →
+						View All →
 					</Link>
 				</div>
 				{categoriesLoading ? (
 					<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3'>
 						{Array.from({ length: 6 }).map((_, i) => (
-							<div key={i} className='h-12 bg-slate-100 rounded-lg animate-pulse' />
+							<div 
+								key={i} 
+								className='h-20 rounded-lg animate-pulse' 
+								style={{ backgroundColor: designTokens.colors.parchment }} 
+							/>
 						))}
 					</div>
 				) : (
 					<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4'>
-						{categories.slice(0, 12).map((category, index) => (
-							<Link
-								key={category.id}
-								href={`${routes.search}?category=${category.slug}`}
-								className='group relative overflow-hidden rounded-xl p-4 bg-gradient-to-br from-white to-slate-50 border border-slate-200 hover:border-indigo-300 hover:shadow-lg transition-all duration-300'
-							>
-								{/* Background gradient on hover */}
-								<div className='absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity' />
-								
-								<div className='relative z-10 flex flex-col items-center text-center gap-2'>
-									<span className='text-2xl'>{getCategoryEmoji(category.slug || category.name)}</span>
-									<span className='text-sm font-medium text-slate-700 group-hover:text-indigo-700 transition-colors'>
-										{category.name}
-									</span>
-								</div>
-							</Link>
-						))}
+						{categories.slice(0, 12).map((category) => {
+							const visual = categoryVisuals[category.slug || ''] || { color: designTokens.colors.navy, iconKey: 'book', accent: designTokens.colors.gold }
+							const IconComponent = getCategoryIcon(visual.iconKey)
+							
+							return (
+								<Link
+									key={category.id}
+									href={`${routes.search}?category=${category.slug}`}
+									className='group relative overflow-hidden rounded-lg p-4 transition-all duration-300 hover:shadow-lg'
+									style={{
+										backgroundColor: designTokens.colors.ivory,
+										border: `1px solid ${designTokens.colors.border.light}`,
+									}}
+								>
+									{/* Subtle top accent bar */}
+									<div 
+										className='absolute top-0 left-0 right-0 h-1 opacity-60 group-hover:opacity-100 transition-opacity'
+										style={{ backgroundColor: visual.color }}
+									/>
+									
+									<div className='relative z-10 flex flex-col items-center text-center gap-3 pt-2'>
+										{/* Icon with category color */}
+										<div 
+											className='w-10 h-10 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110'
+											style={{ 
+												backgroundColor: `${visual.color}15`,
+											}}
+										>
+											<IconComponent 
+												size={22} 
+												strokeWidth={1.75}
+												style={{ color: visual.color }} 
+											/>
+										</div>
+										<span 
+											className='text-sm font-medium transition-colors'
+											style={{ 
+												color: designTokens.colors.text.primary,
+												fontFamily: designTokens.typography.fontFamily.sans,
+											}}
+										>
+											{category.name}
+										</span>
+									</div>
+								</Link>
+							)
+						})}
 					</div>
 				)}
 			</section>
 
-			{/* 8. CTA for guests */}
+			{/* 8. CTA for guests — Literary, not startup-speak */}
 			{!isLoggedIn && (
-				<section className='relative overflow-hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 rounded-3xl p-8 md:p-12 text-center text-white'>
-					{/* Background decoration */}
-					<div className='absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl' />
-					<div className='absolute -bottom-20 -left-20 w-64 h-64 bg-white/10 rounded-full blur-3xl' />
+				<section 
+					className='relative overflow-hidden rounded-2xl p-8 md:p-12 text-center'
+					style={{
+						background: `linear-gradient(135deg, ${designTokens.colors.burgundy} 0%, ${designTokens.colors.walnut} 100%)`,
+					}}
+				>
+					{/* Subtle texture overlay */}
+					<div 
+						className='absolute inset-0 opacity-10'
+						style={{
+							backgroundImage: 'url("data:image/svg+xml,%3Csvg width="20" height="20" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M0 0h20v20H0z" fill="none"/%3E%3Cpath d="M10 0v20M0 10h20" stroke="%23fff" stroke-width="0.5" opacity="0.3"/%3E%3C/svg%3E")',
+						}}
+					/>
 					
 					<div className='relative z-10'>
-						<div className='w-16 h-16 mx-auto mb-6 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center'>
-							<BookOpen className='w-8 h-8' />
+						{/* Book silhouette decoration */}
+						<div 
+							className='w-16 h-16 mx-auto mb-6 rounded-lg flex items-center justify-center'
+							style={{ 
+								backgroundColor: 'rgba(255,255,255,0.15)',
+								backdropFilter: 'blur(10px)',
+							}}
+						>
+							<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+								<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+								<path d="M8 7h6" />
+								<path d="M8 11h4" />
+							</svg>
 						</div>
-						<h2 className='text-2xl md:text-3xl font-bold mb-3'>Join 10,000+ Book Lovers</h2>
+						
+						<h2 
+							className='text-2xl md:text-3xl font-bold mb-3 text-white'
+							style={{ fontFamily: designTokens.typography.fontFamily.serif }}
+						>
+							Your Next Great Read Awaits
+						</h2>
 						<p className='text-white/80 mb-8 max-w-lg mx-auto text-lg'>
-							Get personalized recommendations, track your reading journey, and connect with sellers worldwide.
+							Discover rare editions, connect with passionate booksellers, 
+							and build a library that tells your story.
 						</p>
 						<div className='flex flex-col sm:flex-row justify-center gap-4'>
 							<Link
 								href={routes.signUp}
-								className='bg-white text-indigo-600 px-8 py-3 rounded-xl font-semibold hover:bg-white/90 transition shadow-lg hover:shadow-xl'
+								className='px-8 py-3 rounded-lg font-semibold transition shadow-lg hover:shadow-xl'
+								style={{ 
+									backgroundColor: designTokens.colors.ivory,
+									color: designTokens.colors.burgundy,
+								}}
 							>
-								Create Free Account
+								Start Your Collection
 							</Link>
 							<Link
 								href={routes.logIn}
-								className='border-2 border-white/50 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10 transition'
+								className='border-2 border-white/50 text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition'
 							>
 								Sign In
 							</Link>
@@ -183,50 +273,6 @@ const HomePage = () => {
 			)}
 		</div>
 	)
-}
-
-/**
- * Map category slugs to meaningful emojis for visual richness
- */
-function getCategoryEmoji(slug: string): string {
-	const emojiMap: Record<string, string> = {
-		fiction: '📖',
-		'non-fiction': '📚',
-		mystery: '🔍',
-		thriller: '🎭',
-		romance: '💕',
-		'science-fiction': '🚀',
-		'sci-fi': '🚀',
-		fantasy: '🧙',
-		horror: '👻',
-		biography: '👤',
-		history: '🏛️',
-		science: '🔬',
-		technology: '💻',
-		business: '💼',
-		'self-help': '✨',
-		health: '🏃',
-		cooking: '👨‍🍳',
-		travel: '✈️',
-		children: '🧒',
-		education: '🎓',
-		art: '🎨',
-		music: '🎵',
-		poetry: '📝',
-		comics: '💬',
-		manga: '🇯🇵',
-		religion: '🙏',
-		philosophy: '🤔',
-		psychology: '🧠',
-		politics: '🏛️',
-		sports: '⚽',
-		nature: '🌿',
-		animals: '🐾',
-		vietnamese: '🇻🇳',
-	}
-	
-	const normalized = slug.toLowerCase().replace(/\s+/g, '-')
-	return emojiMap[normalized] || '📚'
 }
 
 export default HomePage

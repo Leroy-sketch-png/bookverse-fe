@@ -51,7 +51,7 @@ function SearchPageContent() {
 	const [sortOption, setSortOption] = useState<SortOption>('newest')
 	const [currentPage, setCurrentPage] = useState(1)
 
-	const { categories } = useCategories()
+	const { data: categories = [] } = useCategories()
 
 	// Debounce search text to avoid excessive API calls (P1 #14: 500ms is standard)
 	const debouncedSearchText = useDebounce(searchText, 500)

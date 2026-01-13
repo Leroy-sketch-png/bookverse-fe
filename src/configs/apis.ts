@@ -8,6 +8,9 @@ export const apiEndpoints = {
 		recommendations: '/ai/recommendations',
 		searchParse: '/ai/search/parse',
 		reviewSummary: (bookId: number) => `/ai/reviews/summary/${bookId}`,
+		moods: '/ai/moods',
+		discover: '/ai/moods/discover',
+		discoverQuick: (mood: string, limit?: number) => `/ai/moods/${mood}/books?limit=${limit ?? 10}`,
 	},
 	auth: {
 		signIn: '/auth/login',
@@ -36,6 +39,10 @@ export const apiEndpoints = {
 	},
 	category: {
 		getCategories: '/categories',
+		getTree: '/categories/tree',
+		getFeatured: '/categories/featured',
+		getById: (id: number) => `/categories/${id}`,
+		getSubcategories: (parentId: number) => `/categories/${parentId}/subcategories`,
 	},
 	author: {
 		list: '/author',

@@ -1,33 +1,61 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Category } from '@/lib/@types'
-import { getCategories } from '@/services/categories'
+import { useQuery } from '@tanstack/react-query'
+import { Category, FeaturedCategory } from '@/lib/@types'
+import { getCategories, getCategoryTree, getFeaturedCategories, getCategoryById, getSubcategories } from '@/services/categories'
 
+/**
+ * Get flat list of all categories
+ */
 export const useCategories = () => {
-	const [categories, setCategories] = useState<Category[]>([])
-	const [loading, setLoading] = useState<boolean>(true)
-	const [error, setError] = useState<string | null>(null)
+	return useQuery<Category[]>({
+		queryKey: ['categories'],
+		queryFn: getCategories,
+		staleTime: 1000 * 60 * 10, // 10 minutes - categories rarely change
+	})
+}
 
-	useEffect(() => {
-		const fetchCategories = async () => {
-			try {
-				setLoading(true)
-				const res = await getCategories()
-				setCategories(res)
-			} catch {
-				setError('Failed to fetch categories')
-			} finally {
-				setLoading(false)
-			}
-		}
+/**
+ * Get hierarchical category tree
+ */
+export const useCategoryTree = () => {
+	return useQuery<Category[]>({
+		queryKey: ['categories', 'tree'],
+		queryFn: getCategoryTree,
+		staleTime: 1000 * 60 * 10,
+	})
+}
 
-		fetchCategories()
-	}, [])
+/**
+ * Get featured categories for homepage
+ */
+export const useFeaturedCategories = () => {
+	return useQuery<FeaturedCategory[]>({
+		queryKey: ['categories', 'featured'],
+		queryFn: getFeaturedCategories,
+		staleTime: 1000 * 60 * 10,
+	})
+}
 
-	return {
-		categories,
-		loading,
-		error,
-	}
+/**
+ * Get single category by ID
+ */
+export const useCategory = (id: number) => {
+	return useQuery<Category>({
+		queryKey: ['categories', id],
+		queryFn: () => getCategoryById(id),
+		enabled: !!id,
+	})
+}
+
+/**
+ * Get subcategories of a parent
+ */
+export const useSubcategories = (parentId: number) => {
+	return useQuery<Category[]>({
+		queryKey: ['categories', parentId, 'subcategories'],
+		queryFn: () => getSubcategories(parentId),
+		enabled: !!parentId,
+		staleTime: 1000 * 60 * 10,
+	})
 }
