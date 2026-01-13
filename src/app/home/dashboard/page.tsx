@@ -2,7 +2,6 @@
 
 import WelcomeSection from '@/app/home/dashboard/components/WelcomeSection'
 import AvailableBooks from '@/components/AvailableBooks'
-import FeaturedAuthors from '@/components/FeaturedAuthors'
 import PopularBooks from '@/components/PopularBooks'
 import RecommendedBooks from '@/components/RecommendedBooks'
 import Loading from '@/components/ui/loading'
@@ -46,7 +45,6 @@ const HomePage = () => {
 			<RecommendedBooks />
 			<PopularBooks />
 			<AvailableBooks />
-			<FeaturedAuthors />
 		</div>
 	)
 }
