@@ -4,6 +4,7 @@ import WelcomeSection from '@/app/home/dashboard/components/WelcomeSection'
 import NewReleasesSection from '@/components/NewReleasesSection'
 import TrendingBookSection from '@/components/TrendingBookSection'
 import PopularBooks from '@/components/PopularBooks'
+import PlatformStats from '@/components/PlatformStats'
 import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
@@ -22,6 +23,12 @@ import OfferBanner from './components/OfferBanner'
  * 
  * Philosophy: No artificial split between "Home" and "Discover".
  * Users expect ONE surface for everything. This is it.
+ * 
+ * Design Principles (Steve Jobs / Tesla):
+ * 1. Social proof builds trust — Platform stats front and center
+ * 2. Every section earns its place — No filler content
+ * 3. Visual richness — Gradients, animations, micro-interactions
+ * 4. Personalization depth — Different experience for guests vs users
  */
 const HomePage = () => {
 	const router = useRouter()
@@ -51,10 +58,13 @@ const HomePage = () => {
 			{/* 1. Personalized Welcome */}
 			<WelcomeSection user={user} />
 			
-			{/* 2. Marketing Banner */}
+			{/* 2. Platform Stats — Social Proof (builds trust) */}
+			<PlatformStats />
+
+			{/* 3. Marketing Banner */}
 			<OfferBanner />
 
-			{/* 3. Continue Browsing (if has history) */}
+			{/* 4. Continue Browsing (if has history) */}
 			{hasRecentlyViewed && (
 				<section>
 					<div className='flex items-center gap-2 mb-6'>
@@ -113,14 +123,22 @@ const HomePage = () => {
 						))}
 					</div>
 				) : (
-					<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3'>
-						{categories.slice(0, 12).map(category => (
+					<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4'>
+						{categories.slice(0, 12).map((category, index) => (
 							<Link
 								key={category.id}
 								href={`${routes.search}?category=${category.slug}`}
-								className='flex items-center justify-center px-4 py-3 bg-white border border-slate-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition text-sm font-medium text-slate-700 hover:text-indigo-700'
+								className='group relative overflow-hidden rounded-xl p-4 bg-gradient-to-br from-white to-slate-50 border border-slate-200 hover:border-indigo-300 hover:shadow-lg transition-all duration-300'
 							>
-								{category.name}
+								{/* Background gradient on hover */}
+								<div className='absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity' />
+								
+								<div className='relative z-10 flex flex-col items-center text-center gap-2'>
+									<span className='text-2xl'>{getCategoryEmoji(category.slug || category.name)}</span>
+									<span className='text-sm font-medium text-slate-700 group-hover:text-indigo-700 transition-colors'>
+										{category.name}
+									</span>
+								</div>
 							</Link>
 						))}
 					</div>
@@ -129,30 +147,82 @@ const HomePage = () => {
 
 			{/* 8. CTA for guests */}
 			{!isLoggedIn && (
-				<section className='bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-8 text-center text-white'>
-					<BookOpen className='w-12 h-12 mx-auto mb-4 opacity-90' />
-					<h2 className='text-2xl font-bold mb-2'>Get Personalized Recommendations</h2>
-					<p className='text-white/80 mb-6 max-w-md mx-auto'>
-						Sign in to see books based on your interests and browsing history.
-					</p>
-					<div className='flex justify-center gap-4'>
-						<Link
-							href={routes.signUp}
-							className='bg-white text-indigo-600 px-6 py-2 rounded-lg font-semibold hover:bg-white/90 transition'
-						>
-							Create Account
-						</Link>
-						<Link
-							href={routes.logIn}
-							className='border border-white/50 text-white px-6 py-2 rounded-lg font-medium hover:bg-white/10 transition'
-						>
-							Sign In
-						</Link>
+				<section className='relative overflow-hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 rounded-3xl p-8 md:p-12 text-center text-white'>
+					{/* Background decoration */}
+					<div className='absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl' />
+					<div className='absolute -bottom-20 -left-20 w-64 h-64 bg-white/10 rounded-full blur-3xl' />
+					
+					<div className='relative z-10'>
+						<div className='w-16 h-16 mx-auto mb-6 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center'>
+							<BookOpen className='w-8 h-8' />
+						</div>
+						<h2 className='text-2xl md:text-3xl font-bold mb-3'>Join 10,000+ Book Lovers</h2>
+						<p className='text-white/80 mb-8 max-w-lg mx-auto text-lg'>
+							Get personalized recommendations, track your reading journey, and connect with sellers worldwide.
+						</p>
+						<div className='flex flex-col sm:flex-row justify-center gap-4'>
+							<Link
+								href={routes.signUp}
+								className='bg-white text-indigo-600 px-8 py-3 rounded-xl font-semibold hover:bg-white/90 transition shadow-lg hover:shadow-xl'
+							>
+								Create Free Account
+							</Link>
+							<Link
+								href={routes.logIn}
+								className='border-2 border-white/50 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10 transition'
+							>
+								Sign In
+							</Link>
+						</div>
 					</div>
 				</section>
 			)}
 		</div>
 	)
+}
+
+/**
+ * Map category slugs to meaningful emojis for visual richness
+ */
+function getCategoryEmoji(slug: string): string {
+	const emojiMap: Record<string, string> = {
+		fiction: '📖',
+		'non-fiction': '📚',
+		mystery: '🔍',
+		thriller: '🎭',
+		romance: '💕',
+		'science-fiction': '🚀',
+		'sci-fi': '🚀',
+		fantasy: '🧙',
+		horror: '👻',
+		biography: '👤',
+		history: '🏛️',
+		science: '🔬',
+		technology: '💻',
+		business: '💼',
+		'self-help': '✨',
+		health: '🏃',
+		cooking: '👨‍🍳',
+		travel: '✈️',
+		children: '🧒',
+		education: '🎓',
+		art: '🎨',
+		music: '🎵',
+		poetry: '📝',
+		comics: '💬',
+		manga: '🇯🇵',
+		religion: '🙏',
+		philosophy: '🤔',
+		psychology: '🧠',
+		politics: '🏛️',
+		sports: '⚽',
+		nature: '🌿',
+		animals: '🐾',
+		vietnamese: '🇻🇳',
+	}
+	
+	const normalized = slug.toLowerCase().replace(/\s+/g, '-')
+	return emojiMap[normalized] || '📚'
 }
 
 export default HomePage

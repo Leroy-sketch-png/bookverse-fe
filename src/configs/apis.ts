@@ -1,4 +1,8 @@
 export const apiEndpoints = {
+	// Public endpoints (no auth required)
+	public: {
+		stats: '/public/stats',
+	},
 	auth: {
 		signIn: '/auth/login',
 		signUp: '/auth/register',

@@ -1,64 +1,85 @@
 'use client'
 
 import Link from 'next/link'
-import { Search, BookOpen } from 'lucide-react'
+import { Search, BookOpen, Star, Users, ShoppingBag } from 'lucide-react'
 import Image from 'next/image'
+import { usePublicStats } from '@/hooks/use-public-stats'
 
+/**
+ * Search Hero Section — The Gateway to Discovery
+ * 
+ * Design Philosophy:
+ * - Bold, confident messaging
+ * - Social proof with live stats
+ * - Visual richness with book fan and floating elements
+ */
 const HeroSection = () => {
+	const { stats } = usePublicStats()
+
 	return (
 		<section
 			className='relative overflow-hidden rounded-3xl bg-gradient-to-r 
-		from-green-500 via-teal-500 to-blue-500 px-6 py-10 md:px-10 md:py-14 text-white
+		from-indigo-600 via-purple-600 to-pink-500 px-6 py-10 md:px-10 md:py-14 text-white
 		md:mt-0 mt-4'
 		>
 			{/* Background decoration */}
 			<div className='absolute -top-16 -right-16 w-64 h-64 bg-white/10 rounded-full blur-3xl' />
 			<div className='absolute -bottom-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl' />
+			<div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-white/5 rounded-full blur-3xl' />
 
 			<div className='relative z-10 grid grid-cols-1 md:grid-cols-2 gap-10 items-center'>
 				{/* LEFT */}
 				<div className='max-w-xl'>
-					{/* Icon */}
-					<div className='flex items-center gap-2 mb-3'>
-						<Search className='w-6 h-6 text-yellow-200' />
-						<span className='uppercase text-sm tracking-wider text-yellow-100'>
-							Find your book
-						</span>
+					{/* Badge */}
+					<div className='inline-flex items-center gap-2 mb-4 px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full'>
+						<Search className='w-4 h-4' />
+						<span className='text-sm font-medium'>Discover Your Next Read</span>
 					</div>
 
 					{/* Title */}
-					<h1 className='text-3xl md:text-4xl font-bold leading-tight'>
-						Search and discover
+					<h1 className='text-3xl md:text-5xl font-bold leading-tight'>
+						Every book has
 						<br />
-						<span className='bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 to-white'>
-							books you&apos;ll love
+						<span className='bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-pink-200 to-white'>
+							a story waiting
 						</span>
 					</h1>
 
 					{/* Description */}
-					<p className='mt-4 text-white/90'>
-						Explore millions of books across genres. Search by title, author, or
-						category, and find your next favorite read in seconds.
+					<p className='mt-4 text-lg text-white/90 max-w-md'>
+						Search by title, author, ISBN, or browse categories. 
+						Find rare editions, best sellers, and hidden gems.
 					</p>
 
-					{/* Actions */}
-					<div className='mt-6 flex flex-wrap gap-3'>
-						<Link
-							href='/home/dashboard'
-							className='inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-5 py-2.5 font-semibold hover:bg-slate-100 transition'
-						>
-							<BookOpen size={18} />
-							Browse Home
-						</Link>
+					{/* Mini stats */}
+					{stats && (
+						<div className='mt-6 flex flex-wrap gap-4'>
+							<MiniStat 
+								icon={BookOpen} 
+								value={formatNumber(stats.totalBooks)} 
+								label='Books' 
+							/>
+							<MiniStat 
+								icon={Users} 
+								value={formatNumber(stats.totalSellers)} 
+								label='Sellers' 
+							/>
+							<MiniStat 
+								icon={Star} 
+								value={stats.avgRating.toFixed(1)} 
+								label='Rating' 
+							/>
+						</div>
+					)}
 
+					{/* Actions */}
+					<div className='mt-8 flex flex-wrap gap-3'>
 						<button
-							className='inline-flex items-center gap-2 rounded-xl 
-	border border-white/30 px-5 py-2.5 font-semibold 
-	hover:bg-white/10 transition cursor-pointer'
+							className='inline-flex items-center gap-2 rounded-xl bg-white text-indigo-600 px-6 py-3 font-semibold hover:bg-white/90 transition shadow-lg hover:shadow-xl cursor-pointer'
 							onClick={() => {
 								const section = document.getElementById('intro-section')
 								if (section) {
-									const yOffset = -80 // khoảng trống trên cùng, tùy header cao bao nhiêu
+									const yOffset = -80
 									const y =
 										section.getBoundingClientRect().top +
 										window.pageYOffset +
@@ -67,8 +88,19 @@ const HeroSection = () => {
 								}
 							}}
 						>
-							Search now
+							<Search size={18} />
+							Start Searching
 						</button>
+
+						<Link
+							href='/home/dashboard'
+							className='inline-flex items-center gap-2 rounded-xl 
+							border-2 border-white/30 px-6 py-3 font-semibold 
+							hover:bg-white/10 transition'
+						>
+							<BookOpen size={18} />
+							Browse Home
+						</Link>
 					</div>
 				</div>
 
@@ -86,9 +118,9 @@ const HeroSection = () => {
 						].map((src, i) => (
 							<div
 								key={i}
-								className={`relative w-28 h-40 rounded-xl overflow-hidden shadow-2xl transform
+								className={`relative w-28 h-40 rounded-xl overflow-hidden shadow-2xl transform transition-transform hover:scale-105
 								${i === 0 ? '-rotate-6 -translate-y-2' : ''}
-								${i === 1 ? 'translate-y-0 z-10' : ''}
+								${i === 1 ? 'translate-y-0 z-10 scale-110' : ''}
 								${i === 2 ? 'rotate-6 -translate-y-2' : ''}`}
 							>
 								<Image
@@ -96,20 +128,46 @@ const HeroSection = () => {
 									alt='Book preview'
 									fill
 									sizes='112px'
-									className='select-none'
+									className='select-none object-cover'
 								/>
 							</div>
 						))}
 
 						{/* Floating search icon */}
-						<div className='absolute -top-6 -right-6 bg-yellow-400 text-white p-3 rounded-full shadow-lg'>
-							<Search className='w-5 h-5 fill-white' />
+						<div className='absolute -top-6 -right-6 bg-gradient-to-br from-yellow-400 to-orange-500 text-white p-4 rounded-2xl shadow-lg animate-bounce'>
+							<Search className='w-6 h-6' />
 						</div>
 					</div>
 				</div>
 			</div>
 		</section>
 	)
+}
+
+/**
+ * Mini stat badge for hero section
+ */
+function MiniStat({ icon: Icon, value, label }: { icon: React.ElementType; value: string; label: string }) {
+	return (
+		<div className='flex items-center gap-2 px-3 py-1.5 bg-white/10 backdrop-blur-sm rounded-lg'>
+			<Icon className='w-4 h-4 text-white/80' />
+			<span className='font-bold'>{value}</span>
+			<span className='text-white/70 text-sm'>{label}</span>
+		</div>
+	)
+}
+
+/**
+ * Format large numbers with K/M suffix
+ */
+function formatNumber(num: number): string {
+	if (num >= 1000000) {
+		return (num / 1000000).toFixed(1) + 'M'
+	}
+	if (num >= 1000) {
+		return (num / 1000).toFixed(1) + 'K'
+	}
+	return num.toLocaleString()
 }
 
 export default HeroSection

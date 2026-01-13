@@ -1,6 +1,7 @@
 export const queryKeys = {
 	me: ['me'],
 	cart: ['cart'],
+	publicStats: 'public-stats', // Platform-wide statistics
 	book: {
 		detail: (id: string) => ['book-detail', id],
 		reviews: (bookId: string) => ['book-reviews', bookId], // Legacy - use listings.reviews
