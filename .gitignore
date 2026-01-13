@@ -31,6 +31,8 @@ copilot-instructions.md
 yarn-error.log*
 .pnpm-debug.log*
 
+src/lib/witness/
+
 # env files (can opt-in for committing if needed)
 .env.keys
 
