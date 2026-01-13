@@ -36,6 +36,7 @@ const LandingImageSwiper = () => {
 						src={slide.image}
 						alt={slide.alt}
 						fill
+						sizes='(max-width: 768px) 100vw, 50vw'
 						priority={slide.id === 1}
 						className='object-cover cursor-pointer'
 					/>

@@ -8,9 +8,14 @@ import {
 } from '@/components/ui/dropdown-menu'
 import routes from '@/configs/routes'
 import { useSignOut } from '@/hooks'
+import { User } from '@/lib/@types'
 import { useRouter } from 'next/navigation'
 
-const Profile = ({ user }) => {
+interface ProfileProps {
+	user: User | null
+}
+
+const Profile = ({ user }: ProfileProps) => {
 	const { mutate } = useSignOut()
 	const router = useRouter()
 
@@ -40,12 +45,12 @@ const Profile = ({ user }) => {
 				<div className='flex relative items-center md:gap-3 gap-2'>
 					<Avatar>
 						<AvatarImage
-							src={user?.avatarUrl || 'https://github.com/shadcn.png'}
+							src={user?.profile?.avatar || 'https://github.com/shadcn.png'}
 						/>
 						<AvatarFallback>CN</AvatarFallback>
 					</Avatar>
 
-					<h2>{user?.displayName}</h2>
+					<h2>{user?.profile?.displayName || user?.username}</h2>
 				</div>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className='mr-5 w-50'>

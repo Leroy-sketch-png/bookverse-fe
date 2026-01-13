@@ -17,7 +17,9 @@ export const useAuthStore = create<AuthState>()(
 			setHasHydrated: state => set({ hasHydrated: state }),
 		}),
 		{
-			name: 'auth-storage',
+			// IMPORTANT: Use unique key to avoid collision with other apps on localhost:3000
+			// Previous key 'auth-storage' collided with ChefKix app
+			name: 'bookverse-auth-storage',
 			onRehydrateStorage: () => state => {
 				state?.setHasHydrated(true)
 			},

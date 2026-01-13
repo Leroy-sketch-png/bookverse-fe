@@ -18,7 +18,7 @@ export function useListings(params?: GetListingsParams) {
 		error,
 		refetch,
 	} = useQuery({
-		queryKey: [queryKeys.listings.all, params],
+		queryKey: [...queryKeys.listings.all, params],
 		queryFn: () => getListings(params),
 		placeholderData: (previousData) => previousData, // Keep previous data while fetching new
 	})

@@ -60,6 +60,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					src={coverImage}
 					alt={listing.book?.title || 'Book'}
 					fill
+					sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
 					className='object-contain transition-transform duration-300 hover:scale-105'
 					onError={() => setImgError(true)}
 				/>

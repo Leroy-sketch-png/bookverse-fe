@@ -1,14 +1,15 @@
 'use client'
 
+import LandingButtons from '@/components/buttons/LandingButtons'
 import Logo from '@/components/Logo'
-import { MobileAuthenticatedNavbar } from '@/components/navbar/MobileAuthenticatedNavbar'
+import { MobileNav } from '@/components/header/MobileNavBar'
 import SearchBar from '@/components/SearchBar'
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
 } from '@/components/ui/popover'
-import { useUserStore } from '@/store'
+import { useAuthStore, useUserStore } from '@/store'
 import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
@@ -33,6 +34,7 @@ interface HomeLayoutProps {
 
 export default function HomeLayout({ children }: HomeLayoutProps) {
 	const pathname = usePathname()
+	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
 	const [searchText, setSearchText] = useState<string>('')
 
@@ -182,12 +184,12 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 							<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
 						</Link>
 
-						<Profile user={user} />
+						{isLoggedIn ? <Profile user={user} /> : <LandingButtons />}
 					</div>
 
-					{/* Mobile Nav */}
+					{/* Mobile Nav - Same component as landing, handles auth state correctly */}
 					<div className='block md:hidden'>
-						<MobileAuthenticatedNavbar />
+						<MobileNav />
 					</div>
 				</div>
 			</header>

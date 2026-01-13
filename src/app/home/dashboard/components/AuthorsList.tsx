@@ -104,6 +104,7 @@ const AuthorsSlider: React.FC<AuthorsListProps> = ({ authors }) => {
 									src={author.avatar || `${DEFAULT_AUTHOR_AVATAR}${encodeURIComponent(author.name)}`}
 									alt={author.name}
 									fill
+									sizes='96px'
 									className='rounded-full object-cover transition-transform duration-300 select-none'
 								/>
 							</div>

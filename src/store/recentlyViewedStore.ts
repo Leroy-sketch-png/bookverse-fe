@@ -56,7 +56,8 @@ export const useRecentlyViewedStore = create<RecentlyViewedState>()(
 			},
 		}),
 		{
-			name: 'recently-viewed-books',
+			// IMPORTANT: Use unique key to avoid collision with other apps on localhost:3000
+			name: 'bookverse-recently-viewed-books',
 			storage: createJSONStorage(() => localStorage),
 		}
 	)

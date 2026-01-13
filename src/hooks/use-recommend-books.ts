@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 
 export const useRecommendedBooks = (enabled: boolean = true) => {
 	const { data, isLoading, error } = useQuery({
-		queryKey: [queryKeys.listings.recommended],
+		queryKey: queryKeys.listings.recommended,
 		queryFn: () => getRecommendedListings(10),
 		enabled,
 		staleTime: 5 * 60 * 1000, // 5 minutes

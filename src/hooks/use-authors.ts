@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query'
  */
 export function useAuthors(enabled: boolean = true) {
 	const { data, isLoading, error } = useQuery({
-		queryKey: [queryKeys.authors.all],
+		queryKey: queryKeys.authors.all,
 		queryFn: getAuthors,
 		enabled,
 		staleTime: 10 * 60 * 1000, // 10 minutes (authors don't change often)

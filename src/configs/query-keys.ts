@@ -6,11 +6,12 @@ export const queryKeys = {
 		reviews: (bookId: string) => ['book-reviews', bookId], // Legacy - use listings.reviews
 	},
 	seller: {
-		listings: 'seller-listings',
-		listing: 'seller-listing',
-		orders: 'seller-orders',
-		promotions: 'seller-promotions',
-		promotion: 'seller-promotion',
+		// NORMALIZED: All keys are now arrays or functions returning arrays
+		listings: ['seller-listings'],
+		listing: ['seller-listing'],
+		orders: ['seller-orders'],
+		promotions: ['seller-promotions'],
+		promotion: ['seller-promotion'],
 		settings: ['seller-settings'],
 		profile: (sellerSlug: string) => ['seller-profile', sellerSlug],
 		profileListings: (sellerSlug: string) => [
@@ -26,6 +27,7 @@ export const queryKeys = {
 		rating: (sellerId: number) => ['seller-rating', sellerId],
 		// Payout
 		balance: ['seller-balance'],
+		payoutHistoryBase: ['seller-payouts'],
 		payoutHistory: (page: number, limit: number) => ['seller-payouts', page, limit],
 		analytics: {
 			stats: (period: string) => ['seller-stats', period],
@@ -52,18 +54,20 @@ export const queryKeys = {
 		myOrders: (params?: object) => ['my-orders', params],
 	},
 	listings: {
-		all: 'listings',
-		newReleases: 'listings-new-releases',
-		trending: 'listings-trending',
-		popular: 'listings-popular',
-		recommended: 'listings-recommended',
+		// NORMALIZED: All keys are now arrays or functions returning arrays
+		all: ['listings'],
+		newReleases: ['listings-new-releases'],
+		trending: ['listings-trending'],
+		popular: ['listings-popular'],
+		recommended: ['listings-recommended'],
 		byCategory: (categoryId: number) => ['listings-category', categoryId],
 		// Transaction-based reviews for listing
 		reviews: (listingId: number) => ['listing-reviews', listingId],
 		rating: (listingId: number) => ['listing-rating', listingId],
 	},
 	authors: {
-		all: 'authors',
+		// NORMALIZED: All keys are now arrays or functions returning arrays
+		all: ['authors'],
 		detail: (id: string) => ['author', id],
 		search: (query: string) => ['authors-search', query],
 	},

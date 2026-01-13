@@ -24,6 +24,7 @@ const CollectionCard = ({ id, title, description, books }: Props) => {
 							src={cover}
 							alt={title}
 							fill
+							sizes='88px'
 							className='transition group-hover:scale-105'
 						/>
 					</div>

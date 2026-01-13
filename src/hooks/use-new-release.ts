@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 
 export const useNewRelease = (enabled: boolean = true) => {
 	const { data, isLoading, error } = useQuery({
-		queryKey: [queryKeys.listings.newReleases],
+		queryKey: queryKeys.listings.newReleases,
 		queryFn: () => getNewReleases(10),
 		enabled,
 		staleTime: 5 * 60 * 1000, // 5 minutes

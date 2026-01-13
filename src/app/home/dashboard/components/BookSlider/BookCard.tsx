@@ -34,6 +34,7 @@ const BookCard = ({ listing, book }: BookCardProps) => {
 					src={item.book?.coverImage || item.photos?.[0] || '/images/book-placeholder.svg'}
 					alt={item.book?.title || 'Book'}
 					fill
+					sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw'
 					className='object-cover transition-transform duration-500 group-hover:scale-105'
 				/>
 				{/* Category Badge */}

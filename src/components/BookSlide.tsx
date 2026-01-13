@@ -46,6 +46,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 					src={coverImage}
 					alt={item.book?.title || 'Book'}
 					fill
+					sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw'
 					className='object-cover transition-transform duration-300 hover:scale-105'
 					onError={() => setImgError(true)}
 				/>

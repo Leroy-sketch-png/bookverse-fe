@@ -57,14 +57,14 @@ export function useRegisterSeller() {
 
 export function useGetSellerListings() {
 	return useQuery({
-		queryKey: [queryKeys.seller.listings],
+		queryKey: queryKeys.seller.listings,
 		queryFn: getSellerListings,
 	})
 }
 
 export function useGetSellerListingsPaginated(params: SellerListingsParams) {
 	return useQuery({
-		queryKey: [queryKeys.seller.listings, 'paginated', params],
+		queryKey: [...queryKeys.seller.listings, 'paginated', params],
 		queryFn: () => getSellerListingsPaginated(params),
 		placeholderData: previousData => previousData,
 	})
@@ -78,7 +78,7 @@ export function useCreateBookListing() {
 		mutationFn: createBookListing,
 		onSuccess: () => {
 			toast.success('Listing created successfully!')
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.listings })
 			router.push(routes.seller.listings)
 		},
 		onError: error => handleAxiosError(error),
@@ -87,7 +87,7 @@ export function useCreateBookListing() {
 
 export function useGetBookListing(id: number) {
 	return useQuery({
-		queryKey: [queryKeys.seller.listing, id],
+		queryKey: [...queryKeys.seller.listing, id],
 		queryFn: () => getBookListing(id),
 		enabled: !!id,
 	})
@@ -102,7 +102,7 @@ export function useUpdateBookListing() {
 			updateBookListing(id, data),
 		onSuccess: () => {
 			toast.success('Listing updated successfully!')
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.listings })
 			router.push(routes.seller.listings)
 		},
 		onError: error => handleAxiosError(error),
@@ -116,7 +116,7 @@ export function useDeleteBookListing() {
 		mutationFn: deleteBookListing,
 		onSuccess: () => {
 			toast.success('Listing deleted successfully!')
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.listings })
 		},
 		onError: error => handleAxiosError(error),
 	})
@@ -124,14 +124,14 @@ export function useDeleteBookListing() {
 
 export function useGetSellerOrders() {
 	return useQuery({
-		queryKey: [queryKeys.seller.orders],
+		queryKey: queryKeys.seller.orders,
 		queryFn: getSellerOrders,
 	})
 }
 
 export function useGetSellerOrdersPaginated(params: SellerOrdersParams) {
 	return useQuery({
-		queryKey: [queryKeys.seller.orders, 'paginated', params],
+		queryKey: [...queryKeys.seller.orders, 'paginated', params],
 		queryFn: () => getSellerOrdersPaginated(params),
 		placeholderData: previousData => previousData,
 	})
@@ -150,16 +150,16 @@ export function useUpdateOrderStatus() {
 			updateOrderStatus(id, data),
 		onMutate: async ({ id, data }) => {
 			// Cancel any outgoing refetches so they don't overwrite our optimistic update
-			await queryClient.cancelQueries({ queryKey: [queryKeys.seller.orders] })
+			await queryClient.cancelQueries({ queryKey: queryKeys.seller.orders })
 
 			// Snapshot the previous value for rollback on error
 			const previousOrders = queryClient.getQueriesData({
-				queryKey: [queryKeys.seller.orders],
+				queryKey: queryKeys.seller.orders,
 			})
 
 			// Optimistically update all seller order queries
 			queryClient.setQueriesData(
-				{ queryKey: [queryKeys.seller.orders] },
+				{ queryKey: queryKeys.seller.orders },
 				(old: unknown) => {
 					if (!old || typeof old !== 'object') return old
 
@@ -211,7 +211,7 @@ export function useUpdateOrderStatus() {
 		},
 		onSettled: () => {
 			// Always refetch after error or success to ensure server state
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.orders] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.orders })
 		},
 	})
 }
@@ -313,7 +313,7 @@ export function useBulkUploadBooks() {
 				)
 			}
 			
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.listings] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.listings })
 			// NOTE: No auto-navigation - let component show results modal first
 		},
 		onError: error => handleAxiosError(error),
@@ -323,14 +323,14 @@ export function useBulkUploadBooks() {
 // Promotion Hooks
 export function useGetPromotions() {
 	return useQuery({
-		queryKey: [queryKeys.seller.promotions],
+		queryKey: queryKeys.seller.promotions,
 		queryFn: getPromotions,
 	})
 }
 
 export function useGetPromotion(id: number) {
 	return useQuery({
-		queryKey: [queryKeys.seller.promotion, id],
+		queryKey: [...queryKeys.seller.promotion, id],
 		queryFn: () => getPromotion(id),
 		enabled: !!id,
 	})
@@ -344,7 +344,7 @@ export function useCreatePromotion() {
 		mutationFn: createPromotion,
 		onSuccess: () => {
 			toast.success('Promotion created successfully!')
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.promotions] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.promotions })
 			router.push(routes.seller.promotions)
 		},
 		onError: error => handleAxiosError(error),
@@ -360,7 +360,7 @@ export function useUpdatePromotion() {
 			updatePromotion(id, data),
 		onSuccess: () => {
 			toast.success('Promotion updated successfully!')
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.promotions] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.promotions })
 			router.push(routes.seller.promotions)
 		},
 		onError: error => handleAxiosError(error),
@@ -374,7 +374,7 @@ export function useDeletePromotion() {
 		mutationFn: deletePromotion,
 		onSuccess: () => {
 			toast.success('Promotion deleted successfully!')
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.promotions] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.promotions })
 		},
 		onError: error => handleAxiosError(error),
 	})
@@ -434,7 +434,7 @@ export function useRequestPayout() {
 		onSuccess: () => {
 			toast.success('Payout request submitted successfully!')
 			queryClient.invalidateQueries({ queryKey: queryKeys.seller.balance })
-			queryClient.invalidateQueries({ queryKey: [queryKeys.seller.payoutHistory] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.payoutHistoryBase })
 		},
 		onError: error => handleAxiosError(error),
 	})

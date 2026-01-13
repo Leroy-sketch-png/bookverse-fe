@@ -61,6 +61,7 @@ const CategoryHeroSection = ({
 								src='/images/books/it/clean-code.jpg'
 								alt='Book cover'
 								fill
+								sizes='128px'
 								className='select-none'
 								priority
 							/>
@@ -71,6 +72,7 @@ const CategoryHeroSection = ({
 								src='/images/books/science/behave.png'
 								alt='Book cover'
 								fill
+								sizes='144px'
 								className='select-none'
 								priority
 							/>
@@ -81,6 +83,7 @@ const CategoryHeroSection = ({
 								src='/images/books/it/refactoring.jpg'
 								alt='Book cover'
 								fill
+								sizes='128px'
 								className='select-none'
 								priority
 							/>

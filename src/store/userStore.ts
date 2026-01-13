@@ -14,7 +14,8 @@ export const useUserStore = create<UserState>()(
 			setUser: user => set({ user }),
 		}),
 		{
-			name: 'user-storage',
+			// IMPORTANT: Use unique key to avoid collision with other apps on localhost:3000
+			name: 'bookverse-user-storage',
 		},
 	),
 )

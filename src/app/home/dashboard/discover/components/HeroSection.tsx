@@ -53,6 +53,7 @@ const HeroSection = () => {
 								src='/images/books/it/design-pattern.jpg'
 								alt='Book cover'
 								fill
+								sizes='128px'
 								priority
 								className='select-none'
 							/>
@@ -67,6 +68,7 @@ const HeroSection = () => {
 								src='/images/books/it/pragmatic-programmer.jpg'
 								alt='Book cover'
 								fill
+								sizes='144px'
 								className='select-none'
 								priority
 							/>
@@ -81,6 +83,7 @@ const HeroSection = () => {
 								src='/images/books/it/refactoring.jpg'
 								alt='Book cover'
 								fill
+								sizes='128px'
 								priority
 								className='select-none'
 							/>

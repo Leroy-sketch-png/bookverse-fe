@@ -24,7 +24,8 @@ export const useAppStore = create<AppState>()(
 			setHasHydrated: state => set({ hasHydrated: state }),
 		}),
 		{
-			name: 'app-storage',
+			// IMPORTANT: Use unique key to avoid collision with other apps on localhost:3000
+			name: 'bookverse-app-storage',
 			onRehydrateStorage: () => state => {
 				state?.setHasHydrated(true)
 			},

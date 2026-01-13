@@ -8,6 +8,7 @@ import {
 } from '@/services/wishlist'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
+import { handleAxiosError } from '@/lib/utils'
 import { useAuthStore } from '@/store'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -56,9 +57,7 @@ export const useAddToWishlist = () => {
 			queryClient.invalidateQueries({ queryKey: ['wishlist'] })
 			toast.success('Added to wishlist')
 		},
-		onError: () => {
-			toast.error('Failed to add to wishlist')
-		},
+		onError: (error) => handleAxiosError(error),
 	})
 }
 
@@ -71,9 +70,7 @@ export const useRemoveFromWishlist = () => {
 			queryClient.invalidateQueries({ queryKey: ['wishlist'] })
 			toast.success('Removed from wishlist')
 		},
-		onError: () => {
-			toast.error('Failed to remove from wishlist')
-		},
+		onError: (error) => handleAxiosError(error),
 	})
 }
 

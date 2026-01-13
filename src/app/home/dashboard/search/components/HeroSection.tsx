@@ -95,6 +95,7 @@ const HeroSection = () => {
 									src={src}
 									alt='Book preview'
 									fill
+									sizes='112px'
 									className='select-none'
 								/>
 							</div>
