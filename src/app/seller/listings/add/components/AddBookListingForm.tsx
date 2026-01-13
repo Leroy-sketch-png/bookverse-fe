@@ -148,6 +148,8 @@ export default function AddBookListingForm() {
 	const watchedIsbn = form.watch('isbn')
 	const debouncedIsbn = useDebounce(watchedIsbn || '', 500)
 	const [hasAppliedLookup, setHasAppliedLookup] = useState(false)
+	// Track whether category was set from lookup (locked from seller override)
+	const [categoryFromLookup, setCategoryFromLookup] = useState(false)
 	
 	const { data: lookupResult, isLoading: isLookingUp, isFetching } = useBookLookup(
 		debouncedIsbn,
@@ -158,6 +160,7 @@ export default function AddBookListingForm() {
 	useEffect(() => {
 		if (watchedIsbn !== debouncedIsbn) {
 			setHasAppliedLookup(false)
+			setCategoryFromLookup(false)
 		}
 	}, [watchedIsbn, debouncedIsbn])
 
@@ -189,6 +192,9 @@ export default function AddBookListingForm() {
 			)
 			if (matchedCategory) {
 				form.setValue('category', matchedCategory as typeof validCategories[number])
+				// PRODUCT RULE: Category belongs to THE BOOK, not the seller
+				// Lock category when derived from authoritative source
+				setCategoryFromLookup(true)
 			}
 		}
 		
@@ -493,11 +499,14 @@ export default function AddBookListingForm() {
 						name='category'
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel className='required'>Category</FormLabel>
+								<FormLabel className={categoryFromLookup ? '' : 'required'}>Category</FormLabel>
 								<FormControl>
 									<select
 										{...field}
-										className='w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring max-w-md'
+										disabled={categoryFromLookup || isPending}
+										className={`w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring max-w-md ${
+											categoryFromLookup ? 'opacity-60 cursor-not-allowed' : ''
+										}`}
 									>
 										{bookCategories.map(cat => (
 											<option key={cat.value} value={cat.value}>
@@ -506,6 +515,11 @@ export default function AddBookListingForm() {
 										))}
 									</select>
 								</FormControl>
+								<FormDescription>
+									{categoryFromLookup 
+										? 'Category determined from book data (ISBN lookup)' 
+										: 'Select the category that best describes this book'}
+								</FormDescription>
 								<FormMessage />
 							</FormItem>
 						)}
