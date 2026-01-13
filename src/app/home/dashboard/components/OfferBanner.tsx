@@ -19,7 +19,7 @@ const BANNER_CONFIG = {
 		"Great books you'll love. Browse our featured collections crafted just for BookVerse readers.",
 	// CTA
 	ctaText: process.env.NEXT_PUBLIC_BANNER_CTA || 'Explore Books',
-	ctaLink: process.env.NEXT_PUBLIC_BANNER_CTA_LINK || '/home/dashboard/discover',
+	ctaLink: process.env.NEXT_PUBLIC_BANNER_CTA_LINK || '/home/dashboard/search',
 	// Discount badge
 	discount: {
 		text: process.env.NEXT_PUBLIC_BANNER_DISCOUNT || '−25%',

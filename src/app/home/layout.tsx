@@ -13,7 +13,6 @@ import { useAuthStore, useUserStore } from '@/store'
 import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
-	CompassIcon,
 	HeartIcon,
 	HomeIcon,
 	SearchIcon,
@@ -60,11 +59,6 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			name: 'Search',
 			icon: SearchIcon,
 			href: '/home/dashboard/search',
-		},
-		{
-			name: 'Discover',
-			icon: CompassIcon,
-			href: '/home/dashboard/discover',
 		},
 		{
 			name: 'Wishlist',

@@ -44,11 +44,11 @@ const HeroSection = () => {
 					{/* Actions */}
 					<div className='mt-6 flex flex-wrap gap-3'>
 						<Link
-							href='/home/dashboard/discover'
+							href='/home/dashboard'
 							className='inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-5 py-2.5 font-semibold hover:bg-slate-100 transition'
 						>
 							<BookOpen size={18} />
-							Discover books
+							Browse Home
 						</Link>
 
 						<button
