@@ -35,7 +35,7 @@ export default function BooksError({
 						<RotateCcw className='w-4 h-4' />
 						Try Again
 					</Button>
-					<Link href='/home/dashboard/discover'>
+					<Link href='/home/dashboard'>
 						<Button variant='outline' className='gap-2 w-full'>
 							<Home className='w-4 h-4' />
 							Browse Books
