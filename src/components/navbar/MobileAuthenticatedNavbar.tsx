@@ -1,10 +1,12 @@
 'use client'
 
 import {
+	Flag,
 	HeartIcon,
 	HomeIcon,
 	Menu,
 	SearchIcon,
+	ShieldIcon,
 	StoreIcon,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -20,6 +22,7 @@ import {
 } from '@/components/ui/sheet'
 import { ShoppingCartIcon, BellIcon } from 'lucide-react'
 import { useUserStore } from '@/store'
+import { RoleEnum } from '@/lib/enums'
 
 export function MobileAuthenticatedNavbar() {
 	const pathname = usePathname()
@@ -41,6 +44,26 @@ export function MobileAuthenticatedNavbar() {
 						icon: StoreIcon,
 						href: '/home/dashboard/seller?tab=analytics',
 						activeColor: 'text-green-600',
+					},
+				]
+			: []),
+		...(user?.roles?.includes(RoleEnum.MODERATOR)
+			? [
+					{
+						name: 'Moderation',
+						icon: Flag,
+						href: '/moderation',
+						activeColor: 'text-orange-600',
+					},
+				]
+			: []),
+		...(user?.roles?.includes(RoleEnum.ADMIN)
+			? [
+					{
+						name: 'Admin',
+						icon: ShieldIcon,
+						href: '/admin',
+						activeColor: 'text-red-600',
 					},
 				]
 			: []),

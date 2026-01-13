@@ -13,7 +13,8 @@ import {
 } from '@/components/ui/sheet'
 import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
-import { Menu, Home, Search, Heart, ShoppingCart, Package, Store } from 'lucide-react'
+import { RoleEnum } from '@/lib/enums'
+import { Menu, Home, Search, Heart, ShoppingCart, Package, Store, Flag, Shield } from 'lucide-react'
 import Link from 'next/link'
 
 export function MobileNav() {
@@ -34,6 +35,14 @@ export function MobileNav() {
 
 	const sellerTabs = user?.accountType !== 'BUYER' ? [
 		{ title: 'Seller Dashboard', href: routes.seller.dashboard, icon: Store },
+	] : []
+
+	const moderationTabs = user?.roles?.includes(RoleEnum.MODERATOR) ? [
+		{ title: 'Moderation', href: '/moderation', icon: Flag },
+	] : []
+
+	const adminTabs = user?.roles?.includes(RoleEnum.ADMIN) ? [
+		{ title: 'Admin', href: '/admin', icon: Shield },
 	] : []
 
 	return (
@@ -108,6 +117,52 @@ export function MobileNav() {
 													flex items-center gap-3 px-4 py-3 rounded-lg
 													text-base font-medium text-slate-700
 													hover:bg-slate-100 hover:text-cyan-400
+													transition-colors
+												'
+											>
+												<tab.icon className='w-5 h-5' />
+												{tab.title}
+											</Link>
+										</SheetClose>
+									))}
+								</>
+							)}
+
+							{/* Moderation navigation */}
+							{moderationTabs.length > 0 && (
+								<>
+									<div className='my-2 border-t border-slate-200' />
+									{moderationTabs.map(tab => (
+										<SheetClose asChild key={tab.href}>
+											<Link
+												href={tab.href}
+												className='
+													flex items-center gap-3 px-4 py-3 rounded-lg
+													text-base font-medium text-orange-600
+													hover:bg-orange-50
+													transition-colors
+												'
+											>
+												<tab.icon className='w-5 h-5' />
+												{tab.title}
+											</Link>
+										</SheetClose>
+									))}
+								</>
+							)}
+
+							{/* Admin navigation */}
+							{adminTabs.length > 0 && (
+								<>
+									<div className='my-2 border-t border-slate-200' />
+									{adminTabs.map(tab => (
+										<SheetClose asChild key={tab.href}>
+											<Link
+												href={tab.href}
+												className='
+													flex items-center gap-3 px-4 py-3 rounded-lg
+													text-base font-medium text-red-600
+													hover:bg-red-50
 													transition-colors
 												'
 											>

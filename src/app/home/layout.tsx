@@ -13,6 +13,7 @@ import { useAuthStore, useUserStore } from '@/store'
 import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
+	Flag,
 	HeartIcon,
 	HomeIcon,
 	SearchIcon,
@@ -72,6 +73,16 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						icon: StoreIcon,
 						href: '/home/dashboard/seller?tab=analytics',
 						activeColor: 'text-green-600',
+					},
+				]
+			: []),
+		...(user?.roles?.includes(RoleEnum.MODERATOR)
+			? [
+					{
+						name: 'Moderation',
+						icon: Flag,
+						href: '/moderation',
+						activeColor: 'text-orange-600',
 					},
 				]
 			: []),
