@@ -2,6 +2,10 @@ export const queryKeys = {
 	me: ['me'],
 	cart: ['cart'],
 	publicStats: 'public-stats', // Platform-wide statistics
+	// AI-powered features
+	recommendations: 'ai-recommendations',
+	searchParse: 'ai-search-parse',
+	reviewSummary: 'ai-review-summary',
 	book: {
 		detail: (id: string) => ['book-detail', id],
 		reviews: (bookId: string) => ['book-reviews', bookId], // Legacy - use listings.reviews

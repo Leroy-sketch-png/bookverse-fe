@@ -5,6 +5,7 @@ import NewReleasesSection from '@/components/NewReleasesSection'
 import TrendingBookSection from '@/components/TrendingBookSection'
 import PopularBooks from '@/components/PopularBooks'
 import PlatformStats from '@/components/PlatformStats'
+import ForYouRecommendations from '@/components/ForYouRecommendations'
 import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
@@ -64,7 +65,10 @@ const HomePage = () => {
 			{/* 3. Marketing Banner */}
 			<OfferBanner />
 
-			{/* 4. Continue Browsing (if has history) */}
+			{/* 4. For You — Personalized Recommendations */}
+			<ForYouRecommendations />
+
+			{/* 5. Continue Browsing (if has history) */}
 			{hasRecentlyViewed && (
 				<section>
 					<div className='flex items-center gap-2 mb-6'>

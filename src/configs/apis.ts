@@ -3,6 +3,12 @@ export const apiEndpoints = {
 	public: {
 		stats: '/public/stats',
 	},
+	// AI-powered features
+	ai: {
+		recommendations: '/ai/recommendations',
+		searchParse: '/ai/search/parse',
+		reviewSummary: (bookId: number) => `/ai/reviews/summary/${bookId}`,
+	},
 	auth: {
 		signIn: '/auth/login',
 		signUp: '/auth/register',

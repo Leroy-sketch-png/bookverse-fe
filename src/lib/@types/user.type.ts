@@ -15,6 +15,7 @@ export interface UserProfile {
 	phone?: string
 	location?: string
 	joinedAt?: string
+	preferences?: string | null // JSON string of UserPreferences
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
