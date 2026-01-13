@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/sheet'
 import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
-import { Menu, Home, LayoutGrid, Search, Heart, ShoppingCart, Package, Store } from 'lucide-react'
+import { Menu, Home, Search, Heart, ShoppingCart, Package, Store, Compass } from 'lucide-react'
 import Link from 'next/link'
 
 export function MobileNav() {
@@ -23,8 +23,8 @@ export function MobileNav() {
 	// Navigation items with proper routes
 	const publicTabs = [
 		{ title: 'Home', href: routes.dashboard, icon: Home },
-		{ title: 'Categories', href: routes.categories, icon: LayoutGrid },
 		{ title: 'Search', href: routes.search, icon: Search },
+		{ title: 'Discover', href: '/home/dashboard/discover', icon: Compass },
 	]
 
 	const authTabs = [

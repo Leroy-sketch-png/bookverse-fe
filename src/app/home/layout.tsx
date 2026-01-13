@@ -14,7 +14,6 @@ import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
 	CompassIcon,
-	GridIcon,
 	HeartIcon,
 	HomeIcon,
 	SearchIcon,
@@ -61,11 +60,6 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			name: 'Search',
 			icon: SearchIcon,
 			href: '/home/dashboard/search',
-		},
-		{
-			name: 'Categories',
-			icon: GridIcon,
-			href: '/home/dashboard/categories',
 		},
 		{
 			name: 'Discover',

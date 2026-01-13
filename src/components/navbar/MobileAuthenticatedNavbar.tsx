@@ -2,7 +2,6 @@
 
 import {
 	CompassIcon,
-	GridIcon,
 	HeartIcon,
 	HomeIcon,
 	Menu,
@@ -35,7 +34,6 @@ export function MobileAuthenticatedNavbar() {
 			activeColor: 'text-blue-600',
 		},
 		{ name: 'Search', icon: SearchIcon, href: '/home/dashboard/search' },
-		{ name: 'Categories', icon: GridIcon, href: '/home/dashboard/categories' },
 		{ name: 'Discover', icon: CompassIcon, href: '/home/dashboard/discover' },
 		{ name: 'Wishlist', icon: HeartIcon, href: '/home/my-account?tab=wishlist' },
 		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'

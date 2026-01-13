@@ -9,7 +9,8 @@ const routes = {
 	setupProfile: '/onboarding/profile/setup',
 	welcome: '/onboarding/welcome',
 	search: '/home/dashboard/search',
-	categories: '/home/dashboard/categories',
+	// Categories page removed — use search with category filter instead
+	categories: '/home/dashboard/search', // DEPRECATED: redirects to search
 	bookDetail: (id: number | string) => `/books/${id}`,
 	books: {
 		detail: (id: string) => `/books/${id}`,

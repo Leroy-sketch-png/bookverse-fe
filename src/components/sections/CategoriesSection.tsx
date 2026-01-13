@@ -54,9 +54,9 @@ const CategoriesSection = () => {
 				<div className='text-center mt-12'>
 					<button
 						className='text-indigo-600 font-medium hover:underline cursor-pointer'
-						onClick={() => router.push('/home/dashboard/categories')}
+						onClick={() => router.push('/home/dashboard/search')}
 					>
-						View all categories →
+						Explore all books →
 					</button>
 				</div>
 			</div>

@@ -55,10 +55,10 @@ const DiscoverPage = () => {
 						<h2 className='text-xl font-semibold text-slate-900'>Browse Categories</h2>
 					</div>
 					<Link 
-						href={routes.categories} 
+						href={routes.search} 
 						className='text-sm text-indigo-600 hover:text-indigo-800 font-medium'
 					>
-						View All →
+						Search All →
 					</Link>
 				</div>
 				{categoriesLoading ? (
