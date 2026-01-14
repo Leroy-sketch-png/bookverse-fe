@@ -46,8 +46,8 @@ const ResendOtpButton = ({ onResend }: { onResend: () => void }) => {
 			}}
 			className={`font-medium hover:underline text-xs cursor-pointer ${
 				cooldown > 0
-					? 'text-cyan-500 opacity-50 pointer-events-none'
-					: 'text-cyan-400'
+					? 'text-gold-500 opacity-50 pointer-events-none'
+					: 'text-gold-400'
 			}`}
 		>
 			{cooldown > 0 ? `Resend OTP in ${cooldown}s` : 'Resend OTP?'}

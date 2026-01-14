@@ -24,8 +24,8 @@ export default function ListingsGrid({ listings, pageSize = 8 }: Props) {
 	if (!listings.length) {
 		return (
 			<div className='text-center py-16'>
-				<p className='text-gray-500'>No books found matching your criteria.</p>
-				<p className='text-sm text-gray-400 mt-2'>
+				<p className='text-parchment0'>No books found matching your criteria.</p>
+				<p className='text-sm text-stone mt-2'>
 					Try adjusting your filters or search terms.
 				</p>
 			</div>

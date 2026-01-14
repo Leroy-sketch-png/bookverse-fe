@@ -40,7 +40,7 @@ const SideBar = ({ onTabChange }: SideBarProps) => {
 	return (
 		<nav
 			className='flex flex-col space-y-1 md:gap-2 gap-1 px-3 py-2 md:pt-4 pt-10 
-		md:border-r border-gray-200'
+		md:border-r border-stone'
 		>
 			{tabs.map(t => {
 				const Icon = t.icon
@@ -52,7 +52,7 @@ const SideBar = ({ onTabChange }: SideBarProps) => {
 						key={t.value}
 						onClick={() => handleTabClick(t.value)}
 						className={`flex items-center gap-3 px-4 py-3 cursor-pointer rounded-md text-sm font-medium transition-colors duration-150 relative
-					${isActive ? 'bg-gray-200 text-black' : 'text-gray-700 hover:bg-gray-100'}`}
+					${isActive ? 'bg-stone text-black' : 'text-walnut hover:bg-linen'}`}
 					>
 						<Icon className='w-5 h-5' />
 						{t.name}

@@ -37,11 +37,11 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 
 	return (
 		<div
-			className='bg-white rounded-2xl border border-slate-100 
+			className='bg-white rounded-2xl border border-linen 
 			shadow-sm hover:shadow-lg transition select-none'
 		>
 			{/* Cover */}
-			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-slate-100'>
+			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-linen'>
 				<Image
 					src={coverImage}
 					alt={item.book?.title || 'Book'}
@@ -62,12 +62,12 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 			{/* Content */}
 			<div className='p-4 flex flex-col h-[190px]'>
 				{/* Title */}
-				<h3 className='font-semibold text-slate-800 truncate hover:text-indigo-600'>
+				<h3 className='font-semibold text-charcoal truncate hover:text-burgundy'>
 					{item.book?.title || 'Untitled'}
 				</h3>
 
 				{/* Author */}
-				<p className='text-sm text-slate-500 line-clamp-1 mt-0.5'>
+				<p className='text-sm text-stone line-clamp-1 mt-0.5'>
 					{item.book?.authors?.[0]?.name || 'Unknown author'}
 				</p>
 
@@ -75,7 +75,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 				{item.category && (
 					<div className='flex flex-wrap gap-1 mt-2'>
 						<span
-							className='text-xs font-medium bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full'
+							className='text-xs font-medium bg-burgundy/10 text-burgundy px-2 py-0.5 rounded-full'
 						>
 							{item.category.name}
 						</span>
@@ -83,10 +83,10 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 				)}
 
 				{/* Seller */}
-				<div className='flex items-center gap-1 mt-3 text-xs text-slate-500'>
+				<div className='flex items-center gap-1 mt-3 text-xs text-stone'>
 					<span className='truncate'>{item.seller?.name}</span>
 					{item.seller?.isPro && (
-						<BadgeCheck className='w-3.5 h-3.5 text-indigo-600' />
+						<BadgeCheck className='w-3.5 h-3.5 text-burgundy' />
 					)}
 				</div>
 
@@ -94,11 +94,11 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 				<div className='mt-auto flex items-center justify-between'>
 					<div>
 						{hasDiscount && (
-							<p className='text-xs text-slate-400 line-through'>
+							<p className='text-xs text-stone line-through'>
 								{formatCurrency(item.originalPrice!)}
 							</p>
 						)}
-						<p className='text-lg font-bold text-indigo-600'>
+						<p className='text-lg font-bold text-burgundy'>
 							{formatCurrency(item.finalPrice || item.price)}
 						</p>
 					</div>
@@ -109,8 +109,8 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 								onClick={() => router.push(`/books/${item.id}`)}
 								className='flex items-center justify-center 
 								w-9 h-9 rounded-full 
-								border border-indigo-100 
-								text-indigo-600 hover:bg-indigo-50 
+								border border-burgundy/20 
+								text-burgundy hover:bg-burgundy/10 
 								transition cursor-pointer'
 							>
 								<Eye className='w-4 h-4' />

@@ -25,13 +25,13 @@ export default function ProSellerUpgradeCard({ onUpgradeStarted }: ProSellerUpgr
     if (subscriptionStatus?.isPro) {
         return (
             <div className="text-center py-8">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 className="w-8 h-8 text-green-600" />
+                <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 className="w-8 h-8 text-success" />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                <h3 className="text-xl font-semibold text-charcoal mb-2">
                     You&apos;re Already PRO! 🎉
                 </h3>
-                <p className="text-slate-600">
+                <p className="text-walnut">
                     Enjoy your premium seller features and reduced commission rates.
                 </p>
             </div>
@@ -47,19 +47,19 @@ export default function ProSellerUpgradeCard({ onUpgradeStarted }: ProSellerUpgr
                         <Crown className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                        <h3 className="text-lg font-semibold text-slate-800">PRO Seller</h3>
-                        <p className="text-sm text-slate-600">Monthly subscription</p>
+                        <h3 className="text-lg font-semibold text-charcoal">PRO Seller</h3>
+                        <p className="text-sm text-walnut">Monthly subscription</p>
                     </div>
                 </div>
 
                 <div className="mb-6">
                     <div className="flex items-baseline gap-1">
-                        <span className="text-3xl font-bold text-slate-800">
+                        <span className="text-3xl font-bold text-charcoal">
                             {formatCurrency(PRO_MONTHLY_PRICE)}
                         </span>
-                        <span className="text-slate-500">/month</span>
+                        <span className="text-stone">/month</span>
                     </div>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-stone mt-1">
                         Cancel anytime. Billed monthly via Stripe.
                     </p>
                 </div>
@@ -67,30 +67,30 @@ export default function ProSellerUpgradeCard({ onUpgradeStarted }: ProSellerUpgr
                 {/* Features */}
                 <ul className="space-y-3 mb-6">
                     <li className="flex items-start gap-2 text-sm">
-                        <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">
+                        <CheckCircle2 className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" />
+                        <span className="text-walnut">
                             <strong>5% commission rate</strong> (vs 10% standard)
                         </span>
                     </li>
                     <li className="flex items-start gap-2 text-sm">
-                        <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">PRO badge on all listings</span>
+                        <CheckCircle2 className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" />
+                        <span className="text-walnut">PRO badge on all listings</span>
                     </li>
                     <li className="flex items-start gap-2 text-sm">
-                        <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">Bulk CSV upload (100+ books)</span>
+                        <CheckCircle2 className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" />
+                        <span className="text-walnut">Bulk CSV upload (100+ books)</span>
                     </li>
                     <li className="flex items-start gap-2 text-sm">
-                        <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">Create time-limited promotions</span>
+                        <CheckCircle2 className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" />
+                        <span className="text-walnut">Create time-limited promotions</span>
                     </li>
                     <li className="flex items-start gap-2 text-sm">
-                        <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">Advanced analytics dashboard</span>
+                        <CheckCircle2 className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" />
+                        <span className="text-walnut">Advanced analytics dashboard</span>
                     </li>
                     <li className="flex items-start gap-2 text-sm">
-                        <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">Priority customer support</span>
+                        <CheckCircle2 className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" />
+                        <span className="text-walnut">Priority customer support</span>
                     </li>
                 </ul>
 
@@ -117,13 +117,13 @@ export default function ProSellerUpgradeCard({ onUpgradeStarted }: ProSellerUpgr
                     )}
                 </button>
 
-                <p className="text-xs text-slate-500 text-center mt-3">
+                <p className="text-xs text-stone text-center mt-3">
                     You&apos;ll be redirected to Stripe&apos;s secure checkout
                 </p>
             </div>
 
             {/* Security Note */}
-            <div className="flex items-center gap-2 text-sm text-slate-500 justify-center">
+            <div className="flex items-center gap-2 text-sm text-stone justify-center">
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                 </svg>

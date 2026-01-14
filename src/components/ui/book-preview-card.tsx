@@ -48,7 +48,7 @@ export function BookPreviewCard({
 	}
 
 	const qualityLabel = qualityScore >= 80 ? 'Excellent' : qualityScore >= 60 ? 'Good' : qualityScore >= 40 ? 'Fair' : 'Limited'
-	const qualityColor = qualityScore >= 80 ? 'bg-green-500' : qualityScore >= 60 ? 'bg-blue-500' : qualityScore >= 40 ? 'bg-yellow-500' : 'bg-orange-500'
+	const qualityColor = qualityScore >= 80 ? 'bg-green-500' : qualityScore >= 60 ? 'bg-burgundy' : qualityScore >= 40 ? 'bg-yellow-500' : 'bg-orange-500'
 
 	return (
 		<div className={cn('rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-4', className)}>

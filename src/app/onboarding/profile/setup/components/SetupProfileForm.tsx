@@ -180,7 +180,7 @@ const SetupProfileForm = () => {
 		<>
 			<div className='md:mb-4 mb-2 flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Profile Setup</h1>
-				<p className='md:text-sm text-xs text-gray-500'>
+				<p className='md:text-sm text-xs text-parchment0'>
 					Since this is your first time logging in, we&apos;d like to know a bit
 					more about you to complete your profile.
 				</p>
@@ -343,7 +343,7 @@ const SetupProfileForm = () => {
 					) : (
 						<Button
 							className='w-full mt-8 cursor-pointer 
-							bg-cyan-400 hover:bg-cyan-500'
+							bg-gold-400 hover:bg-gold-500'
 							size='lg'
 						>
 							Submit

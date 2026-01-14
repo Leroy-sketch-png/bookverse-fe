@@ -60,8 +60,8 @@ export default function StatsGrid({ period }: StatsGridProps) {
 			type: 'number' as const,
 			trend: stats?.sales.trend || 0,
 			icon: ShoppingCart,
-			bgColor: 'bg-blue-100 dark:bg-blue-900/30',
-			iconColor: 'text-blue-600',
+			bgColor: 'bg-burgundy/10 dark:bg-burgundy/20',
+			iconColor: 'text-burgundy',
 		},
 		{
 			label: 'Avg Order Value',
@@ -78,8 +78,8 @@ export default function StatsGrid({ period }: StatsGridProps) {
 			type: 'percent' as const,
 			trend: 1.2,
 			icon: Percent,
-			bgColor: 'bg-purple-100 dark:bg-purple-900/30',
-			iconColor: 'text-purple-600',
+			bgColor: 'bg-burgundy/10 dark:bg-burgundy/20',
+			iconColor: 'text-burgundy',
 		},
 		{
 			label: 'Total Views',
@@ -87,8 +87,8 @@ export default function StatsGrid({ period }: StatsGridProps) {
 			type: 'number' as const,
 			trend: stats?.views.trend || 0,
 			icon: Eye,
-			bgColor: 'bg-indigo-100 dark:bg-indigo-900/30',
-			iconColor: 'text-indigo-600',
+			bgColor: 'bg-burgundy/10 dark:bg-burgundy/20',
+			iconColor: 'text-burgundy',
 		},
 		{
 			label: 'Wishlist Adds',
@@ -96,8 +96,8 @@ export default function StatsGrid({ period }: StatsGridProps) {
 			type: 'number' as const,
 			trend: stats?.wishlistAdds?.trend || 0,
 			icon: Heart,
-			bgColor: 'bg-pink-100 dark:bg-pink-900/30',
-			iconColor: 'text-pink-600',
+			bgColor: 'bg-copper/10 dark:bg-copper/20',
+			iconColor: 'text-copper',
 		},
 	]
 

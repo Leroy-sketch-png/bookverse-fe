@@ -120,16 +120,16 @@ export default function PaymentPage() {
 	// Show loading while auth is hydrating or redirecting
 	if (!hasHydrated || !isLoggedIn) {
 		return (
-			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
 			</div>
 		)
 	}
 
 	if (isLoading) {
 		return (
-			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
 			</div>
 		)
 	}
@@ -164,7 +164,7 @@ export default function PaymentPage() {
 			<div className='md:hidden mb-4'>
 				<Link
 					href='/home/checkout/shipping'
-					className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors'
+					className='inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors'
 				>
 					<ArrowLeftIcon className='w-4 h-4' />
 					<span className='text-sm font-medium'>Back to Shipping</span>
@@ -180,16 +180,16 @@ export default function PaymentPage() {
 					{selectedAddress && (
 						<div className='bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6'>
 							<div className='flex items-center justify-between mb-3'>
-								<h3 className='font-semibold text-slate-800'>Shipping To</h3>
+								<h3 className='font-semibold text-charcoal'>Shipping To</h3>
 								<Link
 									href='/home/checkout/shipping'
-									className='text-sm text-indigo-600 hover:text-indigo-700'
+									className='text-sm text-burgundy hover:text-burgundy'
 								>
 									Change
 								</Link>
 							</div>
-							<div className='text-sm text-slate-600'>
-								<p className='font-medium text-slate-800'>{selectedAddress.fullName}</p>
+							<div className='text-sm text-walnut'>
+								<p className='font-medium text-charcoal'>{selectedAddress.fullName}</p>
 								<p>{selectedAddress.phoneNumber}</p>
 								<p>{selectedAddress.addressLine1}</p>
 								{selectedAddress.addressLine2 && <p>{selectedAddress.addressLine2}</p>}
@@ -202,27 +202,27 @@ export default function PaymentPage() {
 					<div className='bg-white rounded-lg sm:rounded-xl shadow-sm'>
 						<div className='p-4 sm:p-6'>
 							<div className='flex items-center gap-2 mb-4'>
-								<CreditCardIcon className='w-5 h-5 text-indigo-600' />
-								<h2 className='text-lg sm:text-xl font-semibold text-slate-800'>
+								<CreditCardIcon className='w-5 h-5 text-burgundy' />
+								<h2 className='text-lg sm:text-xl font-semibold text-charcoal'>
 									Payment Method
 								</h2>
 							</div>
 
 							{/* Stripe Payment Option */}
-							<div className='border-2 border-indigo-600 bg-indigo-50 rounded-lg p-4 mb-4'>
+							<div className='border-2 border-burgundy bg-burgundy/5 rounded-lg p-4 mb-4'>
 								<div className='flex items-center gap-3'>
 									<div className='w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm'>
 										<span className='text-xl'>💳</span>
 									</div>
 									<div className='flex-1'>
-										<p className='font-medium text-slate-800'>Pay with Card (Stripe)</p>
-										<p className='text-sm text-slate-600'>Visa, Mastercard, Amex, and more</p>
+										<p className='font-medium text-charcoal'>Pay with Card (Stripe)</p>
+										<p className='text-sm text-walnut'>Visa, Mastercard, Amex, and more</p>
 									</div>
 								</div>
 							</div>
 
 							{/* Security Badges */}
-							<div className='flex items-center gap-4 text-sm text-slate-500 mb-6'>
+							<div className='flex items-center gap-4 text-sm text-stone mb-6'>
 								<div className='flex items-center gap-1'>
 									<LockIcon className='w-4 h-4' />
 									<span>SSL Encrypted</span>
@@ -233,7 +233,7 @@ export default function PaymentPage() {
 								</div>
 							</div>
 
-							<p className='text-sm text-slate-600 mb-6'>
+							<p className='text-sm text-walnut mb-6'>
 								You will be redirected to Stripe&apos;s secure checkout to complete your payment.
 								Your card details are never stored on our servers.
 							</p>
@@ -252,7 +252,7 @@ export default function PaymentPage() {
 							<div className='flex flex-col sm:flex-row gap-3'>
 								<Link
 									href='/home/checkout/shipping'
-									className='px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors text-center text-sm sm:text-base'
+									className='px-6 py-3 border border-stone text-walnut rounded-lg font-semibold hover:bg-linen transition-colors text-center text-sm sm:text-base'
 								>
 									Back
 								</Link>
@@ -264,10 +264,10 @@ export default function PaymentPage() {
 									disabled={isProcessing}
 									className={`flex-1 px-6 py-3 cursor-pointer rounded-lg font-semibold text-white transition-colors ${
 										isProcessing
-											? 'bg-indigo-400 cursor-not-allowed'
+											? 'bg-burgundy/60 cursor-not-allowed'
 											: paymentError
-												? 'bg-red-600 hover:bg-red-700'
-												: 'bg-indigo-600 hover:bg-indigo-700'
+												? 'bg-error hover:bg-error/90'
+												: 'bg-burgundy hover:bg-burgundy/90'
 									}`}
 								>
 									{isProcessing ? 'Processing...' : paymentError ? 'Try Again' : `Pay $${(cart?.summary?.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}

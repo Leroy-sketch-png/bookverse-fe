@@ -156,10 +156,10 @@ export default function AddressTab() {
 			<div className='md:p-6 md:max-w-4xl md:mx-auto'>
 				<div className='flex flex-col items-center justify-center py-16 text-center'>
 					<AlertTriangle className='w-16 h-16 text-red-400 mb-4' />
-					<h2 className='text-xl font-semibold text-slate-800 mb-2'>
+					<h2 className='text-xl font-semibold text-charcoal mb-2'>
 						Failed to load addresses
 					</h2>
-					<p className='text-slate-600 mb-4'>
+					<p className='text-walnut mb-4'>
 						Something went wrong. Please try again.
 					</p>
 					<Button onClick={() => window.location.reload()}>Retry</Button>
@@ -333,7 +333,7 @@ export default function AddressTab() {
 			{addressList.length === 0 ? (
 				<Card className='border-dashed'>
 					<CardContent className='flex flex-col items-center justify-center py-12'>
-						<MapPin className='w-12 h-12 text-slate-300 mb-4' />
+						<MapPin className='w-12 h-12 text-stone mb-4' />
 						<h3 className='font-medium text-lg mb-1'>No addresses yet</h3>
 						<p className='text-muted-foreground text-sm mb-4'>
 							Add your first delivery address to get started.

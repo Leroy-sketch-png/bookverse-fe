@@ -24,10 +24,10 @@ export default function OrderDetailError({ error, reset }: ErrorProps) {
 				</div>
 				
 				<div className='space-y-2'>
-					<h1 className='text-2xl font-bold text-slate-900'>
+					<h1 className='text-2xl font-bold text-charcoal'>
 						Something went wrong
 					</h1>
-					<p className='text-slate-600 max-w-md'>
+					<p className='text-walnut max-w-md'>
 						We couldn&apos;t load your order details. This might be a temporary issue.
 					</p>
 				</div>
@@ -46,7 +46,7 @@ export default function OrderDetailError({ error, reset }: ErrorProps) {
 				</div>
 
 				{process.env.NODE_ENV === 'development' && error.message && (
-					<pre className='mt-6 p-4 bg-slate-100 rounded-lg text-left text-sm text-red-600 max-w-full overflow-auto'>
+					<pre className='mt-6 p-4 bg-linen rounded-lg text-left text-sm text-error max-w-full overflow-auto'>
 						{error.message}
 					</pre>
 				)}

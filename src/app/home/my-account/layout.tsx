@@ -19,13 +19,13 @@ export default function MyAccountLayout({ children }: MyAccountLayoutProps) {
 					<h1 className='md:text-3xl font-bold flex justify-between items-center'>
 						My Account
 						<button
-							className='md:hidden inline-flex items-center p-2 rounded-md border border-gray-300'
+							className='md:hidden inline-flex items-center p-2 rounded-md border border-stone'
 							onClick={() => setIsSidebarOpen(true)}
 						>
 							<Menu className='w-5 h-5' />
 						</button>
 					</h1>
-					<p className='text-sm text-gray-500 max-w-2xl md:mr-0 mr-14'>
+					<p className='text-sm text-parchment0 max-w-2xl md:mr-0 mr-14'>
 						Manage your profile, orders, addresses, and account settings.
 					</p>
 				</div>

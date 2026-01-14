@@ -128,8 +128,8 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 						<Star
 							className={`w-6 h-6 ${
 								star <= rating
-									? 'fill-yellow-400 text-yellow-400'
-									: 'text-slate-300'
+									? 'fill-gold text-gold'
+									: 'text-stone'
 							}`}
 						/>
 					</button>
@@ -167,14 +167,14 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 			case 'DELIVERED':
 				return <CheckCircle2 className='w-5 h-5 text-green-500' />
 			case 'SHIPPED':
-				return <Truck className='w-5 h-5 text-blue-500' />
+				return <Truck className='w-5 h-5 text-info' />
 			case 'CANCELLED':
 			case 'REFUNDED':
 				return <XCircle className='w-5 h-5 text-red-500' />
 			case 'PROCESSING':
 				return <Package className='w-5 h-5 text-yellow-500' />
 			default:
-				return <Clock className='w-5 h-5 text-slate-500' />
+				return <Clock className='w-5 h-5 text-stone' />
 		}
 	}
 
@@ -232,11 +232,11 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 		return (
 			<div className='container max-w-4xl mx-auto py-8 px-4'>
 				<div className='flex flex-col items-center justify-center py-16 text-center'>
-					<AlertTriangle className={`w-16 h-16 mb-4 ${is403 ? 'text-amber-400' : 'text-red-400'}`} />
-					<h2 className='text-xl font-semibold text-slate-800 mb-2'>
+					<AlertTriangle className={`w-16 h-16 mb-4 ${is403 ? 'text-warning' : 'text-error'}`} />
+					<h2 className='text-xl font-semibold text-charcoal mb-2'>
 						{is403 ? 'Access Denied' : 'Order Not Found'}
 					</h2>
-					<p className='text-slate-600 mb-4'>
+					<p className='text-walnut mb-4'>
 						{is403 
 							? "You don't have permission to view this order. It may belong to another account."
 							: "The order you're looking for doesn't exist or has been removed."}
@@ -289,11 +289,11 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 									<div className='flex flex-col items-center'>
 										<div
 											className={`w-3 h-3 rounded-full ${
-												idx === 0 ? 'bg-primary' : 'bg-slate-300'
+												idx === 0 ? 'bg-primary' : 'bg-stone'
 											}`}
 										/>
 										{idx < order.timeline!.length - 1 && (
-											<div className='w-0.5 h-full bg-slate-200 min-h-8' />
+											<div className='w-0.5 h-full bg-linen min-h-8' />
 										)}
 									</div>
 									<div className='pb-4'>
@@ -328,7 +328,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 							const title = item.listing?.book?.title || 'Unknown Book'
 							return (
 							<div key={item.id} className='flex gap-4 py-4 first:pt-0 last:pb-0'>
-								<div className='relative w-16 h-20 bg-slate-100 rounded overflow-hidden flex-shrink-0'>
+								<div className='relative w-16 h-20 bg-linen rounded overflow-hidden flex-shrink-0'>
 									{primaryPhoto ? (
 										<Image
 											src={primaryPhoto}
@@ -338,7 +338,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 										/>
 									) : (
 										<div className='w-full h-full flex items-center justify-center'>
-											<Package className='w-6 h-6 text-slate-400' />
+											<Package className='w-6 h-6 text-stone' />
 										</div>
 									)}
 								</div>
@@ -494,10 +494,10 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 										<div key={index} className='flex gap-3'>
 											<div className='flex flex-col items-center'>
 												<div className={`w-2.5 h-2.5 rounded-full ${
-													index === 0 ? 'bg-primary' : 'bg-slate-300'
+													index === 0 ? 'bg-primary' : 'bg-stone'
 												}`} />
 												{index < order.timeline!.length - 1 && (
-													<div className='w-0.5 h-full bg-slate-200 my-1' />
+													<div className='w-0.5 h-full bg-linen my-1' />
 												)}
 											</div>
 											<div className='pb-3'>

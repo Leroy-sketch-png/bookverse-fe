@@ -32,7 +32,7 @@ export default function AddBookListingPage() {
 		<div className='container max-w-4xl mx-auto py-8 px-4'>
 			<Link
 				href={routes.seller.listings}
-				className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6'
+				className='inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors mb-6'
 			>
 				<ArrowLeft className='w-4 h-4' />
 				<span className='text-sm font-medium'>Back to Products</span>
@@ -48,3 +48,4 @@ export default function AddBookListingPage() {
 		</div>
 	)
 }
+

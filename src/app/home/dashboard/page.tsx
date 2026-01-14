@@ -7,6 +7,7 @@ import PopularBooks from '@/components/PopularBooks'
 import PlatformStats from '@/components/PlatformStats'
 import ForYouRecommendations from '@/components/ForYouRecommendations'
 import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
+import MoodPicks from '@/components/MoodPicks'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { useCategories } from '@/hooks/use-get-categories'
@@ -67,7 +68,10 @@ const HomePage = () => {
 			{/* 4. For You — Personalized Recommendations */}
 			<ForYouRecommendations />
 
-			{/* 5. Continue Browsing (if has history) */}
+			{/* 5. Mood Discovery — AI-powered atmospheric picks */}
+			<MoodPicks />
+
+			{/* 6. Continue Browsing (if has history) */}
 			{hasRecentlyViewed && (
 				<section>
 					<div className='flex items-center gap-3 mb-6'>

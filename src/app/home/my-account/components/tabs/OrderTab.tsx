@@ -126,10 +126,10 @@ export default function OrderHistory() {
 			<div className='md:p-6 md:max-w-7xl md:mx-auto'>
 				<div className='flex flex-col items-center justify-center py-16 text-center'>
 					<PackageX className='w-16 h-16 text-red-400 mb-4' />
-					<h2 className='text-xl font-semibold text-slate-800 mb-2'>
+					<h2 className='text-xl font-semibold text-charcoal mb-2'>
 						Failed to load orders
 					</h2>
-					<p className='text-slate-600 mb-4'>
+					<p className='text-walnut mb-4'>
 						Something went wrong. Please try again.
 					</p>
 					<Button onClick={() => window.location.reload()}>Retry</Button>

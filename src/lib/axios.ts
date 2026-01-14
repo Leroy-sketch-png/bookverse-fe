@@ -52,7 +52,12 @@ api.interceptors.response.use(
 		// Only attempt refresh on 401, and not for auth endpoints or /me (guest browsing)
 		const isAuthEndpoint = originalRequest.url?.includes('/auth/')
 		const isMeEndpoint = originalRequest.url?.includes('/me')
-		if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint && !isMeEndpoint) {
+		
+		// CRITICAL: Check if there was ever a token. If not, this is a guest hitting a protected endpoint.
+		// Don't show "session expired" — they never HAD a session.
+		const hadToken = localStorage.getItem('accessToken') !== null
+		
+		if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint && !isMeEndpoint && hadToken) {
 			originalRequest._retry = true
 			
 			// If already refreshing, queue this request

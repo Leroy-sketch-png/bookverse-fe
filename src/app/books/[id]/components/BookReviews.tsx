@@ -153,8 +153,8 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 						<Star
 							className={`h-5 w-5 ${
 								star <= rating
-									? 'fill-yellow-400 text-yellow-400'
-									: 'text-gray-300'
+									? 'fill-gold text-gold'
+									: 'text-stone'
 							}`}
 						/>
 					</button>
@@ -170,9 +170,9 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 		return (
 			<div className='flex items-center gap-3 text-sm'>
 				<span className='w-12 text-right'>{stars} star</span>
-				<div className='flex-1 bg-gray-200 rounded-full h-2'>
+				<div className='flex-1 bg-linen rounded-full h-2'>
 					<div
-						className='bg-yellow-400 h-2 rounded-full'
+						className='bg-gold h-2 rounded-full'
 						style={{ width: `${percentage}%` }}
 					/>
 				</div>
@@ -228,7 +228,7 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 			{user && hasHydrated && !showReviewForm && (
 				<>
 					{userReview ? (
-						<div className='border rounded-lg p-4 bg-blue-50/50'>
+						<div className='border rounded-lg p-4 bg-parchment'>
 							<p className='text-sm text-muted-foreground mb-2'>
 								You&apos;ve reviewed this listing. You can edit or delete
 								your review from the list below.
@@ -308,7 +308,7 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 													className='w-10 h-10 rounded-full object-cover'
 												/>
 											) : (
-												<div className='w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-semibold'>
+												<div className='w-10 h-10 bg-stone rounded-full flex items-center justify-center font-semibold'>
 													{review.reviewerInitials}
 												</div>
 											)}
@@ -337,7 +337,7 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 										{isOwner && (
 											<DropdownMenu>
 												<DropdownMenuTrigger asChild>
-													<button className='p-2 hover:bg-gray-100 rounded-full transition'>
+													<button className='p-2 hover:bg-parchment rounded-full transition'>
 														<MoreVertical className='h-4 w-4' />
 													</button>
 												</DropdownMenuTrigger>
@@ -370,7 +370,7 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 								</div>
 
 								{/* Review Content */}
-								<p className='text-gray-700 mb-4 leading-relaxed'>
+								<p className='text-walnut mb-4 leading-relaxed'>
 									{review.comment}
 								</p>
 
@@ -381,9 +381,9 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 										disabled={review.isCurrentUserReview}
 										className={`flex items-center gap-2 text-sm transition ${
 											review.userHasVotedHelpful
-												? 'text-blue-600'
+												? 'text-burgundy'
 												: review.isCurrentUserReview
-												? 'text-gray-400 cursor-not-allowed'
+												? 'text-stone cursor-not-allowed'
 												: 'text-muted-foreground hover:text-foreground'
 										}`}
 									>

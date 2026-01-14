@@ -34,11 +34,11 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 		: getListingCover(listing.photos, listing.book?.coverImage, listing.book?.title)
 
 	const conditionColors: Record<string, string> = {
-		NEW: 'bg-green-100 text-green-700',
-		LIKE_NEW: 'bg-blue-100 text-blue-700',
-		VERY_GOOD: 'bg-indigo-100 text-indigo-700',
-		GOOD: 'bg-yellow-100 text-yellow-700',
-		ACCEPTABLE: 'bg-orange-100 text-orange-700',
+		NEW: 'bg-forest/10 text-forest',
+		LIKE_NEW: 'bg-forest/10 text-forest',
+		VERY_GOOD: 'bg-burgundy/10 text-burgundy',
+		GOOD: 'bg-warning/10 text-warning',
+		ACCEPTABLE: 'bg-copper/10 text-copper',
 	}
 
 	const handleClick = () => {
@@ -49,13 +49,13 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 		<div
 			onClick={handleClick}
 			className={cn(
-				'bg-white rounded-2xl border border-slate-100',
+				'bg-white rounded-2xl border border-linen',
 				'shadow-sm hover:shadow-lg transition cursor-pointer select-none',
 				className,
 			)}
 		>
 			{/* Cover - 2:3 aspect ratio for book covers */}
-			<div className='relative aspect-[2/3] rounded-t-2xl overflow-hidden bg-slate-100'>
+			<div className='relative aspect-[2/3] rounded-t-2xl overflow-hidden bg-linen'>
 				<Image
 					src={coverImage}
 					alt={listing.book?.title || 'Book'}
@@ -76,17 +76,17 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 			{/* Content */}
 			<div className='p-4 flex flex-col h-[180px]'>
 				{/* Title */}
-				<h3 className='font-semibold text-slate-800 truncate hover:text-indigo-600'>
+				<h3 className='font-semibold text-charcoal truncate hover:text-burgundy'>
 					{listing.book?.title || 'Untitled'}
 				</h3>
 
 				{/* Author */}
-				<p className='text-sm text-slate-500 truncate mt-0.5'>
+				<p className='text-sm text-stone truncate mt-0.5'>
 					{listing.book?.authors?.[0]?.name || 'Unknown author'}
 				</p>
 
 				{/* Seller */}
-				<p className='text-xs text-slate-400 truncate'>
+				<p className='text-xs text-stone truncate'>
 					Sold by {listing.seller?.name || 'Unknown seller'}
 				</p>
 
@@ -95,7 +95,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					<Badge
 						className={cn(
 							'text-xs font-medium',
-							conditionColors[listing.condition] || 'bg-slate-100 text-slate-600',
+							conditionColors[listing.condition] || 'bg-linen text-walnut',
 						)}
 					>
 						{listing.condition?.replace('_', ' ')}
@@ -103,7 +103,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 				</div>
 
 				{/* Stats */}
-				<div className='flex items-center gap-3 mt-2 text-xs text-slate-400'>
+				<div className='flex items-center gap-3 mt-2 text-xs text-stone'>
 					<span className='flex items-center gap-1'>
 						<Eye className='w-3.5 h-3.5' />
 						{listing.stats?.views ?? 0}
@@ -116,7 +116,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 
 				{/* Price - anchored to bottom */}
 				<div className='mt-auto pt-2'>
-					<span className='text-lg font-bold text-indigo-600'>
+					<span className='text-lg font-bold text-burgundy'>
 						{formatCurrency(listing.finalPrice ?? listing.price)}
 					</span>
 				</div>

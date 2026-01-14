@@ -35,7 +35,7 @@ export default function NotFoundPage() {
 					<p className='font-bold lg:text-3xl text-xl mt-2'>
 						Page not found 😓
 					</p>
-					<p className='text-sm text-gray-600 mt-4 md:max-w-md'>
+					<p className='text-sm text-walnut mt-4 md:max-w-md'>
 						The page you&apos;re looking for doesn&apos;t exist, it may have
 						been deleted or moved to another URL.
 					</p>

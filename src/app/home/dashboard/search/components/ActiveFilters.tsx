@@ -16,12 +16,12 @@ export default function ActiveFilters({ filters, onRemove, onClear }: Props) {
 			{filters.map(f => (
 				<div
 					key={f}
-					className='flex items-center gap-1.5 bg-cyan-50 text-cyan-800 px-3 py-1.5 rounded-full text-sm font-medium shadow-sm hover:bg-cyan-100 transition'
+					className='flex items-center gap-1.5 bg-gold-50 text-gold-800 px-3 py-1.5 rounded-full text-sm font-medium shadow-sm hover:bg-gold-100 transition'
 				>
 					{f}
 					<button
 						onClick={() => onRemove(f)}
-						className='p-0.5 rounded-full hover:bg-cyan-200 transition'
+						className='p-0.5 rounded-full hover:bg-gold-200 transition'
 					>
 						<X className='w-3 h-3' />
 					</button>
@@ -30,7 +30,7 @@ export default function ActiveFilters({ filters, onRemove, onClear }: Props) {
 
 			<button
 				onClick={onClear}
-				className='ml-auto text-sm font-semibold text-cyan-700 hover:underline transition'
+				className='ml-auto text-sm font-semibold text-gold-700 hover:underline transition'
 			>
 				Clear all
 			</button>

@@ -16,7 +16,7 @@ export default function SearchBar({ value, onChange }: Props) {
 				className='
 					pointer-events-none
 					absolute left-4 top-1/2 -translate-y-1/2
-					w-5 h-5 text-gray-400 z-10
+					w-5 h-5 text-stone z-10
 				'
 			/>
 
@@ -28,13 +28,13 @@ export default function SearchBar({ value, onChange }: Props) {
 					pl-12 pr-10 py-3.5
 					rounded-2xl
 					bg-white/90 backdrop-blur-md
-					border-gray-200
+					border-stone
 					text-sm
-					placeholder:text-gray-400
+					placeholder:text-stone
 					shadow-sm
 					transition
 					focus-visible:ring-2
-					focus-visible:ring-cyan-400
+					focus-visible:ring-gold
 					focus-visible:ring-offset-0
 				'
 			/>
@@ -45,7 +45,7 @@ export default function SearchBar({ value, onChange }: Props) {
 					onClick={() => onChange('')}
 					className='
 						absolute right-3 top-1/2 -translate-y-1/2
-						text-gray-400 hover:text-gray-600
+						text-stone hover:text-walnut
 						transition
 					'
 				>

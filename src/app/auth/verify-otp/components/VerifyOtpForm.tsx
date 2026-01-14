@@ -109,7 +109,7 @@ const VerifyOtpForm = () => {
 		<>
 			<div className='md:mb-4 mb-2 flex flex-col items-center just-center text-center'>
 				<h1 className='text-2xl font-bold'>Email Verification</h1>
-				<p className='md:text-sm text-xs text-gray-500'>
+				<p className='md:text-sm text-xs text-parchment0'>
 					We&apos;ve sent a code to your email. Please enter it below.
 				</p>
 				<button
@@ -166,7 +166,7 @@ const VerifyOtpForm = () => {
 					) : (
 						<Button
 							className='md:w-[80%] w-full cursor-pointer 
-                        bg-cyan-400 hover:bg-cyan-500'
+                        bg-gold-400 hover:bg-gold-500'
 							size='lg'
 						>
 							Submit
@@ -183,7 +183,7 @@ const VerifyOtpForm = () => {
 				<Link
 					href={routes.logIn}
 					onClick={() => localStorage.removeItem('resendOtpTime')}
-					className='hover:underline cursor-pointer text-cyan-400'
+					className='hover:underline cursor-pointer text-gold-400'
 				>
 					Sign in
 				</Link>

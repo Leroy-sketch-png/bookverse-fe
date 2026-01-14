@@ -23,7 +23,7 @@ const RecommendedBooks = ({ listings, loading }: RecommendedBooksProps) => {
 		return (
 			<div className='mt-16 rounded-2xl bg-white p-8 shadow-sm'>
 				<h3 className='text-xl font-bold mb-6'>⭐ Recommended for you</h3>
-				<div className='text-center py-8 text-slate-500'>Loading recommendations...</div>
+				<div className='text-center py-8 text-stone'>Loading recommendations...</div>
 			</div>
 		)
 	}
@@ -42,13 +42,13 @@ const RecommendedBooks = ({ listings, loading }: RecommendedBooksProps) => {
 				<div className='flex gap-2'>
 					<button
 						ref={prevRef}
-						className='p-2 rounded-full border hover:bg-slate-100 transition'
+						className='p-2 rounded-full border hover:bg-parchment transition'
 					>
 						<ChevronLeft size={18} />
 					</button>
 					<button
 						ref={nextRef}
-						className='p-2 rounded-full border hover:bg-slate-100 transition'
+						className='p-2 rounded-full border hover:bg-parchment transition'
 					>
 						<ChevronRight size={18} />
 					</button>
@@ -62,8 +62,8 @@ const RecommendedBooks = ({ listings, loading }: RecommendedBooksProps) => {
 				loop={listings.length >= 5} // Only enable loop when we have enough slides
 				pagination={{
 					clickable: true,
-					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
-					bulletActiveClass: 'bg-blue-500 opacity-100',
+					bulletClass: 'swiper-pagination-bullet bg-stone opacity-70',
+					bulletActiveClass: 'bg-burgundy opacity-100',
 					el: '',
 				}}
 				navigation={{

@@ -31,10 +31,10 @@ export default function CheckoutError({ error, reset }: ErrorProps) {
 				</div>
 				
 				<div className='space-y-2'>
-					<h1 className='text-2xl font-bold text-slate-900'>
+					<h1 className='text-2xl font-bold text-charcoal'>
 						Checkout Interrupted
 					</h1>
-					<p className='text-slate-600 max-w-md'>
+					<p className='text-walnut max-w-md'>
 						We encountered an issue during checkout. Don&apos;t worry — your cart items 
 						are saved and you can try again.
 					</p>
@@ -54,13 +54,13 @@ export default function CheckoutError({ error, reset }: ErrorProps) {
 				</div>
 
 				{error.digest && (
-					<p className='mt-4 text-xs text-slate-400'>
+					<p className='mt-4 text-xs text-stone'>
 						Reference: {error.digest}
 					</p>
 				)}
 
 				{process.env.NODE_ENV === 'development' && error.message && (
-					<pre className='mt-4 p-4 bg-slate-100 rounded-lg text-left text-sm text-red-600 max-w-full overflow-auto'>
+					<pre className='mt-4 p-4 bg-linen rounded-lg text-left text-sm text-error max-w-full overflow-auto'>
 						{error.message}
 					</pre>
 				)}

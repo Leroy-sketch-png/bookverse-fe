@@ -67,19 +67,19 @@ export function ReportListingModal({
 				{submitted ? (
 					// Success state
 					<div className='text-center py-6'>
-						<div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100'>
-							<Flag className='h-8 w-8 text-green-600' />
+						<div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-forest/10'>
+							<Flag className='h-8 w-8 text-forest' />
 						</div>
 						<DialogTitle className='text-xl font-bold mb-2'>
 							Report Submitted
 						</DialogTitle>
-						<DialogDescription className='text-slate-600 mb-6'>
+						<DialogDescription className='text-walnut mb-6'>
 							Thank you for helping keep Bookverse safe. Our moderation team will review
 							your report within 24-48 hours.
 						</DialogDescription>
 						<button
 							onClick={handleClose}
-							className='px-6 py-2 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-colors'
+							className='px-6 py-2 bg-charcoal text-white rounded-lg font-semibold hover:bg-walnut transition-colors'
 						>
 							Close
 						</button>
@@ -96,15 +96,15 @@ export function ReportListingModal({
 								Report this listing
 							</DialogTitle>
 							<DialogDescription>
-								<span className='font-medium text-slate-700'>{listingTitle}</span>
+								<span className='font-medium text-walnut'>{listingTitle}</span>
 							</DialogDescription>
 						</DialogHeader>
 
 						<form onSubmit={handleSubmit} className='space-y-4 mt-4'>
 							{/* Report Type Selection */}
 							<div>
-								<label className='block text-sm font-medium text-slate-700 mb-2'>
-									What&apos;s the issue? <span className='text-red-500'>*</span>
+								<label className='block text-sm font-medium text-walnut mb-2'>
+									What&apos;s the issue? <span className='text-error'>*</span>
 								</label>
 								<div className='space-y-2 max-h-48 overflow-y-auto'>
 									{REPORT_TYPE_OPTIONS.map((option) => (
@@ -112,8 +112,8 @@ export function ReportListingModal({
 											key={option.value}
 											className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
 												reportType === option.value
-													? 'border-indigo-500 bg-indigo-50'
-													: 'border-slate-200 hover:border-slate-300'
+												? 'border-burgundy bg-burgundy/10'
+												: 'border-stone hover:border-walnut'
 											}`}
 										>
 											<input
@@ -125,8 +125,8 @@ export function ReportListingModal({
 												className='mt-1'
 											/>
 											<div>
-												<div className='font-medium text-slate-800'>{option.label}</div>
-												<div className='text-sm text-slate-500'>{option.description}</div>
+												<div className='font-medium text-charcoal'>{option.label}</div>
+												<div className='text-sm text-stone'>{option.description}</div>
 											</div>
 										</label>
 									))}
@@ -135,8 +135,8 @@ export function ReportListingModal({
 
 							{/* Description */}
 							<div>
-								<label className='block text-sm font-medium text-slate-700 mb-2'>
-									Additional details <span className='text-red-500'>*</span>
+								<label className='block text-sm font-medium text-walnut mb-2'>
+									Additional details <span className='text-error'>*</span>
 								</label>
 								<textarea
 									value={description}
@@ -146,9 +146,9 @@ export function ReportListingModal({
 									minLength={10}
 									maxLength={2000}
 									required
-									className='w-full px-3 py-2 border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent'
+									className='w-full px-3 py-2 border border-stone rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-burgundy focus:border-transparent'
 								/>
-								<div className='text-xs text-slate-500 mt-1 text-right'>
+								<div className='text-xs text-stone mt-1 text-right'>
 									{description.length}/2000
 								</div>
 							</div>
@@ -158,7 +158,7 @@ export function ReportListingModal({
 								<button
 									type='button'
 									onClick={handleClose}
-									className='flex-1 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors'
+									className='flex-1 px-4 py-2 border border-stone text-walnut rounded-lg font-medium hover:bg-parchment transition-colors'
 								>
 									Cancel
 								</button>
@@ -181,7 +181,7 @@ export function ReportListingModal({
 								</button>
 							</div>
 
-							<p className='text-xs text-slate-500 text-center'>
+							<p className='text-xs text-stone text-center'>
 								False reports may result in account restrictions.
 							</p>
 						</form>

@@ -55,11 +55,11 @@ export default function BulkUploadPage() {
 				</div>
 
 				{/* Instructions Card */}
-				<div className='bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8'>
-					<h3 className='font-semibold text-blue-900 mb-3'>
+				<div className='bg-parchment border border-linen rounded-lg p-6 mb-8'>
+					<h3 className='font-semibold text-charcoal mb-3'>
 						CSV Format Instructions:
 					</h3>
-					<div className='text-sm text-blue-800 space-y-2'>
+					<div className='text-sm text-walnut space-y-2'>
 						<p>Your CSV file must include the following columns (in order):</p>
 						<ol className='list-decimal list-inside space-y-1 ml-2'>
 							<li>
@@ -98,11 +98,11 @@ export default function BulkUploadPage() {
 								20 characters)
 							</li>
 						</ol>
-						<div className='mt-3 pt-3 border-t border-blue-300'>
+						<div className='mt-3 pt-3 border-t border-stone'>
 							<a
 								href='/templates/bulk-upload-template.csv'
 								download
-								className='text-blue-600 hover:text-blue-700 font-medium underline'
+								className='text-burgundy hover:text-burgundy-dark font-medium underline'
 							>
 								Download CSV Template
 							</a>
@@ -116,3 +116,4 @@ export default function BulkUploadPage() {
 		</div>
 	)
 }
+

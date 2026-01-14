@@ -89,19 +89,19 @@ export default function ConnectOnboardingCard() {
 
     // Not onboarded - show setup prompt
     return (
-        <Card className="border-indigo-200 bg-indigo-50">
+        <Card className="border-burgundy-200 bg-burgundy-50">
             <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-indigo-800 flex items-center gap-2">
+                <CardTitle className="text-sm font-medium text-burgundy-800 flex items-center gap-2">
                     <Building2 className="w-4 h-4" />
                     Set Up Payouts
                 </CardTitle>
             </CardHeader>
             <CardContent>
-                <p className="text-sm text-indigo-700 mb-3">
+                <p className="text-sm text-burgundy-700 mb-3">
                     Connect your bank account to receive payouts directly via Stripe. 
                     This is required to withdraw your earnings.
                 </p>
-                <ul className="text-xs text-indigo-600 space-y-1 mb-4">
+                <ul className="text-xs text-burgundy-600 space-y-1 mb-4">
                     <li className="flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Direct bank deposits
@@ -118,7 +118,7 @@ export default function ConnectOnboardingCard() {
                 <Button
                     onClick={() => startOnboarding.mutate()}
                     disabled={startOnboarding.isPending}
-                    className="bg-indigo-600 hover:bg-indigo-700"
+                    className="bg-burgundy-600 hover:bg-burgundy-700"
                 >
                     {startOnboarding.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin mr-2" />

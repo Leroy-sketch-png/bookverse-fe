@@ -70,15 +70,15 @@ const AnalyticsTab = () => {
 	// Helper to get status styling
 	const getStatusClass = (status: string) => {
 		const classes: Record<string, string> = {
-			PENDING: 'text-yellow-600',
-			CONFIRMED: 'text-blue-500',
-			PROCESSING: 'text-blue-600',
-			SHIPPED: 'text-purple-600',
-			DELIVERED: 'text-green-600',
-			CANCELLED: 'text-red-600',
-			REFUNDED: 'text-orange-600',
+			PENDING: 'text-warning',
+			CONFIRMED: 'text-burgundy',
+			PROCESSING: 'text-burgundy',
+			SHIPPED: 'text-burgundy',
+			DELIVERED: 'text-success',
+			CANCELLED: 'text-error',
+			REFUNDED: 'text-copper',
 		}
-		return classes[status] || 'text-gray-600'
+		return classes[status] || 'text-walnut'
 	}
 
 	return (
@@ -152,8 +152,8 @@ const AnalyticsTab = () => {
 								{stats?.sales?.total?.toLocaleString() || '0'}
 							</h3>
 						</div>
-						<div className='p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg'>
-							<ShoppingBag className='text-blue-600' size={20} />
+						<div className='p-3 bg-burgundy/10 dark:bg-burgundy/20 rounded-lg'>
+							<ShoppingBag className='text-burgundy' size={20} />
 						</div>
 					</div>
 
@@ -164,8 +164,8 @@ const AnalyticsTab = () => {
 								{stats?.listings?.active?.toLocaleString() || '0'}
 							</h3>
 						</div>
-						<div className='p-3 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg'>
-							<Users className='text-yellow-600' size={20} />
+						<div className='p-3 bg-warning/10 dark:bg-warning/20 rounded-lg'>
+							<Users className='text-warning' size={20} />
 						</div>
 					</div>
 
@@ -178,8 +178,8 @@ const AnalyticsTab = () => {
 									: '0%'}
 							</h3>
 						</div>
-						<div className='p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg'>
-							<BarChart3 className='text-purple-600' size={20} />
+						<div className='p-3 bg-burgundy/10 dark:bg-burgundy/20 rounded-lg'>
+							<BarChart3 className='text-burgundy' size={20} />
 						</div>
 					</div>
 				</div>

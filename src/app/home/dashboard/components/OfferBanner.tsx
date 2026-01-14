@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
+import { designTokens } from '@/lib/design-tokens'
 
 // Banner configuration - can be driven by API/CMS in future
 const BANNER_CONFIG = {
@@ -57,45 +58,54 @@ const OfferBanner = () => {
 
 	return (
 		<div
-			className='
-      relative overflow-hidden rounded-3xl
-      bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-600
-      p-8 mt-8
-    '
+			className='relative overflow-hidden rounded-2xl p-8 mt-8'
+			style={{
+				background: `linear-gradient(135deg, ${designTokens.colors.burgundy} 0%, ${designTokens.colors.walnut} 100%)`
+			}}
 		>
-			{/* Soft glow */}
-			<div className='absolute -top-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl' />
-			<div className='absolute -bottom-20 -right-20 w-72 h-72 bg-black/10 rounded-full blur-3xl' />
+			{/* Subtle texture overlay */}
+			<div 
+				className='absolute inset-0 opacity-10'
+				style={{
+					backgroundImage: 'url("data:image/svg+xml,%3Csvg width="20" height="20" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M0 0h20v20H0z" fill="none"/%3E%3Cpath d="M10 0v20M0 10h20" stroke="%23fff" stroke-width="0.5" opacity="0.3"/%3E%3C/svg%3E")',
+				}}
+			/>
 
 			<div className='relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center'>
 				{/* Left content */}
 				<div>
 					{config.badge.show && (
-						<div className='inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 backdrop-blur rounded-full mb-4'>
-							<span className='w-2 h-2 bg-yellow-400 rounded-full animate-pulse' />
+						<div 
+							className='inline-flex items-center gap-2 px-3 py-1.5 backdrop-blur rounded-full mb-4'
+							style={{ backgroundColor: 'rgba(255,255,255,0.15)' }}
+						>
+							<span 
+								className='w-2 h-2 rounded-full animate-pulse'
+								style={{ backgroundColor: designTokens.colors.gold }}
+							/>
 							<span className='text-sm font-semibold text-white tracking-wide'>
 								{config.badge.text}
 							</span>
 						</div>
 					)}
 
-					<h3 className='text-3xl font-extrabold text-white leading-tight mb-2'>
+					<h3 
+						className='text-3xl font-bold text-white leading-tight mb-2'
+						style={{ fontFamily: designTokens.typography.fontFamily.serif }}
+					>
 						{config.title}{' '}
-						<span className='text-yellow-300'>{config.titleHighlight}</span>{' '}
+						<span style={{ color: designTokens.colors.gold }}>{config.titleHighlight}</span>{' '}
 						{config.titleSuffix}
 					</h3>
 
 					<p className='text-white/90 max-w-lg mb-6'>{config.description}</p>
 
 					<button
-						className='
-            group inline-flex items-center gap-2
-            bg-white text-indigo-600
-            font-semibold px-6 py-3 rounded-xl
-            shadow-lg hover:shadow-2xl
-            hover:scale-[1.03]
-            transition-all cursor-pointer
-          '
+						className='group inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer'
+						style={{
+							backgroundColor: designTokens.colors.ivory,
+							color: designTokens.colors.burgundy
+						}}
 						onClick={() => router.push(config.ctaLink)}
 					>
 						{config.ctaText}
@@ -115,10 +125,13 @@ const OfferBanner = () => {
 					</button>
 				</div>
 
-				{/* Right books stack - scaled up for better visual balance */}
+				{/* Right books stack */}
 				<div className='relative w-full h-[220px] flex-shrink-0 md:block hidden'>
-					{/* Glow */}
-					<div className='absolute inset-0 bg-white/20 rounded-2xl blur-xl scale-110' />
+					{/* Subtle glow */}
+					<div 
+						className='absolute inset-0 rounded-2xl blur-xl scale-110'
+						style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
+					/>
 
 					{config.books.map((book, index) => (
 						<div
@@ -138,8 +151,8 @@ const OfferBanner = () => {
 					{/* Discount badge */}
 					{config.discount.show && (
 						<div
-							className='absolute -top-1 right-11 bg-red-500 text-white 
-				text-xs font-bold px-3 py-1 rounded-full shadow-lg z-10'
+							className='absolute -top-1 right-11 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg z-10'
+							style={{ backgroundColor: designTokens.colors.burgundy }}
 						>
 							{config.discount.text}
 						</div>

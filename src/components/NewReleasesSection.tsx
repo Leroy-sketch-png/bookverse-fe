@@ -10,6 +10,7 @@ import 'swiper/css/navigation'
 
 import { useNewRelease } from '@/hooks/use-new-release'
 import ListingCard from '@/components/ListingCard'
+import { BookCarouselSkeleton } from '@/components/BookCardSkeleton'
 
 const NewReleasesSection = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
@@ -36,16 +37,16 @@ const NewReleasesSection = () => {
 				>
 					<button
 						ref={prevRef}
-						className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+						className='bg-white border border-stone shadow-md rounded-full p-2 hover:bg-linen transition'
 					>
-						<ChevronLeft className='w-5 h-5 text-gray-600' />
+						<ChevronLeft className='w-5 h-5 text-walnut' />
 					</button>
 
 					<button
 						ref={nextRef}
-						className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+						className='bg-white border border-stone shadow-md rounded-full p-2 hover:bg-linen transition'
 					>
-						<ChevronRight className='w-5 h-5 text-gray-600' />
+						<ChevronRight className='w-5 h-5 text-walnut' />
 					</button>
 				</div>
 			</div>
@@ -80,9 +81,9 @@ const NewReleasesSection = () => {
 				className='w-full'
 			>
 				{loading ? (
-					<div className='text-center py-8 text-slate-500'>Loading...</div>
+					<BookCarouselSkeleton count={5} />
 				) : listings.length === 0 ? (
-					<div className='text-center py-8 text-slate-500'>No new releases yet</div>
+					<div className='text-center py-8 text-stone'>No new releases yet</div>
 				) : (
 					listings.map(listing => (
 						<SwiperSlide key={listing.id} className='pb-4'>

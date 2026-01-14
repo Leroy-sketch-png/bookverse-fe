@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import Profile from '@/app/home/dashboard/components/Profile'
 import Logo from '@/components/Logo'
 import { Button } from '@/components/ui/button'
@@ -14,12 +15,17 @@ import {
 import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
 import { RoleEnum } from '@/lib/enums'
+import { designTokens } from '@/lib/design-tokens'
 import { Menu, Home, Search, Heart, ShoppingCart, Package, Store, Flag, Shield } from 'lucide-react'
 import Link from 'next/link'
 
 export function MobileNav() {
 	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
+	
+	// Prevent hydration mismatch: Radix Dialog generates random IDs on SSR vs client
+	const [isMounted, setIsMounted] = useState(false)
+	useEffect(() => { setIsMounted(true) }, [])
 
 	// Navigation items with proper routes
 	const publicTabs = [
@@ -45,6 +51,20 @@ export function MobileNav() {
 		{ title: 'Admin', href: '/admin', icon: Shield },
 	] : []
 
+	// Hydration guard: Don't render Sheet on SSR to avoid aria-controls mismatch
+	if (!isMounted) {
+		return (
+			<Button
+				variant='ghost'
+				size='icon'
+				className='md:hidden hover:bg-transparent focus-visible:ring-0'
+			>
+				<Menu className='h-6 w-6' style={{ color: designTokens.colors.walnut }} />
+				<span className='sr-only'>Open menu</span>
+			</Button>
+		)
+	}
+
 	return (
 		<Sheet>
 			<SheetTrigger asChild>
@@ -53,14 +73,18 @@ export function MobileNav() {
 					size='icon'
 					className='md:hidden hover:bg-transparent focus-visible:ring-0'
 				>
-					<Menu className='h-6 w-6' />
+					<Menu className='h-6 w-6' style={{ color: designTokens.colors.walnut }} />
 					<span className='sr-only'>Open menu</span>
 				</Button>
 			</SheetTrigger>
 
-			<SheetContent side='right' className='w-75 sm:w-80'>
+			<SheetContent 
+				side='right' 
+				className='w-75 sm:w-80'
+				style={{ backgroundColor: designTokens.colors.ivory }}
+			>
 				<SheetHeader>
-					<SheetTitle className='text-lg font-semibold text-slate-700'>
+					<SheetTitle className='text-lg font-semibold' style={{ color: designTokens.colors.charcoal }}>
 						<Logo />
 					</SheetTitle>
 				</SheetHeader>
@@ -71,12 +95,16 @@ export function MobileNav() {
 						<SheetClose asChild key={tab.href}>
 							<Link
 								href={tab.href}
-								className='
-									flex items-center gap-3 px-4 py-3 rounded-lg
-									text-base font-medium text-slate-700
-									hover:bg-slate-100 hover:text-cyan-400
-									transition-colors
-								'
+								className='flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-colors hover:opacity-90'
+								style={{ color: designTokens.colors.walnut }}
+								onMouseEnter={(e) => {
+									e.currentTarget.style.backgroundColor = designTokens.colors.parchment
+									e.currentTarget.style.color = designTokens.colors.burgundy
+								}}
+								onMouseLeave={(e) => {
+									e.currentTarget.style.backgroundColor = 'transparent'
+									e.currentTarget.style.color = designTokens.colors.walnut
+								}}
 							>
 								<tab.icon className='w-5 h-5' />
 								{tab.title}
@@ -87,17 +115,21 @@ export function MobileNav() {
 					{/* Authenticated navigation */}
 					{isLoggedIn && (
 						<>
-							<div className='my-2 border-t border-slate-200' />
+							<div className='my-2 border-t' style={{ borderColor: designTokens.colors.linen }} />
 							{authTabs.map(tab => (
 								<SheetClose asChild key={tab.href}>
 									<Link
 										href={tab.href}
-										className='
-											flex items-center gap-3 px-4 py-3 rounded-lg
-											text-base font-medium text-slate-700
-											hover:bg-slate-100 hover:text-cyan-400
-											transition-colors
-										'
+										className='flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-colors'
+										style={{ color: designTokens.colors.walnut }}
+										onMouseEnter={(e) => {
+											e.currentTarget.style.backgroundColor = designTokens.colors.parchment
+											e.currentTarget.style.color = designTokens.colors.burgundy
+										}}
+										onMouseLeave={(e) => {
+											e.currentTarget.style.backgroundColor = 'transparent'
+											e.currentTarget.style.color = designTokens.colors.walnut
+										}}
 									>
 										<tab.icon className='w-5 h-5' />
 										{tab.title}
@@ -108,17 +140,21 @@ export function MobileNav() {
 							{/* Seller navigation */}
 							{sellerTabs.length > 0 && (
 								<>
-									<div className='my-2 border-t border-slate-200' />
+									<div className='my-2 border-t' style={{ borderColor: designTokens.colors.linen }} />
 									{sellerTabs.map(tab => (
 										<SheetClose asChild key={tab.href}>
 											<Link
 												href={tab.href}
-												className='
-													flex items-center gap-3 px-4 py-3 rounded-lg
-													text-base font-medium text-slate-700
-													hover:bg-slate-100 hover:text-cyan-400
-													transition-colors
-												'
+												className='flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-colors'
+												style={{ color: designTokens.colors.forest }}
+												onMouseEnter={(e) => {
+													e.currentTarget.style.backgroundColor = designTokens.colors.parchment
+													e.currentTarget.style.color = designTokens.colors.forest
+												}}
+												onMouseLeave={(e) => {
+													e.currentTarget.style.backgroundColor = 'transparent'
+													e.currentTarget.style.color = designTokens.colors.forest
+												}}
 											>
 												<tab.icon className='w-5 h-5' />
 												{tab.title}
@@ -131,17 +167,19 @@ export function MobileNav() {
 							{/* Moderation navigation */}
 							{moderationTabs.length > 0 && (
 								<>
-									<div className='my-2 border-t border-slate-200' />
+									<div className='my-2 border-t' style={{ borderColor: designTokens.colors.linen }} />
 									{moderationTabs.map(tab => (
 										<SheetClose asChild key={tab.href}>
 											<Link
 												href={tab.href}
-												className='
-													flex items-center gap-3 px-4 py-3 rounded-lg
-													text-base font-medium text-orange-600
-													hover:bg-orange-50
-													transition-colors
-												'
+												className='flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-colors'
+												style={{ color: designTokens.colors.warning }}
+												onMouseEnter={(e) => {
+													e.currentTarget.style.backgroundColor = designTokens.colors.parchment
+												}}
+												onMouseLeave={(e) => {
+													e.currentTarget.style.backgroundColor = 'transparent'
+												}}
 											>
 												<tab.icon className='w-5 h-5' />
 												{tab.title}
@@ -154,17 +192,19 @@ export function MobileNav() {
 							{/* Admin navigation */}
 							{adminTabs.length > 0 && (
 								<>
-									<div className='my-2 border-t border-slate-200' />
+									<div className='my-2 border-t' style={{ borderColor: designTokens.colors.linen }} />
 									{adminTabs.map(tab => (
 										<SheetClose asChild key={tab.href}>
 											<Link
 												href={tab.href}
-												className='
-													flex items-center gap-3 px-4 py-3 rounded-lg
-													text-base font-medium text-red-600
-													hover:bg-red-50
-													transition-colors
-												'
+												className='flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-colors'
+												style={{ color: designTokens.colors.error }}
+												onMouseEnter={(e) => {
+													e.currentTarget.style.backgroundColor = designTokens.colors.parchment
+												}}
+												onMouseLeave={(e) => {
+													e.currentTarget.style.backgroundColor = 'transparent'
+												}}
 											>
 												<tab.icon className='w-5 h-5' />
 												{tab.title}

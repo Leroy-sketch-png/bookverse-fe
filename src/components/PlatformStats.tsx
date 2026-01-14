@@ -1,17 +1,17 @@
 'use client'
 
-import { BookOpen, Users, ShoppingBag, Star, TrendingUp, Sparkles } from 'lucide-react'
+import { BookOpen, Users, ShoppingBag, Star, TrendingUp } from 'lucide-react'
 import { usePublicStats } from '@/hooks/use-public-stats'
-import { cn } from '@/lib/utils'
+import { designTokens } from '@/lib/design-tokens'
 
 /**
  * Platform Statistics Section — Social Proof & Trust Builder
  * 
  * Design Philosophy:
  * - Numbers build trust (Amazon effect)
- * - Animated counters create engagement
- * - Gradient cards add visual richness
+ * - Literary aesthetic — elegant, not flashy
  * - Activity indicators show platform is alive
+ * - Warm colors from the design system
  */
 export default function PlatformStats() {
 	const { stats, isLoading } = usePublicStats()
@@ -27,33 +27,25 @@ export default function PlatformStats() {
 			icon: BookOpen,
 			value: stats.totalBooks,
 			label: 'Books Available',
-			gradient: 'from-blue-500 to-indigo-600',
-			iconBg: 'bg-blue-500/20',
-			iconColor: 'text-blue-400',
+			color: designTokens.colors.forest,
 		},
 		{
 			icon: Users,
 			value: stats.totalSellers,
 			label: 'Verified Sellers',
-			gradient: 'from-emerald-500 to-teal-600',
-			iconBg: 'bg-emerald-500/20',
-			iconColor: 'text-emerald-400',
+			color: designTokens.colors.navy,
 		},
 		{
 			icon: ShoppingBag,
 			value: stats.totalOrders,
 			label: 'Orders Fulfilled',
-			gradient: 'from-purple-500 to-pink-600',
-			iconBg: 'bg-purple-500/20',
-			iconColor: 'text-purple-400',
+			color: designTokens.colors.burgundy,
 		},
 		{
 			icon: Star,
 			value: stats.avgRating,
 			label: 'Average Rating',
-			gradient: 'from-amber-500 to-orange-600',
-			iconBg: 'bg-amber-500/20',
-			iconColor: 'text-amber-400',
+			color: designTokens.colors.gold,
 			isRating: true,
 		},
 	]
@@ -63,18 +55,41 @@ export default function PlatformStats() {
 			{/* Header */}
 			<div className='flex items-center justify-between mb-6'>
 				<div className='flex items-center gap-2'>
-					<TrendingUp className='w-5 h-5 text-indigo-500' />
-					<h2 className='text-xl font-semibold text-slate-900'>Platform at a Glance</h2>
+					<TrendingUp className='w-5 h-5' style={{ color: designTokens.colors.burgundy }} />
+					<h2 
+						className='text-xl font-semibold'
+						style={{ 
+							color: designTokens.colors.text.primary,
+							fontFamily: designTokens.typography.fontFamily.serif
+						}}
+					>
+						Platform at a Glance
+					</h2>
 				</div>
 				
 				{/* Live activity indicator */}
 				{(stats.ordersToday > 0 || stats.newListingsToday > 0) && (
-					<div className='flex items-center gap-2 px-3 py-1.5 bg-green-50 border border-green-200 rounded-full'>
+					<div 
+						className='flex items-center gap-2 px-3 py-1.5 rounded-full border'
+						style={{ 
+							backgroundColor: `${designTokens.colors.forest}10`,
+							borderColor: `${designTokens.colors.forest}30`
+						}}
+					>
 						<span className='relative flex h-2 w-2'>
-							<span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75'></span>
-							<span className='relative inline-flex rounded-full h-2 w-2 bg-green-500'></span>
+							<span 
+								className='animate-ping absolute inline-flex h-full w-full rounded-full opacity-75'
+								style={{ backgroundColor: designTokens.colors.forest }}
+							/>
+							<span 
+								className='relative inline-flex rounded-full h-2 w-2'
+								style={{ backgroundColor: designTokens.colors.forest }}
+							/>
 						</span>
-						<span className='text-xs font-medium text-green-700'>
+						<span 
+							className='text-xs font-medium'
+							style={{ color: designTokens.colors.forest }}
+						>
 							{stats.ordersToday > 0 && `${stats.ordersToday} orders today`}
 							{stats.ordersToday > 0 && stats.newListingsToday > 0 && ' • '}
 							{stats.newListingsToday > 0 && `${stats.newListingsToday} new books`}
@@ -91,7 +106,13 @@ export default function PlatformStats() {
 			</div>
 
 			{/* Trust Banner */}
-			<div className='mt-6 flex items-center justify-center gap-6 py-4 px-6 bg-gradient-to-r from-slate-50 to-slate-100 rounded-xl border border-slate-200'>
+			<div 
+				className='mt-6 flex items-center justify-center gap-6 py-4 px-6 rounded-xl border'
+				style={{ 
+					backgroundColor: designTokens.colors.parchment,
+					borderColor: designTokens.colors.border.light
+				}}
+			>
 				<TrustBadge icon='🔒' label='Secure Payments' />
 				<TrustBadge icon='✓' label='Verified Sellers' />
 				<TrustBadge icon='🚚' label='Fast Shipping' />
@@ -105,40 +126,56 @@ interface StatCardProps {
 	icon: React.ElementType
 	value: number
 	label: string
-	gradient: string
-	iconBg: string
-	iconColor: string
+	color: string
 	isRating?: boolean
 }
 
-function StatCard({ icon: Icon, value, label, gradient, iconBg, iconColor, isRating }: StatCardProps) {
+function StatCard({ icon: Icon, value, label, color, isRating }: StatCardProps) {
 	return (
-		<div className={cn(
-			'relative overflow-hidden rounded-2xl p-5',
-			'bg-gradient-to-br shadow-lg',
-			gradient
-		)}>
-			{/* Background decoration */}
-			<div className='absolute -top-4 -right-4 w-24 h-24 bg-white/10 rounded-full blur-2xl' />
-			<div className='absolute -bottom-4 -left-4 w-20 h-20 bg-white/5 rounded-full blur-xl' />
+		<div 
+			className='relative overflow-hidden rounded-xl p-5 border transition-all duration-300 hover:shadow-md'
+			style={{ 
+				backgroundColor: designTokens.colors.ivory,
+				borderColor: designTokens.colors.border.light
+			}}
+		>
+			{/* Subtle corner accent */}
+			<div 
+				className='absolute top-0 right-0 w-16 h-16 opacity-10 rounded-bl-full'
+				style={{ backgroundColor: color }}
+			/>
 			
 			{/* Content */}
 			<div className='relative z-10'>
-				<div className={cn('w-10 h-10 rounded-xl flex items-center justify-center mb-3', iconBg)}>
-					<Icon className={cn('w-5 h-5', iconColor)} />
+				<div 
+					className='w-10 h-10 rounded-lg flex items-center justify-center mb-3'
+					style={{ backgroundColor: `${color}15` }}
+				>
+					<Icon className='w-5 h-5' style={{ color }} />
 				</div>
 				
-				<p className='text-3xl font-bold text-white mb-1'>
+				<p 
+					className='text-3xl font-bold mb-1'
+					style={{ 
+						color: designTokens.colors.text.primary,
+						fontFamily: designTokens.typography.fontFamily.serif
+					}}
+				>
 					{isRating ? (
 						<span className='flex items-center gap-1'>
 							{value.toFixed(1)}
-							<Star className='w-5 h-5 fill-white text-white' />
+							<Star className='w-5 h-5 fill-current' style={{ color: designTokens.colors.gold }} />
 						</span>
 					) : (
 						formatNumber(value)
 					)}
 				</p>
-				<p className='text-sm text-white/80 font-medium'>{label}</p>
+				<p 
+					className='text-sm font-medium'
+					style={{ color: designTokens.colors.text.muted }}
+				>
+					{label}
+				</p>
 			</div>
 		</div>
 	)
@@ -146,7 +183,10 @@ function StatCard({ icon: Icon, value, label, gradient, iconBg, iconColor, isRat
 
 function TrustBadge({ icon, label }: { icon: string; label: string }) {
 	return (
-		<div className='flex items-center gap-2 text-sm text-slate-600'>
+		<div 
+			className='flex items-center gap-2 text-sm'
+			style={{ color: designTokens.colors.text.secondary }}
+		>
 			<span className='text-lg'>{icon}</span>
 			<span className='font-medium hidden sm:inline'>{label}</span>
 		</div>
@@ -156,10 +196,17 @@ function TrustBadge({ icon, label }: { icon: string; label: string }) {
 function PlatformStatsSkeleton() {
 	return (
 		<section className='py-8'>
-			<div className='h-7 w-48 bg-slate-200 rounded-lg animate-pulse mb-6' />
+			<div 
+				className='h-7 w-48 rounded-lg animate-pulse mb-6'
+				style={{ backgroundColor: designTokens.colors.parchment }}
+			/>
 			<div className='grid grid-cols-2 lg:grid-cols-4 gap-4'>
 				{Array.from({ length: 4 }).map((_, i) => (
-					<div key={i} className='h-32 bg-slate-200 rounded-2xl animate-pulse' />
+					<div 
+						key={i} 
+						className='h-32 rounded-xl animate-pulse'
+						style={{ backgroundColor: designTokens.colors.parchment }}
+					/>
 				))}
 			</div>
 		</section>

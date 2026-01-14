@@ -92,7 +92,7 @@ const LoginForm = () => {
 		<>
 			<div className='md:mb-8 mb-6 flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Welcome to Bookverse</h1>
-				<p className='md:text-sm text-xs text-gray-500'>
+				<p className='md:text-sm text-xs text-parchment0'>
 					Sign in to access your account.
 				</p>
 			</div>
@@ -130,7 +130,7 @@ const LoginForm = () => {
 									<Alignment align='right'>
 										<p
 											onClick={handleForgotPassword}
-											className='text-cyan-400 font-medium
+											className='text-gold-400 font-medium
 											hover:underline text-xs cursor-pointer'
 										>
 											Forgot Password?
@@ -145,7 +145,7 @@ const LoginForm = () => {
 					) : (
 						<Button
 							className='w-full mt-8 cursor-pointer 
-							bg-cyan-400 hover:bg-cyan-500'
+							bg-gold-400 hover:bg-gold-500'
 							size='lg'
 						>
 							Sign In

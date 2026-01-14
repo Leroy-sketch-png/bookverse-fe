@@ -82,7 +82,7 @@ const SignUpForm = () => {
 		<>
 			<div className='md:mb-8 mb-6 flex flex-col items-center just-center text-center'>
 				<h1 className='text-2xl font-bold'>Get Started</h1>
-				<p className='md:text-sm text-xs text-gray-500'>
+				<p className='md:text-sm text-xs text-parchment0'>
 					Create account and enjoy your hobby.
 				</p>
 			</div>
@@ -152,7 +152,7 @@ const SignUpForm = () => {
 					) : (
 						<Button
 							className='w-full mt-8 cursor-pointer 
-							bg-cyan-400 hover:bg-cyan-500'
+							bg-gold-400 hover:bg-gold-500'
 							size='lg'
 						>
 							Sign Up

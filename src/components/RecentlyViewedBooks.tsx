@@ -47,15 +47,15 @@ export default function RecentlyViewedBooks({
 			{showHeader && (
 				<div className='flex items-center justify-between'>
 					<div className='flex items-center gap-2'>
-						<Clock className='w-5 h-5 text-slate-500' />
-						<h2 className={compact ? 'font-semibold text-slate-800' : 'text-xl font-bold text-slate-800'}>
+						<Clock className='w-5 h-5 text-stone' />
+						<h2 className={compact ? 'font-semibold text-charcoal' : 'text-xl font-bold text-charcoal'}>
 							Recently Viewed
 						</h2>
 					</div>
 					{displayBooks.length > 0 && (
 						<button
 							onClick={clearAll}
-							className='text-xs text-slate-500 hover:text-slate-700 transition-colors'
+							className='text-xs text-stone hover:text-walnut transition-colors'
 						>
 							Clear all
 						</button>
@@ -71,8 +71,8 @@ export default function RecentlyViewedBooks({
 					<div
 						key={book.listingId}
 						className={compact 
-							? 'group relative flex items-center gap-3 p-2 rounded-lg hover:bg-slate-100 transition-colors'
-							: 'group relative bg-white rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden'
+							? 'group relative flex items-center gap-3 p-2 rounded-lg hover:bg-parchment transition-colors'
+							: 'group relative bg-ivory rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden'
 						}
 					>
 						{/* Remove button */}
@@ -81,7 +81,7 @@ export default function RecentlyViewedBooks({
 								e.preventDefault()
 								removeBook(book.listingId)
 							}}
-							className='absolute top-1 right-1 z-10 p-1 rounded-full bg-white/80 text-slate-400 opacity-0 group-hover:opacity-100 hover:bg-white hover:text-slate-600 transition-all'
+							className='absolute top-1 right-1 z-10 p-1 rounded-full bg-ivory/80 text-stone opacity-0 group-hover:opacity-100 hover:bg-ivory hover:text-walnut transition-all'
 							title='Remove from recently viewed'
 						>
 							<X className='w-3 h-3' />
@@ -91,7 +91,7 @@ export default function RecentlyViewedBooks({
 							{compact ? (
 								<>
 									{/* Compact layout */}
-									<div className='w-12 h-16 flex-shrink-0 bg-slate-100 rounded overflow-hidden'>
+									<div className='w-12 h-16 flex-shrink-0 bg-parchment rounded overflow-hidden'>
 										{book.imageUrl ? (
 											<Image
 												src={book.imageUrl}
@@ -101,17 +101,17 @@ export default function RecentlyViewedBooks({
 												className='w-full h-full object-cover'
 											/>
 										) : (
-											<div className='w-full h-full flex items-center justify-center text-slate-400 text-xs'>
+											<div className='w-full h-full flex items-center justify-center text-stone text-xs'>
 												No img
 											</div>
 										)}
 									</div>
 									<div className='flex-1 min-w-0'>
-										<p className='text-sm font-medium text-slate-800 truncate'>
+										<p className='text-sm font-medium text-charcoal truncate'>
 											{book.title}
 										</p>
-										<p className='text-xs text-slate-500 truncate'>{book.author}</p>
-										<p className='text-sm font-semibold text-indigo-600 mt-0.5'>
+										<p className='text-xs text-stone truncate'>{book.author}</p>
+										<p className='text-sm font-semibold text-burgundy mt-0.5'>
 											{formatCurrency(book.price)}
 										</p>
 									</div>
@@ -119,7 +119,7 @@ export default function RecentlyViewedBooks({
 							) : (
 								<>
 									{/* Grid layout */}
-									<div className='aspect-[3/4] bg-slate-100'>
+									<div className='aspect-[3/4] bg-parchment'>
 										{book.imageUrl ? (
 											<Image
 												src={book.imageUrl}
@@ -129,19 +129,19 @@ export default function RecentlyViewedBooks({
 												className='w-full h-full object-cover'
 											/>
 										) : (
-											<div className='w-full h-full flex items-center justify-center text-slate-400 text-sm'>
+											<div className='w-full h-full flex items-center justify-center text-stone text-sm'>
 												No image
 											</div>
 										)}
 									</div>
 									<div className='p-3'>
-										<p className='text-sm font-medium text-slate-800 line-clamp-1'>
+										<p className='text-sm font-medium text-charcoal line-clamp-1'>
 											{book.title}
 										</p>
-										<p className='text-xs text-slate-500 line-clamp-1 mt-0.5'>
+										<p className='text-xs text-stone line-clamp-1 mt-0.5'>
 											{book.author}
 										</p>
-										<p className='text-sm font-semibold text-indigo-600 mt-1'>
+										<p className='text-sm font-semibold text-burgundy mt-1'>
 											{formatCurrency(book.price)}
 										</p>
 									</div>

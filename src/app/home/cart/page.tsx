@@ -89,8 +89,8 @@ const CartPage = () => {
 	// Wait for auth state to hydrate
 	if (!hasHydrated) {
 		return (
-			<div className="min-h-screen flex items-center justify-center bg-slate-50">
-				<Loader2Icon className="h-12 w-12 animate-spin text-indigo-600" />
+			<div className="min-h-screen flex items-center justify-center bg-parchment">
+				<Loader2Icon className="h-12 w-12 animate-spin text-burgundy" />
 			</div>
 		)
 	}
@@ -98,12 +98,12 @@ const CartPage = () => {
 	// Guest state - show friendly sign-in prompt
 	if (!isLoggedIn) {
 		return (
-			<div className="min-h-screen bg-slate-50 py-4 md:py-8">
+			<div className="min-h-screen bg-parchment py-4 md:py-8">
 				<div className="container mx-auto px-3 sm:px-4 max-w-6xl">
 					<div className="md:hidden mb-4">
 						<Link
 							href="/home/dashboard"
-							className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
+							className="inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors"
 						>
 							<ArrowLeftIcon className="w-4 h-4" />
 							<span className="text-sm font-medium">Back to Shop</span>
@@ -111,37 +111,37 @@ const CartPage = () => {
 					</div>
 
 					<div className="mb-6 md:mb-8">
-						<h1 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Your Shopping Cart</h1>
+						<h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Your Shopping Cart</h1>
 					</div>
 
 					<div className="bg-white rounded-lg sm:rounded-xl shadow-sm p-6 sm:p-8 md:p-12 text-center">
-						<div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-4 sm:mb-6 bg-indigo-100 rounded-full flex items-center justify-center">
-							<ShoppingCartIcon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-indigo-600" />
+						<div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-4 sm:mb-6 bg-burgundy/10 rounded-full flex items-center justify-center">
+							<ShoppingCartIcon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-burgundy" />
 						</div>
-						<h2 className="text-xl sm:text-2xl font-bold text-slate-800 mb-3 sm:mb-4">Sign in to view your cart</h2>
-						<p className="text-slate-600 mb-6 sm:mb-8 max-w-md mx-auto text-sm sm:text-base">
+						<h2 className="text-xl sm:text-2xl font-bold text-charcoal mb-3 sm:mb-4">Sign in to view your cart</h2>
+						<p className="text-walnut mb-6 sm:mb-8 max-w-md mx-auto text-sm sm:text-base">
 							Create an account or sign in to save items to your cart and complete your purchase.
 						</p>
 						<div className="flex flex-col sm:flex-row gap-3 justify-center">
 							<Link
 								href={routes.logIn}
-								className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors duration-200 text-sm sm:text-base"
+								className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-burgundy text-white font-semibold rounded-lg hover:bg-burgundy/90 transition-colors duration-200 text-sm sm:text-base"
 							>
 								<LogInIcon className="w-4 h-4" />
 								Sign In
 							</Link>
 							<Link
 								href={routes.signUp}
-								className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 border border-slate-300 text-slate-700 font-semibold rounded-lg hover:bg-slate-50 transition-colors duration-200 text-sm sm:text-base"
+								className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 border border-stone text-walnut font-semibold rounded-lg hover:bg-parchment transition-colors duration-200 text-sm sm:text-base"
 							>
 								<UserPlusIcon className="w-4 h-4" />
 								Create Account
 							</Link>
 						</div>
-						<div className="mt-6 pt-6 border-t border-slate-200">
+						<div className="mt-6 pt-6 border-t border-linen">
 							<Link
 								href="/home/dashboard"
-								className="text-indigo-600 hover:text-indigo-700 font-medium text-sm sm:text-base"
+								className="text-burgundy hover:text-burgundy/80 font-medium text-sm sm:text-base"
 							>
 								Continue browsing
 							</Link>
@@ -154,18 +154,18 @@ const CartPage = () => {
 
 	if (isLoading) {
 		return (
-			<div className="min-h-screen flex items-center justify-center bg-slate-50">
-				<Loader2Icon className="h-12 w-12 animate-spin text-indigo-600" />
+			<div className="min-h-screen flex items-center justify-center bg-parchment">
+				<Loader2Icon className="h-12 w-12 animate-spin text-burgundy" />
 			</div>
 		)
 	}
 
 	if (error) {
 		return (
-			<div className="min-h-screen flex items-center justify-center bg-slate-50">
+			<div className="min-h-screen flex items-center justify-center bg-parchment">
 				<div className="text-center">
-					<p className="text-red-600 mb-4">Failed to load cart</p>
-					<Link href="/home/dashboard" className="text-indigo-600 hover:underline">
+					<p className="text-error mb-4">Failed to load cart</p>
+					<Link href="/home/dashboard" className="text-burgundy hover:underline">
 						Return to Shop
 					</Link>
 				</div>
@@ -174,12 +174,12 @@ const CartPage = () => {
 	}
 
 	return (
-		<div className="min-h-screen bg-slate-50 py-4 md:py-8">
+		<div className="min-h-screen bg-parchment py-4 md:py-8">
 			<div className="container mx-auto px-3 sm:px-4 max-w-6xl">
 				<div className="md:hidden mb-4">
 					<Link
 						href="/home/dashboard"
-						className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
+						className="inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors"
 					>
 						<ArrowLeftIcon className="w-4 h-4" />
 						<span className="text-sm font-medium">Back to Shop</span>
@@ -187,9 +187,9 @@ const CartPage = () => {
 				</div>
 
 				<div className="mb-6 md:mb-8">
-					<h1 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Your Shopping Cart</h1>
+					<h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Your Shopping Cart</h1>
 					{cartItems.length > 0 && (
-						<p className="text-slate-600 text-sm sm:text-base">
+						<p className="text-walnut text-sm sm:text-base">
 							{getTotalItems()} {getTotalItems() === 1 ? 'item' : 'items'} in your cart
 						</p>
 					)}
@@ -203,11 +203,11 @@ const CartPage = () => {
 					<div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
 						<div className="lg:col-span-2">
 							<div className="bg-white rounded-lg sm:rounded-xl shadow-sm overflow-hidden">
-								<div className="p-4 sm:p-6 border-b border-slate-200">
-									<h3 className="text-lg sm:text-xl font-semibold text-slate-800">Cart Items</h3>
+								<div className="p-4 sm:p-6 border-b border-linen">
+									<h3 className="text-lg sm:text-xl font-semibold text-charcoal">Cart Items</h3>
 								</div>
 
-								<div className="divide-y divide-slate-200">
+								<div className="divide-y divide-linen">
 									{cartItems.map((item) => {
 										const coverImage = item.listing.book.coverImage
 										const displayTitle = item.listing.book.title
@@ -215,7 +215,7 @@ const CartPage = () => {
 										return (
 											<div key={item.id} className="p-4 sm:p-6">
 												<div className="flex gap-3 sm:gap-4">
-													<div className="flex-shrink-0 w-16 h-20 sm:w-20 sm:h-28 bg-slate-200 rounded-lg flex items-center justify-center overflow-hidden">
+													<div className="flex-shrink-0 w-16 h-20 sm:w-20 sm:h-28 bg-linen rounded-lg flex items-center justify-center overflow-hidden">
 														{coverImage ? (
 															<Image
 																src={coverImage}
@@ -225,18 +225,18 @@ const CartPage = () => {
 																className="w-full h-full object-cover"
 															/>
 														) : (
-															<span className="text-xl sm:text-2xl text-slate-400">📖</span>
+															<span className="text-xl sm:text-2xl text-stone">📖</span>
 														)}
 													</div>
 
 													<div className="flex-1 min-w-0">
-														<h4 className="text-base sm:text-lg font-semibold text-slate-800 line-clamp-2 sm:line-clamp-1">
+														<h4 className="text-base sm:text-lg font-semibold text-charcoal line-clamp-2 sm:line-clamp-1">
 															{displayTitle}
 														</h4>
-														<p className="text-slate-600 text-xs sm:text-sm mb-1 sm:mb-2">
+														<p className="text-walnut text-xs sm:text-sm mb-1 sm:mb-2">
 															Sold by {item.listing.seller.name}
 														</p>
-														<p className="text-indigo-600 font-bold text-base sm:text-lg">
+														<p className="text-burgundy font-bold text-base sm:text-lg">
 															{formatCurrency(item.listing.finalPrice)}
 														</p>
 
@@ -251,7 +251,7 @@ const CartPage = () => {
 																		)
 																	}
 																	disabled={updateCartItem.isPending}
-																	className="w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50"
+																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
 																>
 																	<MinusIcon className="w-3 h-3" />
 																</button>
@@ -266,7 +266,7 @@ const CartPage = () => {
 																		)
 																	}
 																	disabled={updateCartItem.isPending}
-																	className="w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50"
+																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
 																>
 																	<PlusIcon className="w-3 h-3" />
 																</button>
@@ -275,7 +275,7 @@ const CartPage = () => {
 															<button
 																onClick={() => handleRemoveItem(item)}
 																disabled={removeCartItemMutation.isPending}
-																className="flex items-center gap-1 text-red-600 hover:text-red-700 text-xs font-medium transition-colors disabled:opacity-50"
+																className="flex items-center gap-1 text-error hover:text-error/80 text-xs font-medium transition-colors disabled:opacity-50"
 															>
 																<TrashIcon className="w-3 h-3" />
 																Remove
@@ -294,7 +294,7 @@ const CartPage = () => {
 																	)
 																}
 																disabled={updateCartItem.isPending}
-																className="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50"
+																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
 															>
 																<MinusIcon className="w-4 h-4" />
 															</button>
@@ -309,7 +309,7 @@ const CartPage = () => {
 																	)
 																}
 																disabled={updateCartItem.isPending}
-																className="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-50"
+																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
 															>
 																<PlusIcon className="w-4 h-4" />
 															</button>
@@ -318,7 +318,7 @@ const CartPage = () => {
 														<button
 															onClick={() => handleRemoveItem(item)}
 															disabled={removeCartItemMutation.isPending}
-															className="flex items-center gap-1 text-red-600 hover:text-red-700 text-sm font-medium transition-colors disabled:opacity-50"
+															className="flex items-center gap-1 text-error hover:text-error/80 text-sm font-medium transition-colors disabled:opacity-50"
 														>
 															<TrashIcon className="w-4 h-4" />
 															Remove
@@ -335,10 +335,10 @@ const CartPage = () => {
 						{/* Order Summary Sidebar */}
 						<div className="lg:col-span-1">
 							<div className="bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 sticky top-4 sm:top-8">
-								<h3 className="text-lg font-semibold text-slate-800 mb-4">Order Summary</h3>
+								<h3 className="text-lg font-semibold text-charcoal mb-4">Order Summary</h3>
 
 								<div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
-									<div className="flex justify-between text-slate-600 text-sm sm:text-base">
+									<div className="flex justify-between text-walnut text-sm sm:text-base">
 										<span>Subtotal ({getTotalItems()} items)</span>
 										<span>
 											{formatCurrency(cart?.summary.subtotal)}
@@ -352,14 +352,14 @@ const CartPage = () => {
 											</span>
 										</div>
 									)}
-									<div className="flex justify-between text-slate-600 text-sm sm:text-base">
+									<div className="flex justify-between text-walnut text-sm sm:text-base">
 										<span>Shipping</span>
 										<span className="text-green-600">Free</span>
 									</div>
 								</div>
 
-								<div className="border-t border-slate-200 pt-3 sm:pt-4 mb-4 sm:mb-6">
-									<div className="flex justify-between items-center text-base sm:text-lg font-semibold text-slate-800">
+								<div className="border-t border-linen pt-3 sm:pt-4 mb-4 sm:mb-6">
+									<div className="flex justify-between items-center text-base sm:text-lg font-semibold text-charcoal">
 										<span>Total</span>
 										<span>
 											{formatCurrency(cart?.summary.total)}
@@ -394,7 +394,7 @@ const CartPage = () => {
 									</div>
 								) : (
 									<div className="mb-4 sm:mb-6">
-										<label className="block text-sm font-medium text-slate-700 mb-2">Promo Code</label>
+										<label className="block text-sm font-medium text-walnut mb-2">Promo Code</label>
 										<div className="flex gap-2">
 											<input
 												type="text"
@@ -402,12 +402,12 @@ const CartPage = () => {
 												value={promoCode}
 												onChange={(e) => setPromoCode(e.target.value)}
 												onKeyDown={(e) => e.key === 'Enter' && handleApplyPromo()}
-												className="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
+												className="flex-1 px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm"
 											/>
 											<button
 												onClick={handleApplyPromo}
 												disabled={!promoCode.trim() || applyVoucher.isPending}
-												className="px-3 sm:px-4 py-2 bg-slate-100 text-slate-700 font-medium rounded-lg hover:bg-slate-200 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+												className="px-3 sm:px-4 py-2 bg-parchment text-walnut font-medium rounded-lg hover:bg-linen transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
 											>
 												{applyVoucher.isPending ? 'Applying...' : 'Apply'}
 											</button>
@@ -417,14 +417,14 @@ const CartPage = () => {
 
 								<Link
 									href="/home/checkout/shipping"
-									className="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200 text-center block text-sm sm:text-base"
+									className="w-full bg-burgundy text-white py-3 px-6 rounded-lg font-semibold hover:bg-burgundy/90 transition-colors duration-200 text-center block text-sm sm:text-base"
 								>
 									Proceed to Checkout
 								</Link>
 
 								<Link
 									href="/home/dashboard"
-									className="w-full border border-slate-300 text-slate-700 py-3 px-6 rounded-lg font-semibold hover:bg-slate-50 transition-colors duration-200 text-center block mt-3 text-sm sm:text-base"
+									className="w-full border border-stone text-walnut py-3 px-6 rounded-lg font-semibold hover:bg-parchment transition-colors duration-200 text-center block mt-3 text-sm sm:text-base"
 								>
 									Continue Shopping
 								</Link>
@@ -437,15 +437,15 @@ const CartPage = () => {
 				{itemToRemove && (
 					<div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
 						<div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-							<h3 className="text-lg font-semibold text-slate-800 mb-2">Remove from cart?</h3>
-							<p className="text-slate-600 text-sm mb-6">
+							<h3 className="text-lg font-semibold text-charcoal mb-2">Remove from cart?</h3>
+							<p className="text-walnut text-sm mb-6">
 								Are you sure you want to remove &quot;{itemToRemove.listing.book.title}&quot; from your
 								cart?
 							</p>
 							<div className="flex gap-3 justify-end">
 								<button
 									onClick={() => setItemToRemove(null)}
-									className="px-4 py-2 text-slate-700 font-medium hover:bg-slate-100 rounded-lg transition-colors"
+									className="px-4 py-2 text-walnut font-medium hover:bg-parchment rounded-lg transition-colors"
 								>
 									Cancel
 								</button>

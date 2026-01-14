@@ -35,16 +35,16 @@ const EmptyState: React.FC<EmptyStateProps> = ({
 				className
 			)}
 		>
-			<div className='w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-4'>
-				<Icon className='w-8 h-8 text-slate-400' />
+			<div className='w-16 h-16 rounded-full bg-parchment flex items-center justify-center mb-4'>
+				<Icon className='w-8 h-8 text-stone' />
 			</div>
 			
-			<h3 className='text-lg font-semibold text-slate-800 mb-2'>
+			<h3 className='text-lg font-semibold text-charcoal mb-2'>
 				{title}
 			</h3>
 			
 			{description && (
-				<p className='text-sm text-slate-500 max-w-sm mb-6'>
+				<p className='text-sm text-stone max-w-sm mb-6'>
 					{description}
 				</p>
 			)}
@@ -53,14 +53,14 @@ const EmptyState: React.FC<EmptyStateProps> = ({
 				action.href ? (
 					<Link
 						href={action.href}
-						className='inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition'
+						className='inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-burgundy text-white font-medium hover:opacity-90 transition'
 					>
 						{action.label}
 					</Link>
 				) : (
 					<button
 						onClick={action.onClick}
-						className='inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition'
+						className='inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-burgundy text-white font-medium hover:opacity-90 transition'
 					>
 						{action.label}
 					</button>

@@ -50,10 +50,10 @@ import { PayoutsTabSkeleton, PayoutsHistoryTableSkeleton } from './PayoutsSkelet
 import ConnectOnboardingCard from './ConnectOnboardingCard'
 
 const statusConfig: Record<PayoutStatus, { label: string; color: string; icon: typeof Clock }> = {
-	PENDING: { label: 'Pending', color: 'bg-amber-500/10 text-amber-600', icon: Clock },
-	PROCESSING: { label: 'Processing', color: 'bg-blue-500/10 text-blue-600', icon: ArrowUpRight },
-	COMPLETED: { label: 'Completed', color: 'bg-emerald-500/10 text-emerald-600', icon: CheckCircle2 },
-	FAILED: { label: 'Failed', color: 'bg-red-500/10 text-red-600', icon: AlertCircle },
+	PENDING: { label: 'Pending', color: 'bg-warning/10 text-warning', icon: Clock },
+	PROCESSING: { label: 'Processing', color: 'bg-burgundy-500/10 text-burgundy-600', icon: ArrowUpRight },
+	COMPLETED: { label: 'Completed', color: 'bg-success/10 text-success', icon: CheckCircle2 },
+	FAILED: { label: 'Failed', color: 'bg-error/10 text-error', icon: AlertCircle },
 }
 
 const PayoutsTab = () => {
@@ -94,9 +94,9 @@ const PayoutsTab = () => {
 			{/* Balance Overview */}
 			<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
 				{/* Available Balance */}
-				<Card className='bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-0'>
+				<Card className='bg-gradient-to-br from-forest to-forest-dark text-white border-0'>
 					<CardHeader className='pb-2'>
-						<CardTitle className='text-sm font-medium text-emerald-100 flex items-center gap-2'>
+						<CardTitle className='text-sm font-medium text-forest-light flex items-center gap-2'>
 							<Wallet className='w-4 h-4' />
 							Available Balance
 						</CardTitle>
@@ -105,7 +105,7 @@ const PayoutsTab = () => {
 						<div className='text-3xl font-bold'>
 							{formatCurrency(balance?.availableForPayout ?? 0)}
 						</div>
-						<p className='text-sm text-emerald-100 mt-1'>
+						<p className='text-sm text-forest-light mt-1'>
 							Ready to withdraw
 						</p>
 					</CardContent>
@@ -114,16 +114,16 @@ const PayoutsTab = () => {
 				{/* Total Earnings */}
 				<Card>
 					<CardHeader className='pb-2'>
-						<CardTitle className='text-sm font-medium text-slate-500 flex items-center gap-2'>
+						<CardTitle className='text-sm font-medium text-stone flex items-center gap-2'>
 							<TrendingUp className='w-4 h-4' />
 							Total Earnings
 						</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<div className='text-2xl font-bold text-slate-800'>
+						<div className='text-2xl font-bold text-charcoal'>
 							{formatCurrency(balance?.totalEarnings ?? 0)}
 						</div>
-						<p className='text-sm text-slate-500 mt-1'>
+						<p className='text-sm text-stone mt-1'>
 							All-time revenue (after {balance?.commissionRate ?? 8}% commission)
 						</p>
 					</CardContent>
@@ -132,16 +132,16 @@ const PayoutsTab = () => {
 				{/* Processing Payouts */}
 				<Card>
 					<CardHeader className='pb-2'>
-						<CardTitle className='text-sm font-medium text-slate-500 flex items-center gap-2'>
+						<CardTitle className='text-sm font-medium text-stone flex items-center gap-2'>
 							<Clock className='w-4 h-4' />
 							Processing
 						</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<div className='text-2xl font-bold text-amber-600'>
+						<div className='text-2xl font-bold text-warning'>
 							{formatCurrency(balance?.processingPayouts ?? 0)}
 						</div>
-						<p className='text-sm text-slate-500 mt-1'>
+						<p className='text-sm text-stone mt-1'>
 							Awaiting approval
 						</p>
 					</CardContent>
@@ -150,16 +150,16 @@ const PayoutsTab = () => {
 				{/* Completed Payouts */}
 				<Card>
 					<CardHeader className='pb-2'>
-						<CardTitle className='text-sm font-medium text-slate-500 flex items-center gap-2'>
+						<CardTitle className='text-sm font-medium text-stone flex items-center gap-2'>
 							<CheckCircle2 className='w-4 h-4' />
 							Total Withdrawn
 						</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<div className='text-2xl font-bold text-slate-800'>
+						<div className='text-2xl font-bold text-charcoal'>
 							{formatCurrency(balance?.completedPayouts ?? 0)}
 						</div>
-						<p className='text-sm text-slate-500 mt-1'>
+						<p className='text-sm text-stone mt-1'>
 							Successfully paid out
 						</p>
 					</CardContent>
@@ -171,7 +171,7 @@ const PayoutsTab = () => {
 
 			{/* Request Payout Button */}
 			<div className='flex justify-between items-center'>
-				<h2 className='text-lg font-semibold text-slate-800'>Payout History</h2>
+				<h2 className='text-lg font-semibold text-charcoal'>Payout History</h2>
 				<Dialog open={showRequestModal} onOpenChange={setShowRequestModal}>
 					<TooltipProvider>
 						<Tooltip>
@@ -206,7 +206,7 @@ const PayoutsTab = () => {
 						<div className='space-y-4 py-4'>
 							<div className='space-y-2'>
 								<Label>Available Balance</Label>
-								<div className='text-2xl font-bold text-emerald-600'>
+								<div className='text-2xl font-bold text-forest'>
 									{formatCurrency(balance?.availableForPayout ?? 0)}
 								</div>
 							</div>
@@ -214,7 +214,7 @@ const PayoutsTab = () => {
 							<div className='space-y-2'>
 								<Label htmlFor='amount'>Payout Amount</Label>
 								<div className='relative'>
-									<span className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500'>
+									<span className='absolute left-3 top-1/2 -translate-y-1/2 text-stone'>
 										$
 									</span>
 									<Input
@@ -230,7 +230,7 @@ const PayoutsTab = () => {
 									/>
 								</div>
 								{parseFloat(payoutAmount) > (balance?.availableForPayout ?? 0) && (
-									<p className='text-sm text-red-500'>
+									<p className='text-sm text-error'>
 										Amount exceeds available balance
 									</p>
 								)}
@@ -259,8 +259,8 @@ const PayoutsTab = () => {
 								</Select>
 							</div>
 
-							<div className='bg-amber-50 border border-amber-200 rounded-lg p-3'>
-								<div className='flex gap-2 text-amber-800'>
+							<div className='bg-warning/10 border border-warning/30 rounded-lg p-3'>
+								<div className='flex gap-2 text-warning-dark'>
 									<AlertCircle className='w-4 h-4 mt-0.5 flex-shrink-0' />
 									<p className='text-sm'>
 										Payout requests are reviewed by our team and typically
@@ -298,11 +298,11 @@ const PayoutsTab = () => {
 			) : payouts.length === 0 ? (
 				<Card>
 					<CardContent className='py-12 text-center'>
-						<Wallet className='w-12 h-12 text-slate-300 mx-auto mb-4' />
-						<h3 className='text-lg font-medium text-slate-800 mb-2'>
+						<Wallet className='w-12 h-12 text-linen mx-auto mb-4' />
+						<h3 className='text-lg font-medium text-charcoal mb-2'>
 							No payouts yet
 						</h3>
-						<p className='text-slate-500 max-w-sm mx-auto'>
+						<p className='text-stone max-w-sm mx-auto'>
 							When you request a payout, it will appear here. Start selling
 							to earn your first payout!
 						</p>
@@ -312,39 +312,39 @@ const PayoutsTab = () => {
 				<Card>
 					<div className='overflow-x-auto'>
 						<table className='w-full'>
-							<thead className='bg-slate-50 border-b'>
+							<thead className='bg-parchment border-b'>
 								<tr>
-									<th className='px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider'>
+									<th className='px-4 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider'>
 										Date
 									</th>
-									<th className='px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider'>
+									<th className='px-4 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider'>
 										Amount
 									</th>
-									<th className='px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider'>
+									<th className='px-4 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider'>
 										Method
 									</th>
-									<th className='px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider'>
+									<th className='px-4 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider'>
 										Status
 									</th>
-									<th className='px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider'>
+									<th className='px-4 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider'>
 										Reference
 									</th>
 								</tr>
 							</thead>
-							<tbody className='divide-y divide-slate-200'>
+							<tbody className='divide-y divide-linen'>
 								{payouts.map(payout => {
 									const StatusIcon = statusConfig[payout.status].icon
 									return (
-										<tr key={payout.id} className='hover:bg-slate-50'>
-											<td className='px-4 py-4 text-sm text-slate-600'>
+										<tr key={payout.id} className='hover:bg-parchment'>
+											<td className='px-4 py-4 text-sm text-walnut'>
 												{format(new Date(payout.createdAt), 'MMM d, yyyy')}
 											</td>
 											<td className='px-4 py-4'>
-												<span className='text-sm font-medium text-slate-800'>
+												<span className='text-sm font-medium text-charcoal'>
 													{formatCurrency(payout.amount)}
 												</span>
 											</td>
-											<td className='px-4 py-4 text-sm text-slate-600 capitalize'>
+											<td className='px-4 py-4 text-sm text-walnut capitalize'>
 												{payout.method.replace('_', ' ')}
 											</td>
 											<td className='px-4 py-4'>
@@ -358,7 +358,7 @@ const PayoutsTab = () => {
 													{statusConfig[payout.status].label}
 												</span>
 											</td>
-											<td className='px-4 py-4 text-sm text-slate-500 font-mono'>
+											<td className='px-4 py-4 text-sm text-stone font-mono'>
 												{payout.externalReference ?? '-'}
 											</td>
 										</tr>
@@ -371,7 +371,7 @@ const PayoutsTab = () => {
 					{/* Pagination */}
 					{meta && meta.totalPages > 1 && (
 						<div className='flex items-center justify-between px-4 py-3 border-t'>
-							<p className='text-sm text-slate-500'>
+							<p className='text-sm text-stone'>
 								Showing {payouts.length} of {meta.totalItems} payouts
 							</p>
 							<div className='flex gap-2'>

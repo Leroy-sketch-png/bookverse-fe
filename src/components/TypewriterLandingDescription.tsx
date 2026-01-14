@@ -11,7 +11,7 @@ const TypewriterLandingDescription = () => {
 	]
 
 	return (
-		<p className='md:text-lg text-sm text-gray-600'>
+		<p className='md:text-lg text-sm text-walnut'>
 			<Typewriter
 				words={descriptions}
 				loop={0}

@@ -1,6 +1,7 @@
 'use client'
 
 import ListingCard from '@/components/ListingCard'
+import { BookCarouselSkeleton } from '@/components/BookCardSkeleton'
 import { useTrendingBooks } from '@/hooks/use-trending-books'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
@@ -26,16 +27,16 @@ const TrendingBooks = () => {
 			>
 				<button
 					ref={prevRef}
-					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+					className='bg-ivory border border-linen shadow-md rounded-full p-2 hover:bg-parchment transition'
 				>
-					<ChevronLeft className='w-5 h-5 text-gray-600' />
+					<ChevronLeft className='w-5 h-5 text-walnut' />
 				</button>
 
 				<button
 					ref={nextRef}
-					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+					className='bg-ivory border border-linen shadow-md rounded-full p-2 hover:bg-parchment transition'
 				>
-					<ChevronRight className='w-5 h-5 text-gray-600' />
+					<ChevronRight className='w-5 h-5 text-walnut' />
 				</button>
 			</div>
 
@@ -47,8 +48,8 @@ const TrendingBooks = () => {
 				loop={listings.length >= 5} // Only enable loop when we have enough slides
 				pagination={{
 					clickable: true,
-					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
-					bulletActiveClass: 'bg-blue-500 opacity-100',
+					bulletClass: 'swiper-pagination-bullet bg-linen opacity-70',
+					bulletActiveClass: 'bg-burgundy opacity-100',
 					el: '',
 				}}
 				autoplay={{
@@ -80,9 +81,9 @@ const TrendingBooks = () => {
 				}}
 			>
 				{loading ? (
-					<div className='text-center py-8 text-slate-500'>Loading...</div>
+					<BookCarouselSkeleton count={5} />
 				) : listings.length === 0 ? (
-					<div className='text-center py-8 text-slate-500'>No trending books yet</div>
+					<div className='text-center py-8 text-stone'>No trending books yet</div>
 				) : (
 					listings.map(listing => (
 						<SwiperSlide key={listing.id} className='pb-4'>

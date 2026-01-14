@@ -29,7 +29,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 			<div
 				className='flex items-center gap-1 rounded-full
 				bg-white/90 backdrop-blur-md
-				border border-slate-200 shadow-sm
+				border border-linen shadow-sm
 				px-2 py-1'
 			>
 				{/* Prev */}
@@ -50,7 +50,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 					return (
 						<div key={p} className='flex items-center'>
 							{prev && p - prev > 1 && (
-								<span className='px-1 text-sm text-gray-400'>…</span>
+								<span className='px-1 text-sm text-stone'>…</span>
 							)}
 
 							<Button
@@ -59,8 +59,8 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 								className={clsx(
 									'min-w-9 rounded-full transition',
 									p === page
-										? 'bg-cyan-600 text-white shadow hover:bg-cyan-600'
-										: 'bg-transparent text-gray-600 hover:bg-gray-100',
+										? 'bg-gold-600 text-white shadow hover:bg-gold-600'
+										: 'bg-transparent text-walnut hover:bg-linen',
 								)}
 							>
 								{p}

@@ -50,23 +50,23 @@ const LandingPage = () => {
 					<div className='flex flex-col relative'>
 						<div className='inline-flex items-center gap-2'>
 							<div
-								className='w-3 h-8 bg-gradient-to-b from-cyan-400 
-							to-blue-500 rounded-full'
+								className='w-3 h-8 bg-gradient-to-b from-burgundy 
+								to-burgundy/70 rounded-full'
 							></div>
 							<span
-								className='text-sm font-semibold text-blue-600 
+								className='text-sm font-semibold text-burgundy 
 							uppercase tracking-wider'
 							>
 								Welcome to BookVerse Hub
 							</span>
 						</div>
 
-						<h1 className='md:text-5xl text-3xl font-bold text-gray-900 leading-tight'>
+						<h1 className='md:text-5xl text-3xl font-bold text-charcoal leading-tight'>
 							<span className='block'>Your Personal</span>
 
 							<span
 								className='block min-h-[1.2em]
-		bg-gradient-to-r from-cyan-500 to-blue-600
+		bg-gradient-to-r from-burgundy to-burgundy/70
 		bg-clip-text text-transparent'
 							>
 								<Typewriter
@@ -83,34 +83,34 @@ const LandingPage = () => {
 					</div>
 
 					<div className='space-y-4'>
-						<p className='md:text-lg text-base text-gray-600 leading-relaxed'>
+						<p className='md:text-lg text-base text-walnut leading-relaxed'>
 							BookVerse is a marketplace for book lovers — buy and sell
 							new and pre-loved books with confidence. Discover your next
 							great read from trusted sellers in our community.
 						</p>
 
-						<div className='w-20 h-0.5 bg-cyan-400 my-6 mx-auto md:mx-0 rounded-full' />
+						<div className='w-20 h-0.5 bg-burgundy my-6 mx-auto md:mx-0 rounded-full' />
 
 						<div className='grid grid-cols-2 gap-3 pt-4'>
 							<div className='flex items-center gap-3'>
-								<div className='w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center'>
-									<span className='text-blue-600 text-lg'>📚</span>
+								<div className='w-10 h-10 rounded-lg bg-linen flex items-center justify-center'>
+									<span className='text-burgundy text-lg'>📚</span>
 								</div>
 								<div>
-									<div className='font-semibold text-gray-900'>
+									<div className='font-semibold text-charcoal'>
 										Growing Library
 									</div>
-									<div className='text-sm text-gray-500'>Quality listings</div>
+									<div className='text-sm text-stone'>Quality listings</div>
 								</div>
 							</div>
 
 							<div className='flex items-center gap-3'>
-								<div className='w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center'>
-									<span className='text-purple-600 text-lg'>🛡️</span>
+								<div className='w-10 h-10 rounded-lg bg-linen flex items-center justify-center'>
+									<span className='text-burgundy text-lg'>🛡️</span>
 								</div>
 								<div>
-									<div className='font-semibold text-gray-900'>Trusted Sellers</div>
-									<div className='text-sm text-gray-500'>
+									<div className='font-semibold text-charcoal'>Trusted Sellers</div>
+									<div className='text-sm text-stone'>
 										Verified reviews
 									</div>
 								</div>
@@ -122,8 +122,8 @@ const LandingPage = () => {
 						{/* Primary CTA: Browse Books (for everyone) */}
 						<Button
 							className='group h-12 px-8 rounded-xl 
-        bg-gradient-to-r from-blue-600 to-cyan-500
-        hover:from-blue-700 hover:to-cyan-600
+        bg-burgundy
+        hover:bg-burgundy/90
         hover:shadow-xl transform hover:-translate-y-0.5
         transition-all duration-300'
 							asChild
@@ -139,8 +139,8 @@ const LandingPage = () => {
 						{!isLoggedIn && (
 							<Button
 								variant='outline'
-								className='h-12 px-8 rounded-xl border-2 border-blue-600 text-blue-600 
-								hover:bg-blue-50 transition-all duration-300'
+								className='h-12 px-8 rounded-xl border-2 border-burgundy text-burgundy 
+								hover:bg-linen transition-all duration-300'
 								asChild
 							>
 								<Link href={routes.signUp}>

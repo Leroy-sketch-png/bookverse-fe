@@ -7,7 +7,7 @@ const Loading = () => {
 
 			<div className='flex flex-col items-center justify-center text-center select-none mt-4'>
 				<h1 className='text-2xl font-bold'>Loading...</h1>
-				<p className='md:text-sm text-xs text-gray-500'>
+				<p className='md:text-sm text-xs text-parchment0'>
 					Please wait while we prepare your content.
 				</p>
 			</div>

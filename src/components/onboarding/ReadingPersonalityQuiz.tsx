@@ -129,29 +129,29 @@ export function ReadingPersonalityQuiz({
 		<div className='min-h-[500px] flex flex-col'>
 			{/* Header */}
 			<div className='text-center mb-8'>
-				<div className='inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full mb-4'>
-					<Sparkles className='w-4 h-4 text-purple-500' />
-					<span className='text-sm font-medium text-purple-700'>
+				<div className='inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-burgundy/10 to-burgundy/5 rounded-full mb-4'>
+					<Sparkles className='w-4 h-4 text-burgundy' />
+					<span className='text-sm font-medium text-burgundy'>
 						Reading Personality
 					</span>
 				</div>
-				<h2 className='text-2xl font-bold text-slate-900'>
+				<h2 className='text-2xl font-bold text-charcoal'>
 					Let&apos;s find your perfect books
 				</h2>
-				<p className='text-slate-500 mt-2'>
+				<p className='text-stone mt-2'>
 					Answer {ONBOARDING_QUESTIONS.length} quick questions for personalized recommendations
 				</p>
 			</div>
 
 			{/* Progress bar */}
 			<div className='mb-8'>
-				<div className='flex justify-between text-xs text-slate-500 mb-2'>
+				<div className='flex justify-between text-xs text-stone mb-2'>
 					<span>Question {currentStep + 1} of {ONBOARDING_QUESTIONS.length}</span>
 					<span>{Math.round(progress)}% complete</span>
 				</div>
-				<div className='h-2 bg-slate-100 rounded-full overflow-hidden'>
+				<div className='h-2 bg-linen rounded-full overflow-hidden'>
 					<motion.div
-						className='h-full bg-gradient-to-r from-purple-500 to-pink-500'
+						className='h-full bg-gradient-to-r from-burgundy to-burgundy-dark'
 						initial={{ width: 0 }}
 						animate={{ width: `${progress}%` }}
 						transition={{ duration: 0.3 }}
@@ -188,7 +188,7 @@ export function ReadingPersonalityQuiz({
 						</Button>
 					)}
 					{onSkip && currentStep === 0 && (
-						<Button variant='ghost' onClick={onSkip} className='text-slate-400'>
+						<Button variant='ghost' onClick={onSkip} className='text-stone'>
 							Skip for now
 						</Button>
 					)}
@@ -197,7 +197,7 @@ export function ReadingPersonalityQuiz({
 				<Button
 					onClick={handleNext}
 					disabled={!canProceed() || isPending}
-					className='bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'
+					className='bg-gradient-to-r from-burgundy to-burgundy-dark hover:from-burgundy-dark hover:to-burgundy-darker'
 				>
 					{isPending ? (
 						'Saving...'
@@ -232,7 +232,7 @@ function QuestionCard({
 }) {
 	return (
 		<div>
-			<h3 className='text-xl font-semibold text-slate-900 mb-6'>
+			<h3 className='text-xl font-semibold text-charcoal mb-6'>
 				{question.question}
 			</h3>
 
@@ -247,8 +247,8 @@ function QuestionCard({
 						className={cn(
 							'relative flex items-center gap-3 p-4 rounded-xl border-2 transition-all text-left',
 							isSelected(option.value)
-								? 'border-purple-500 bg-purple-50 ring-2 ring-purple-200'
-								: 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+								? 'border-burgundy bg-burgundy/5 ring-2 ring-burgundy/30'
+								: 'border-linen hover:border-stone hover:bg-parchment'
 						)}
 						whileHover={{ scale: 1.02 }}
 						whileTap={{ scale: 0.98 }}
@@ -258,7 +258,7 @@ function QuestionCard({
 							<motion.div
 								initial={{ scale: 0 }}
 								animate={{ scale: 1 }}
-								className='absolute top-2 right-2 w-5 h-5 bg-purple-500 rounded-full flex items-center justify-center'
+								className='absolute top-2 right-2 w-5 h-5 bg-burgundy rounded-full flex items-center justify-center'
 							>
 								<Check className='w-3 h-3 text-white' />
 							</motion.div>
@@ -271,9 +271,9 @@ function QuestionCard({
 
 						{/* Content */}
 						<div>
-							<div className='font-medium text-slate-900'>{option.label}</div>
+							<div className='font-medium text-charcoal'>{option.label}</div>
 							{option.description && (
-								<div className='text-sm text-slate-500'>{option.description}</div>
+								<div className='text-sm text-stone'>{option.description}</div>
 							)}
 						</div>
 					</motion.button>
@@ -281,7 +281,7 @@ function QuestionCard({
 			</div>
 
 			{question.type === 'multiple' && (
-				<p className='text-sm text-slate-400 mt-4 text-center'>
+				<p className='text-sm text-stone mt-4 text-center'>
 					Select up to 5 options
 				</p>
 			)}

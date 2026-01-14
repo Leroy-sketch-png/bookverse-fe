@@ -88,10 +88,10 @@ const PromotionsPage = () => {
 
 	const getStatusBadge = (status: Promotion['status']) => {
 		const badges: Record<string, string> = {
-			ACTIVE: 'bg-green-100 text-green-800 border-green-200',
-			SCHEDULED: 'bg-blue-100 text-blue-800 border-blue-200',
-			EXPIRED: 'bg-gray-100 text-gray-800 border-gray-200',
-			PAUSED: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+			ACTIVE: 'bg-success/10 text-success border-success/20',
+			SCHEDULED: 'bg-burgundy/10 text-burgundy border-burgundy/20',
+			EXPIRED: 'bg-linen text-charcoal border-linen',
+			PAUSED: 'bg-warning/10 text-warning border-warning/20',
 		}
 		const labels: Record<string, string> = {
 			ACTIVE: 'Active',
@@ -160,16 +160,16 @@ const PromotionsPage = () => {
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<div className='flex items-center justify-between'>
 						<p className='text-sm text-muted-foreground'>Scheduled</p>
-						<Calendar className='h-4 w-4 text-blue-600' />
+						<Calendar className='h-4 w-4 text-burgundy' />
 					</div>
-					<p className='text-2xl font-bold mt-1 text-blue-600'>
+					<p className='text-2xl font-bold mt-1 text-burgundy'>
 						{scheduledPromotions.length}
 					</p>
 				</div>
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<div className='flex items-center justify-between'>
 						<p className='text-sm text-muted-foreground'>Expired</p>
-						<Calendar className='h-4 w-4 text-gray-600' />
+						<Calendar className='h-4 w-4 text-walnut' />
 					</div>
 					<p className='text-2xl font-bold mt-1'>{expiredPromotions.length}</p>
 				</div>

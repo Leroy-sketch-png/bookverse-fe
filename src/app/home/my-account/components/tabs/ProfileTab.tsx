@@ -193,7 +193,7 @@ const ProfileTab = () => {
 						</p>
 					)}
 					{userData?.accountType && (
-						<span className="text-xs px-2 py-1 bg-indigo-100 text-indigo-700 rounded-full">
+						<span className="text-xs px-2 py-1 bg-burgundy/10 text-burgundy rounded-full">
 							{userData.accountType}
 						</span>
 					)}
@@ -310,12 +310,12 @@ const ProfileTab = () => {
 
 			{/* Start Selling CTA - Only show for BUYER accounts */}
 			{userData?.accountType === 'BUYER' && (
-				<Card className="border-2 border-dashed border-indigo-200 bg-gradient-to-br from-indigo-50 to-purple-50 shadow-sm hover:shadow-md transition-all duration-300 hover:border-indigo-300">
+				<Card className="border-2 border-dashed border-burgundy/30 bg-gradient-to-br from-burgundy/5 to-copper/5 shadow-sm hover:shadow-md transition-all duration-300 hover:border-burgundy/50">
 					<CardContent className="p-6 md:p-8">
 						<div className="flex flex-col md:flex-row items-center gap-6">
 							{/* Icon */}
 							<div className="flex-shrink-0">
-								<div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+								<div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-burgundy to-copper flex items-center justify-center shadow-lg">
 									<Store className="w-8 h-8 md:w-10 md:h-10 text-white" />
 								</div>
 							</div>
@@ -351,7 +351,7 @@ const ProfileTab = () => {
 								<Link href="/onboarding/seller">
 									<Button 
 										size="lg"
-										className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 
+										className="bg-gradient-to-r from-burgundy to-copper hover:from-burgundy/90 hover:to-copper/90 
 										text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 
 										px-6 py-3 group"
 									>
@@ -367,7 +367,7 @@ const ProfileTab = () => {
 
 			{/* Already a Seller - Show dashboard link */}
 			{(userData?.accountType === 'CASUAL_SELLER' || userData?.accountType === 'PRO_SELLER') && (
-				<Card className="border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 shadow-sm">
+				<Card className="border border-success/30 bg-gradient-to-br from-success/5 to-forest/5 shadow-sm">
 					<CardContent className="p-4 md:p-6">
 						<div className="flex items-center justify-between gap-4">
 							<div className="flex items-center gap-3">

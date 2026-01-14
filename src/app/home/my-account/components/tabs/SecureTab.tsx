@@ -138,7 +138,7 @@ const SecureTab = () => {
 									</Label>
 									<Link
 										href={routes.forgetPassword}
-										className='text-xs text-blue-600 hover:text-blue-700 hover:underline'
+										className='text-xs text-burgundy-600 hover:text-burgundy-700 hover:underline'
 									>
 										Forgot password?
 									</Link>

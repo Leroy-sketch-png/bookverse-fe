@@ -397,13 +397,13 @@ const OrdersTab = () => {
 
 	const getStatusBadge = (status: OrderStatus) => {
 		const badges: Record<string, string> = {
-			PENDING: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-			CONFIRMED: 'bg-blue-100 text-blue-800 border-blue-200',
-			PROCESSING: 'bg-blue-100 text-blue-800 border-blue-200',
-			SHIPPED: 'bg-purple-100 text-purple-800 border-purple-200',
-			DELIVERED: 'bg-green-100 text-green-800 border-green-200',
-			CANCELLED: 'bg-red-100 text-red-800 border-red-200',
-			REFUNDED: 'bg-gray-100 text-gray-800 border-gray-200',
+			PENDING: 'bg-warning/10 text-warning border-warning/30',
+			CONFIRMED: 'bg-burgundy/10 text-burgundy border-burgundy/30',
+			PROCESSING: 'bg-burgundy/10 text-burgundy border-burgundy/30',
+			SHIPPED: 'bg-burgundy/10 text-burgundy border-burgundy/30',
+			DELIVERED: 'bg-success/10 text-success border-success/30',
+			CANCELLED: 'bg-error/10 text-error border-error/30',
+			REFUNDED: 'bg-stone/10 text-charcoal border-stone/30',
 		}
 		const labels: Record<string, string> = {
 			PENDING: 'Pending',
@@ -490,19 +490,19 @@ const OrdersTab = () => {
 				)}
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Pending</p>
-					<p className='text-2xl font-bold mt-1 text-yellow-600'>
+					<p className='text-2xl font-bold mt-1 text-warning'>
 						{stats.pending}
 					</p>
 				</div>
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Processing</p>
-					<p className='text-2xl font-bold mt-1 text-blue-600'>
+					<p className='text-2xl font-bold mt-1 text-burgundy'>
 						{stats.processing}
 					</p>
 				</div>
 				<div className='bg-card border border-border rounded-lg p-4'>
 					<p className='text-sm text-muted-foreground'>Shipped</p>
-					<p className='text-2xl font-bold mt-1 text-purple-600'>
+					<p className='text-2xl font-bold mt-1 text-burgundy'>
 						{stats.shipped}
 					</p>
 				</div>

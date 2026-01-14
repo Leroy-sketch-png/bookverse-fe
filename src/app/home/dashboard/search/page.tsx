@@ -128,7 +128,7 @@ function SearchPageContent() {
 								)}
 							</h2>
 							{isFetching && (
-								<Loader2 className='w-4 h-4 animate-spin text-indigo-500' />
+								<Loader2 className='w-4 h-4 animate-spin text-burgundy-500' />
 							)}
 						</div>
 
@@ -141,7 +141,7 @@ function SearchPageContent() {
 
 							<button
 								onClick={() => setShowFilters(true)}
-								className='lg:hidden flex items-center gap-2 px-3 py-2 border rounded-lg hover:bg-gray-50'
+								className='lg:hidden flex items-center gap-2 px-3 py-2 border rounded-lg hover:bg-parchment'
 							>
 								<Filter className='w-4 h-4' />
 								Filter
@@ -153,7 +153,7 @@ function SearchPageContent() {
 
 					{isLoading ? (
 						<div className='flex items-center justify-center py-16'>
-							<Loader2 className='w-8 h-8 animate-spin text-indigo-500' />
+							<Loader2 className='w-8 h-8 animate-spin text-burgundy-500' />
 						</div>
 					) : (
 						<>
@@ -186,7 +186,7 @@ export default function SearchPage() {
 	return (
 		<Suspense fallback={
 			<div className='min-h-screen flex items-center justify-center'>
-				<Loader2 className='w-8 h-8 animate-spin text-indigo-500' />
+				<Loader2 className='w-8 h-8 animate-spin text-burgundy-500' />
 			</div>
 		}>
 			<SearchPageContent />

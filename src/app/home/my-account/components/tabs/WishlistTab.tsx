@@ -65,11 +65,11 @@ export default function WishlistTab() {
 				<div className="space-y-4">
 					{[1, 2, 3].map((i) => (
 						<div key={i} className="animate-pulse flex gap-4 p-4 border rounded-lg">
-							<div className="w-24 h-32 bg-gray-200 rounded" />
+							<div className="w-24 h-32 bg-linen rounded" />
 							<div className="flex-1 space-y-3">
-								<div className="h-5 bg-gray-200 rounded w-1/2" />
-								<div className="h-4 bg-gray-200 rounded w-1/4" />
-								<div className="h-4 bg-gray-200 rounded w-1/3" />
+								<div className="h-5 bg-linen rounded w-1/2" />
+								<div className="h-4 bg-linen rounded w-1/4" />
+								<div className="h-4 bg-linen rounded w-1/3" />
 							</div>
 						</div>
 					))}
@@ -129,7 +129,7 @@ export default function WishlistTab() {
 								</Link>
 
 								<div className="flex items-center gap-2 mt-2">
-									<span className="text-sm px-2 py-0.5 bg-gray-100 rounded text-gray-700">
+									<span className="text-sm px-2 py-0.5 bg-parchment rounded text-walnut">
 										{item.listing.condition.replace('_', ' ')}
 									</span>
 									{item.inStock ? (

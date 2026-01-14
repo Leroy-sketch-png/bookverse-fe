@@ -27,7 +27,7 @@ export interface Category {
 /**
  * Flattened category for simple lists (no children)
  */
-export interface CategoryFlat extends Omit<Category, 'children'> {}
+export type CategoryFlat = Omit<Category, 'children'>
 
 /**
  * Category tree node for hierarchical display

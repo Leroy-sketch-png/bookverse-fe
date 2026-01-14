@@ -23,10 +23,10 @@ export default function AuthError({
 					<ShieldAlert className='w-8 h-8 text-amber-600' />
 				</div>
 
-				<h1 className='text-2xl font-bold text-gray-900 mb-2'>
+				<h1 className='text-2xl font-bold text-charcoal mb-2'>
 					Authentication Error
 				</h1>
-				<p className='text-gray-600 mb-6'>
+				<p className='text-walnut mb-6'>
 					We encountered an issue with authentication. Please try again.
 				</p>
 
@@ -44,13 +44,13 @@ export default function AuthError({
 				</div>
 
 				{error.digest && (
-					<p className='mt-6 text-xs text-gray-400' title='This code helps our support team identify the issue'>
+					<p className='mt-6 text-xs text-stone' title='This code helps our support team identify the issue'>
 						Error Reference: {error.digest}
 					</p>
 				)}
 
 				{process.env.NODE_ENV === 'development' && error.message && (
-					<pre className='mt-4 p-4 bg-slate-100 rounded-lg text-left text-sm text-red-600 max-w-full overflow-auto'>
+					<pre className='mt-4 p-4 bg-linen rounded-lg text-left text-sm text-red-600 max-w-full overflow-auto'>
 						{error.message}
 					</pre>
 				)}

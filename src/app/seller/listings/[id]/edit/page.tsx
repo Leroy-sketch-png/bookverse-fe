@@ -37,7 +37,7 @@ export default function EditListingPage({
 		<div className='container mx-auto px-4 py-8 max-w-4xl'>
 			<Link
 				href={routes.seller.listings}
-				className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6'
+				className='inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors mb-6'
 			>
 				<ArrowLeft className='w-4 h-4' />
 				<span className='text-sm font-medium'>Back to Products</span>

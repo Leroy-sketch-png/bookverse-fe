@@ -19,7 +19,7 @@ const HeroSection = () => {
 	return (
 		<section
 			className='relative overflow-hidden rounded-3xl bg-gradient-to-r 
-		from-indigo-600 via-purple-600 to-pink-500 px-6 py-10 md:px-10 md:py-14 text-white
+		from-burgundy via-burgundy/80 to-copper px-6 py-10 md:px-10 md:py-14 text-white
 		md:mt-0 mt-4'
 		>
 			{/* Background decoration */}
@@ -75,7 +75,7 @@ const HeroSection = () => {
 					{/* Actions */}
 					<div className='mt-8 flex flex-wrap gap-3'>
 						<button
-							className='inline-flex items-center gap-2 rounded-xl bg-white text-indigo-600 px-6 py-3 font-semibold hover:bg-white/90 transition shadow-lg hover:shadow-xl cursor-pointer'
+						className='inline-flex items-center gap-2 rounded-xl bg-white text-burgundy px-6 py-3 font-semibold hover:bg-white/90 transition shadow-lg hover:shadow-xl cursor-pointer'
 							onClick={() => {
 								const section = document.getElementById('intro-section')
 								if (section) {

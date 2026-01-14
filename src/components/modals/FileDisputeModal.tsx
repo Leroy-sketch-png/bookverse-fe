@@ -108,13 +108,13 @@ export default function FileDisputeModal({
 					</div>
 
 					{/* Order Info */}
-					<div className='p-3 bg-slate-50 rounded-lg'>
+					<div className='p-3 bg-parchment rounded-lg'>
 						<div className='flex justify-between text-sm'>
-							<span className='text-slate-600'>Order</span>
+							<span className='text-walnut'>Order</span>
 							<span className='font-medium'>#{orderNumber}</span>
 						</div>
 						<div className='flex justify-between text-sm mt-1'>
-							<span className='text-slate-600'>Disputed Amount</span>
+							<span className='text-walnut'>Disputed Amount</span>
 							<span className='font-medium'>{formatCurrency(orderTotal)}</span>
 						</div>
 					</div>

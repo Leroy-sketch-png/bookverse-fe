@@ -24,19 +24,19 @@ export default function ReportsTab() {
 		switch (status) {
 			case 'OPEN':
 			case 'PENDING':
-				return <Clock className='w-4 h-4 text-amber-500' />
+				return <Clock className='w-4 h-4 text-warning' />
 			case 'UNDER_REVIEW':
 			case 'IN_PROGRESS':
-				return <AlertCircle className='w-4 h-4 text-blue-500' />
+				return <AlertCircle className='w-4 h-4 text-burgundy' />
 			case 'RESOLVED':
 			case 'ACTION_TAKEN':
-				return <CheckCircle2 className='w-4 h-4 text-green-500' />
+				return <CheckCircle2 className='w-4 h-4 text-success' />
 			case 'DISMISSED':
 			case 'CLOSED':
 			case 'NO_ACTION':
-				return <XCircle className='w-4 h-4 text-slate-400' />
+				return <XCircle className='w-4 h-4 text-stone' />
 			default:
-				return <Clock className='w-4 h-4 text-slate-400' />
+				return <Clock className='w-4 h-4 text-stone' />
 		}
 	}
 
@@ -92,8 +92,8 @@ export default function ReportsTab() {
 		<div className='md:p-6 md:max-w-7xl md:mx-auto space-y-8'>
 			{/* Header */}
 			<div>
-				<h2 className='text-2xl font-semibold text-gray-800'>My Reports & Disputes</h2>
-				<p className='text-sm text-gray-500 mt-1'>
+				<h2 className='text-2xl font-semibold text-charcoal'>My Reports & Disputes</h2>
+				<p className='text-sm text-stone mt-1'>
 					Track the status of reports you&apos;ve submitted and disputes you&apos;ve filed.
 				</p>
 			</div>
@@ -101,9 +101,9 @@ export default function ReportsTab() {
 			{hasNoData ? (
 				<Card>
 					<CardContent className='py-12 text-center'>
-						<FileWarning className='w-12 h-12 text-slate-400 mx-auto mb-4' />
-						<h3 className='text-lg font-medium text-slate-700'>No Reports or Disputes</h3>
-						<p className='text-sm text-slate-500 mt-1'>
+						<FileWarning className='w-12 h-12 text-stone mx-auto mb-4' />
+						<h3 className='text-lg font-medium text-walnut'>No Reports or Disputes</h3>
+						<p className='text-sm text-stone mt-1'>
 							You haven&apos;t submitted any reports or filed any disputes yet.
 						</p>
 					</CardContent>
@@ -113,7 +113,7 @@ export default function ReportsTab() {
 					{/* Disputes Section */}
 					{disputes.length > 0 && (
 						<section>
-							<h3 className='text-lg font-medium text-slate-800 mb-4'>Order Disputes</h3>
+							<h3 className='text-lg font-medium text-charcoal mb-4'>Order Disputes</h3>
 							<div className='space-y-3'>
 								{disputes.map((dispute) => (
 									<Card key={dispute.id} className='hover:shadow-sm transition-shadow'>
@@ -129,18 +129,18 @@ export default function ReportsTab() {
 															{formatStatus(dispute.status)}
 														</Badge>
 													</div>
-													<p className='text-sm text-slate-600 line-clamp-2'>
-														{dispute.description}
-													</p>
-													<p className='text-xs text-slate-400 mt-1'>
-														Filed on {format(new Date(dispute.createdAt), 'MMM d, yyyy')}
-														{dispute.disputedAmount && (
-															<> • Amount: ${dispute.disputedAmount.toFixed(2)}</>
-														)}
-													</p>
-												</div>
-												{dispute.resolution && (
-													<div className='text-sm text-slate-600 bg-slate-50 rounded-md p-2 max-w-xs'>
+												<p className='text-sm text-walnut line-clamp-2'>
+													{dispute.description}
+												</p>
+												<p className='text-xs text-stone mt-1'>
+													Filed on {format(new Date(dispute.createdAt), 'MMM d, yyyy')}
+													{dispute.disputedAmount && (
+														<> • Amount: ${dispute.disputedAmount.toFixed(2)}</>
+													)}
+												</p>
+											</div>
+											{dispute.resolution && (
+												<div className='text-sm text-walnut bg-parchment rounded-md p-2 max-w-xs'>
 														<span className='font-medium'>Resolution: </span>
 														{dispute.resolution}
 													</div>
@@ -162,7 +162,7 @@ export default function ReportsTab() {
 									>
 										<ChevronLeft className='w-4 h-4' />
 									</Button>
-									<span className='text-sm text-slate-600'>
+									<span className='text-sm text-walnut'>
 										Page {disputesMeta.page} of {disputesMeta.totalPages}
 									</span>
 									<Button
@@ -181,7 +181,7 @@ export default function ReportsTab() {
 					{/* Reports Section */}
 					{reports.length > 0 && (
 						<section>
-							<h3 className='text-lg font-medium text-slate-800 mb-4'>Submitted Reports</h3>
+							<h3 className='text-lg font-medium text-charcoal mb-4'>Submitted Reports</h3>
 							<div className='space-y-3'>
 								{reports.map((report) => (
 									<Card key={report.id} className='hover:shadow-sm transition-shadow'>
@@ -200,18 +200,18 @@ export default function ReportsTab() {
 															{report.reportType?.replace(/_/g, ' ')}
 														</Badge>
 													</div>
-													<p className='text-sm text-slate-600 line-clamp-2'>
-														{report.description}
-													</p>
-													<p className='text-xs text-slate-400 mt-1'>
-														Submitted on {format(new Date(report.createdAt), 'MMM d, yyyy')}
-														{report.relatedOrder && (
-															<> • Order #{report.relatedOrder.orderNumber}</>
-														)}
-													</p>
-												</div>
-												{report.resolutionNote && (
-													<div className='text-sm text-slate-600 bg-slate-50 rounded-md p-2 max-w-xs'>
+												<p className='text-sm text-walnut line-clamp-2'>
+													{report.description}
+												</p>
+												<p className='text-xs text-stone mt-1'>
+													Submitted on {format(new Date(report.createdAt), 'MMM d, yyyy')}
+													{report.relatedOrder && (
+														<> • Order #{report.relatedOrder.orderNumber}</>
+													)}
+												</p>
+											</div>
+											{report.resolutionNote && (
+												<div className='text-sm text-walnut bg-parchment rounded-md p-2 max-w-xs'>
 														<span className='font-medium'>Resolution: </span>
 														{report.resolutionNote}
 													</div>
@@ -233,7 +233,7 @@ export default function ReportsTab() {
 									>
 										<ChevronLeft className='w-4 h-4' />
 									</Button>
-									<span className='text-sm text-slate-600'>
+									<span className='text-sm text-walnut'>
 										Page {reportsMeta.page} of {reportsMeta.totalPages}
 									</span>
 									<Button

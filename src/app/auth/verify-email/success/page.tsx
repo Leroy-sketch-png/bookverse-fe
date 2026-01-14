@@ -29,13 +29,13 @@ const VerifyEmailSuccessContent = () => {
 
 			<div className='flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Email Verified Successfully</h1>
-				<p className='md:text-sm text-xs text-gray-500'>
+				<p className='md:text-sm text-xs text-parchment0'>
 					Your email has been verified. You can now log in to your account.
 				</p>
 			</div>
 
 			<Button
-				className='mt-8 cursor-pointer bg-cyan-400 hover:bg-cyan-500'
+				className='mt-8 cursor-pointer bg-gold-400 hover:bg-gold-500'
 				size='lg'
 			>
 				<Link href={routes.logIn}>Sign In</Link>

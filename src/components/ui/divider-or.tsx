@@ -12,8 +12,8 @@ const DividerOr: React.FC<DividerOrProps> = ({
 	children = 'Or',
 	className = '',
 	bgClass = 'bg-white',
-	lineClassName = 'h-px bg-slate-200',
-	textClassName = 'text-sm text-slate-500 font-medium',
+	lineClassName = 'h-px bg-linen',
+	textClassName = 'text-sm text-parchment0 font-medium',
 }) => {
 	return (
 		<div className={`flex items-center ${className}`}>

@@ -1,6 +1,7 @@
 'use client'
 
 import ListingCard from '@/components/ListingCard'
+import { BookCarouselSkeleton } from '@/components/BookCardSkeleton'
 import { usePopularBooks } from '@/hooks'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
@@ -18,10 +19,10 @@ const PopularBooks = () => {
 		<section className='w-full relative md:mt-12 mt-6 md:mb-5 mb-16'>
 			<div className='flex md:items-end md:justify-between md:mb-6 mb-4 gap-4 md:flex-row flex-col'>
 				<div>
-					<h2 className='text-xl font-bold text-slate-800 tracking-tight'>
+					<h2 className='text-xl font-bold text-charcoal tracking-tight'>
 						Popular Picks
 					</h2>
-					<p className='mt-1 text-sm text-slate-500'>
+					<p className='mt-1 text-sm text-stone'>
 						Most loved and highly rated by readers
 					</p>
 				</div>
@@ -36,16 +37,16 @@ const PopularBooks = () => {
 			>
 				<button
 					ref={prevRef}
-					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+					className='bg-ivory border border-linen shadow-md rounded-full p-2 hover:bg-parchment transition'
 				>
-					<ChevronLeft className='w-5 h-5 text-gray-600' />
+					<ChevronLeft className='w-5 h-5 text-walnut' />
 				</button>
 
 				<button
 					ref={nextRef}
-					className='bg-white border border-gray-200 shadow-md rounded-full p-2 hover:bg-gray-100 transition'
+					className='bg-ivory border border-linen shadow-md rounded-full p-2 hover:bg-parchment transition'
 				>
-					<ChevronRight className='w-5 h-5 text-gray-600' />
+					<ChevronRight className='w-5 h-5 text-walnut' />
 				</button>
 			</div>
 
@@ -55,8 +56,8 @@ const PopularBooks = () => {
 				slidesPerView={1}
 				pagination={{
 					clickable: true,
-					bulletClass: 'swiper-pagination-bullet bg-gray-300 opacity-70',
-					bulletActiveClass: 'bg-blue-500 opacity-100',
+					bulletClass: 'swiper-pagination-bullet bg-linen opacity-70',
+					bulletActiveClass: 'bg-burgundy opacity-100',
 					el: '',
 				}}
 				onBeforeInit={swiper => {
@@ -90,9 +91,9 @@ const PopularBooks = () => {
 				className='w-full'
 			>
 				{loading ? (
-					<div className='text-center py-8 text-slate-500'>Loading...</div>
+					<BookCarouselSkeleton count={5} />
 				) : listings.length === 0 ? (
-					<div className='text-center py-8 text-slate-500'>No popular books yet</div>
+					<div className='text-center py-8 text-stone'>No popular books yet</div>
 				) : (
 					listings.map(listing => (
 						<SwiperSlide key={listing.id} className='pb-4'>

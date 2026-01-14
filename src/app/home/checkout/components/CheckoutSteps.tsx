@@ -17,7 +17,7 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
 	return (
 		<div className='mb-6 md:mb-8'>
 			<div className='flex justify-between items-center mb-4'>
-				<h1 className='text-2xl sm:text-3xl font-bold text-slate-800'>
+				<h1 className='text-2xl sm:text-3xl font-bold text-charcoal'>
 					Checkout
 				</h1>
 			</div>
@@ -35,9 +35,9 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
 								<div
 									className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-colors ${
 										currentStep >= step.id
-											? 'bg-indigo-600 text-white'
-											: 'bg-slate-200 text-slate-600'
-									} ${isClickable ? 'hover:bg-indigo-700 cursor-pointer' : ''}`}
+											? 'bg-burgundy text-white'
+											: 'bg-linen text-walnut'
+									} ${isClickable ? 'hover:bg-burgundy-700 cursor-pointer' : ''}`}
 								>
 									{isCompleted ? (
 										<CheckCircleIcon className='w-4 h-4' />
@@ -48,8 +48,8 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
 								<span
 									className={`text-xs mt-2 font-medium ${
 										currentStep >= step.id
-											? 'text-indigo-600'
-											: 'text-slate-500'
+											? 'text-burgundy'
+											: 'text-parchment0'
 									} ${isClickable ? 'hover:underline' : ''}`}
 								>
 									{step.name}
@@ -71,7 +71,7 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
 								{index < steps.length - 1 && (
 									<div
 										className={`flex-1 h-0.5 mx-2 ${
-											currentStep > step.id ? 'bg-indigo-600' : 'bg-slate-200'
+											currentStep > step.id ? 'bg-burgundy' : 'bg-linen'
 										}`}
 									/>
 								)}

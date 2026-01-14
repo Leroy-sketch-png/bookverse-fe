@@ -35,7 +35,7 @@ const ProfileSetupContent = () => {
 				</div>
 			</ScrollArea>
 			<div
-				className='flex-1 flex items-center max-lg:hidden bg-slate-50 
+				className='flex-1 flex items-center max-lg:hidden bg-parchment 
             overflow-hidden justify-center select-none'
 			>
 				<RightImage />

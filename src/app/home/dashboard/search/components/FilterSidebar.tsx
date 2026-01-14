@@ -42,7 +42,7 @@ export default function FilterSidebar({
 	return (
 		<aside
 			className={`bg-white/90 backdrop-blur-md rounded-2xl shadow-lg p-5
-				border border-gray-100 z-30
+				border border-linen z-30
 				transition-all duration-300
 				md:sticky md:top-20 h-fit space-y-6
 				${show ? 'block' : 'hidden lg:block'}
@@ -50,13 +50,13 @@ export default function FilterSidebar({
 		>
 			{/* Header */}
 			<div className='flex items-center justify-between'>
-				<h2 className='text-lg font-semibold flex items-center gap-2 text-gray-900'>
-					<Filter className='w-4 h-4 text-indigo-600' />
+				<h2 className='text-lg font-semibold flex items-center gap-2 text-charcoal'>
+					<Filter className='w-4 h-4 text-burgundy' />
 					Filters
 				</h2>
 
 				<button
-					className='lg:hidden text-sm text-indigo-600 font-semibold hover:underline'
+					className='lg:hidden text-sm text-burgundy font-semibold hover:underline'
 					onClick={onClose}
 				>
 					Close
@@ -65,17 +65,16 @@ export default function FilterSidebar({
 
 			{/* Categories Section */}
 			<div>
-				<h3 className='text-sm font-medium text-gray-700 mb-3'>Categories</h3>
+				<h3 className='text-sm font-medium text-walnut mb-3'>Categories</h3>
 				<div className='flex flex-wrap gap-2'>
 					{/* ALL */}
 					<button
 						onClick={() => onSelectCategory(undefined)}
 						className={`px-3 py-1.5 rounded-full text-sm font-medium transition
-							${
-								selectedCategory === undefined
-									? 'bg-indigo-600 text-white'
-									: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-							}
+							${selectedCategory === undefined
+									? 'bg-burgundy text-white'
+									: 'bg-linen text-walnut hover:bg-stone'
+								}
 						`}
 					>
 						All
@@ -90,11 +89,10 @@ export default function FilterSidebar({
 								key={cat.id}
 								onClick={() => onSelectCategory(cat.id)}
 								className={`px-3 py-1.5 rounded-full text-sm font-medium transition
-									${
-										active
-											? 'bg-indigo-600 text-white'
-											: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-									}
+									${active
+											? 'bg-burgundy text-white'
+											: 'bg-linen text-walnut hover:bg-stone'
+										}
 								`}
 							>
 								{cat.name}
@@ -106,7 +104,7 @@ export default function FilterSidebar({
 
 			{/* Condition Section */}
 			<div>
-				<h3 className='text-sm font-medium text-gray-700 mb-3'>Book Condition</h3>
+				<h3 className='text-sm font-medium text-walnut mb-3'>Book Condition</h3>
 				<div className='space-y-2'>
 					{CONDITIONS.map(({ value, label }) => (
 						<div key={value} className='flex items-center gap-2'>
@@ -117,7 +115,7 @@ export default function FilterSidebar({
 							/>
 							<Label
 								htmlFor={`condition-${value}`}
-								className='text-sm text-gray-600 cursor-pointer'
+								className='text-sm text-walnut cursor-pointer'
 							>
 								{label}
 							</Label>
@@ -133,7 +131,7 @@ export default function FilterSidebar({
 						onSelectCategory(undefined)
 						onConditionsChange([])
 					}}
-					className='w-full py-2 text-sm text-indigo-600 font-medium hover:underline'
+					className='w-full py-2 text-sm text-burgundy font-medium hover:underline'
 				>
 					Clear all filters
 				</button>

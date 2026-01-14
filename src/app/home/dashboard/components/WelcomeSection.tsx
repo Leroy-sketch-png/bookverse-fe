@@ -43,35 +43,35 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 			transition={{ duration: 0.4 }}
 			className='
         relative overflow-hidden rounded-2xl
-        bg-gradient-to-br from-white via-indigo-50/40 to-white
-        border border-indigo-100/60
+        bg-gradient-to-br from-white via-parchment/40 to-white
+        border border-burgundy/10
         px-6 py-5
         shadow-sm
       '
 		>
 			{/* subtle decorative blur */}
-			<div className='pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-indigo-200/20 blur-3xl' />
+			<div className='pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-burgundy/10 blur-3xl' />
 
 			<div className='relative space-y-4'>
 				{/* Greeting */}
 				<div className='space-y-1'>
 					<div className='flex items-center gap-2'>
-						<Sparkles className='h-4 w-4 text-indigo-500' />
-						<span className='text-xs font-medium text-indigo-600 uppercase tracking-wide'>
+						<Sparkles className='h-4 w-4 text-burgundy' />
+						<span className='text-xs font-medium text-burgundy uppercase tracking-wide'>
 							{getGreeting()}
 						</span>
 					</div>
 
-					<h2 className='text-2xl font-semibold text-slate-900'>
+					<h2 className='text-2xl font-semibold text-charcoal'>
 						{welcomeText}{' '}
-						<span className='bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent'>
+						<span className='bg-gradient-to-r from-burgundy to-burgundy-dark bg-clip-text text-transparent'>
 						{user?.profile?.displayName || user?.username || 'Reader'}
 						</span>
 					</h2>
 				</div>
 
 				{/* Subtitle */}
-				<p className='max-w-lg text-sm text-slate-600'>
+				<p className='max-w-lg text-sm text-walnut'>
 					Ready to continue your reading or explore something new?
 				</p>
 
@@ -80,11 +80,11 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 					<button
 						className='
               inline-flex items-center gap-2
-              rounded-xl bg-indigo-600
+              rounded-xl bg-burgundy
               px-5 py-2.5
               text-sm font-medium text-white
               transition
-              hover:bg-indigo-700
+              hover:bg-burgundy-dark
               active:scale-[0.98] cursor-pointer
             '
 						onClick={() => router.push('/home/dashboard/search')}
@@ -96,12 +96,12 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 					<button
 						className='
               inline-flex items-center gap-2
-              rounded-xl border border-slate-300
+              rounded-xl border border-stone
               bg-white
               px-5 py-2.5
-              text-sm font-medium text-slate-700
+              text-sm font-medium text-walnut
               transition
-              hover:bg-slate-50
+              hover:bg-parchment
               active:scale-[0.98] cursor-pointer
             '
 						onClick={() => router.push('/home/my-account?tab=wishlist')}

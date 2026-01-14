@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import {
 	Flag,
 	HeartIcon,
@@ -27,13 +28,17 @@ import { RoleEnum } from '@/lib/enums'
 export function MobileAuthenticatedNavbar() {
 	const pathname = usePathname()
 	const { user } = useUserStore()
+	
+	// Prevent hydration mismatch: Radix Dialog generates random IDs
+	const [isMounted, setIsMounted] = useState(false)
+	useEffect(() => { setIsMounted(true) }, [])
 
 	const navItems = [
 		{
 			name: 'Home',
 			icon: HomeIcon,
 			href: '/home/dashboard',
-			activeColor: 'text-blue-600',
+			activeColor: 'text-burgundy',
 		},
 		{ name: 'Search', icon: SearchIcon, href: '/home/dashboard/search' },
 		{ name: 'Wishlist', icon: HeartIcon, href: '/home/my-account?tab=wishlist' },
@@ -43,7 +48,7 @@ export function MobileAuthenticatedNavbar() {
 						name: 'Seller',
 						icon: StoreIcon,
 						href: '/home/dashboard/seller?tab=analytics',
-						activeColor: 'text-green-600',
+						activeColor: 'text-forest',
 					},
 				]
 			: []),
@@ -53,7 +58,7 @@ export function MobileAuthenticatedNavbar() {
 						name: 'Moderation',
 						icon: Flag,
 						href: '/moderation',
-						activeColor: 'text-orange-600',
+						activeColor: 'text-warning',
 					},
 				]
 			: []),
@@ -63,7 +68,7 @@ export function MobileAuthenticatedNavbar() {
 						name: 'Admin',
 						icon: ShieldIcon,
 						href: '/admin',
-						activeColor: 'text-red-600',
+						activeColor: 'text-error',
 					},
 				]
 			: []),
@@ -87,6 +92,20 @@ export function MobileAuthenticatedNavbar() {
 			)
 		})
 	}
+	
+	// Hydration guard: Don't render Sheet on SSR
+	if (!isMounted) {
+		return (
+			<Button
+				variant='ghost'
+				size='icon'
+				className='md:hidden hover:bg-transparent focus-visible:ring-0'
+			>
+				<Menu className='h-6 w-6 text-walnut' />
+				<span className='sr-only'>Open menu</span>
+			</Button>
+		)
+	}
 
 	return (
 		<Sheet>
@@ -96,14 +115,14 @@ export function MobileAuthenticatedNavbar() {
 					size='icon'
 					className='md:hidden hover:bg-transparent focus-visible:ring-0'
 				>
-					<Menu className='h-6 w-6' />
+					<Menu className='h-6 w-6 text-walnut' />
 					<span className='sr-only'>Open menu</span>
 				</Button>
 			</SheetTrigger>
 
-			<SheetContent side='right' className='w-72 sm:w-80'>
+			<SheetContent side='right' className='w-72 sm:w-80 bg-ivory'>
 				<SheetHeader>
-					<SheetTitle className='text-lg font-semibold text-slate-800'>
+					<SheetTitle className='text-lg font-semibold text-charcoal'>
 						Menu
 					</SheetTitle>
 				</SheetHeader>
@@ -119,8 +138,8 @@ export function MobileAuthenticatedNavbar() {
 									href={item.href}
 									className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-colors ${
 										active
-											? 'bg-blue-50 text-blue-600'
-											: 'text-slate-700 hover:bg-slate-100'
+											? 'bg-parchment text-burgundy'
+											: 'text-walnut hover:bg-parchment'
 									}`}
 								>
 									<Icon size={20} />
@@ -131,13 +150,13 @@ export function MobileAuthenticatedNavbar() {
 					})}
 				</nav>
 
-				<div className='my-6 h-px bg-slate-200' />
+				<div className='my-6 h-px bg-linen' />
 
 				<div className='flex flex-col gap-2 px-4'>
 					<SheetClose asChild>
 						<Link
 							href='/home/cart'
-							className='flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100'
+							className='flex items-center gap-3 px-3 py-2 rounded-lg text-walnut hover:bg-parchment'
 						>
 							<ShoppingCartIcon size={20} />
 							<span className='font-medium'>Cart</span>
@@ -147,7 +166,7 @@ export function MobileAuthenticatedNavbar() {
 					<SheetClose asChild>
 						<Link
 							href='/notifications'
-							className='flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100'
+							className='flex items-center gap-3 px-3 py-2 rounded-lg text-walnut hover:bg-parchment'
 						>
 							<BellIcon size={20} />
 							<span className='font-medium'>Notifications</span>

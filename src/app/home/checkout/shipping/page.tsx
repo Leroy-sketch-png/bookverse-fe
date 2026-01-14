@@ -114,8 +114,8 @@ export default function ShippingPage() {
 		return (
 			<div className='min-h-[60vh] flex items-center justify-center'>
 				<div className='flex flex-col items-center gap-4'>
-					<Loader2 className='w-10 h-10 animate-spin text-sky-500' />
-					<p className='text-slate-500 text-sm'>
+					<Loader2 className='w-10 h-10 animate-spin text-burgundy' />
+					<p className='text-stone text-sm'>
 						{isRedirecting ? 'Redirecting to login...' : 'Loading...'}
 					</p>
 				</div>
@@ -179,16 +179,16 @@ export default function ShippingPage() {
 	// Show loading while auth is hydrating or redirecting
 	if (!hasHydrated || !isLoggedIn) {
 		return (
-			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
 			</div>
 		)
 	}
 
 	if (isLoading) {
 		return (
-			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
 			</div>
 		)
 	}
@@ -197,8 +197,8 @@ export default function ShippingPage() {
 	if (!cart?.cartItems || cart.cartItems.length === 0) {
 		router.push('/home/cart')
 		return (
-			<div className='min-h-screen flex items-center justify-center bg-slate-50'>
-				<Loader2 className='h-12 w-12 animate-spin text-indigo-600' />
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
 			</div>
 		)
 	}
@@ -208,7 +208,7 @@ export default function ShippingPage() {
 			<div className='md:hidden mb-4'>
 				<Link
 					href='/home/cart'
-					className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors'
+					className='inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors'
 				>
 					<ArrowLeftIcon className='w-4 h-4' />
 					<span className='text-sm font-medium'>Back to Cart</span>
@@ -222,8 +222,8 @@ export default function ShippingPage() {
 					<div className='bg-white rounded-lg sm:rounded-xl shadow-sm'>
 						<div className='p-4 sm:p-6'>
 							<div className='flex items-center gap-2 mb-4'>
-								<TruckIcon className='w-5 h-5 text-indigo-600' />
-								<h2 className='text-lg sm:text-xl font-semibold text-slate-800'>
+								<TruckIcon className='w-5 h-5 text-burgundy' />
+								<h2 className='text-lg sm:text-xl font-semibold text-charcoal'>
 									Shipping Address
 								</h2>
 							</div>
@@ -237,31 +237,31 @@ export default function ShippingPage() {
 											onClick={() => setSelectedAddressId(addr.id)}
 											className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
 												selectedAddressId === addr.id
-													? 'border-indigo-600 bg-indigo-50'
-													: 'border-slate-200 hover:border-slate-300'
+													? 'border-burgundy bg-burgundy/5'
+													: 'border-linen hover:border-stone'
 											}`}
 										>
 											<div className='flex items-start justify-between'>
 												<div className='flex-1'>
 													<div className='flex items-center gap-2'>
-														<span className='font-medium text-slate-800'>{addr.fullName}</span>
+														<span className='font-medium text-charcoal'>{addr.fullName}</span>
 														{addr.isDefault && (
-															<span className='text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded'>
+															<span className='text-xs bg-burgundy/10 text-burgundy px-2 py-0.5 rounded'>
 																Default
 															</span>
 														)}
 													</div>
-													<p className='text-sm text-slate-600 mt-1'>{addr.phoneNumber}</p>
-													<p className='text-sm text-slate-600'>
+													<p className='text-sm text-walnut mt-1'>{addr.phoneNumber}</p>
+													<p className='text-sm text-walnut'>
 														{addr.addressLine1}
 														{addr.addressLine2 && `, ${addr.addressLine2}`}
 													</p>
-													<p className='text-sm text-slate-600'>
+													<p className='text-sm text-walnut'>
 														{addr.city}, {addr.postalCode}
 													</p>
 												</div>
 												{selectedAddressId === addr.id && (
-													<CheckIcon className='w-5 h-5 text-indigo-600' />
+													<CheckIcon className='w-5 h-5 text-burgundy' />
 												)}
 											</div>
 										</div>
@@ -269,7 +269,7 @@ export default function ShippingPage() {
 
 									<button
 										onClick={() => setShowNewAddressForm(true)}
-										className='w-full p-4 border-2 border-dashed border-slate-300 rounded-lg text-slate-600 hover:border-indigo-400 hover:text-indigo-600 transition-colors flex items-center justify-center gap-2'
+										className='w-full p-4 border-2 border-dashed border-stone rounded-lg text-walnut hover:border-burgundy/60 hover:text-burgundy transition-colors flex items-center justify-center gap-2'
 									>
 										<PlusIcon className='w-5 h-5' />
 										<span>Add New Address</span>
@@ -282,7 +282,7 @@ export default function ShippingPage() {
 								<div className='space-y-4'>
 									<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 										<div>
-											<label className='block text-sm font-medium text-slate-700 mb-2'>
+											<label className='block text-sm font-medium text-walnut mb-2'>
 												Full Name *
 											</label>
 											<input
@@ -290,11 +290,11 @@ export default function ShippingPage() {
 												value={newAddress.fullName}
 												onChange={(e) => setNewAddress({ ...newAddress, fullName: e.target.value })}
 												placeholder='Enter your full name'
-												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
 											/>
 										</div>
 										<div>
-											<label className='block text-sm font-medium text-slate-700 mb-2'>
+											<label className='block text-sm font-medium text-walnut mb-2'>
 												Phone Number *
 											</label>
 											<input
@@ -302,13 +302,13 @@ export default function ShippingPage() {
 												value={newAddress.phoneNumber}
 												onChange={(e) => setNewAddress({ ...newAddress, phoneNumber: e.target.value })}
 												placeholder='0901234567'
-												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
 											/>
 										</div>
 									</div>
 
 									<div>
-										<label className='block text-sm font-medium text-slate-700 mb-2'>
+										<label className='block text-sm font-medium text-walnut mb-2'>
 											Street Address *
 										</label>
 										<input
@@ -316,12 +316,12 @@ export default function ShippingPage() {
 											value={newAddress.addressLine1}
 											onChange={(e) => setNewAddress({ ...newAddress, addressLine1: e.target.value })}
 											placeholder='123 Nguyen Hue Street'
-											className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+											className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
 										/>
 									</div>
 
 									<div>
-										<label className='block text-sm font-medium text-slate-700 mb-2'>
+										<label className='block text-sm font-medium text-walnut mb-2'>
 											Apartment, Suite, etc. (optional)
 										</label>
 										<input
@@ -329,13 +329,13 @@ export default function ShippingPage() {
 											value={newAddress.addressLine2 || ''}
 											onChange={(e) => setNewAddress({ ...newAddress, addressLine2: e.target.value })}
 											placeholder='Apartment 5B'
-											className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+											className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
 										/>
 									</div>
 
 									<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 										<div>
-											<label className='block text-sm font-medium text-slate-700 mb-2'>
+											<label className='block text-sm font-medium text-walnut mb-2'>
 												City *
 											</label>
 											<input
@@ -343,11 +343,11 @@ export default function ShippingPage() {
 												value={newAddress.city}
 												onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
 												placeholder='Ho Chi Minh City'
-												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
 											/>
 										</div>
 										<div>
-											<label className='block text-sm font-medium text-slate-700 mb-2'>
+											<label className='block text-sm font-medium text-walnut mb-2'>
 												Postal Code *
 											</label>
 											<input
@@ -355,7 +355,7 @@ export default function ShippingPage() {
 												value={newAddress.postalCode}
 												onChange={(e) => setNewAddress({ ...newAddress, postalCode: e.target.value })}
 												placeholder='700000'
-												className='w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm'
+												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
 											/>
 										</div>
 									</div>
@@ -364,14 +364,14 @@ export default function ShippingPage() {
 										<div className='flex gap-3'>
 											<button
 												onClick={() => setShowNewAddressForm(false)}
-												className='px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors text-sm'
+												className='px-4 py-2 border border-stone text-walnut rounded-lg hover:bg-linen transition-colors text-sm'
 											>
 												Cancel
 											</button>
 											<button
 												onClick={handleAddNewAddress}
 												disabled={!newAddress.fullName || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
-												className='px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm disabled:opacity-50'
+												className='px-4 py-2 bg-burgundy text-white rounded-lg hover:bg-burgundy/90 transition-colors text-sm disabled:opacity-50'
 											>
 												{updateCheckout.isPending ? 'Saving...' : 'Save Address'}
 											</button>
@@ -381,18 +381,18 @@ export default function ShippingPage() {
 							)}
 						</div>
 
-						<div className='p-4 sm:p-6 border-t border-slate-200 bg-slate-50'>
+						<div className='p-4 sm:p-6 border-t border-linen bg-parchment'>
 							<div className='flex flex-col sm:flex-row gap-3 justify-between'>
 								<Link
 									href='/home/cart'
-									className='px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors text-center text-sm sm:text-base'
+									className='px-6 py-3 border border-stone text-walnut rounded-lg font-semibold hover:bg-linen transition-colors text-center text-sm sm:text-base'
 								>
 									Back to Cart
 								</Link>
 								<button
 									onClick={handleContinue}
 									disabled={!selectedAddressId || updateCheckout.isPending}
-									className='px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors text-center text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed'
+									className='px-6 py-3 bg-burgundy text-white rounded-lg font-semibold hover:bg-burgundy/90 transition-colors text-center text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed'
 								>
 									{updateCheckout.isPending ? 'Saving...' : 'Continue to Payment'}
 								</button>

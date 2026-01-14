@@ -8,6 +8,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { designTokens } from '@/lib/design-tokens'
 
 /**
  * For You Recommendations — Personalized Book Suggestions
@@ -36,14 +37,23 @@ export function ForYouRecommendations() {
 			{/* Header */}
 			<div className='flex items-center justify-between mb-6'>
 				<div className='flex items-center gap-3'>
-					<div className='p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl'>
-						<Sparkles className='w-5 h-5 text-white' />
+					<div 
+						className='p-2 rounded-xl'
+						style={{ backgroundColor: `${designTokens.colors.burgundy}15` }}
+					>
+						<Sparkles className='w-5 h-5' style={{ color: designTokens.colors.burgundy }} />
 					</div>
 					<div>
-						<h2 className='text-xl font-bold text-slate-900'>
+						<h2 
+							className='text-xl font-bold'
+							style={{ 
+								color: designTokens.colors.text.primary,
+								fontFamily: designTokens.typography.fontFamily.serif
+							}}
+						>
 							{isLoggedIn ? 'For You' : 'Popular Right Now'}
 						</h2>
-						<p className='text-sm text-slate-500'>
+						<p className='text-sm' style={{ color: designTokens.colors.text.muted }}>
 							{hasPreferences 
 								? 'Based on your reading preferences' 
 								: isLoggedIn 
@@ -55,7 +65,8 @@ export function ForYouRecommendations() {
 
 				<Link 
 					href='/home/dashboard/search'
-					className='text-sm font-medium text-purple-600 hover:text-purple-700 flex items-center gap-1 group'
+					className='text-sm font-medium flex items-center gap-1 group transition-opacity hover:opacity-80'
+					style={{ color: designTokens.colors.burgundy }}
 				>
 					Browse All
 					<ArrowRight className='w-4 h-4 group-hover:translate-x-0.5 transition-transform' />
@@ -75,20 +86,29 @@ export function ForYouRecommendations() {
 
 			{/* CTA for non-personalized */}
 			{isLoggedIn && !hasPreferences && (
-				<div className='mt-6 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-100'>
+				<div 
+					className='mt-6 p-4 rounded-xl border'
+					style={{ 
+						backgroundColor: designTokens.colors.parchment,
+						borderColor: designTokens.colors.border.light
+					}}
+				>
 					<div className='flex items-center justify-between'>
 						<div className='flex items-center gap-3'>
-							<BookOpen className='w-5 h-5 text-purple-500' />
+							<BookOpen className='w-5 h-5' style={{ color: designTokens.colors.burgundy }} />
 							<div>
-								<p className='font-medium text-slate-900'>Get personalized recommendations</p>
-								<p className='text-sm text-slate-500'>
+								<p className='font-medium' style={{ color: designTokens.colors.text.primary }}>
+									Get personalized recommendations
+								</p>
+								<p className='text-sm' style={{ color: designTokens.colors.text.muted }}>
 									Tell us what you like to read in 60 seconds
 								</p>
 							</div>
 						</div>
 						<Link 
 							href='/home/my-account?tab=preferences'
-							className='px-4 py-2 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition-colors'
+							className='px-4 py-2 text-white rounded-lg font-medium transition-opacity hover:opacity-90'
+							style={{ backgroundColor: designTokens.colors.burgundy }}
 						>
 							Set Preferences
 						</Link>
@@ -108,10 +128,14 @@ function RecommendationCard({ listing }: { listing: any }) {
 	return (
 		<Link 
 			href={`/home/dashboard/book/${listing.id}`}
-			className='group block bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:border-purple-200 transition-all duration-200'
+			className='group block rounded-xl border overflow-hidden hover:shadow-lg transition-all duration-200'
+			style={{ 
+				backgroundColor: designTokens.colors.ivory,
+				borderColor: designTokens.colors.border.light
+			}}
 		>
 			{/* Image */}
-			<div className='relative aspect-[3/4] bg-slate-100 overflow-hidden'>
+			<div className='relative aspect-[3/4] overflow-hidden' style={{ backgroundColor: designTokens.colors.parchment }}>
 				<Image
 					src={imageUrl}
 					alt={listing.book?.title || listing.title}
@@ -124,9 +148,9 @@ function RecommendationCard({ listing }: { listing: any }) {
 				<div className={cn(
 					'absolute top-2 left-2 px-2 py-0.5 rounded-full text-xs font-medium',
 					listing.condition === 'NEW' && 'bg-green-100 text-green-700',
-					listing.condition === 'LIKE_NEW' && 'bg-blue-100 text-blue-700',
+					listing.condition === 'LIKE_NEW' && 'bg-sky-100 text-sky-700',
 					listing.condition === 'GOOD' && 'bg-amber-100 text-amber-700',
-					listing.condition === 'ACCEPTABLE' && 'bg-slate-100 text-slate-700'
+					listing.condition === 'ACCEPTABLE' && 'bg-parchment text-walnut'
 				)}>
 					{listing.condition?.replace('_', ' ').toLowerCase()}
 				</div>
@@ -135,24 +159,30 @@ function RecommendationCard({ listing }: { listing: any }) {
 			{/* Content */}
 			<div className='p-3'>
 				{/* Title */}
-				<h3 className='font-medium text-slate-900 line-clamp-2 text-sm mb-1 group-hover:text-purple-600 transition-colors'>
+				<h3 
+					className='font-medium line-clamp-2 text-sm mb-1 transition-colors'
+					style={{ 
+						color: designTokens.colors.text.primary,
+						fontFamily: designTokens.typography.fontFamily.serif
+					}}
+				>
 					{listing.book?.title || listing.title}
 				</h3>
 
 				{/* Author */}
 				{listing.book?.authors?.length > 0 && (
-					<p className='text-xs text-slate-500 mb-2 line-clamp-1'>
+					<p className='text-xs mb-2 line-clamp-1' style={{ color: designTokens.colors.text.muted }}>
 						{listing.book.authors.join(', ')}
 					</p>
 				)}
 
 				{/* Price & Stats */}
 				<div className='flex items-center justify-between'>
-					<span className='font-bold text-purple-600'>
+					<span className='font-bold' style={{ color: designTokens.colors.burgundy }}>
 						${listing.price?.toFixed(2)}
 					</span>
 					
-					<div className='flex items-center gap-2 text-xs text-slate-400'>
+					<div className='flex items-center gap-2 text-xs' style={{ color: designTokens.colors.text.muted }}>
 						{listing.seller?.rating && (
 							<span className='flex items-center gap-0.5'>
 								<Star className='w-3 h-3 fill-amber-400 text-amber-400' />
@@ -177,12 +207,18 @@ function RecommendationCard({ listing }: { listing: any }) {
  */
 function RecommendationSkeleton() {
 	return (
-		<div className='bg-white rounded-xl border border-slate-200 overflow-hidden'>
-			<Skeleton className='aspect-[3/4]' />
+		<div 
+			className='rounded-xl border overflow-hidden'
+			style={{ 
+				backgroundColor: designTokens.colors.ivory,
+				borderColor: designTokens.colors.border.light
+			}}
+		>
+			<Skeleton className='aspect-[3/4]' style={{ backgroundColor: designTokens.colors.parchment }} />
 			<div className='p-3 space-y-2'>
-				<Skeleton className='h-4 w-full' />
-				<Skeleton className='h-3 w-2/3' />
-				<Skeleton className='h-4 w-1/3' />
+				<Skeleton className='h-4 w-full' style={{ backgroundColor: designTokens.colors.parchment }} />
+				<Skeleton className='h-3 w-2/3' style={{ backgroundColor: designTokens.colors.parchment }} />
+				<Skeleton className='h-4 w-1/3' style={{ backgroundColor: designTokens.colors.parchment }} />
 			</div>
 		</div>
 	)

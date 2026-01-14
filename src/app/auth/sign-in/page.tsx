@@ -47,7 +47,7 @@ const SignInPage = () => {
 						<p>Don&apos;t have an account?</p>
 						<Link
 							href={routes.signUp}
-							className='hover:underline cursor-pointer text-cyan-400'
+							className='hover:underline cursor-pointer text-gold-400'
 						>
 							Sign up
 						</Link>
@@ -55,7 +55,7 @@ const SignInPage = () => {
 				</div>
 			</div>
 			<div
-				className='flex-1 flex items-center max-lg:hidden bg-slate-50 
+				className='flex-1 flex items-center max-lg:hidden bg-parchment 
             overflow-hidden justify-center select-none'
 			>
 				<RightImage />

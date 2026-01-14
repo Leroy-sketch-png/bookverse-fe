@@ -165,10 +165,10 @@ const CreatePromotionPage = () => {
 							placeholder='e.g., Summer Sale, Back to School'
 							value={formData.name}
 							onChange={e => setFormData({ ...formData, name: e.target.value })}
-							className={errors.name ? 'border-red-500' : ''}
+							className={errors.name ? 'border-error' : ''}
 						/>
 						{errors.name && (
-							<p className='text-red-500 text-sm mt-1'>{errors.name}</p>
+							<p className='text-error text-sm mt-1'>{errors.name}</p>
 						)}
 					</div>
 
@@ -191,14 +191,14 @@ const CreatePromotionPage = () => {
 										value,
 									})
 								}}
-								className={errors.value ? 'border-red-500' : ''}
+								className={errors.value ? 'border-error' : ''}
 							/>
 							<span className='text-muted-foreground text-2xl font-bold'>
 								%
 							</span>
 						</div>
 						{errors.value && (
-							<p className='text-red-500 text-sm mt-1'>
+							<p className='text-error text-sm mt-1'>
 								{errors.value}
 							</p>
 						)}
@@ -215,10 +215,10 @@ const CreatePromotionPage = () => {
 								onChange={e =>
 									setFormData({ ...formData, startDate: e.target.value })
 								}
-								className={errors.startDate ? 'border-red-500' : ''}
+								className={errors.startDate ? 'border-error' : ''}
 							/>
 							{errors.startDate && (
-								<p className='text-red-500 text-sm mt-1'>{errors.startDate}</p>
+								<p className='text-error text-sm mt-1'>{errors.startDate}</p>
 							)}
 						</div>
 
@@ -231,10 +231,10 @@ const CreatePromotionPage = () => {
 								onChange={e =>
 									setFormData({ ...formData, endDate: e.target.value })
 								}
-								className={errors.endDate ? 'border-red-500' : ''}
+								className={errors.endDate ? 'border-error' : ''}
 							/>
 							{errors.endDate && (
-								<p className='text-red-500 text-sm mt-1'>{errors.endDate}</p>
+								<p className='text-error text-sm mt-1'>{errors.endDate}</p>
 							)}
 						</div>
 					</div>

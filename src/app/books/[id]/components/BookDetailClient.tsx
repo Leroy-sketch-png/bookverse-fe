@@ -118,10 +118,10 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 	// Loading state
 	if (isLoading) {
 		return (
-			<div className='min-h-screen bg-slate-50 flex items-center justify-center'>
+			<div className='min-h-screen bg-parchment flex items-center justify-center'>
 				<div className='flex flex-col items-center gap-4'>
-					<Loader2 className='w-8 h-8 animate-spin text-slate-500' />
-					<p className='text-slate-500'>Loading book details...</p>
+					<Loader2 className='w-8 h-8 animate-spin text-stone' />
+					<p className='text-stone'>Loading book details...</p>
 				</div>
 			</div>
 		)
@@ -142,11 +142,11 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 		: getListingCover(listing.photos, listing.book.coverImage, listing.book.title)
 
 	return (
-		<div className='min-h-screen bg-slate-50'>
+		<div className='min-h-screen bg-parchment'>
 			<div className='mx-auto max-w-7xl px-4 sm:px-8 py-10'>
 				{/* P2 #23: Breadcrumb navigation */}
-				<nav className='flex items-center gap-2 text-sm text-slate-500 mb-6'>
-					<Link href={routes.dashboard} className='hover:text-slate-900 hover:underline'>
+				<nav className='flex items-center gap-2 text-sm text-stone mb-6'>
+					<Link href={routes.dashboard} className='hover:text-charcoal hover:underline'>
 						Shop
 					</Link>
 					{listing.category && (
@@ -154,14 +154,14 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 							<ChevronRight className='w-4 h-4' />
 							<Link 
 								href={`${routes.search}?category=${listing.category.slug}`} 
-								className='hover:text-slate-900 hover:underline'
+								className='hover:text-charcoal hover:underline'
 							>
 								{listing.category.name}
 							</Link>
 						</>
 					)}
 					<ChevronRight className='w-4 h-4' />
-					<span className='text-slate-700 font-medium truncate max-w-[200px]' title={listing.book.title}>
+					<span className='text-walnut font-medium truncate max-w-[200px]' title={listing.book.title}>
 						{listing.book.title}
 					</span>
 				</nav>
@@ -169,7 +169,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 				{/* BACK */}
 				<Link
 					href={routes.dashboard}
-					className='inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-8'
+					className='inline-flex items-center gap-2 text-walnut hover:text-charcoal mb-8'
 				>
 					<ArrowLeft className='w-4 h-4' />
 					Back to shop
@@ -203,7 +203,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										{listing.book.title}
 									</h1>
 									{listing.book.authors && listing.book.authors.length > 0 && (
-										<p className='text-gray-500 italic mt-1'>
+										<p className='text-stone italic mt-1'>
 											by{' '}
 											{listing.book.authors.map((a, idx) => (
 												<span key={a.id}>
@@ -226,7 +226,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 									className={`p-2 rounded-full border transition-colors ${
 										isInWishlist
 											? 'bg-red-50 border-red-200 hover:bg-red-100'
-											: 'hover:bg-slate-100'
+											: 'hover:bg-linen'
 									} ${isWishlistPending ? 'opacity-50 cursor-not-allowed' : ''}`}
 									title={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
 								>
@@ -240,9 +240,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 
 							{/* CATEGORY */}
 							<div className='flex flex-wrap gap-2 text-sm'>
-								<span
-									className='rounded-full bg-slate-100 px-3 py-1'
-								>
+								<span className='rounded-full bg-linen px-3 py-1'>
 									📚 {listing.category?.name ?? 'Uncategorized'}
 								</span>
 
@@ -255,7 +253,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										</span>
 									</span>
 								) : (
-									<span className='rounded-full bg-slate-100 px-3 py-1 text-gray-500'>
+									<span className='rounded-full bg-linen px-3 py-1 text-stone'>
 										No reviews yet
 									</span>
 								)}
@@ -269,7 +267,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 
 								{hasDiscount && (
 									<>
-										<p className='line-through text-gray-400'>
+										<p className='line-through text-stone'>
 											{formatCurrency(listing.originalPrice!)}
 										</p>
 
@@ -298,7 +296,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 									<div className='flex items-center border rounded-full overflow-hidden'>
 										<button
 											onClick={() => setQuantity(q => Math.max(1, q - 1))}
-											className='px-4 py-2 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed'
+											className='px-4 py-2 hover:bg-linen disabled:opacity-50 disabled:cursor-not-allowed'
 											disabled={quantity <= 1}
 										>
 											-
@@ -306,7 +304,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										<span className='px-4 font-semibold'>{quantity}</span>
 										<button
 											onClick={() => setQuantity(q => Math.min(listing.quantity, q + 1))}
-											className='px-4 py-2 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed'
+											className='px-4 py-2 hover:bg-linen disabled:opacity-50 disabled:cursor-not-allowed'
 											disabled={quantity >= listing.quantity}
 										>
 											+
@@ -316,7 +314,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 									<button
 										onClick={handleAddToCart}
 										disabled={addToCart.isPending || listing.quantity === 0}
-										className='flex-1 rounded-full bg-slate-900 text-white py-3 font-semibold hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+										className='flex-1 rounded-full bg-charcoal text-white py-3 font-semibold hover:bg-walnut disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2'
 									>
 										{addToCart.isPending ? (
 											<Loader2 className='w-5 h-5 animate-spin' />
@@ -332,7 +330,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 								<button
 									onClick={handleBuyNow}
 									disabled={addToCart.isPending || listing.quantity === 0}
-									className='w-full rounded-full bg-sky-500 text-white py-3 font-semibold hover:bg-sky-600 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+									className='w-full rounded-full bg-burgundy text-white py-3 font-semibold hover:bg-burgundy/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2'
 								>
 									{addToCart.isPending ? (
 										<Loader2 className='w-5 h-5 animate-spin' />
@@ -345,7 +343,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 
 						{/* ================= SELLER ================= */}
 						<div className='rounded-3xl bg-white p-6 shadow-sm border'>
-							<p className='text-sm text-gray-500 mb-4 flex items-center gap-2'>
+							<p className='text-sm text-stone mb-4 flex items-center gap-2'>
 								<Store className='w-4 h-4' />
 								Sold by
 							</p>
@@ -363,7 +361,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 									<div>
 										<Link
 											href={routes.seller.publicProfile(listing.seller.id.toString())}
-											className='font-semibold hover:text-sky-600 flex items-center gap-1'
+											className='font-semibold hover:text-burgundy flex items-center gap-1'
 										>
 											{listing.seller.name}
 											{listing.seller.isPro && (
@@ -371,13 +369,13 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 											)}
 										</Link>
 
-										<p className='text-xs text-gray-500'>
+										<p className='text-xs text-stone'>
 											{listing.seller.totalSales?.toLocaleString() ?? 0} sales · ⭐{' '}
 											{listing.seller.rating?.toFixed(1) ?? 'N/A'}
 										</p>
 
 										{listing.seller.responseTime && (
-											<p className='text-xs text-gray-400'>
+											<p className='text-xs text-stone'>
 												Response time: {listing.seller.responseTime}
 											</p>
 										)}
@@ -387,7 +385,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 								<div className='flex gap-2'>
 									<Link
 										href={routes.seller.publicProfile(listing.seller.id.toString())}
-										className='rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-slate-50'
+										className='rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-linen'
 									>
 										View shop
 									</Link>
@@ -421,8 +419,8 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 								onClick={() => setActiveTab(tab as any)}
 								className={`pb-3 capitalize transition ${
 									activeTab === tab
-										? 'border-b-2 border-sky-500 text-sky-500'
-										: 'text-gray-500 hover:text-gray-700'
+										? 'border-b-2 border-burgundy text-burgundy'
+										: 'text-stone hover:text-walnut'
 								}`}
 							>
 								{tab}
@@ -435,11 +433,11 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 							<div className='space-y-8'>
 								{/* Famous Opening Line */}
 								{listing.book.firstLine && (
-									<blockquote className='relative border-l-4 border-sky-300 pl-6 py-2 bg-sky-50/50 rounded-r-lg'>
-										<p className='text-lg italic text-gray-700'>
+									<blockquote className='relative border-l-4 border-burgundy/50 pl-6 py-2 bg-linen/50 rounded-r-lg'>
+										<p className='text-lg italic text-walnut'>
 											&ldquo;{listing.book.firstLine}&rdquo;
 										</p>
-										<cite className='text-sm text-gray-500 mt-2 block'>
+										<cite className='text-sm text-stone mt-2 block'>
 											— Opening line
 										</cite>
 									</blockquote>
@@ -447,28 +445,27 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 
 								{/* Description */}
 								<div>
-									<p className='text-gray-700 leading-relaxed max-w-3xl'>
-										{listing.book.description || 'No description available.'}
+										<p className='text-walnut leading-relaxed max-w-3xl'>
 									</p>
 								</div>
 
 								{/* Tags */}
 								{listing.book.tags && listing.book.tags.length > 0 && (
 									<div>
-										<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3'>
-											Tags
-										</h3>
-										<div className='flex flex-wrap gap-2'>
-											{listing.book.tags.map((tag, idx) => (
-												<span
-													key={idx}
-													className='rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 hover:bg-slate-200 transition-colors'
-												>
-													{tag}
-												</span>
-											))}
-										</div>
-									</div>
+												<h3 className='text-sm font-semibold text-stone uppercase tracking-wide mb-3'>
+													Tags
+												</h3>
+												<div className='flex flex-wrap gap-2'>
+													{listing.book.tags.map((tag, idx) => (
+														<span
+															key={idx}
+															className='rounded-full bg-linen px-3 py-1 text-sm text-walnut hover:bg-stone/20 transition-colors'
+														>
+															{tag}
+														</span>
+													))}
+												</div>
+											</div>
 								)}
 
 								{/* Discovery Grid: Places, People, Times */}
@@ -479,12 +476,12 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										{/* Places */}
 										{listing.book.subjectPlaces && listing.book.subjectPlaces.length > 0 && (
 											<div>
-												<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-2'>
-													📍 Places
-												</h3>
-												<ul className='space-y-1'>
-													{listing.book.subjectPlaces.slice(0, 5).map((place, idx) => (
-														<li key={idx} className='text-gray-600 text-sm'>
+<h3 className='text-sm font-semibold text-stone uppercase tracking-wide mb-2 flex items-center gap-2'>
+														📍 Places
+													</h3>
+													<ul className='space-y-1'>
+														{listing.book.subjectPlaces.slice(0, 5).map((place, idx) => (
+															<li key={idx} className='text-walnut text-sm'>
 															{place}
 														</li>
 													))}
@@ -495,12 +492,12 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										{/* Characters */}
 										{listing.book.subjectPeople && listing.book.subjectPeople.length > 0 && (
 											<div>
-												<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-2'>
-													👥 Characters
-												</h3>
-												<ul className='space-y-1'>
-													{listing.book.subjectPeople.slice(0, 5).map((person, idx) => (
-														<li key={idx} className='text-gray-600 text-sm'>
+<h3 className='text-sm font-semibold text-stone uppercase tracking-wide mb-2 flex items-center gap-2'>
+														👥 Characters
+													</h3>
+													<ul className='space-y-1'>
+														{listing.book.subjectPeople.slice(0, 5).map((person, idx) => (
+															<li key={idx} className='text-walnut text-sm'>
 															{person}
 														</li>
 													))}
@@ -511,12 +508,12 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										{/* Time Periods */}
 										{listing.book.subjectTimes && listing.book.subjectTimes.length > 0 && (
 											<div>
-												<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-2'>
-													🕐 Time Period
-												</h3>
-												<ul className='space-y-1'>
-													{listing.book.subjectTimes.slice(0, 5).map((time, idx) => (
-														<li key={idx} className='text-gray-600 text-sm'>
+<h3 className='text-sm font-semibold text-stone uppercase tracking-wide mb-2 flex items-center gap-2'>
+														🕐 Time Period
+													</h3>
+													<ul className='space-y-1'>
+														{listing.book.subjectTimes.slice(0, 5).map((time, idx) => (
+															<li key={idx} className='text-walnut text-sm'>
 															{time}
 														</li>
 													))}
@@ -529,17 +526,17 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 								{/* External Links */}
 								{listing.book.externalLinks && listing.book.externalLinks.length > 0 && (
 									<div className='pt-4 border-t'>
-										<h3 className='text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3'>
-											Learn More
-										</h3>
-										<div className='flex flex-wrap gap-3'>
-											{listing.book.externalLinks.map((link, idx) => (
-												<a
-													key={idx}
-													href={link.url}
-													target='_blank'
-													rel='noopener noreferrer'
-													className='inline-flex items-center gap-1.5 text-sm text-sky-600 hover:text-sky-700 hover:underline'
+<h3 className='text-sm font-semibold text-stone uppercase tracking-wide mb-3'>
+												Learn More
+											</h3>
+											<div className='flex flex-wrap gap-3'>
+												{listing.book.externalLinks.map((link, idx) => (
+													<a
+														key={idx}
+														href={link.url}
+														target='_blank'
+														rel='noopener noreferrer'
+														className='inline-flex items-center gap-1.5 text-sm text-burgundy hover:text-burgundy/80 hover:underline'
 												>
 													🔗 {link.title}
 												</a>
