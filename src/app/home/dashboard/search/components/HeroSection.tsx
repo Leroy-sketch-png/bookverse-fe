@@ -18,7 +18,7 @@ const HeroSection = () => {
 
 	return (
 		<section
-			className='relative overflow-hidden rounded-3xl bg-gradient-to-r 
+			className='relative overflow-hidden rounded bg-gradient-to-r 
 		from-burgundy via-burgundy/80 to-copper px-6 py-10 md:px-10 md:py-14 text-white
 		md:mt-0 mt-4'
 		>
@@ -75,7 +75,7 @@ const HeroSection = () => {
 					{/* Actions */}
 					<div className='mt-8 flex flex-wrap gap-3'>
 						<button
-						className='inline-flex items-center gap-2 rounded-xl bg-white text-burgundy px-6 py-3 font-semibold hover:bg-white/90 transition shadow-lg hover:shadow-xl cursor-pointer'
+						className='inline-flex items-center gap-2 rounded-sm bg-white text-burgundy px-6 py-3 font-semibold hover:bg-white/90 transition shadow-literary hover:shadow-literary-lg cursor-pointer'
 							onClick={() => {
 								const section = document.getElementById('intro-section')
 								if (section) {
@@ -94,7 +94,7 @@ const HeroSection = () => {
 
 						<Link
 							href='/home/dashboard'
-							className='inline-flex items-center gap-2 rounded-xl 
+							className='inline-flex items-center gap-2 rounded-sm 
 							border-2 border-white/30 px-6 py-3 font-semibold 
 							hover:bg-white/10 transition'
 						>
@@ -118,7 +118,7 @@ const HeroSection = () => {
 						].map((src, i) => (
 							<div
 								key={i}
-								className={`relative w-28 h-40 rounded-xl overflow-hidden shadow-2xl transform transition-transform hover:scale-105
+								className={`relative w-28 h-40 rounded overflow-hidden shadow-literary-lg transform transition-transform hover:scale-105
 								${i === 0 ? '-rotate-6 -translate-y-2' : ''}
 								${i === 1 ? 'translate-y-0 z-10 scale-110' : ''}
 								${i === 2 ? 'rotate-6 -translate-y-2' : ''}`}
@@ -134,7 +134,7 @@ const HeroSection = () => {
 						))}
 
 						{/* Floating search icon */}
-						<div className='absolute -top-6 -right-6 bg-gradient-to-br from-yellow-400 to-orange-500 text-white p-4 rounded-2xl shadow-lg animate-bounce'>
+						<div className='absolute -top-6 -right-6 bg-gradient-to-br from-yellow-400 to-orange-500 text-white p-4 rounded shadow-literary-lg animate-bounce'>
 							<Search className='w-6 h-6' />
 						</div>
 					</div>

@@ -37,14 +37,14 @@ const NewReleasesSection = () => {
 				>
 					<button
 						ref={prevRef}
-						className='bg-white border border-stone shadow-md rounded-full p-2 hover:bg-linen transition'
+						className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 					>
 						<ChevronLeft className='w-5 h-5 text-walnut' />
 					</button>
 
 					<button
 						ref={nextRef}
-						className='bg-white border border-stone shadow-md rounded-full p-2 hover:bg-linen transition'
+						className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 					>
 						<ChevronRight className='w-5 h-5 text-walnut' />
 					</button>

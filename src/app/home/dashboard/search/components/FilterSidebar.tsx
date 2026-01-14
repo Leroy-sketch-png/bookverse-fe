@@ -41,7 +41,7 @@ export default function FilterSidebar({
 
 	return (
 		<aside
-			className={`bg-white/90 backdrop-blur-md rounded-2xl shadow-lg p-5
+			className={`bg-white/90 backdrop-blur-md rounded shadow-literary p-5
 				border border-linen z-30
 				transition-all duration-300
 				md:sticky md:top-20 h-fit space-y-6

@@ -63,7 +63,7 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 				</Link>
 
 				{/* Author Header */}
-				<div className='bg-white rounded-2xl shadow-sm p-8 mb-8'>
+				<div className='bg-white rounded shadow-literary p-8 mb-8'>
 					<div className='flex flex-col md:flex-row gap-8'>
 						{/* Avatar */}
 						<div className='flex-shrink-0'>

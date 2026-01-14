@@ -31,19 +31,19 @@ const AboutSection = () => {
 
 					{/* Features */}
 					<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
-						<div className='bg-white p-5 rounded-xl border'>
+						<div className='bg-white p-5 rounded border border-linen'>
 							<div className='text-2xl mb-2'>📚</div>
 							<p className='font-medium text-charcoal'>Smart Picks</p>
 							<p className='text-sm text-stone'>Books you&apos;ll love</p>
 						</div>
 
-						<div className='bg-white p-5 rounded-xl border'>
+						<div className='bg-white p-5 rounded border border-linen'>
 							<div className='text-2xl mb-2'>🔍</div>
 							<p className='font-medium text-charcoal'>Easy Search</p>
 							<p className='text-sm text-stone'>Find books fast</p>
 						</div>
 
-						<div className='bg-white p-5 rounded-xl border'>
+						<div className='bg-white p-5 rounded border border-linen'>
 							<div className='text-2xl mb-2'>❤️</div>
 							<p className='font-medium text-charcoal'>For Book Lovers</p>
 							<p className='text-sm text-stone'>Built for readers</p>

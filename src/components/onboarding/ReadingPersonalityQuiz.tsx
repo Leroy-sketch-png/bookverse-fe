@@ -245,7 +245,7 @@ function QuestionCard({
 						key={option.value}
 						onClick={() => onSelect(option.value)}
 						className={cn(
-							'relative flex items-center gap-3 p-4 rounded-xl border-2 transition-all text-left',
+							'relative flex items-center gap-3 p-4 rounded border-2 transition-all text-left',
 							isSelected(option.value)
 								? 'border-burgundy bg-burgundy/5 ring-2 ring-burgundy/30'
 								: 'border-linen hover:border-stone hover:bg-parchment'

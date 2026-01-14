@@ -26,7 +26,7 @@ export default function SearchBar({ value, onChange }: Props) {
 				placeholder='Enter book title…'
 				className='
 					pl-12 pr-10 py-3.5
-					rounded-2xl
+					rounded
 					bg-white/90 backdrop-blur-md
 					border-stone
 					text-sm

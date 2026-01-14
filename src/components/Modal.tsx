@@ -80,12 +80,12 @@ const Modal = ({
 				<div className='fixed inset-0 z-[9999] flex items-center justify-center p-4'>
 					<div
 						onClick={e => e.stopPropagation()}
-						className={`bg-white rounded-2xl shadow-xl w-full ${widthMap[maxWidth]} relative`}
+						className={`bg-white rounded shadow-literary-lg w-full ${widthMap[maxWidth]} relative`}
 						style={{ scrollbarGutter: 'stable' }} // giữ chỗ scrollbar, tránh nhảy layout
 					>
 						{/* ===== HEADER ===== */}
-						<div className='px-6 pt-6 pb-4 border-b min-h-16 flex items-center'>
-							{title && <h2 className='text-lg font-semibold'>{title}</h2>}
+						<div className='px-6 pt-6 pb-4 border-b border-linen min-h-16 flex items-center'>
+							{title && <h2 className='text-lg font-semibold font-serif text-charcoal'>{title}</h2>}
 						</div>
 
 						{/* ===== CONTENT ===== */}
@@ -94,7 +94,7 @@ const Modal = ({
 						{/* ===== CLOSE BUTTON ===== */}
 						<button
 							onClick={onClose}
-							className='absolute top-4 right-4 text-muted-foreground hover:text-foreground'
+							className='absolute top-4 right-4 text-walnut hover:text-charcoal'
 							aria-label='Close modal'
 						>
 							<X className='w-5 h-5' />

@@ -37,11 +37,11 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 
 	return (
 		<div
-			className='bg-white rounded-2xl border border-linen 
-			shadow-sm hover:shadow-lg transition select-none'
+			className='bg-white rounded border border-linen 
+			shadow-literary hover:shadow-literary-lg transition select-none'
 		>
 			{/* Cover */}
-			<div className='relative h-56 rounded-t-2xl overflow-hidden bg-linen'>
+			<div className='relative h-56 rounded-t overflow-hidden bg-linen'>
 				<Image
 					src={coverImage}
 					alt={item.book?.title || 'Book'}

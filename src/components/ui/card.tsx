@@ -2,12 +2,18 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
+/**
+ * Card Component — Literary Precision
+ * 
+ * Geometry: Crisp corners (rounded = 6px, not rounded-xl)
+ * Colors: White bg, linen border, literary shadow
+ */
 function Card({ className, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div
 			data-slot='card'
 			className={cn(
-				'bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm',
+				'bg-white text-charcoal flex flex-col gap-6 rounded border border-linen py-6 shadow-literary',
 				className,
 			)}
 			{...props}
@@ -32,7 +38,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div
 			data-slot='card-title'
-			className={cn('leading-none font-semibold', className)}
+			className={cn('leading-none font-semibold font-serif text-charcoal', className)}
 			{...props}
 		/>
 	)
@@ -42,7 +48,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div
 			data-slot='card-description'
-			className={cn('text-muted-foreground text-sm', className)}
+			className={cn('text-walnut text-sm', className)}
 			{...props}
 		/>
 	)

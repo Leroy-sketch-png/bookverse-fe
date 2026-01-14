@@ -1,10 +1,54 @@
 /**
  * Bookverse Design Tokens
  * 
- * A sophisticated book marketplace aesthetic.
- * Inspired by: Powell's Books, The Strand, classic libraries
+ * THE OPINION: We are an antique bookshop, not a fintech app.
  * 
+ * Inspired by: Powell's Books, The Strand, classic libraries
  * Philosophy: Warm, literary, timeless. Not trendy SaaS.
+ * 
+ * ───────────────────────────────────────────────────────────────────────────
+ * ECOSYSTEM QUICK REFERENCE
+ * ───────────────────────────────────────────────────────────────────────────
+ * 
+ * TYPOGRAPHY:
+ *   - Headings: Libre Baskerville (serif) — literary gravitas
+ *   - Body: Source Sans 3 (sans) — readable, warm
+ *   - CSS: h1-h4 auto-apply serif via globals.css base layer
+ * 
+ * GEOMETRY:
+ *   - Buttons/Inputs: rounded-sm (4px) — crisp, not pillowy
+ *   - Cards/Containers: rounded (6px) — subtle softness
+ *   - Pills/Avatars ONLY: rounded-full
+ *   - NEVER use rounded-xl, rounded-2xl, rounded-3xl
+ * 
+ * SHADOWS:
+ *   - Cards: shadow-literary (warm charcoal)
+ *   - Elevated/Modals: shadow-literary-lg
+ *   - NEVER use default shadow-sm/md/lg (cold gray)
+ * 
+ * TRANSITIONS:
+ *   - Hover/Focus: transition-literary (200ms ease-out)
+ *   - Enter/Exit: transition-literary-slow (300ms ease-out)
+ *   - Colors only: transition-literary-colors
+ *   - NEVER use duration-500 (too slow)
+ * 
+ * FOCUS STATES:
+ *   - All interactive elements: focus-visible:ring-burgundy/30
+ *   - Or use: focus-literary utility class
+ * 
+ * COLORS:
+ *   - Primary action: bg-burgundy text-white
+ *   - Default action: bg-charcoal text-white
+ *   - Secondary: bg-parchment text-charcoal
+ *   - Ghost: hover:bg-parchment
+ *   - Destructive: bg-error text-white
+ *   - Text primary: text-charcoal
+ *   - Text secondary: text-walnut
+ *   - Text muted: text-stone
+ *   - Borders: border-linen
+ *   - Backgrounds: bg-ivory (page), bg-parchment (cards)
+ * 
+ * ───────────────────────────────────────────────────────────────────────────
  */
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -103,7 +147,7 @@ export const spacing = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const shadows = {
-	// Soft, paper-like shadows
+	// Soft, paper-like shadows — ALWAYS use these, never Tailwind defaults
 	sm: '0 1px 2px rgba(44, 37, 32, 0.04)',
 	md: '0 4px 6px rgba(44, 37, 32, 0.06), 0 2px 4px rgba(44, 37, 32, 0.04)',
 	lg: '0 10px 15px rgba(44, 37, 32, 0.08), 0 4px 6px rgba(44, 37, 32, 0.04)',
@@ -111,6 +155,41 @@ export const shadows = {
 	
 	// Inset for depth
 	inset: 'inset 0 1px 2px rgba(44, 37, 32, 0.06)',
+	
+	// CSS class equivalents (for documentation)
+	// .shadow-literary-sm → shadows.sm
+	// .shadow-literary    → shadows.md  
+	// .shadow-literary-lg → shadows.lg
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MOTION & TRANSITIONS
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * THE OPINION: Movement should feel like turning pages, not fireworks.
+ * 
+ * CSS Classes:
+ * - .transition-literary        → 200ms ease-out (hover/focus — snappy)
+ * - .transition-literary-colors → color transitions only (200ms)
+ * - .transition-literary-slow   → 300ms ease-out (enter/exit animations)
+ * 
+ * NEVER use duration-500 (too slow). NEVER use ease-in (unnatural exit).
+ */
+export const motion = {
+	// Duration scale
+	duration: {
+		instant: '0ms',       // No animation
+		fast: '150ms',        // Micro-interactions (checkboxes, toggles)
+		normal: '200ms',      // Hover/focus states — THE DEFAULT
+		slow: '300ms',        // Enter/exit animations
+	},
+	
+	// Easing functions
+	easing: {
+		default: 'ease-out',  // Natural deceleration — THE DEFAULT
+		spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)', // Slight overshoot
+	},
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -118,12 +197,12 @@ export const shadows = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const borders = {
-	// Subtle, not aggressive
+	// Crisp, not pillowy — THE OPINION
 	radius: {
-		sm: '0.25rem',    // 4px — buttons, small elements
-		md: '0.5rem',     // 8px — cards, inputs
-		lg: '0.75rem',    // 12px — modals, large cards
-		full: '9999px',   // Pills, avatars
+		sm: '0.25rem',    // 4px — buttons, inputs (rounded-sm)
+		md: '0.375rem',   // 6px — cards, containers (rounded)
+		lg: '0.5rem',     // 8px — modals, large cards
+		full: '9999px',   // Pills, avatars ONLY
 	},
 	
 	// Border colors

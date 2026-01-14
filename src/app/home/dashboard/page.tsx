@@ -215,7 +215,7 @@ const HomePage = () => {
 			{/* 8. CTA for guests — Literary, not startup-speak */}
 			{!isLoggedIn && (
 				<section 
-					className='relative overflow-hidden rounded-2xl p-8 md:p-12 text-center'
+					className='relative overflow-hidden rounded p-8 md:p-12 text-center'
 					style={{
 						background: `linear-gradient(135deg, ${designTokens.colors.burgundy} 0%, ${designTokens.colors.walnut} 100%)`,
 					}}

@@ -12,7 +12,7 @@ import { designTokens } from '@/lib/design-tokens'
 const BookCardSkeleton = () => {
 	return (
 		<div 
-			className="rounded-xl overflow-hidden"
+			className="rounded overflow-hidden"
 			style={{ backgroundColor: designTokens.colors.ivory }}
 		>
 			{/* Cover placeholder */}

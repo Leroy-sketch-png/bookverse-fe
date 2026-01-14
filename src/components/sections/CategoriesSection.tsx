@@ -40,8 +40,8 @@ const CategoriesSection = () => {
 						<button
 							key={cat.name}
 							onClick={() => handleCategoryClick(cat.slug)}
-							className='group rounded-xl border border-linen bg-parchment p-5 text-left
-							hover:bg-ivory hover:shadow-md hover:border-gold transition-all cursor-pointer'
+							className='group rounded border border-linen bg-parchment p-5 text-left
+							hover:bg-ivory hover:shadow-literary hover:border-gold transition-all cursor-pointer'
 						>
 							<div className='text-3xl mb-3'>{cat.icon}</div>
 							<h3 className='font-semibold text-charcoal mb-1 group-hover:text-burgundy transition-colors'>{cat.name}</h3>

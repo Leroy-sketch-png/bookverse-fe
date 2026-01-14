@@ -63,7 +63,7 @@ const MoodBookCard = ({ book, index, moodColor }: { book: MoodRecommendation; in
 		>
 			<Link
 				href={`${routes.books}/${book.listingId}`}
-				className="group block rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl"
+				className="group block rounded overflow-hidden transition-all duration-300 hover:shadow-literary-lg"
 				style={{ backgroundColor: designTokens.colors.ivory }}
 			>
 				{/* Book Cover */}
@@ -153,7 +153,7 @@ const MoodBookCard = ({ book, index, moodColor }: { book: MoodRecommendation; in
 const MoodPicksSkeleton = () => (
 	<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
 		{Array.from({ length: 6 }).map((_, i) => (
-			<div key={i} className="rounded-xl overflow-hidden" style={{ backgroundColor: designTokens.colors.ivory }}>
+			<div key={i} className="rounded overflow-hidden" style={{ backgroundColor: designTokens.colors.ivory }}>
 				<Skeleton className="aspect-[2/3]" />
 				<div className="p-4 space-y-2">
 					<Skeleton className="h-4 w-3/4" />
@@ -177,7 +177,7 @@ const MoodPicks = () => {
 	}
 
 	return (
-		<section className="relative overflow-hidden rounded-2xl transition-colors duration-500" style={{ backgroundColor: currentMoodColor.bg }}>
+		<section className="relative overflow-hidden rounded transition-colors duration-500" style={{ backgroundColor: currentMoodColor.bg }}>
 			{/* Atmospheric Background Pattern */}
 			<div 
 				className="absolute inset-0 opacity-5 pointer-events-none"
@@ -191,7 +191,7 @@ const MoodPicks = () => {
 				<div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
 					<div className="flex items-center gap-3">
 						<div 
-							className="w-10 h-10 rounded-xl flex items-center justify-center"
+						className="w-10 h-10 rounded-sm flex items-center justify-center"
 							style={{ backgroundColor: `${currentMoodColor.accent}20` }}
 						>
 							<Sparkles className="w-5 h-5" style={{ color: currentMoodColor.accent }} />

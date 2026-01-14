@@ -21,7 +21,7 @@ const RecommendedBooks = ({ listings, loading }: RecommendedBooksProps) => {
 
 	if (loading) {
 		return (
-			<div className='mt-16 rounded-2xl bg-white p-8 shadow-sm'>
+			<div className='mt-16 rounded bg-white p-8 shadow-literary'>
 				<h3 className='text-xl font-bold mb-6'>⭐ Recommended for you</h3>
 				<div className='text-center py-8 text-stone'>Loading recommendations...</div>
 			</div>
@@ -33,7 +33,7 @@ const RecommendedBooks = ({ listings, loading }: RecommendedBooksProps) => {
 	}
 
 	return (
-		<div className='mt-16 rounded-2xl bg-white p-8 shadow-sm'>
+		<div className='mt-16 rounded bg-white p-8 shadow-literary'>
 			<div className='flex items-center justify-between mb-6'>
 				<h3 className='text-xl font-bold flex items-center gap-2'>
 					⭐ Recommended for you

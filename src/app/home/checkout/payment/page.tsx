@@ -178,7 +178,7 @@ export default function PaymentPage() {
 				<div className='lg:col-span-2 space-y-4'>
 					{/* Shipping Address Summary */}
 					{selectedAddress && (
-						<div className='bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6'>
+						<div className='bg-white rounded shadow-literary p-4 sm:p-6'>
 							<div className='flex items-center justify-between mb-3'>
 								<h3 className='font-semibold text-charcoal'>Shipping To</h3>
 								<Link
@@ -199,7 +199,7 @@ export default function PaymentPage() {
 					)}
 
 					{/* Payment Method */}
-					<div className='bg-white rounded-lg sm:rounded-xl shadow-sm'>
+					<div className='bg-white rounded shadow-literary'>
 						<div className='p-4 sm:p-6'>
 							<div className='flex items-center gap-2 mb-4'>
 								<CreditCardIcon className='w-5 h-5 text-burgundy' />

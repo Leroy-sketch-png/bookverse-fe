@@ -4,19 +4,29 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
+/**
+ * Badge Component — Literary Precision
+ * 
+ * Geometry: Pill shape (rounded-full) — exception to crisp corners
+ * This is intentional: badges are meant to be pill-shaped for visual distinction
+ */
 const badgeVariants = cva(
-	'inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden',
+	'inline-flex items-center justify-center rounded-full border px-2.5 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:ring-2 focus-visible:ring-burgundy/30 transition-colors overflow-hidden',
 	{
 		variants: {
 			variant: {
 				default:
-					'border-transparent bg-primary text-primary-foreground [a&]:hover:bg-primary/90',
+					'border-transparent bg-burgundy text-white [a&]:hover:bg-burgundy/90',
 				secondary:
-					'border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90',
+					'border-transparent bg-parchment text-charcoal [a&]:hover:bg-linen',
 				destructive:
-					'border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
+					'border-transparent bg-error text-white [a&]:hover:bg-error/90',
 				outline:
-					'text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
+					'border-linen text-charcoal bg-white [a&]:hover:bg-parchment',
+				success:
+					'border-transparent bg-success text-white [a&]:hover:bg-success/90',
+				warning:
+					'border-transparent bg-warning text-charcoal [a&]:hover:bg-warning/90',
 			},
 		},
 		defaultVariants: {

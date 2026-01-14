@@ -219,7 +219,7 @@ export default function ShippingPage() {
 
 			<div className='grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8'>
 				<div className='lg:col-span-2'>
-					<div className='bg-white rounded-lg sm:rounded-xl shadow-sm'>
+					<div className='bg-white rounded shadow-literary'>
 						<div className='p-4 sm:p-6'>
 							<div className='flex items-center gap-2 mb-4'>
 								<TruckIcon className='w-5 h-5 text-burgundy' />

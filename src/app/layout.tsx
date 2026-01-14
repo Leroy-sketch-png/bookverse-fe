@@ -22,7 +22,11 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='en'>
-			<body className={cn(fonts.sans.className, 'text-[0.9375rem]')}>
+			<body className={cn(
+				fonts.sans.variable,
+				fonts.serif.variable,
+				'font-sans text-[0.9375rem]'
+			)}>
 				<NextTopLoader
 					color='#11DCE8'
 					crawlSpeed={200}

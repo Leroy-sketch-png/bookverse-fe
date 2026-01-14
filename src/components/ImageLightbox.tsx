@@ -36,7 +36,7 @@ export function ImageLightbox({ src, alt, children }: ImageLightboxProps) {
 			>
 				{children}
 				{/* Hover overlay */}
-				<div className='absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-3xl flex items-center justify-center'>
+				<div className='absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded flex items-center justify-center'>
 					<ZoomIn className='w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg' />
 				</div>
 			</button>

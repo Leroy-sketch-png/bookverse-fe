@@ -141,7 +141,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 					<motion.div
 						key={stat.label}
 						variants={cardVariants}
-						className='bg-white border border-linen rounded-xl p-4 shadow-sm flex items-center gap-4'
+						className='bg-white border border-linen rounded p-4 shadow-literary flex items-center gap-4'
 					>
 						<div className='p-3 rounded-full bg-parchment'>{stat.icon}</div>
 						<div>
@@ -206,7 +206,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 			/>
 
 			<div className='max-w-6xl mx-auto px-6 -mt-20 relative z-10'>
-				<div className='bg-white rounded-2xl shadow-xl border border-linen p-6 sm:p-8'>
+				<div className='bg-white rounded shadow-literary-lg border border-linen p-6 sm:p-8'>
 					<div className='flex flex-col md:flex-row gap-6'>
 						<div className='flex flex-col items-center text-center md:text-left md:items-start'>
 							<Image
@@ -284,7 +284,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 			</div>
 
 			<div className='max-w-6xl mx-auto px-6 mt-10 space-y-6'>
-				<div className='bg-white border border-linen rounded-2xl shadow-sm'>
+				<div className='bg-white border border-linen rounded shadow-literary'>
 					<div className='flex flex-col sm:flex-row items-center justify-between border-b border-linen px-6 py-4 gap-4'>
 						<div className='flex gap-6 text-sm font-semibold'>
 							<button
@@ -343,7 +343,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 												<Link
 													key={listing.id}
 													href={`/books/${listing.id}`}
-													className='border border-linen rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all group'
+													className='border border-linen rounded overflow-hidden shadow-literary hover:shadow-literary-lg transition-all group'
 												>
 													<div className='relative h-48 bg-parchment'>
 														<Image

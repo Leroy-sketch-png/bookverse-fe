@@ -25,12 +25,12 @@ const LandingImageSwiper = () => {
 			style={{
 				['--swiper-theme-color' as any]: '#ffffff',
 			}}
-			className='w-full h-[560px] rounded-3xl overflow-hidden'
+			className='w-full h-[560px] rounded overflow-hidden'
 		>
 			{slides.map(slide => (
 				<SwiperSlide
 					key={slide.id}
-					className='relative h-full overflow-hidden rounded-3xl'
+					className='relative h-full overflow-hidden rounded'
 				>
 					<Image
 						src={slide.image}

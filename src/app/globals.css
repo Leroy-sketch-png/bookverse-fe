@@ -6,13 +6,22 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    BOOKVERSE LITERARY DESIGN TOKENS
    Philosophy: Warm, literary, timeless. Not trendy SaaS.
+   
+   THE OPINION: We are an antique bookshop, not a fintech app.
+   - Serif for headings (literary gravitas)
+   - Crisp corners (4-8px, not pillowy 16-24px)
+   - Warm shadows (charcoal-based, not gray)
    ───────────────────────────────────────────────────────────────────────────── */
 
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+	
+	/* Typography — THE SOUL */
+	--font-sans: var(--font-sans), 'Source Sans 3', system-ui, sans-serif;
+	--font-serif: var(--font-serif), 'Libre Baskerville', Georgia, serif;
+	--font-mono: 'JetBrains Mono', Consolas, monospace;
+	
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -158,5 +167,101 @@ html {
 
 	body {
 		@apply bg-background text-foreground;
+	}
+
+	/* ─────────────────────────────────────────────────────────────────────────
+	   LITERARY TYPOGRAPHY — THE OPINION
+	   Headings use serif. Body uses sans. This is intentional.
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	h1, h2, h3, h4 {
+		font-family: var(--font-serif);
+		font-weight: 700;
+		color: var(--color-charcoal);
+		letter-spacing: -0.01em;
+	}
+
+	h1 {
+		font-size: 2.25rem;
+		line-height: 1.2;
+	}
+
+	h2 {
+		font-size: 1.875rem;
+		line-height: 1.25;
+	}
+
+	h3 {
+		font-size: 1.5rem;
+		line-height: 1.3;
+	}
+
+	h4 {
+		font-size: 1.25rem;
+		line-height: 1.4;
+	}
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LITERARY GEOMETRY — CRISP, NOT PILLOWY
+   Cards: rounded (6px). Buttons: rounded-sm (4px). Pills only for badges/avatars.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+	.font-serif {
+		font-family: var(--font-serif);
+	}
+	
+	.font-sans {
+		font-family: var(--font-sans);
+	}
+
+	/* ─────────────────────────────────────────────────────────────────────────
+	   LITERARY SHADOWS — Warm, Paper-Like
+	   Use shadow-literary for cards/containers. Use shadow-literary-lg for modals/elevated.
+	   NEVER use default shadow-sm/md/lg (they're cold gray).
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	.shadow-literary {
+		box-shadow: 0 1px 3px rgba(44, 37, 32, 0.06), 0 4px 12px rgba(44, 37, 32, 0.04);
+	}
+
+	.shadow-literary-lg {
+		box-shadow: 0 4px 12px rgba(44, 37, 32, 0.08), 0 8px 24px rgba(44, 37, 32, 0.06);
+	}
+	
+	.shadow-literary-sm {
+		box-shadow: 0 1px 2px rgba(44, 37, 32, 0.04);
+	}
+
+	/* ─────────────────────────────────────────────────────────────────────────
+	   LITERARY MOTION — Deliberate, Not Flashy
+	   THE OPINION: Movement should feel like turning pages, not fireworks.
+	   
+	   transition-literary: 200ms ease-out — For hover/focus states (snappy)
+	   transition-literary-slow: 300ms ease-out — For enter/exit animations
+	   
+	   NEVER use duration-500 (too slow). NEVER use ease-in (unnatural exit).
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	.transition-literary {
+		transition: all 200ms ease-out;
+	}
+	
+	.transition-literary-colors {
+		transition: color 200ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out;
+	}
+	
+	.transition-literary-slow {
+		transition: all 300ms ease-out;
+	}
+
+	/* ─────────────────────────────────────────────────────────────────────────
+	   LITERARY FOCUS — Burgundy Ring
+	   Consistent keyboard navigation feedback across all interactive elements.
+	   ───────────────────────────────────────────────────────────────────────── */
+	
+	.focus-literary {
+		@apply outline-none focus-visible:ring-2 focus-visible:ring-burgundy/30 focus-visible:ring-offset-1;
 	}
 }

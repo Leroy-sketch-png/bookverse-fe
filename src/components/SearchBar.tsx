@@ -94,8 +94,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 				<div
 					className='
             absolute top-full mt-2 w-full
-            rounded-xl border border-linen
-            bg-ivory shadow-lg
+            rounded border border-linen
+            bg-ivory shadow-literary-lg
             z-50
             overflow-hidden
           '

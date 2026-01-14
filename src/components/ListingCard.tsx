@@ -49,13 +49,13 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 		<div
 			onClick={handleClick}
 			className={cn(
-				'bg-white rounded-2xl border border-linen',
-				'shadow-sm hover:shadow-lg transition cursor-pointer select-none',
+				'bg-white rounded border border-linen',
+				'shadow-literary hover:shadow-literary-lg transition cursor-pointer select-none',
 				className,
 			)}
 		>
 			{/* Cover - 2:3 aspect ratio for book covers */}
-			<div className='relative aspect-[2/3] rounded-t-2xl overflow-hidden bg-linen'>
+			<div className='relative aspect-[2/3] rounded-t overflow-hidden bg-linen'>
 				<Image
 					src={coverImage}
 					alt={listing.book?.title || 'Book'}

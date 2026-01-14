@@ -1,16 +1,27 @@
-import { Montserrat, Merienda } from 'next/font/google'
+import { Libre_Baskerville, Source_Sans_3 } from 'next/font/google'
 
-const sans = Montserrat({
-	subsets: ['latin', 'vietnamese'],
-	weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-	display: 'swap',
-})
+/**
+ * Bookverse Typography System
+ * 
+ * Philosophy: Literary Precision
+ * - Serif (Libre Baskerville): Headings, display text, literary emphasis
+ * - Sans (Source Sans 3): Body text, UI elements, functional copy
+ */
 
-const merienda = Merienda({
-	weight: ['400'],
+const serif = Libre_Baskerville({
 	subsets: ['latin'],
+	weight: ['400', '700'],
+	display: 'swap',
+	variable: '--font-serif',
 })
 
-const fonts = { sans, merienda }
+const sans = Source_Sans_3({
+	subsets: ['latin', 'vietnamese'],
+	weight: ['300', '400', '500', '600', '700'],
+	display: 'swap',
+	variable: '--font-sans',
+})
+
+const fonts = { serif, sans }
 
 export default fonts

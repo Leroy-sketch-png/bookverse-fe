@@ -7,7 +7,7 @@ const ContactSection = () => {
 		<section
 			id='contact'
 			className='relative overflow-hidden bg-gradient-to-r 
-			from-burgundy-600 to-violet-600 rounded-3xl py-10 px-4 md:px-10 text-white
+			from-burgundy-600 to-violet-600 rounded py-10 px-4 md:px-10 text-white
 			mb-8 mx-4 my-20 scroll-mt-16 md:scroll-mt-24'
 		>
 			<div className='absolute -top-24 -right-24 w-72 h-72 bg-white/10 rounded-full blur-3xl' />
@@ -26,7 +26,7 @@ const ContactSection = () => {
 
 				{/* Coming Soon Notice */}
 				<div className='flex flex-col items-center justify-center gap-4 mb-10'>
-					<div className='flex items-center gap-3 px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm'>
+					<div className='flex items-center gap-3 px-6 py-4 bg-white/10 rounded backdrop-blur-sm'>
 						<Bell className='w-5 h-5 text-white/80' />
 						<span className='text-white/90 font-medium'>
 							Newsletter feature coming soon

@@ -12,7 +12,7 @@ export default function ActiveFilters({ filters, onRemove, onClear }: Props) {
 	if (filters.length === 0) return null
 
 	return (
-		<div className='flex flex-wrap items-center gap-2 mb-4 p-3 bg-white/90 backdrop-blur-md rounded-2xl shadow-sm'>
+		<div className='flex flex-wrap items-center gap-2 mb-4 p-3 bg-white/90 backdrop-blur-md rounded shadow-literary'>
 			{filters.map(f => (
 				<div
 					key={f}

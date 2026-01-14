@@ -185,7 +185,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 								alt={listing.book.title}
 								width={380}
 								height={560}
-								className='rounded-3xl shadow-xl object-cover'
+							className='rounded shadow-literary-lg object-cover'
 								priority
 								onError={() => setImgError(true)}
 							/>
@@ -195,7 +195,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 					{/* INFO */}
 					<div className='space-y-8'>
 						{/* MAIN INFO */}
-						<div className='rounded-3xl bg-white p-8 shadow-sm space-y-6'>
+						<div className='rounded bg-white p-8 shadow-literary space-y-6'>
 							{/* TITLE */}
 							<div className='flex justify-between items-start gap-4'>
 								<div>
@@ -342,7 +342,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 						</div>
 
 						{/* ================= SELLER ================= */}
-						<div className='rounded-3xl bg-white p-6 shadow-sm border'>
+						<div className='rounded bg-white p-6 shadow-literary border border-linen'>
 							<p className='text-sm text-stone mb-4 flex items-center gap-2'>
 								<Store className='w-4 h-4' />
 								Sold by
@@ -411,7 +411,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 				</div>
 
 				{/* ================= TABS ================= */}
-				<div className='mt-20 rounded-3xl bg-white p-8 shadow-sm'>
+				<div className='mt-20 rounded bg-white p-8 shadow-literary'>
 					<div className='flex gap-10 border-b font-semibold'>
 						{['description', 'reviews'].map(tab => (
 							<button

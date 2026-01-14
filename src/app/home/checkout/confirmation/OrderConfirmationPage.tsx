@@ -90,7 +90,7 @@ export default function OrderConfirmationPage() {
 				</Link>
 
 				{/* Main container */}
-				<div className='bg-white rounded-2xl shadow-sm overflow-hidden'>
+				<div className='bg-white rounded shadow-literary overflow-hidden'>
 					<div className='p-8 text-center'>
 						<div className='mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-forest/10'>
 							<CheckCircleIcon className='h-10 w-10 text-forest' />

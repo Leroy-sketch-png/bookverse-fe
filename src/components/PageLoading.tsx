@@ -25,7 +25,7 @@ export function CardGridSkeleton({ count = 8 }: { count?: number }) {
 		<div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6'>
 			{Array.from({ length: count }).map((_, i) => (
 				<div key={i} className='animate-pulse'>
-					<div className='bg-linen rounded-xl aspect-[3/4] mb-3' />
+					<div className='bg-linen rounded aspect-[3/4] mb-3' />
 					<div className='h-4 bg-linen rounded w-3/4 mb-2' />
 					<div className='h-3 bg-linen rounded w-1/2 mb-2' />
 					<div className='h-5 bg-linen rounded w-1/3' />
@@ -48,7 +48,7 @@ export function BookDetailSkeleton() {
 				<div className='grid lg:grid-cols-3 gap-12'>
 					{/* Image column */}
 					<div className='lg:col-span-1'>
-						<div className='bg-linen rounded-3xl aspect-[3/4]' />
+						<div className='bg-linen rounded aspect-[3/4]' />
 					</div>
 					
 					{/* Details column */}
@@ -75,7 +75,7 @@ export function DashboardSkeleton() {
 	return (
 		<div className='space-y-8 animate-pulse'>
 			{/* Hero section */}
-			<div className='h-80 bg-linen rounded-3xl' />
+			<div className='h-80 bg-linen rounded' />
 			
 			{/* Section with cards */}
 			<div className='space-y-4'>
@@ -107,7 +107,7 @@ export function OrderDetailSkeleton() {
 				</div>
 
 				{/* Order timeline */}
-				<div className='bg-white rounded-2xl p-6 mb-6'>
+				<div className='bg-white rounded p-6 mb-6'>
 					<div className='h-5 bg-linen rounded w-32 mb-4' />
 					<div className='flex justify-between'>
 						{[1, 2, 3, 4].map(i => (
@@ -120,7 +120,7 @@ export function OrderDetailSkeleton() {
 				</div>
 
 				{/* Order items */}
-				<div className='bg-white rounded-2xl p-6 mb-6'>
+				<div className='bg-white rounded p-6 mb-6'>
 					<div className='h-5 bg-linen rounded w-24 mb-4' />
 					{[1, 2].map(i => (
 						<div key={i} className='flex gap-4 py-4 border-t first:border-0'>
@@ -135,7 +135,7 @@ export function OrderDetailSkeleton() {
 				</div>
 
 				{/* Order summary */}
-				<div className='bg-white rounded-2xl p-6'>
+				<div className='bg-white rounded p-6'>
 					<div className='h-5 bg-linen rounded w-28 mb-4' />
 					<div className='space-y-3'>
 						<div className='flex justify-between'>
@@ -187,7 +187,7 @@ export function SellerDashboardSkeleton() {
 			<div className='p-6 max-w-7xl mx-auto'>
 				<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8'>
 					{[1, 2, 3, 4].map(i => (
-						<div key={i} className='bg-charcoal/80 rounded-xl p-6'>
+						<div key={i} className='bg-charcoal/80 rounded p-6'>
 							<div className='h-4 bg-walnut/50 rounded w-24 mb-2' />
 							<div className='h-8 bg-walnut/50 rounded w-20' />
 						</div>
@@ -195,7 +195,7 @@ export function SellerDashboardSkeleton() {
 				</div>
 
 				{/* Content area */}
-				<div className='bg-charcoal/80 rounded-xl p-6'>
+				<div className='bg-charcoal/80 rounded p-6'>
 					<div className='h-6 bg-walnut/50 rounded w-32 mb-6' />
 					<div className='space-y-4'>
 						{[1, 2, 3, 4, 5].map(i => (
@@ -234,7 +234,7 @@ export function MyAccountSkeleton() {
 				{/* Profile sections */}
 				<div className='space-y-6'>
 					{[1, 2, 3].map(section => (
-						<div key={section} className='bg-white rounded-2xl p-6'>
+						<div key={section} className='bg-white rounded p-6'>
 							<div className='h-5 bg-linen rounded w-32 mb-4' />
 							<div className='grid grid-cols-2 gap-4'>
 								{[1, 2, 3, 4].map(field => (

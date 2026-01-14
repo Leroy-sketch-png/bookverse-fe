@@ -60,10 +60,10 @@ export default function SellerRegistrationSuccess() {
 		})),
 	[])
 
-	return (
+		return (
 		<div className='min-h-screen bg-gradient-to-br from-burgundy-600 via-burgundy-700 to-burgundy-800 flex items-center justify-center p-4'>
 			<div 
-				className={`max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-700 ${
+				className={`max-w-2xl w-full bg-white rounded shadow-literary-lg overflow-hidden transform transition-all duration-700 ${
 					showContent ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4'
 				}`}
 			>
@@ -102,17 +102,17 @@ export default function SellerRegistrationSuccess() {
 				<div className='px-8 py-10'>
 					{/* Quick Stats Preview */}
 					<div className='grid grid-cols-3 gap-4 mb-10'>
-						<div className='text-center p-4 bg-parchment rounded-xl'>
+						<div className='text-center p-4 bg-parchment rounded'>
 							<Package className='w-8 h-8 text-burgundy-600 mx-auto mb-2' />
 							<p className='text-sm text-walnut'>Active Listings</p>
 							<p className='text-2xl font-bold text-charcoal'>0</p>
 						</div>
-						<div className='text-center p-4 bg-parchment rounded-xl'>
+						<div className='text-center p-4 bg-parchment rounded'>
 							<TrendingUp className='w-8 h-8 text-burgundy-600 mx-auto mb-2' />
 							<p className='text-sm text-walnut'>Total Sales</p>
 							<p className='text-2xl font-bold text-charcoal'>$0</p>
 						</div>
-						<div className='text-center p-4 bg-parchment rounded-xl'>
+						<div className='text-center p-4 bg-parchment rounded'>
 							<BookOpen className='w-8 h-8 text-burgundy-600 mx-auto mb-2' />
 							<p className='text-sm text-walnut'>Orders</p>
 							<p className='text-2xl font-bold text-charcoal'>0</p>
@@ -123,7 +123,7 @@ export default function SellerRegistrationSuccess() {
 					<div className='space-y-4 mb-10'>
 						<h2 className='text-lg font-semibold text-charcoal'>Get Started in 3 Easy Steps:</h2>
 						
-						<div className='flex items-start gap-4 p-4 bg-parchment rounded-xl border-2 border-burgundy-200 hover:border-burgundy-400 transition-colors'>
+						<div className='flex items-start gap-4 p-4 bg-parchment rounded border-2 border-burgundy-200 hover:border-burgundy-400 transition-colors'>
 							<div className='flex-shrink-0 w-8 h-8 bg-burgundy-600 text-white rounded-full flex items-center justify-center font-bold'>
 								1
 							</div>
@@ -133,7 +133,7 @@ export default function SellerRegistrationSuccess() {
 							</div>
 						</div>
 
-						<div className='flex items-start gap-4 p-4 bg-parchment rounded-xl'>
+						<div className='flex items-start gap-4 p-4 bg-parchment rounded'>
 							<div className='flex-shrink-0 w-8 h-8 bg-stone text-white rounded-full flex items-center justify-center font-bold'>
 								2
 							</div>
@@ -143,7 +143,7 @@ export default function SellerRegistrationSuccess() {
 							</div>
 						</div>
 
-						<div className='flex items-start gap-4 p-4 bg-parchment rounded-xl'>
+						<div className='flex items-start gap-4 p-4 bg-parchment rounded'>
 							<div className='flex-shrink-0 w-8 h-8 bg-stone text-white rounded-full flex items-center justify-center font-bold'>
 								3
 							</div>

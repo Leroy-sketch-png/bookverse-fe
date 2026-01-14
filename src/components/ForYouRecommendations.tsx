@@ -38,7 +38,7 @@ export function ForYouRecommendations() {
 			<div className='flex items-center justify-between mb-6'>
 				<div className='flex items-center gap-3'>
 					<div 
-						className='p-2 rounded-xl'
+						className='p-2 rounded-sm'
 						style={{ backgroundColor: `${designTokens.colors.burgundy}15` }}
 					>
 						<Sparkles className='w-5 h-5' style={{ color: designTokens.colors.burgundy }} />
@@ -87,7 +87,7 @@ export function ForYouRecommendations() {
 			{/* CTA for non-personalized */}
 			{isLoggedIn && !hasPreferences && (
 				<div 
-					className='mt-6 p-4 rounded-xl border'
+					className='mt-6 p-4 rounded border'
 					style={{ 
 						backgroundColor: designTokens.colors.parchment,
 						borderColor: designTokens.colors.border.light
@@ -107,7 +107,7 @@ export function ForYouRecommendations() {
 						</div>
 						<Link 
 							href='/home/my-account?tab=preferences'
-							className='px-4 py-2 text-white rounded-lg font-medium transition-opacity hover:opacity-90'
+							className='px-4 py-2 text-white rounded-sm font-medium transition-opacity hover:opacity-90'
 							style={{ backgroundColor: designTokens.colors.burgundy }}
 						>
 							Set Preferences
@@ -128,7 +128,7 @@ function RecommendationCard({ listing }: { listing: any }) {
 	return (
 		<Link 
 			href={`/home/dashboard/book/${listing.id}`}
-			className='group block rounded-xl border overflow-hidden hover:shadow-lg transition-all duration-200'
+			className='group block rounded border overflow-hidden hover:shadow-literary-lg transition-all duration-200'
 			style={{ 
 				backgroundColor: designTokens.colors.ivory,
 				borderColor: designTokens.colors.border.light
@@ -208,7 +208,7 @@ function RecommendationCard({ listing }: { listing: any }) {
 function RecommendationSkeleton() {
 	return (
 		<div 
-			className='rounded-xl border overflow-hidden'
+			className='rounded border overflow-hidden'
 			style={{ 
 				backgroundColor: designTokens.colors.ivory,
 				borderColor: designTokens.colors.border.light

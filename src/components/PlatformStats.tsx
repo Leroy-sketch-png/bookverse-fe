@@ -107,7 +107,7 @@ export default function PlatformStats() {
 
 			{/* Trust Banner */}
 			<div 
-				className='mt-6 flex items-center justify-center gap-6 py-4 px-6 rounded-xl border'
+				className='mt-6 flex items-center justify-center gap-6 py-4 px-6 rounded border'
 				style={{ 
 					backgroundColor: designTokens.colors.parchment,
 					borderColor: designTokens.colors.border.light
@@ -133,7 +133,7 @@ interface StatCardProps {
 function StatCard({ icon: Icon, value, label, color, isRating }: StatCardProps) {
 	return (
 		<div 
-			className='relative overflow-hidden rounded-xl p-5 border transition-all duration-300 hover:shadow-md'
+			className='relative overflow-hidden rounded p-5 border transition-all duration-300 hover:shadow-literary'
 			style={{ 
 				backgroundColor: designTokens.colors.ivory,
 				borderColor: designTokens.colors.border.light

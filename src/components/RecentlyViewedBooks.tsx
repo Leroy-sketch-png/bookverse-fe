@@ -71,8 +71,8 @@ export default function RecentlyViewedBooks({
 					<div
 						key={book.listingId}
 						className={compact 
-							? 'group relative flex items-center gap-3 p-2 rounded-lg hover:bg-parchment transition-colors'
-							: 'group relative bg-ivory rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden'
+							? 'group relative flex items-center gap-3 p-2 rounded-lg hover:bg-parchment transition-literary-colors'
+							: 'group relative bg-ivory rounded shadow-literary hover:shadow-literary-lg transition-literary overflow-hidden'
 						}
 					>
 						{/* Remove button */}

@@ -121,10 +121,10 @@ const LandingPage = () => {
 					<div className='flex flex-col sm:flex-row gap-4'>
 						{/* Primary CTA: Browse Books (for everyone) */}
 						<Button
-							className='group h-12 px-8 rounded-xl 
+							className='group h-12 px-8 rounded-sm 
         bg-burgundy
         hover:bg-burgundy/90
-        hover:shadow-xl transform hover:-translate-y-0.5
+        hover:shadow-literary-lg transform hover:-translate-y-0.5
         transition-all duration-300'
 							asChild
 						>
@@ -139,7 +139,7 @@ const LandingPage = () => {
 						{!isLoggedIn && (
 							<Button
 								variant='outline'
-								className='h-12 px-8 rounded-xl border-2 border-burgundy text-burgundy 
+								className='h-12 px-8 rounded-sm border-2 border-burgundy text-burgundy 
 								hover:bg-linen transition-all duration-300'
 								asChild
 							>
