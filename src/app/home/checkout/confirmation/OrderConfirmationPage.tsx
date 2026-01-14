@@ -13,15 +13,25 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 import { useOrderDetail } from '@/hooks/use-orders'
 import { formatCurrency } from '@/lib/utils'
+import { useAuthStore } from '@/store'
+import routes from '@/configs/routes'
 
 export default function OrderConfirmationPage() {
 	const searchParams = useSearchParams()
 	const router = useRouter()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
 
 	const orderId = searchParams.get('orderId')
 	const orderNumber = searchParams.get('orderNumber')
 
 	const { data: order, isLoading, error } = useOrderDetail(orderId)
+
+	// Auth guard - redirect guests to login
+	useEffect(() => {
+		if (hasHydrated && !isLoggedIn) {
+			router.replace(routes.logIn)
+		}
+	}, [hasHydrated, isLoggedIn, router])
 
 	useEffect(() => {
 		// Redirect if no order info
@@ -29,6 +39,15 @@ export default function OrderConfirmationPage() {
 			router.replace('/home/dashboard')
 		}
 	}, [orderId, orderNumber, router])
+
+	// Wait for auth hydration or during redirect
+	if (!hasHydrated || !isLoggedIn) {
+		return (
+			<div className='min-h-screen flex items-center justify-center'>
+				<div className='animate-spin h-10 w-10 rounded-full border-b-2 border-burgundy' />
+			</div>
+		)
+	}
 
 	if (isLoading || !order) {
 		return (

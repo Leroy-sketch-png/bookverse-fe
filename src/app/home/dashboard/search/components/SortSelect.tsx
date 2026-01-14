@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import {
 	Select,
 	SelectContent,
@@ -20,6 +21,22 @@ type Props = {
 }
 
 export default function SortSelect({ value, options, onChange }: Props) {
+	// Prevent hydration mismatch from Radix Select generating different IDs on server vs client
+	const [mounted, setMounted] = useState(false)
+	useEffect(() => {
+		setMounted(true)
+	}, [])
+	
+	// Show a placeholder during SSR to prevent hydration mismatch
+	if (!mounted) {
+		return (
+			<div className='flex items-center gap-2'>
+				<span className='text-sm text-walnut whitespace-nowrap hidden sm:inline'>Sort by:</span>
+				<div className='w-48 h-10 bg-white/90 backdrop-blur-md border border-stone rounded-xl animate-pulse' />
+			</div>
+		)
+	}
+
 	return (
 		<div className='flex items-center gap-2'>
 			<span className='text-sm text-walnut whitespace-nowrap hidden sm:inline'>Sort by:</span>

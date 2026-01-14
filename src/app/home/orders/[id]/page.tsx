@@ -55,22 +55,34 @@ import { useOrderDetail, useCancelOrder } from '@/hooks/use-orders'
 import { useCreateReview } from '@/hooks/use-reviews'
 import { formatCurrency } from '@/lib/utils'
 import type { OrderStatus, OrderItem } from '@/lib/@types/order.type'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
 import FileDisputeModal from '@/components/modals/FileDisputeModal'
+import { useAuthStore } from '@/store'
+import routes from '@/configs/routes'
 
 interface OrderDetailPageProps {
 	params: Promise<{ id: string }>
 }
 
 export default function OrderDetailPage({ params }: OrderDetailPageProps) {
+	const router = useRouter()
 	const { id } = use(params)
+	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const { data: order, isLoading, error, refetch } = useOrderDetail(id)
 	const cancelOrder = useCancelOrder()
 	const { mutate: createReview, isPending: isSubmittingReview } = useCreateReview()
 	
 	const [cancelReason, setCancelReason] = useState('Changed my mind')
 	const [isDisputeModalOpen, setIsDisputeModalOpen] = useState(false)
+	
+	// Auth guard - redirect guests to login
+	useEffect(() => {
+		if (hasHydrated && !isLoggedIn) {
+			router.replace(routes.logIn)
+		}
+	}, [hasHydrated, isLoggedIn, router])
 	
 	// Review modal state
 	const [reviewItem, setReviewItem] = useState<OrderItem | null>(null)
@@ -202,6 +214,15 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 		} catch {
 			// Error handled by hook
 		}
+	}
+
+	// Wait for auth hydration or during redirect
+	if (!hasHydrated || !isLoggedIn) {
+		return (
+			<div className='container max-w-4xl mx-auto py-8 px-4 flex items-center justify-center min-h-[60vh]'>
+				<Loader2 className='h-10 w-10 animate-spin text-burgundy' />
+			</div>
+		)
 	}
 
 	// Loading skeleton

@@ -24,8 +24,9 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ReactNode, useState } from 'react'
+import { ReactNode, useState, useEffect } from 'react'
 import Profile from './dashboard/components/Profile'
+import type { AuthRequiredAction } from '@/components/modals/AuthRequiredModal'
 
 interface HomeLayoutProps {
 	children: ReactNode
@@ -37,6 +38,13 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	const { user } = useUserStore()
 	const [searchText, setSearchText] = useState<string>('')
 	const [showAuthModal, setShowAuthModal] = useState(false)
+	const [authAction, setAuthAction] = useState<AuthRequiredAction>('generic')
+	
+	// Prevent hydration mismatch from Radix components generating different IDs on server vs client
+	const [mounted, setMounted] = useState(false)
+	useEffect(() => {
+		setMounted(true)
+	}, [])
 
 	const cleanPathname = (pathname || '/').split('?')[0]
 
@@ -58,18 +66,21 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			activeColor: 'text-burgundy',
 			exact: true, // chỉ active khi đúng /home/dashboard
 			requiresAuth: false,
+			authAction: 'generic' as AuthRequiredAction,
 		},
 		{
 			name: 'Search',
 			icon: SearchIcon,
 			href: '/home/dashboard/search',
 			requiresAuth: false,
+			authAction: 'generic' as AuthRequiredAction,
 		},
 		{
 			name: 'Wishlist',
 			icon: HeartIcon,
 			href: '/home/my-account?tab=wishlist',
 			requiresAuth: true, // Guests should see AuthRequiredModal
+			authAction: 'wishlist' as AuthRequiredAction,
 		},
 		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
@@ -79,6 +90,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						href: '/home/dashboard/seller?tab=analytics',
 						activeColor: 'text-green-600',
 						requiresAuth: true,
+						authAction: 'generic' as AuthRequiredAction,
 					},
 				]
 			: []),
@@ -90,6 +102,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						href: '/moderation',
 						activeColor: 'text-orange-600',
 						requiresAuth: true,
+						authAction: 'generic' as AuthRequiredAction,
 					},
 				]
 			: []),
@@ -101,6 +114,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						href: '/admin',
 						activeColor: 'text-red-600',
 						requiresAuth: true,
+						authAction: 'generic' as AuthRequiredAction,
 					},
 				]
 			: []),
@@ -110,6 +124,16 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	const handleNavClick = (item: typeof navItems[0], e: React.MouseEvent) => {
 		if (item.requiresAuth && !isLoggedIn) {
 			e.preventDefault()
+			setAuthAction(item.authAction)
+			setShowAuthModal(true)
+		}
+	}
+	
+	// Handle cart click - show auth modal for guests
+	const handleCartClick = (e: React.MouseEvent) => {
+		if (!isLoggedIn) {
+			e.preventDefault()
+			setAuthAction('cart')
 			setShowAuthModal(true)
 		}
 	}
@@ -149,45 +173,56 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					{/* Right-side actions */}
 					<div className='items-center gap-4 hidden md:flex'>
 						<SearchBar searchText={searchText} setSearchText={setSearchText} />
-						<Popover>
-							<PopoverTrigger asChild>
-								<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
-									<BellIcon className='text-walnut' size={22} />
-									<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
-								</button>
-							</PopoverTrigger>
-							<PopoverContent className='mr-4 w-80 p-4 shadow-xl border-linen'>
-								<div className='flex items-center justify-between mb-4'>
-									<h3 className='font-semibold text-charcoal'>
-										Notifications
-									</h3>
-									<span className='text-xs text-burgundy font-medium'>
-										3 new
-									</span>
-								</div>
-								<div className='space-y-3'>
-									<div className='p-3 bg-linen rounded-lg border border-stone/20'>
-										<p className='text-sm font-medium text-charcoal'>
-											New book recommendation
-										</p>
-										<p className='text-xs text-walnut mt-1'>
-											&apos;The Midnight Library&apos; matches your interests
-										</p>
+						
+						{/* Notifications - only render Popover after mount to prevent hydration mismatch */}
+						{mounted ? (
+							<Popover>
+								<PopoverTrigger asChild>
+									<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
+										<BellIcon className='text-walnut' size={22} />
+										<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
+									</button>
+								</PopoverTrigger>
+								<PopoverContent className='mr-4 w-80 p-4 shadow-xl border-linen'>
+									<div className='flex items-center justify-between mb-4'>
+										<h3 className='font-semibold text-charcoal'>
+											Notifications
+										</h3>
+										<span className='text-xs text-burgundy font-medium'>
+											3 new
+										</span>
 									</div>
-									<div className='p-3 rounded-lg border border-linen'>
-										<p className='text-sm font-medium text-charcoal'>
-											Reading goal achieved
-										</p>
-										<p className='text-xs text-walnut mt-1'>
-											You&apos;ve completed this week&apos;s reading target
-										</p>
+									<div className='space-y-3'>
+										<div className='p-3 bg-linen rounded-lg border border-stone/20'>
+											<p className='text-sm font-medium text-charcoal'>
+												New book recommendation
+											</p>
+											<p className='text-xs text-walnut mt-1'>
+												&apos;The Midnight Library&apos; matches your interests
+											</p>
+										</div>
+										<div className='p-3 rounded-lg border border-linen'>
+											<p className='text-sm font-medium text-charcoal'>
+												Reading goal achieved
+											</p>
+											<p className='text-xs text-walnut mt-1'>
+												You&apos;ve completed this week&apos;s reading target
+											</p>
+										</div>
 									</div>
-								</div>
-							</PopoverContent>
-						</Popover>
+									</PopoverContent>
+							</Popover>
+						) : (
+							<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
+								<BellIcon className='text-walnut' size={22} />
+								<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
+							</button>
+						)}
 
+						{/* Cart - protected for guests */}
 						<Link
 							href='/home/cart'
+							onClick={handleCartClick}
 							className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'
 						>
 							<ShoppingCartIcon className='text-walnut' size={22} />
@@ -212,7 +247,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			<AuthRequiredModal 
 				open={showAuthModal} 
 				onOpenChange={setShowAuthModal}
-				action="wishlist"
+				action={authAction}
 			/>
 		</div>
 	)
