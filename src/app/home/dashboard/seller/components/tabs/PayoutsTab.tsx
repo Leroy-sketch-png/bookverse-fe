@@ -51,7 +51,7 @@ import ConnectOnboardingCard from './ConnectOnboardingCard'
 
 const statusConfig: Record<PayoutStatus, { label: string; color: string; icon: typeof Clock }> = {
 	PENDING: { label: 'Pending', color: 'bg-warning/10 text-warning', icon: Clock },
-	PROCESSING: { label: 'Processing', color: 'bg-burgundy-500/10 text-burgundy-600', icon: ArrowUpRight },
+	PROCESSING: { label: 'Processing', color: 'bg-burgundy/10 text-burgundy', icon: ArrowUpRight },
 	COMPLETED: { label: 'Completed', color: 'bg-success/10 text-success', icon: CheckCircle2 },
 	FAILED: { label: 'Failed', color: 'bg-error/10 text-error', icon: AlertCircle },
 }

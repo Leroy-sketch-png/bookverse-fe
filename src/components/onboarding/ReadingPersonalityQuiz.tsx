@@ -151,7 +151,7 @@ export function ReadingPersonalityQuiz({
 				</div>
 				<div className='h-2 bg-linen rounded-full overflow-hidden'>
 					<motion.div
-						className='h-full bg-gradient-to-r from-burgundy to-burgundy-dark'
+						className='h-full bg-gradient-to-r from-burgundy to-burgundy/70'
 						initial={{ width: 0 }}
 						animate={{ width: `${progress}%` }}
 						transition={{ duration: 0.3 }}
@@ -197,7 +197,7 @@ export function ReadingPersonalityQuiz({
 				<Button
 					onClick={handleNext}
 					disabled={!canProceed() || isPending}
-					className='bg-gradient-to-r from-burgundy to-burgundy-dark hover:from-burgundy-dark hover:to-burgundy-darker'
+					className='bg-burgundy hover:bg-burgundy/90 text-white'
 				>
 					{isPending ? (
 						'Saving...'

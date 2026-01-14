@@ -255,21 +255,23 @@ const HomePage = () => {
 							and build a library that tells your story.
 						</p>
 						<div className='flex flex-col sm:flex-row justify-center gap-4'>
+							{/* Sign In first (existing users = primary action) */}
 							<Link
-								href={routes.signUp}
+								href={routes.logIn}
 								className='px-8 py-3 rounded-lg font-semibold transition shadow-lg hover:shadow-xl'
 								style={{ 
 									backgroundColor: designTokens.colors.ivory,
 									color: designTokens.colors.burgundy,
 								}}
 							>
-								Start Your Collection
+								Sign In
 							</Link>
+							{/* Create Account second (new users = secondary action) */}
 							<Link
-								href={routes.logIn}
+								href={routes.signUp}
 								className='border-2 border-white/50 text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition'
 							>
-								Sign In
+								Create Account
 							</Link>
 						</div>
 					</div>

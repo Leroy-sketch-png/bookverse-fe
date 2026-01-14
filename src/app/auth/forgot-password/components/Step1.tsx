@@ -85,7 +85,7 @@ export default function Step1({
 				/>
 				<div className='mt-4 w-full flex flex-col items-center justify-center'>
 					<Button
-						className='bg-gold-400 hover:bg-gold-500 cursor-pointer
+						className='bg-gold hover:bg-gold/90 text-charcoal cursor-pointer
                 w-fit mx-auto'
 					>
 						Continue

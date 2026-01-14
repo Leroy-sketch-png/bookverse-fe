@@ -37,7 +37,7 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
 										currentStep >= step.id
 											? 'bg-burgundy text-white'
 											: 'bg-linen text-walnut'
-									} ${isClickable ? 'hover:bg-burgundy-700 cursor-pointer' : ''}`}
+									} ${isClickable ? 'hover:bg-burgundy/90 cursor-pointer' : ''}`}
 								>
 									{isCompleted ? (
 										<CheckCircleIcon className='w-4 h-4' />

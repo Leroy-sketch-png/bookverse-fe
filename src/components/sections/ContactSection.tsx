@@ -7,7 +7,7 @@ const ContactSection = () => {
 		<section
 			id='contact'
 			className='relative overflow-hidden bg-gradient-to-r 
-			from-burgundy-600 to-violet-600 rounded py-10 px-4 md:px-10 text-white
+			from-burgundy to-forest rounded py-10 px-4 md:px-10 text-white
 			mb-8 mx-4 my-20 scroll-mt-16 md:scroll-mt-24'
 		>
 			<div className='absolute -top-24 -right-24 w-72 h-72 bg-white/10 rounded-full blur-3xl' />

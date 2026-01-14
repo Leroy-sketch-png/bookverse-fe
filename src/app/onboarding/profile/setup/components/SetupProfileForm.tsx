@@ -343,7 +343,7 @@ const SetupProfileForm = () => {
 					) : (
 						<Button
 							className='w-full mt-8 cursor-pointer 
-							bg-gold-400 hover:bg-gold-500'
+							bg-gold hover:bg-gold/90 text-charcoal'
 							size='lg'
 						>
 							Submit

@@ -35,7 +35,7 @@ const VerifyEmailSuccessContent = () => {
 			</div>
 
 			<Button
-				className='mt-8 cursor-pointer bg-gold-400 hover:bg-gold-500'
+				className='mt-8 cursor-pointer bg-gold hover:bg-gold/90 text-charcoal'
 				size='lg'
 			>
 				<Link href={routes.logIn}>Sign In</Link>

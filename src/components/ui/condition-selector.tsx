@@ -33,7 +33,7 @@ const conditionOptions: ConditionOption[] = [
 		description: 'Pristine condition, minimal signs of handling',
 		icon: <Star className='h-5 w-5' />,
 		colorClass:
-			'border-burgundy-200 bg-burgundy-50 hover:border-burgundy-400 data-[selected=true]:border-burgundy-500 data-[selected=true]:bg-burgundy-100 data-[selected=true]:ring-2 data-[selected=true]:ring-burgundy-500/20',
+			'border-burgundy/20 bg-burgundy/5 hover:border-burgundy/40 data-[selected=true]:border-burgundy data-[selected=true]:bg-burgundy/10 data-[selected=true]:ring-2 data-[selected=true]:ring-burgundy/20',
 	},
 	{
 		value: 'very_good',
@@ -41,7 +41,7 @@ const conditionOptions: ConditionOption[] = [
 		description: 'Light wear, no major defects or markings',
 		icon: <ThumbsUp className='h-5 w-5' />,
 		colorClass:
-			'border-gold-200 bg-gold-50 hover:border-gold-400 data-[selected=true]:border-gold-500 data-[selected=true]:bg-gold-100 data-[selected=true]:ring-2 data-[selected=true]:ring-gold-500/20',
+			'border-gold/20 bg-gold/5 hover:border-gold/40 data-[selected=true]:border-gold data-[selected=true]:bg-gold/10 data-[selected=true]:ring-2 data-[selected=true]:ring-gold/20',
 	},
 	{
 		value: 'good',

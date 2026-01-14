@@ -343,8 +343,8 @@ const SettingsTab = () => {
 			{/* Shipping Settings */}
 			<div className='bg-card border border-border rounded-lg p-6'>
 				<div className='flex items-center gap-3 mb-6 pb-4 border-b border-border'>
-					<div className='p-2 bg-burgundy-100 dark:bg-burgundy-900/30 rounded-lg'>
-						<Truck className='h-5 w-5 text-burgundy-600' />
+					<div className='p-2 bg-burgundy/10 dark:bg-burgundy/20 rounded-lg'>
+						<Truck className='h-5 w-5 text-burgundy' />
 					</div>
 					<div>
 						<h2 className='text-lg font-semibold'>Shipping Options</h2>
@@ -442,8 +442,8 @@ const SettingsTab = () => {
 			{/* Notification Settings */}
 			<div className='bg-card border border-border rounded-lg p-6'>
 				<div className='flex items-center gap-3 mb-6 pb-4 border-b border-border'>
-					<div className='p-2 bg-burgundy-100 dark:bg-burgundy-900/30 rounded-lg'>
-						<Bell className='h-5 w-5 text-burgundy-600' />
+					<div className='p-2 bg-burgundy/10 dark:bg-burgundy/20 rounded-lg'>
+						<Bell className='h-5 w-5 text-burgundy' />
 					</div>
 					<div>
 						<h2 className='text-lg font-semibold'>Notifications</h2>

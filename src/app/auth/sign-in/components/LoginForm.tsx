@@ -130,7 +130,7 @@ const LoginForm = () => {
 									<Alignment align='right'>
 										<p
 											onClick={handleForgotPassword}
-											className='text-gold-400 font-medium
+											className='text-copper font-medium
 											hover:underline text-xs cursor-pointer'
 										>
 											Forgot Password?
@@ -145,7 +145,7 @@ const LoginForm = () => {
 					) : (
 						<Button
 							className='w-full mt-8 cursor-pointer 
-							bg-gold-400 hover:bg-gold-500'
+							bg-gold hover:bg-gold/90 text-charcoal'
 							size='lg'
 						>
 							Sign In

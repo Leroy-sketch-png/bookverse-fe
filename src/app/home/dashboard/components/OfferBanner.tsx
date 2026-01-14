@@ -8,7 +8,7 @@ import { designTokens } from '@/lib/design-tokens'
 const BANNER_CONFIG = {
 	// Badge settings
 	badge: {
-		text: process.env.NEXT_PUBLIC_BANNER_BADGE || 'Featured collection',
+		text: process.env.NEXT_PUBLIC_BANNER_BADGE || 'Explore Our Collection',
 		show: true,
 	},
 	// Main content
@@ -17,16 +17,11 @@ const BANNER_CONFIG = {
 	titleSuffix: 'Book',
 	description:
 		process.env.NEXT_PUBLIC_BANNER_DESCRIPTION ||
-		"Great books you'll love. Browse our featured collections crafted just for BookVerse readers.",
+		"Browse thousands of books from passionate sellers. Find your next great read.",
 	// CTA
-	ctaText: process.env.NEXT_PUBLIC_BANNER_CTA || 'Explore Books',
+	ctaText: process.env.NEXT_PUBLIC_BANNER_CTA || 'Start Browsing',
 	ctaLink: process.env.NEXT_PUBLIC_BANNER_CTA_LINK || '/home/dashboard/search',
-	// Discount badge
-	discount: {
-		text: process.env.NEXT_PUBLIC_BANNER_DISCOUNT || '−25%',
-		show: process.env.NEXT_PUBLIC_BANNER_DISCOUNT_SHOW !== 'false', // Default true
-	},
-	// Featured books (could be fetched from API) - scaled up for visual balance
+	// Featured books (decorative illustration only)
 	books: [
 		{
 			src: '/images/books/it/clean-coder.jpg',
@@ -148,15 +143,6 @@ const OfferBanner = () => {
 						</div>
 					))}
 
-					{/* Discount badge */}
-					{config.discount.show && (
-						<div
-							className='absolute -top-1 right-11 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg z-10'
-							style={{ backgroundColor: designTokens.colors.burgundy }}
-						>
-							{config.discount.text}
-						</div>
-					)}
 				</div>
 			</div>
 		</div>

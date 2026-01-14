@@ -64,7 +64,7 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 
 					<h2 className='text-2xl font-semibold text-charcoal'>
 						{welcomeText}{' '}
-						<span className='bg-gradient-to-r from-burgundy to-burgundy-dark bg-clip-text text-transparent'>
+						<span className='text-burgundy font-bold'>
 						{user?.profile?.displayName || user?.username || 'Reader'}
 						</span>
 					</h2>
@@ -84,7 +84,7 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
               px-5 py-2.5
               text-sm font-medium text-white
               transition
-              hover:bg-burgundy-dark
+              hover:bg-burgundy/90
               active:scale-[0.98] cursor-pointer
             '
 						onClick={() => router.push('/home/dashboard/search')}

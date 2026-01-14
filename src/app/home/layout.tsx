@@ -9,6 +9,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from '@/components/ui/popover'
+import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { useAuthStore, useUserStore } from '@/store'
 import { RoleEnum } from '@/lib/enums'
 import {
@@ -35,6 +36,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
 	const [searchText, setSearchText] = useState<string>('')
+	const [showAuthModal, setShowAuthModal] = useState(false)
 
 	const cleanPathname = (pathname || '/').split('?')[0]
 
@@ -55,16 +57,19 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			href: '/home/dashboard',
 			activeColor: 'text-burgundy',
 			exact: true, // chỉ active khi đúng /home/dashboard
+			requiresAuth: false,
 		},
 		{
 			name: 'Search',
 			icon: SearchIcon,
 			href: '/home/dashboard/search',
+			requiresAuth: false,
 		},
 		{
 			name: 'Wishlist',
 			icon: HeartIcon,
 			href: '/home/my-account?tab=wishlist',
+			requiresAuth: true, // Guests should see AuthRequiredModal
 		},
 		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
@@ -73,6 +78,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						icon: StoreIcon,
 						href: '/home/dashboard/seller?tab=analytics',
 						activeColor: 'text-green-600',
+						requiresAuth: true,
 					},
 				]
 			: []),
@@ -83,6 +89,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						icon: Flag,
 						href: '/moderation',
 						activeColor: 'text-orange-600',
+						requiresAuth: true,
 					},
 				]
 			: []),
@@ -93,10 +100,19 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						icon: ShieldIcon,
 						href: '/admin',
 						activeColor: 'text-red-600',
+						requiresAuth: true,
 					},
 				]
 			: []),
 	]
+
+	// Handle nav item click - show auth modal for guests on protected routes
+	const handleNavClick = (item: typeof navItems[0], e: React.MouseEvent) => {
+		if (item.requiresAuth && !isLoggedIn) {
+			e.preventDefault()
+			setShowAuthModal(true)
+		}
+	}
 
 	return (
 		<div className='flex flex-col min-h-screen'>
@@ -116,6 +132,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 								<Link
 									key={item.name}
 									href={item.href}
+									onClick={(e) => handleNavClick(item, e)}
 									className={`flex flex-col items-center gap-1 transition-colors ${
 										active
 												? item.activeColor || 'text-burgundy'
@@ -190,6 +207,13 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			<main className='flex-1'>
 				<div className='max-w-7xl mx-auto px-6'>{children}</div>
 			</main>
+
+			{/* Auth Required Modal - shown when guests try to access protected features */}
+			<AuthRequiredModal 
+				open={showAuthModal} 
+				onOpenChange={setShowAuthModal}
+				action="wishlist"
+			/>
 		</div>
 	)
 }

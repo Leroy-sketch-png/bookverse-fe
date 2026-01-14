@@ -34,7 +34,7 @@ export default function SortSelect({ value, options, onChange }: Props) {
             text-sm font-medium
             shadow-sm
             hover:border-stone
-            focus:ring-2 focus:ring-gold-400
+            focus:ring-2 focus:ring-burgundy/40
           '
 				>
 					<SelectValue />

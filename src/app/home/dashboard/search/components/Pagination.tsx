@@ -59,7 +59,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 								className={clsx(
 									'min-w-9 rounded-full transition',
 									p === page
-										? 'bg-gold-600 text-white shadow hover:bg-gold-600'
+										? 'bg-burgundy text-white shadow hover:bg-burgundy/90'
 										: 'bg-transparent text-walnut hover:bg-linen',
 								)}
 							>

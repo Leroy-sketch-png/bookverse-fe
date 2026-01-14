@@ -102,7 +102,7 @@ export default function BulkUploadPage() {
 							<a
 								href='/templates/bulk-upload-template.csv'
 								download
-								className='text-burgundy hover:text-burgundy-dark font-medium underline'
+								className='text-burgundy hover:text-burgundy/80 font-medium underline'
 							>
 								Download CSV Template
 							</a>
