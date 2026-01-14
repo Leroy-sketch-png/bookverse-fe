@@ -38,15 +38,16 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 
 	return (
 		<motion.div
-			initial={{ opacity: 0, y: 16 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.4 }}
+			initial={{ opacity: 0 }}
+			animate={{ opacity: 1 }}
+			transition={{ duration: 0.3 }}
 			className='
         relative overflow-hidden rounded-2xl
         bg-gradient-to-br from-white via-parchment/40 to-white
         border border-burgundy/10
         px-6 py-5
         shadow-sm
+        min-h-[180px] md:min-h-[160px]
       '
 		>
 			{/* subtle decorative blur */}

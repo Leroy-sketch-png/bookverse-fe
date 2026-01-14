@@ -53,7 +53,7 @@ const OfferBanner = () => {
 
 	return (
 		<div
-			className='relative overflow-hidden rounded-2xl p-8 mt-8'
+			className='relative overflow-hidden rounded-2xl p-6 md:p-8 mt-6 md:mt-8 min-h-[280px] md:min-h-[300px]'
 			style={{
 				background: `linear-gradient(135deg, ${designTokens.colors.burgundy} 0%, ${designTokens.colors.walnut} 100%)`
 			}}

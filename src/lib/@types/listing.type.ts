@@ -91,6 +91,42 @@ export interface BookMetaCompact {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Book Card (Marketplace aggregation for search results)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Book card data - aggregated across all sellers
+ * 
+ * MARKETPLACE PATTERN:
+ * - Shows "from $X" (minPrice) + "N sellers" (totalListings)
+ * - Clicking goes to /books/:id to compare sellers
+ * - NOT a single listing - this represents the BOOK with seller aggregation
+ */
+export interface BookCard {
+	id: number
+	title: string
+	isbn: string
+	authors: Author[]
+	categories: Category[]
+	coverUrl: string | null
+	
+	// MARKETPLACE FIELDS — aggregated across all active listings
+	minPrice: number | null
+	maxPrice: number | null
+	currency: string | null
+	totalListings: number
+	
+	// Book-level ratings
+	averageRating: number | null
+	totalReviews: number | null
+}
+
+/**
+ * Paginated result for book cards (search results, homepage sections)
+ */
+export type BookCardsResult = PaginatedResult<BookCard>
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Seller Info
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -147,11 +183,15 @@ export interface Listing {
 
 /**
  * Full listing detail - for product page
+ * Note: Backend returns views/soldCount as flat fields, not nested in stats
  */
-export interface ListingDetail extends Omit<Listing, 'book' | 'seller'> {
+export interface ListingDetail extends Omit<Listing, 'book' | 'seller' | 'stats'> {
 	book: BookMeta
 	seller: SellerDetail
 	sellerNote?: string
+	description?: string
+	views: number
+	soldCount: number
 	reviews: {
 		average: number
 		count: number
@@ -243,6 +283,87 @@ export type BookListing = {
 	status: ListingStatus
 	createdAt: Date
 	updatedAt: Date
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MARKETPLACE: Book Detail with All Listings
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Price range across all active listings for a book
+ */
+export interface PriceRange {
+	min: number
+	max: number
+	currency: string
+}
+
+/**
+ * Compact seller info for listing previews
+ * Matches backend BookDetailResponse.SellerCompact
+ */
+export interface SellerCompactPreview {
+	id: number
+	name: string
+	avatar: string | null
+	isPro: boolean
+	rating: number | null
+}
+
+/**
+ * Listing preview for book detail page (compare sellers)
+ * Matches backend BookDetailResponse.ListingPreview
+ */
+export interface ListingPreview {
+	id: number
+	seller: SellerCompactPreview
+	price: number
+	originalPrice?: number
+	finalPrice: number
+	condition: string
+	quantity: number
+	createdAt: string
+}
+
+/**
+ * Complete book detail with ALL available listings from ALL sellers
+ * This is the MARKETPLACE view - compare sellers for the same book
+ * Matches backend BookDetailResponse
+ */
+export interface BookDetail {
+	id: number
+	title: string
+	isbn: string
+	publisher?: string
+	publicationDate?: string
+	pageCount?: number
+	language?: string
+	description?: string
+	coverImageUrl?: string
+	authors?: { id: number; name: string }[]
+	categories?: { id: number; name: string; slug?: string }[]
+	tags?: string[]
+	firstLine?: string
+	subjectPlaces?: string[]
+	subjectPeople?: string[]
+	subjectTimes?: string[]
+	externalLinks?: { title: string; url: string }[]
+	openLibraryId?: string
+	goodreadsId?: string
+	
+	/** Average rating across all reviews */
+	averageRating?: number
+	/** Total review count */
+	totalReviews?: number
+	
+	/** Price range across all sellers */
+	priceRange: PriceRange | null
+	
+	/** All active listings from different sellers */
+	listings: ListingPreview[]
+	
+	/** Total count of active listings */
+	totalListings: number
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -23,7 +23,7 @@ export default function SearchBar({ value, onChange }: Props) {
 			<Input
 				value={value}
 				onChange={e => onChange(e.target.value)}
-				placeholder='Enter book title…'
+				placeholder='Search by title, author, or ISBN...'
 				className='
 					pl-12 pr-10 py-3.5
 					rounded

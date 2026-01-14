@@ -7,8 +7,13 @@ export const queryKeys = {
 	searchParse: 'ai-search-parse',
 	reviewSummary: 'ai-review-summary',
 	book: {
-		detail: (id: string) => ['book-detail', id],
+		detail: (id: string) => ['book-detail', id], // Legacy - use books.detail
 		reviews: (bookId: string) => ['book-reviews', bookId], // Legacy - use listings.reviews
+	},
+	// MARKETPLACE: BookMeta with all listings from all sellers
+	books: {
+		all: ['books'],
+		detail: (bookId: number) => ['books', 'detail', bookId],
 	},
 	seller: {
 		// NORMALIZED: All keys are now arrays or functions returning arrays
@@ -61,6 +66,7 @@ export const queryKeys = {
 	listings: {
 		// NORMALIZED: All keys are now arrays or functions returning arrays
 		all: ['listings'],
+		detail: (listingId: number) => ['listing', 'detail', listingId],
 		newReleases: ['listings-new-releases'],
 		trending: ['listings-trending'],
 		popular: ['listings-popular'],

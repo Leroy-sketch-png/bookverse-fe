@@ -29,7 +29,7 @@ const SearchBar = () => {
 					type='text'
 					value={searchQuery}
 					onChange={e => setSearchQuery(e.target.value)}
-					placeholder='Search books or authors...'
+					placeholder='Search by title, author, or ISBN...'
 					className='w-full pl-10 pr-10 py-2.5 bg-white border border-stone rounded-xl text-charcoal placeholder-parchment0 text-sm'
 				/>
 				{searchQuery && (

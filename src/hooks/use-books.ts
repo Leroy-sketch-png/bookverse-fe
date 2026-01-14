@@ -57,3 +57,25 @@ export const useBooks = ({
 		error,
 	}
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TanStack Query hooks for book detail
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useQuery } from '@tanstack/react-query'
+import queryKeys from '@/configs/query-keys'
+import { getBookById } from '@/services/books'
+
+/**
+ * Hook to fetch a book with ALL listings from ALL sellers.
+ * This is the MARKETPLACE view - allows comparing sellers for the same book.
+ * 
+ * @param bookId - The book metadata ID (not listing ID)
+ */
+export function useBookDetail(bookId: number | null) {
+	return useQuery({
+		queryKey: queryKeys.books.detail(bookId ?? 0),
+		queryFn: () => getBookById(bookId!),
+		enabled: !!bookId && bookId > 0,
+	})
+}

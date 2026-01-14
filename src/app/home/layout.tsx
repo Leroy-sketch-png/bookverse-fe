@@ -147,8 +147,8 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 				<div className='max-w-7xl mx-auto flex items-center justify-between px-6 py-4 relative'>
 					<Logo />
 
-					{/* Desktop Nav */}
-						<nav className='items-center gap-6 md:flex hidden'>
+					{/* Desktop Nav - only show at lg (1024px+) to prevent tablet collision */}
+						<nav className='items-center gap-4 lg:gap-6 lg:flex hidden'>
 						{navItems.map(item => {
 							const Icon = item.icon
 							const active = isActive(item.href, item.exact)
@@ -170,8 +170,8 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						})}
 					</nav>
 
-					{/* Right-side actions */}
-					<div className='items-center gap-4 hidden md:flex'>
+					{/* Right-side actions - only show at lg (1024px+) */}
+					<div className='items-center gap-3 lg:gap-4 hidden lg:flex'>
 						<SearchBar searchText={searchText} setSearchText={setSearchText} />
 						
 						{/* Notifications - only render Popover after mount to prevent hydration mismatch */}
@@ -232,8 +232,8 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						{isLoggedIn ? <Profile user={user} /> : <LandingButtons />}
 					</div>
 
-					{/* Mobile Nav - Same component as landing, handles auth state correctly */}
-					<div className='block md:hidden'>
+					{/* Mobile Nav - visible up to lg breakpoint (handles tablets too) */}
+					<div className='block lg:hidden'>
 						<MobileNav />
 					</div>
 				</div>

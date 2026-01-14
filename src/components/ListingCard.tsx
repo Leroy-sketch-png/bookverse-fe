@@ -42,7 +42,9 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 	}
 
 	const handleClick = () => {
-		router.push(`/books/${listing.id}`)
+		// Navigate to BOOK page (shows all sellers), not listing page
+		// This is the marketplace pattern: click listing card → see all sellers for this book
+		router.push(`/books/${listing.book?.id ?? listing.id}`)
 	}
 
 	return (

@@ -52,7 +52,8 @@ export const apiEndpoints = {
 	},
 	book: {
 		getBooks: '/books',
-		getById: (id: string) => `/listings/${id}`,
+		// Get book detail with ALL listings from ALL sellers (marketplace view)
+		getById: (id: number) => `/books/${id}`,
 		// ISBN lookup - returns enriched book data from OpenLibrary + Google Books (no DB write)
 		lookupByIsbn: (isbn: string) => `/books/lookup/${isbn}`,
 	},

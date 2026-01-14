@@ -1,6 +1,6 @@
 'use client'
 
-import ListingCard from '@/components/ListingCard'
+import BookCard from '@/components/BookCard'
 import { BookCarouselSkeleton } from '@/components/BookCardSkeleton'
 import { useTrendingBooks } from '@/hooks/use-trending-books'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -14,7 +14,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 const TrendingBooks = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
-	const { listings, loading } = useTrendingBooks(true)
+	const { books, loading } = useTrendingBooks(true)
 
 	return (
 		<section className='relative w-full mb-3'>
@@ -45,7 +45,7 @@ const TrendingBooks = () => {
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
 				slidesPerView={1}
-				loop={listings.length >= 5} // Only enable loop when we have enough slides
+				loop={books.length >= 5} // Only enable loop when we have enough slides
 				pagination={{
 					clickable: true,
 					bulletClass: 'swiper-pagination-bullet bg-linen opacity-70',
@@ -82,12 +82,12 @@ const TrendingBooks = () => {
 			>
 				{loading ? (
 					<BookCarouselSkeleton count={5} />
-				) : listings.length === 0 ? (
+				) : books.length === 0 ? (
 					<div className='text-center py-8 text-stone'>No trending books yet</div>
 				) : (
-					listings.map(listing => (
-						<SwiperSlide key={listing.id} className='pb-4'>
-							<ListingCard listing={listing} />
+					books.map(book => (
+						<SwiperSlide key={book.id} className='pb-4'>
+							<BookCard book={book} />
 						</SwiperSlide>
 					))
 				)}

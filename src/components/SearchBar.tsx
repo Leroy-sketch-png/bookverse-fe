@@ -68,11 +68,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 	}
 
 	return (
-		<div className='relative w-88 max-w-full'>
+		<div className='relative w-full lg:w-72 xl:w-88 max-w-full shrink'>
 			<Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone' />
 
 			<Input
-				placeholder='Search books...'
+				placeholder='Search by title, author, or ISBN...'
 				onFocus={() => setOpen(true)}
 				onBlur={() => setTimeout(() => setOpen(false), 150)}
 				onKeyDown={handleKeyDown}

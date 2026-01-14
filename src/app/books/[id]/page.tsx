@@ -5,11 +5,11 @@ interface BookDetailPageProps {
 	params: Promise<{ id: string }>
 }
 
-// Fetch listing data server-side for metadata
-async function getListingForMetadata(id: string) {
+// Fetch BOOK data server-side for metadata (MARKETPLACE: book with all listings)
+async function getBookForMetadata(id: string) {
 	try {
 		const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:8080/api'
-		const res = await fetch(`${baseUrl}/listings/${id}`, {
+		const res = await fetch(`${baseUrl}/books/${id}`, {
 			next: { revalidate: 60 }, // Cache for 60 seconds
 		})
 		if (!res.ok) return null
@@ -23,33 +23,42 @@ async function getListingForMetadata(id: string) {
 // Generate dynamic metadata for SEO
 export async function generateMetadata({ params }: BookDetailPageProps): Promise<Metadata> {
 	const { id } = await params
-	const listing = await getListingForMetadata(id)
+	const book = await getBookForMetadata(id)
 	
-	if (!listing) {
+	if (!book) {
 		return {
 			title: 'Book Details | Bookverse',
 			description: 'Discover and buy books on Bookverse.',
 		}
 	}
 	
-	const authorNames = listing.book?.authors?.map((a: { name: string }) => a.name).join(', ') || 'Unknown Author'
-	const description = listing.book?.description?.slice(0, 160) || 
-		`Buy "${listing.book?.title}" by ${authorNames} on Bookverse.`
+	const authorNames = book.authors?.map((a: { name: string }) => a.name).join(', ') || 'Unknown Author'
+	const description = book.description?.slice(0, 160) || 
+		`Buy "${book.title}" by ${authorNames} on Bookverse.`
+	
+	// MARKETPLACE: Show price range in metadata
+	const priceInfo = book.priceRange 
+		? `from $${book.priceRange.min.toFixed(2)}` 
+		: ''
+	const sellerCount = book.totalListings || 0
+	const marketplaceInfo = sellerCount > 0 
+		? `${sellerCount} seller${sellerCount !== 1 ? 's' : ''} ${priceInfo}`
+		: 'No sellers yet'
 	
 	return {
-		title: `${listing.book?.title} by ${authorNames} | Bookverse`,
-		description,
+		title: `${book.title} by ${authorNames} | Bookverse`,
+		description: `${description} ${marketplaceInfo}`,
 		openGraph: {
-			title: `${listing.book?.title} | Bookverse`,
-			description,
-			images: listing.book?.coverImage ? [{ url: listing.book.coverImage }] : [],
+			title: `${book.title} | Bookverse`,
+			description: `${description} ${marketplaceInfo}`,
+			images: book.coverImage ? [{ url: book.coverImage }] : [],
 			type: 'website',
 		},
 		twitter: {
 			card: 'summary_large_image',
-			title: `${listing.book?.title} | Bookverse`,
-			description,
-			images: listing.book?.coverImage ? [listing.book.coverImage] : [],
+			title: `${book.title} | Bookverse`,
+			description: `${description} ${marketplaceInfo}`,
+			images: book.coverImage ? [book.coverImage] : [],
 		},
 	}
 }

@@ -57,7 +57,7 @@ export function MobileNav() {
 			<Button
 				variant='ghost'
 				size='icon'
-				className='md:hidden hover:bg-transparent focus-visible:ring-0'
+				className='lg:hidden hover:bg-transparent focus-visible:ring-0'
 			>
 				<Menu className='h-6 w-6' style={{ color: designTokens.colors.walnut }} />
 				<span className='sr-only'>Open menu</span>
@@ -71,7 +71,7 @@ export function MobileNav() {
 				<Button
 					variant='ghost'
 					size='icon'
-					className='md:hidden hover:bg-transparent focus-visible:ring-0'
+					className='lg:hidden hover:bg-transparent focus-visible:ring-0'
 				>
 					<Menu className='h-6 w-6' style={{ color: designTokens.colors.walnut }} />
 					<span className='sr-only'>Open menu</span>

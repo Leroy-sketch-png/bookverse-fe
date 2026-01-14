@@ -9,13 +9,13 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 
 import { useNewRelease } from '@/hooks/use-new-release'
-import ListingCard from '@/components/ListingCard'
+import BookCard from '@/components/BookCard'
 import { BookCarouselSkeleton } from '@/components/BookCardSkeleton'
 
 const NewReleasesSection = () => {
 	const prevRef = useRef<HTMLButtonElement>(null)
 	const nextRef = useRef<HTMLButtonElement>(null)
-	const { listings, loading } = useNewRelease(true)
+	const { books, loading } = useNewRelease(true)
 
 	return (
 		<section className='relative px-4 md:px-6 flex flex-col gap-4 mb-8'>
@@ -56,7 +56,7 @@ const NewReleasesSection = () => {
 				modules={[Navigation]}
 				spaceBetween={20}
 				slidesPerView={1}
-				loop={listings.length >= 5} // Only enable loop when we have enough slides
+				loop={books.length >= 5} // Only enable loop when we have enough slides
 				breakpoints={{
 					0: { slidesPerView: 1 },
 					480: { slidesPerView: 2 },
@@ -82,12 +82,12 @@ const NewReleasesSection = () => {
 			>
 				{loading ? (
 					<BookCarouselSkeleton count={5} />
-				) : listings.length === 0 ? (
+				) : books.length === 0 ? (
 					<div className='text-center py-8 text-stone'>No new releases yet</div>
 				) : (
-					listings.map(listing => (
-						<SwiperSlide key={listing.id} className='pb-4'>
-							<ListingCard listing={listing} />
+					books.map(book => (
+						<SwiperSlide key={book.id} className='pb-4'>
+							<BookCard book={book} />
 						</SwiperSlide>
 					))
 				)}
