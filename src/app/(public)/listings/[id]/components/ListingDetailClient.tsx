@@ -469,6 +469,9 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 				open={showContactModal}
 				onOpenChange={setShowContactModal}
 				sellerName={listing?.seller?.name || 'Seller'}
+				sellerId={listing?.seller?.id}
+				listingId={listing?.id}
+				listingTitle={listing?.book?.title}
 			/>
 		</>
 	)

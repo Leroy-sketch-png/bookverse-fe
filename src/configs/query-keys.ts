@@ -90,6 +90,14 @@ export const queryKeys = {
 		fee: (params: object) => ['shipping', 'fee', params],
 		services: (params: object) => ['shipping', 'services', params],
 	},
+	// Messaging
+	conversations: {
+		all: ['conversations'],
+		list: (page: number) => ['conversations', 'list', page],
+		detail: (id: number) => ['conversations', 'detail', id],
+		messages: (id: number, page: number) => ['conversations', 'messages', id, page],
+		unreadCount: ['conversations', 'unread-count'],
+	},
 }
 
 export default queryKeys

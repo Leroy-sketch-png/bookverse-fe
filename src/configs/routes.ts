@@ -48,6 +48,10 @@ const routes = {
 		reports: '/moderation?tab=reports',
 		disputes: '/moderation?tab=disputes',
 	},
+	messages: {
+		inbox: '/home/messages',
+		detail: (id: number) => `/home/messages/${id}`,
+	},
 }
 
 export default routes

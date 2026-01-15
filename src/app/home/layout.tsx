@@ -12,6 +12,7 @@ import {
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { useAuthStore, useUserStore } from '@/store'
 import { useCart } from '@/hooks/use-cart'
+import { useUnreadCount } from '@/hooks/use-messaging'
 import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
@@ -19,6 +20,7 @@ import {
 	HeartIcon,
 	HomeIcon,
 	InboxIcon,
+	MessageSquare,
 	SearchIcon,
 	ShieldIcon,
 	ShoppingCartIcon,
@@ -39,12 +41,16 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
 	const { data: cart } = useCart()
+	const { data: unreadCount } = useUnreadCount()
 	const [searchText, setSearchText] = useState<string>('')
 	const [showAuthModal, setShowAuthModal] = useState(false)
 	const [authAction, setAuthAction] = useState<AuthRequiredAction>('generic')
 	
 	// Cart item count (0 if not logged in or no cart)
 	const cartItemCount = cart?.itemCount ?? 0
+	
+	// Unread messages count (0 if not logged in or no messages)
+	const unreadMessagesCount = unreadCount ?? 0
 	
 	// Prevent hydration mismatch from Radix components generating different IDs on server vs client
 	const [mounted, setMounted] = useState(false)
@@ -209,6 +215,21 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 							<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
 								<BellIcon className='text-walnut' size={22} />
 							</button>
+						)}
+
+						{/* Messages - shows unread count badge */}
+						{isLoggedIn && (
+							<Link
+								href='/home/messages'
+								className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'
+							>
+								<MessageSquare className='text-walnut' size={22} />
+								{unreadMessagesCount > 0 && (
+									<span className='absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center bg-burgundy text-white text-xs font-medium rounded-full border-2 border-white px-1'>
+										{unreadMessagesCount > 99 ? '99+' : unreadMessagesCount}
+									</span>
+								)}
+							</Link>
 						)}
 
 						{/* Cart - protected for guests, shows real item count */}

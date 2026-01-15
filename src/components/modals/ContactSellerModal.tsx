@@ -1,5 +1,7 @@
 'use client'
 
+import { useState, FormEvent, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import {
 	Dialog,
 	DialogContent,
@@ -8,22 +10,109 @@ import {
 	DialogTitle,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { MessageCircle, Mail, Clock } from 'lucide-react'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { MessageCircle, Send, Check, Loader2, AlertCircle } from 'lucide-react'
+import { toast } from 'react-toastify'
+import { useAuthStore } from '@/store/authStore'
+import { useCreateConversation } from '@/hooks/use-messaging'
+import routes from '@/configs/routes'
 
 interface ContactSellerModalProps {
 	open: boolean
 	onOpenChange: (open: boolean) => void
 	sellerName: string
+	sellerId?: number
+	listingId?: number
+	listingTitle?: string
 }
 
 /**
- * Modal shown when user clicks "Contact Seller" button.
- * Currently shows a "coming soon" message since messaging system is not yet implemented.
- * In the future, this will open a chat interface or messaging form.
+ * Modal for contacting a seller about a listing.
+ * Creates a real conversation via the messaging API.
  */
-export function ContactSellerModal({ open, onOpenChange, sellerName }: ContactSellerModalProps) {
+export function ContactSellerModal({ 
+	open, 
+	onOpenChange, 
+	sellerName,
+	sellerId,
+	listingId,
+	listingTitle 
+}: ContactSellerModalProps) {
+	const router = useRouter()
+	const { isLoggedIn } = useAuthStore()
+	const [message, setMessage] = useState('')
+	const createConversation = useCreateConversation()
+
+	// Pre-fill message with listing context
+	useEffect(() => {
+		if (open && listingTitle) {
+			setMessage(`Hi! I'm interested in "${listingTitle}". `)
+		}
+	}, [open, listingTitle])
+
+	const handleSubmit = async (e: FormEvent) => {
+		e.preventDefault()
+		
+		if (!isLoggedIn) {
+			toast.error('Please log in to send messages')
+			onOpenChange(false)
+			router.push(routes.logIn)
+			return
+		}
+
+		if (!sellerId) {
+			toast.error('Unable to contact this seller')
+			return
+		}
+
+		if (!message.trim()) {
+			toast.error('Please enter a message')
+			return
+		}
+
+		if (message.trim().length < 10) {
+			toast.error('Message is too short. Please provide more details.')
+			return
+		}
+
+		if (message.trim().length > 2000) {
+			toast.error('Message is too long. Please keep it under 2000 characters.')
+			return
+		}
+
+		createConversation.mutate(
+			{
+				sellerId,
+				listingId,
+				initialMessage: message.trim(),
+			},
+			{
+				onSuccess: (conversation) => {
+					toast.success('Message sent!')
+					onOpenChange(false)
+					// Navigate to conversation
+					router.push(routes.messages.detail(conversation.id))
+				},
+				onError: () => {
+					toast.error('Failed to send message. Please try again.')
+				},
+			}
+		)
+	}
+
+	const handleClose = () => {
+		onOpenChange(false)
+		// Reset form after closing animation
+		setTimeout(() => {
+			setMessage('')
+		}, 200)
+	}
+
+	const isSuccess = createConversation.isSuccess
+
 	return (
-		<Dialog open={open} onOpenChange={onOpenChange}>
+		<Dialog open={open} onOpenChange={handleClose}>
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
@@ -31,43 +120,87 @@ export function ContactSellerModal({ open, onOpenChange, sellerName }: ContactSe
 						Contact {sellerName}
 					</DialogTitle>
 					<DialogDescription>
-						Direct messaging between buyers and sellers
+						{listingTitle 
+							? `Send a message about "${listingTitle}"`
+							: 'Send a message to this seller'}
 					</DialogDescription>
 				</DialogHeader>
 				
-				<div className="flex flex-col items-center py-6 text-center">
-					<div className="w-16 h-16 rounded-full bg-linen flex items-center justify-center mb-4">
-						<Clock className="w-8 h-8 text-walnut" />
+				{isSuccess ? (
+					<div className="flex flex-col items-center py-8 text-center">
+						<div className="w-16 h-16 rounded-full bg-forest/10 flex items-center justify-center mb-4">
+							<Check className="w-8 h-8 text-forest" />
+						</div>
+						<h3 className="text-lg font-semibold text-charcoal mb-2">
+							Message Sent!
+						</h3>
+						<p className="text-sm text-walnut max-w-sm mb-4">
+							Your conversation with {sellerName} has started. 
+							Check your inbox for their reply.
+						</p>
+						<Button
+							onClick={() => router.push(routes.messages.inbox)}
+							className="mt-2"
+						>
+							Go to Messages
+						</Button>
 					</div>
-					<h3 className="text-lg font-semibold text-charcoal mb-2">
-						Messaging Coming Soon
-					</h3>
-					<p className="text-sm text-walnut max-w-sm">
-						We&apos;re building a secure messaging system so you can communicate directly with sellers about listings, shipping, and more.
-					</p>
-				</div>
+				) : (
+					<form onSubmit={handleSubmit} className="space-y-4 py-2">
+						<div className="space-y-2">
+							<Label htmlFor="message">Your Message</Label>
+							<Textarea
+								id="message"
+								value={message}
+								onChange={(e) => setMessage(e.target.value)}
+								placeholder="Ask about book condition, shipping times, bundle deals, or anything else..."
+								className="min-h-[120px] resize-none"
+								disabled={createConversation.isPending}
+								maxLength={2000}
+								required
+							/>
+							<p className="text-xs text-stone">
+								{message.length}/2000 characters
+							</p>
+						</div>
+
+						{!isLoggedIn && (
+							<div className="flex items-start gap-2 p-3 bg-linen rounded text-sm">
+								<AlertCircle className="w-4 h-4 text-burgundy flex-shrink-0 mt-0.5" />
+								<p className="text-walnut">
+									You&apos;ll need to be logged in to send messages.
+								</p>
+							</div>
+						)}
+					</form>
+				)}
 				
-				<div className="bg-linen/50 rounded-lg p-4 space-y-3">
-					<h4 className="text-sm font-medium text-charcoal">In the meantime:</h4>
-					<ul className="text-sm text-walnut space-y-2">
-						<li className="flex items-start gap-2">
-							<Mail className="w-4 h-4 mt-0.5 text-burgundy flex-shrink-0" />
-							<span>Check the seller&apos;s profile for contact information</span>
-						</li>
-						<li className="flex items-start gap-2">
-							<MessageCircle className="w-4 h-4 mt-0.5 text-burgundy flex-shrink-0" />
-							<span>Leave a review after purchase to share your experience</span>
-						</li>
-					</ul>
-				</div>
-				
-				<div className="flex justify-end pt-2">
+				<div className="flex justify-end gap-2 pt-2">
 					<Button
 						variant="outline"
-						onClick={() => onOpenChange(false)}
+						onClick={handleClose}
 					>
-						Got it
+						{isSuccess ? 'Close' : 'Cancel'}
 					</Button>
+					{!isSuccess && (
+						<Button
+							onClick={handleSubmit}
+							disabled={createConversation.isPending || !message.trim() || !isLoggedIn}
+							className="gap-2"
+						>
+							{createConversation.isPending ? (
+								<>
+									<Loader2 className="w-4 h-4 animate-spin" />
+									Sending...
+								</>
+							) : (
+								<>
+									<Send className="w-4 h-4" />
+									Send Message
+								</>
+							)}
+						</Button>
+					)}
 				</div>
 			</DialogContent>
 		</Dialog>

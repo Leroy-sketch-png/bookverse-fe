@@ -292,8 +292,7 @@ interface QuickActionProps {
 	label: string
 	count: number
 	color: 'yellow' | 'orange' | 'red'
-	href?: string
-	disabled?: boolean
+	href: string
 }
 
 function QuickAction({
@@ -302,7 +301,6 @@ function QuickAction({
 	count,
 	color,
 	href,
-	disabled,
 }: QuickActionProps) {
 	const colorClasses = {
 		yellow: 'bg-yellow-500/10 border-yellow-500/20 text-yellow-400',
@@ -310,16 +308,13 @@ function QuickAction({
 		red: 'bg-red-500/10 border-red-500/20 text-red-400',
 	}
 
-	const Component = disabled ? 'div' : 'a'
-	const props = disabled ? {} : { href }
-
 	return (
-		<Component
-			{...props}
+		<a
+			href={href}
 			className={`
         ${colorClasses[color]} 
         border rounded-xl p-4 flex items-center justify-between
-        ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-opacity-20 cursor-pointer transition-colors'}
+        hover:bg-opacity-20 cursor-pointer transition-colors
       `}
 		>
 			<div className='flex items-center gap-3'>
@@ -333,9 +328,6 @@ function QuickAction({
 					{count}
 				</span>
 			)}
-			{disabled && (
-				<span className='text-xs text-slate-500 ml-2'>Coming Soon</span>
-			)}
-		</Component>
+		</a>
 	)
 }

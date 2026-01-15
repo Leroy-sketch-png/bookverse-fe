@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Profile from '@/app/home/dashboard/components/Profile'
 import Logo from '@/components/Logo'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import {
 	Sheet,
 	SheetClose,
@@ -14,14 +15,16 @@ import {
 } from '@/components/ui/sheet'
 import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
+import { useUnreadCount } from '@/hooks/use-messaging'
 import { RoleEnum } from '@/lib/enums'
 import { designTokens } from '@/lib/design-tokens'
-import { Menu, Home, Search, Heart, ShoppingCart, Package, Store, Flag, Shield } from 'lucide-react'
+import { Menu, Home, Search, Heart, ShoppingCart, Package, Store, Flag, Shield, MessageSquare } from 'lucide-react'
 import Link from 'next/link'
 
 export function MobileNav() {
 	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
+	const { data: unreadCount = 0 } = useUnreadCount()
 	
 	// Prevent hydration mismatch: Radix Dialog generates random IDs on SSR vs client
 	const [isMounted, setIsMounted] = useState(false)
@@ -34,6 +37,7 @@ export function MobileNav() {
 	]
 
 	const authTabs = [
+		{ title: 'Messages', href: '/home/messages', icon: MessageSquare },
 		{ title: 'My Wishlist', href: '/home/my-account?tab=wishlist', icon: Heart },
 		{ title: 'My Cart', href: '/home/cart', icon: ShoppingCart },
 		{ title: 'My Orders', href: '/home/my-account?tab=orders', icon: Package },
@@ -132,7 +136,13 @@ export function MobileNav() {
 										}}
 									>
 										<tab.icon className='w-5 h-5' />
-										{tab.title}
+										<span className='flex-1'>{tab.title}</span>
+										{/* Show unread badge for Messages */}
+										{tab.title === 'Messages' && unreadCount > 0 && (
+											<Badge variant="destructive" className="h-5 min-w-[20px] px-1.5 text-xs">
+												{unreadCount > 99 ? '99+' : unreadCount}
+											</Badge>
+										)}
 									</Link>
 								</SheetClose>
 							))}

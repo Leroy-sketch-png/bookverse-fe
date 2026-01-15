@@ -29,4 +29,4 @@ export * from './promotion.type'
 export * from './review.type'
 export * from './seller.type'
 export * from './wishlist.type'
-
+export * from './messaging.type'

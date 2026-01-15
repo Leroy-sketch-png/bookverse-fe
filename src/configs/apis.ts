@@ -234,4 +234,14 @@ export const apiEndpoints = {
 		create: '/disputes',
 		my: '/disputes/my',
 	},
+	// Real-time messaging
+	conversations: {
+		list: '/conversations',
+		create: '/conversations',
+		get: (id: number) => `/conversations/${id}`,
+		markRead: (id: number) => `/conversations/${id}/read`,
+		unreadCount: '/conversations/unread-count',
+		messages: (id: number) => `/conversations/${id}/messages`,
+		sendMessage: (id: number) => `/conversations/${id}/messages`,
+	},
 }

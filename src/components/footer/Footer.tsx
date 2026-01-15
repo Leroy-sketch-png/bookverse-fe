@@ -2,24 +2,14 @@ import React from 'react'
 import Link from 'next/link'
 import { FaFacebookF, FaTwitter, FaYoutube, FaInstagram } from 'react-icons/fa'
 
-const FooterLink = ({ children, comingSoon = false, href }: { children: React.ReactNode; comingSoon?: boolean; href?: string }) => {
-	if (href) {
-		return (
-			<Link href={href} className='text-sm text-white/50 hover:text-white transition-colors'>
-				{children}
-			</Link>
-		)
-	}
-	return (
-		<div 
-			className={`font-oswald font-medium uppercase text-sm ${comingSoon ? 'text-white/50 cursor-not-allowed' : 'cursor-pointer hover:text-white/80'}`}
-			title={comingSoon ? 'Coming Soon' : undefined}
-		>
-			{children}
-			{comingSoon && <span className='ml-2 text-xs text-amber-400/80 normal-case'>(Soon)</span>}
-		</div>
-	)
-}
+/**
+ * Footer link component - ALL links must work. No "Coming Soon" allowed.
+ */
+const FooterLink = ({ children, href }: { children: React.ReactNode; href: string }) => (
+	<Link href={href} className='text-sm text-white/50 hover:text-white transition-colors'>
+		{children}
+	</Link>
+)
 
 const Footer = () => {
 	return (
@@ -27,44 +17,37 @@ const Footer = () => {
 			<div className='w-full max-w-7xl px-5 md:px-8 lg:px-10 mx-auto flex justify-between flex-col lg:flex-row gap-10 md:gap-12 lg:gap-16'>
 				{/* LEFT START */}
 				<div className='flex gap-8 md:gap-12 lg:gap-16 xl:gap-24 flex-col md:flex-row'>
-					{/* MENU START */}
+					{/* Quick Links */}
 					<div className='flex flex-col gap-3 shrink-0'>
-						<FooterLink comingSoon>Find a Store</FooterLink>
-						<FooterLink comingSoon>Become a Partner</FooterLink>
-						<FooterLink comingSoon>Subscribe to Newsletter</FooterLink>
-						<FooterLink comingSoon>Send Feedback</FooterLink>
-						<FooterLink comingSoon>Student Discounts</FooterLink>
-					</div>
-					{/* MENU END */}
-
-					{/* NORMAL MENU START */}
-					<div className='flex gap-8 md:gap-12 lg:gap-16 xl:gap-24 shrink-0'>
-						{/* MENU START */}
-						<div className='flex flex-col gap-3'>
-							<div className='font-oswald font-medium uppercase text-sm'>
-								Customer Support
-							</div>
-							<FooterLink comingSoon>Order Status</FooterLink>
-							<FooterLink comingSoon>Shipping</FooterLink>
-							<FooterLink comingSoon>Returns & Refunds</FooterLink>
-							<FooterLink comingSoon>Payment Methods</FooterLink>
-							<FooterLink href='/#contact'>Contact Us</FooterLink>
+						<div className='font-oswald font-medium uppercase text-sm'>
+							Quick Links
 						</div>
-						{/* MENU END */}
-
-						{/* MENU START */}
-						<div className='flex flex-col gap-3'>
-							<div className='font-oswald font-medium uppercase text-sm'>
-								About BookVerse
-							</div>
-							<FooterLink comingSoon>News & Events</FooterLink>
-							<FooterLink comingSoon>Corporate Info</FooterLink>
-							<FooterLink comingSoon>Careers</FooterLink>
-							<FooterLink href='/#about'>Our Values</FooterLink>
-						</div>
-						{/* MENU END */}
+						<FooterLink href='/home/dashboard'>Browse Books</FooterLink>
+						<FooterLink href='/onboarding/seller'>Sell Your Books</FooterLink>
+						<FooterLink href='/#contact'>Contact Us</FooterLink>
+						<FooterLink href='/#about'>About Us</FooterLink>
 					</div>
-					{/* NORMAL MENU END */}
+
+					{/* Customer Support */}
+					<div className='flex flex-col gap-3'>
+						<div className='font-oswald font-medium uppercase text-sm'>
+							Customer Support
+						</div>
+						<FooterLink href='/home/my-account'>My Orders</FooterLink>
+						<FooterLink href='/policies/shipping'>Shipping Policy</FooterLink>
+						<FooterLink href='/policies/returns'>Returns & Refunds</FooterLink>
+						<FooterLink href='/policies/payments'>Payment Methods</FooterLink>
+					</div>
+
+					{/* About BookVerse */}
+					<div className='flex flex-col gap-3'>
+						<div className='font-oswald font-medium uppercase text-sm'>
+							About BookVerse
+						</div>
+						<FooterLink href='/#about'>Our Mission</FooterLink>
+						<FooterLink href='/policies/terms'>Terms of Service</FooterLink>
+						<FooterLink href='/policies/privacy'>Privacy Policy</FooterLink>
+					</div>
 				</div>
 				{/* LEFT END */}
 
