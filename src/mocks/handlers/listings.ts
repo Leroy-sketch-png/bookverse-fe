@@ -58,7 +58,7 @@ export const listingHandlers = [
 				sellerName: 'Jane Doe',
 				titleOverride: body.listing.titleOverride || null,
 				price: body.listing.price,
-				currency: body.listing.currency || 'USD',
+				currency: body.listing.currency || 'VND',
 				condition: body.listing.condition,
 				quantity: body.listing.quantity,
 				location: 'Vietnam',

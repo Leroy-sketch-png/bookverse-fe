@@ -52,8 +52,8 @@ export function listingsToBookCards(listings: Listing[]): BookCard[] {
 		const minPrice = Math.min(...prices)
 		const maxPrice = Math.max(...prices)
 
-		// Use currency from first listing (assume same currency per book)
-		const currency = 'USD' // TODO: Get from listing when backend supports it
+		// Bookverse is Vietnamese marketplace - all prices are VND
+		const currency = 'VND'
 
 		// Aggregate ratings if available
 		const ratings = bookListings

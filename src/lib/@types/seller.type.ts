@@ -133,6 +133,8 @@ export type SellerProfileStats = {
 	responseTime: string
 	repeatBuyerRate?: number
 	membershipDuration?: string
+	/** True if fulfillmentRate and responseTime are calculated from actual order data */
+	statsVerified?: boolean
 }
 
 export type SellerProfile = {

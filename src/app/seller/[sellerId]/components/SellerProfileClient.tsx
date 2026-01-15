@@ -90,6 +90,10 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 	const renderStats = () => {
 		if (!profile) return null
 
+		const isVerifiedStat = (label: string) => 
+			profile.stats.statsVerified && 
+			(label === 'Fulfillment Rate' || label === 'Response Time')
+
 		const stats = [
 			{
 				label: 'Total Sales',
@@ -150,7 +154,14 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 					>
 						<div className='p-3 rounded-full bg-parchment'>{stat.icon}</div>
 						<div>
-							<p className='text-sm text-stone'>{stat.label}</p>
+							<p className='text-sm text-stone flex items-center gap-1'>
+								{stat.label}
+								{isVerifiedStat(stat.label) && (
+									<span className='text-[10px] text-forest bg-forest/10 px-1.5 py-0.5 rounded-full font-medium'>
+										Verified
+									</span>
+								)}
+							</p>
 							<div className='text-2xl font-semibold text-charcoal'>
 								{stat.type === 'number' && (
 									<AnimatedCounter value={stat.numericValue!} />

@@ -1,7 +1,7 @@
 'use client'
 
 import { Filter, Loader2 } from 'lucide-react'
-import { useState, useEffect, Suspense, useMemo } from 'react'
+import { useState, useEffect, Suspense, useMemo, useCallback } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 import FilterSidebar from '@/app/home/dashboard/search/components/FilterSidebar'
@@ -10,12 +10,12 @@ import ListingsGrid from '@/app/home/dashboard/search/components/ListingsGrid'
 import SearchBar from '@/app/home/dashboard/search/components/SearchBar'
 import SectionIntro from '@/app/home/dashboard/search/components/SectionIntro'
 import SortSelect from '@/app/home/dashboard/search/components/SortSelect'
-import { Pagination, PaginationInfo } from '@/components/ui/pagination'
 
-import { useListings } from '@/hooks/use-listings'
+import { useInfiniteListings } from '@/hooks/use-listings'
 import { useCategories } from '@/hooks/use-get-categories'
 import { GetListingsParams } from '@/services/listings'
 import { useDebounce } from '@/hooks/use-debounce'
+import { useIntersectionObserver } from '@/hooks/use-intersection-observer'
 
 type SortOption = 'newest' | 'oldest' | 'price-asc' | 'price-desc' | 'popular'
 
@@ -49,7 +49,6 @@ function SearchPageContent() {
 	const [selectedCategory, setSelectedCategory] = useState<number | undefined>()
 	const [selectedConditions, setSelectedConditions] = useState<string[]>([])
 	const [sortOption, setSortOption] = useState<SortOption>('newest')
-	const [currentPage, setCurrentPage] = useState(1)
 
 	const { data: categories = [] } = useCategories()
 
@@ -74,21 +73,33 @@ function SearchPageContent() {
 		}
 	}, [searchParams, categories])
 
-	// Server-side search: pass query to API
-	const { listings, meta, isLoading, isFetching } = useListings({
+	// Infinite scroll: pass query to API
+	const { 
+		listings, 
+		meta, 
+		isLoading, 
+		isFetching, 
+		isFetchingNextPage,
+		fetchNextPage,
+		hasNextPage 
+	} = useInfiniteListings({
 		q: debouncedSearchText || undefined,
 		categoryId: selectedCategory,
 		// Pass condition filter to backend (supports single condition)
 		condition: selectedConditions.length === 1 ? selectedConditions[0].toUpperCase() : undefined,
 		...sortToParams(sortOption),
-		page: currentPage,
 		size: 20, // Standard page size for search results
 	})
 
-	// Reset to page 1 when filters change
-	useEffect(() => {
-		setCurrentPage(1)
-	}, [debouncedSearchText, selectedCategory, selectedConditions, sortOption])
+	// Intersection observer for infinite scroll trigger
+	const loadMoreRef = useIntersectionObserver(
+		useCallback(() => {
+			if (hasNextPage && !isFetchingNextPage) {
+				fetchNextPage()
+			}
+		}, [hasNextPage, isFetchingNextPage, fetchNextPage]),
+		{ enabled: hasNextPage && !isFetchingNextPage }
+	)
 
 	// Client-side filtering only for multiple conditions (backend supports single condition)
 	const filteredListings = useMemo(() => {
@@ -163,19 +174,27 @@ function SearchPageContent() {
 						<>
 							<ListingsGrid listings={filteredListings} />
 							
-							{/* Pagination */}
-							{meta.totalPages > 1 && (
-								<div className='mt-8 flex flex-col items-center gap-4'>
-									<Pagination
-										currentPage={currentPage}
-										totalPages={meta.totalPages}
-										onPageChange={setCurrentPage}
-									/>
-									<PaginationInfo
-										currentPage={currentPage}
-										pageSize={meta.limit}
-										totalItems={meta.totalItems}
-									/>
+							{/* Infinite Scroll Sentinel */}
+							{hasNextPage && (
+								<div 
+									ref={loadMoreRef}
+									className='flex items-center justify-center py-8'
+								>
+									{isFetchingNextPage ? (
+										<div className='flex items-center gap-2 text-stone'>
+											<Loader2 className='w-5 h-5 animate-spin' />
+											<span className='text-sm'>Loading more...</span>
+										</div>
+									) : (
+										<span className='text-sm text-stone'>Scroll for more</span>
+									)}
+								</div>
+							)}
+							
+							{/* End of Results */}
+							{!hasNextPage && listings.length > 0 && (
+								<div className='text-center py-8 text-sm text-stone'>
+									Showing all {meta.totalItems} results
 								</div>
 							)}
 						</>
