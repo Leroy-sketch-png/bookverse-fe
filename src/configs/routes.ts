@@ -19,7 +19,6 @@ const routes = {
 		detail: (id: number | string) => `/listings/${id}`,
 	},
 	authors: {
-		list: '/authors',
 		detail: (id: number | string) => `/authors/${id}`,
 	},
 	seller: {

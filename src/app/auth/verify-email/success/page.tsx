@@ -29,7 +29,7 @@ const VerifyEmailSuccessContent = () => {
 
 			<div className='flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Email Verified Successfully</h1>
-				<p className='md:text-sm text-xs text-parchment0'>
+				<p className='md:text-sm text-xs text-stone'>
 					Your email has been verified. You can now log in to your account.
 				</p>
 			</div>

@@ -4,33 +4,43 @@ import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import Loading from '@/components/ui/loading'
-import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import ProSellerUpgradeCard from './components/ProSellerUpgradeCard'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Crown } from 'lucide-react'
 import Link from 'next/link'
+import { toast } from 'react-toastify'
 
 export default function UpgradeToProPage() {
 	const { user } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
 
+	// Redirect unauthenticated users to login
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
 		}
 	}, [hasHydrated, isLoggedIn, router])
 
-	if (!hasHydrated) return <Loading />
+	// Redirect buyers to become-seller, PRO sellers to their dashboard
+	useEffect(() => {
+		if (hasHydrated && user) {
+			if (user.accountType === 'BUYER') {
+				toast.info('Become a seller first to upgrade to PRO')
+				router.replace(routes.seller.onboarding)
+			} else if (user.accountType === 'PRO_SELLER') {
+				toast.info('You are already a PRO seller!')
+				router.replace(routes.seller.dashboard)
+			}
+		}
+	}, [hasHydrated, user, router])
 
-	// Only allow regular SELLER to upgrade (not buyers, not already PRO)
-	if (
-		!user ||
-		!isLoggedIn ||
-		user.accountType === 'BUYER' ||
-		user.accountType === 'PRO_SELLER'
-	) {
-		return <NotFoundPage />
+	// Show loading during hydration or redirect
+	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
+
+	// Still loading during redirect
+	if (user.accountType === 'BUYER' || user.accountType === 'PRO_SELLER') {
+		return <Loading />
 	}
 
 	return (
@@ -47,8 +57,8 @@ export default function UpgradeToProPage() {
 
 				{/* Header */}
 				<div className='text-center mb-8'>
-					<div className='inline-block mb-3'>
-						<span className='text-5xl'>⭐</span>
+					<div className='inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20 mb-3'>
+						<Crown className='w-8 h-8 text-white' />
 					</div>
 					<h1 className='text-3xl sm:text-4xl font-bold text-white mb-3'>
 						Upgrade to PRO Seller
@@ -63,12 +73,11 @@ export default function UpgradeToProPage() {
 					<ProSellerUpgradeCard />
 				</div>
 
-				{/* Testimonial/Social Proof */}
+				{/* Value Proposition */}
 				<div className='mt-8 text-center'>
-					<p className='text-white/80 text-sm italic'>
-						&quot;Going PRO doubled my sales in the first month. The analytics alone are worth it!&quot;
+					<p className='text-white/80 text-sm'>
+						Join hundreds of sellers who have upgraded to PRO
 					</p>
-					<p className='text-white/60 text-xs mt-2'>— Minh T., PRO Seller since 2025</p>
 				</div>
 			</div>
 		</div>

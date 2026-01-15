@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: BookDetailPageProps): Promise
 	
 	// MARKETPLACE: Show price range in metadata
 	const priceInfo = book.priceRange 
-		? `from $${book.priceRange.min.toFixed(2)}` 
+		? `from ₫${book.priceRange.min.toLocaleString('vi-VN')}` 
 		: ''
 	const sellerCount = book.totalListings || 0
 	const marketplaceInfo = sellerCount > 0 

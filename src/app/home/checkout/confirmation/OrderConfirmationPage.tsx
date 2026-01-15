@@ -115,7 +115,7 @@ export default function OrderConfirmationPage() {
 							<CheckCircleIcon className='h-10 w-10 text-forest' />
 						</div>
 						<h1 className='text-2xl font-bold text-charcoal'>
-							Payment Successful 🎉
+							Payment Successful
 						</h1>
 						<p className='mt-1 text-walnut'>
 							Order <span className='font-medium'>#{order.orderNumber}</span> has been

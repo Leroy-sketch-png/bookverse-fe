@@ -60,7 +60,7 @@ const Footer = () => {
 			<div className='w-full max-w-7xl px-5 md:px-8 lg:px-10 mx-auto flex justify-between mt-8 md:mt-10 lg:mt-12 flex-col md:flex-row gap-4 md:gap-0'>
 				{/* LEFT START */}
 				<div className='text-xs md:text-sm text-white/50 hover:text-white cursor-pointer text-center md:text-left transition-colors'>
-					© 2025 BookVerse. All Rights Reserved.
+					© {new Date().getFullYear()} BookVerse. All Rights Reserved.
 				</div>
 				{/* LEFT END */}
 

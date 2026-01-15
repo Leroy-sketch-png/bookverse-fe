@@ -39,6 +39,8 @@ export default function WelcomePage() {
 	useEffect(() => {
 		const duration = 3000
 		const end = Date.now() + duration
+		// Brand colors: burgundy (#722F37), walnut (#5D4037), amber (#F59E0B), linen (#FAF0E6)
+		const brandColors = ['#722F37', '#5D4037', '#F59E0B', '#FAF0E6', '#8B4513']
 
 		const frame = () => {
 			confetti({
@@ -46,14 +48,14 @@ export default function WelcomePage() {
 				angle: 60,
 				spread: 55,
 				origin: { x: 0 },
-				colors: ['#22d3ee', '#0891b2', '#06b6d4', '#67e8f9'],
+				colors: brandColors,
 			})
 			confetti({
 				particleCount: 3,
 				angle: 120,
 				spread: 55,
 				origin: { x: 1 },
-				colors: ['#22d3ee', '#0891b2', '#06b6d4', '#67e8f9'],
+				colors: brandColors,
 			})
 
 			if (Date.now() < end) {
@@ -68,7 +70,7 @@ export default function WelcomePage() {
 			particleCount: 100,
 			spread: 70,
 			origin: { y: 0.6 },
-			colors: ['#22d3ee', '#0891b2', '#06b6d4', '#67e8f9', '#a5f3fc'],
+			colors: brandColors,
 		})
 	}, [])
 

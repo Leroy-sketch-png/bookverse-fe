@@ -752,7 +752,7 @@ const OrdersTab = () => {
 										</div>
 									</div>
 									<p className='text-lg font-bold'>
-										${order.totalPrice.toFixed(2)}
+										₫{order.totalPrice.toLocaleString('vi-VN')}
 									</p>
 								</div>
 

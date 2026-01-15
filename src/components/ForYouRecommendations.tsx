@@ -179,7 +179,7 @@ function RecommendationCard({ listing }: { listing: any }) {
 				{/* Price & Stats */}
 				<div className='flex items-center justify-between'>
 					<span className='font-bold' style={{ color: designTokens.colors.burgundy }}>
-						${listing.price?.toFixed(2)}
+						₫{listing.price?.toLocaleString('vi-VN')}
 					</span>
 					
 					<div className='flex items-center gap-2 text-xs' style={{ color: designTokens.colors.text.muted }}>

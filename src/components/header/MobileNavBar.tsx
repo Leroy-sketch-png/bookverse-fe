@@ -16,6 +16,7 @@ import {
 import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
 import { useUnreadCount } from '@/hooks/use-messaging'
+import { useCart } from '@/hooks/use-cart'
 import { RoleEnum } from '@/lib/enums'
 import { designTokens } from '@/lib/design-tokens'
 import { Menu, Home, Search, Heart, ShoppingCart, Package, Store, Flag, Shield, MessageSquare } from 'lucide-react'
@@ -25,6 +26,8 @@ export function MobileNav() {
 	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
 	const { data: unreadCount = 0 } = useUnreadCount()
+	const { data: cart } = useCart()
+	const cartItemCount = cart?.itemCount ?? 0
 	
 	// Prevent hydration mismatch: Radix Dialog generates random IDs on SSR vs client
 	const [isMounted, setIsMounted] = useState(false)
@@ -141,6 +144,12 @@ export function MobileNav() {
 										{tab.title === 'Messages' && unreadCount > 0 && (
 											<Badge variant="destructive" className="h-5 min-w-[20px] px-1.5 text-xs">
 												{unreadCount > 99 ? '99+' : unreadCount}
+											</Badge>
+										)}
+										{/* Show cart item count badge */}
+										{tab.title === 'My Cart' && cartItemCount > 0 && (
+											<Badge variant="secondary" className="h-5 min-w-[20px] px-1.5 text-xs bg-burgundy text-white">
+												{cartItemCount > 99 ? '99+' : cartItemCount}
 											</Badge>
 										)}
 									</Link>

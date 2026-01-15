@@ -1,5 +1,4 @@
 'use client'
-import NotFoundPage from '@/app/not-found'
 import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
@@ -8,7 +7,8 @@ import Spinner from '@/components/ui/spinner'
 import routes from '@/configs/routes'
 import { useAuthStore } from '@/store'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useState, useEffect } from 'react'
 import LoginForm from './components/LoginForm'
 import RightImage from './components/RightImage'
 
@@ -16,15 +16,18 @@ const SignInPage = () => {
 	const [isPendingGoogleLogin, setIsPendingGoogleLogin] =
 		useState<boolean>(false)
 	const { hasHydrated, isLoggedIn } = useAuthStore()
+	const router = useRouter()
 
-	if (!hasHydrated) {
+	// P6 Fix: Redirect logged-in users to dashboard instead of showing 404
+	useEffect(() => {
+		if (hasHydrated && isLoggedIn) {
+			router.replace(routes.dashboard)
+		}
+	}, [hasHydrated, isLoggedIn, router])
+
+	if (!hasHydrated || isLoggedIn) {
 		return <Loading />
 	}
-
-	// Journey 3 Fix #8: Use isLoggedIn, not user.
-	// New users have isLoggedIn=true but user=null (no profile yet).
-	// They should NOT see the login page.
-	if (isLoggedIn) return <NotFoundPage />
 
 	return (
 		<div className='flex h-screen items-stretch justify-center'>

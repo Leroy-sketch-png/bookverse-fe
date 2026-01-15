@@ -5,28 +5,36 @@ import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import Loading from '@/components/ui/loading'
-import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import AnalyticsDashboardClient from './components/AnalyticsDashboardClient'
+import { toast } from 'react-toastify'
 
 function AnalyticsDashboardContent() {
 	const { user } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
 
+	// Redirect unauthenticated users to login
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
 		}
 	}, [hasHydrated, isLoggedIn, router])
 
-	if (!hasHydrated) return <Loading />
+	// Redirect buyers to become-seller onboarding
+	useEffect(() => {
+		if (hasHydrated && user && user.accountType === 'BUYER') {
+			toast.info('Become a seller to access analytics')
+			router.replace(routes.seller.onboarding)
+		}
+	}, [hasHydrated, user, router])
 
-	// Only sellers (including PRO sellers) can access analytics
-	const isSeller =
-		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
-	if (!user || !isLoggedIn || !isSeller) {
-		return <NotFoundPage />
+	// Show loading during hydration or redirect
+	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
+
+	// Loading during redirect for buyers
+	if (user.accountType === 'BUYER') {
+		return <Loading />
 	}
 
 	return <AnalyticsDashboardClient />

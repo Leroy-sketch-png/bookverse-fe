@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
 import { formatDistanceToNow } from 'date-fns'
 import {
 	MessageSquare,
@@ -16,10 +17,10 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import routes from '@/configs/routes'
 
 import { useConversations } from '@/hooks/use-messaging'
 import { useAuthStore } from '@/store'
-import routes from '@/configs/routes'
 import type { ConversationSummary } from '@/lib/@types/messaging.type'
 
 export default function MessagesPage() {
@@ -53,8 +54,10 @@ export default function MessagesPage() {
 		<div className="container mx-auto max-w-4xl px-4 py-6">
 			{/* Header */}
 			<div className="mb-6 flex items-center gap-4">
-				<Button variant="ghost" size="icon" onClick={() => router.back()}>
-					<ArrowLeft className="h-5 w-5" />
+				<Button variant="ghost" size="icon" asChild>
+					<Link href={routes.dashboard}>
+						<ArrowLeft className="h-5 w-5" />
+					</Link>
 				</Button>
 				<div>
 					<h1 className="text-2xl font-bold">Messages</h1>

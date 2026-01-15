@@ -1,5 +1,4 @@
 'use client'
-import NotFoundPage from '@/app/not-found'
 import SocialLoginForm from '@/components/forms/SocialLoginForm'
 import Logo from '@/components/Logo'
 import DividerOr from '@/components/ui/divider-or'
@@ -20,17 +19,17 @@ const SignUpPage = () => {
 		useState<boolean>(false)
 	const router = useRouter()
 
+	// P6 Fix: Redirect logged-in users to dashboard instead of showing 404
 	useEffect(() => {
 		if (hasHydrated && isLoggedIn) {
 			router.replace(routes.dashboard)
 		}
 	}, [hasHydrated, isLoggedIn, router])
 
-	if (!hasHydrated) {
+	// Show loading during hydration or redirect
+	if (!hasHydrated || isLoggedIn) {
 		return <Loading />
 	}
-
-	if (isLoggedIn) return <NotFoundPage />
 
 	return (
 		<div className='flex lg:h-screen items-stretch justify-center'>

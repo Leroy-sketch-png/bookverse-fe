@@ -33,7 +33,7 @@ const actionConfig: Record<AuthRequiredAction, { icon: React.ReactNode; title: s
 	wishlist: {
 		icon: <Heart className='w-12 h-12 text-rose-500 mx-auto mb-4' />,
 		title: 'Sign in to save favorites',
-		description: 'Create an account or sign in to save books to your wishlist and get notified about price drops.',
+		description: 'Create an account or sign in to save books to your wishlist for easy access later.',
 	},
 	checkout: {
 		icon: <ShoppingCart className='w-12 h-12 text-primary mx-auto mb-4' />,

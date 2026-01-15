@@ -41,10 +41,10 @@ export default function OnSaleSection() {
 					</h2>
 					<Badge 
 						variant="destructive" 
-						className="flex items-center gap-1 animate-pulse"
+						className="flex items-center gap-1"
 					>
 						<Percent className="w-3 h-3" />
-						Limited Time
+						Sale
 					</Badge>
 				</div>
 				<Link 

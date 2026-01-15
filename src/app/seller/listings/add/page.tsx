@@ -4,7 +4,6 @@ import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import Loading from '@/components/ui/loading'
-import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import AddBookListingForm from './components/AddBookListingForm'
 import Link from 'next/link'
@@ -15,18 +14,20 @@ export default function AddBookListingPage() {
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
 
+	const isSeller =
+		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
+		} else if (hasHydrated && isLoggedIn && !isSeller) {
+			// P6 Fix: Guide non-sellers to become sellers instead of 404
+			router.push(routes.seller.onboarding)
 		}
-	}, [hasHydrated, isLoggedIn, router])
+	}, [hasHydrated, isLoggedIn, isSeller, router])
 
-	if (!hasHydrated) return <Loading />
-
-	// Only sellers can add listings
-	if (!user || !isLoggedIn || (user.accountType !== 'CASUAL_SELLER' && user.accountType !== 'PRO_SELLER')) {
-		return <NotFoundPage />
-	}
+	// Show loading during hydration or redirect
+	if (!hasHydrated || !isSeller) return <Loading />
 
 	return (
 		<div className='container max-w-4xl mx-auto py-8 px-4'>

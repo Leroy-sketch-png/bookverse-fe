@@ -587,10 +587,10 @@ export default function AddBookListingForm() {
 										<FormDescription className='flex items-center gap-1.5 text-blue-600'>
 											<TrendingUp className='h-3.5 w-3.5' />
 											<span>
-												Market range: ${priceStats.minPrice.toFixed(2)} – ${priceStats.maxPrice.toFixed(2)}
+												Market range: ₫{priceStats.minPrice.toLocaleString('vi-VN')} – ₫{priceStats.maxPrice.toLocaleString('vi-VN')}
 												{priceStats.totalListings > 1 && (
 													<span className='text-muted-foreground ml-1'>
-														(avg ${priceStats.avgPrice.toFixed(2)} from {priceStats.totalListings} listings)
+														(avg ₫{priceStats.avgPrice.toLocaleString('vi-VN')} from {priceStats.totalListings} listings)
 													</span>
 												)}
 											</span>

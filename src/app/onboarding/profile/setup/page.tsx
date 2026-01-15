@@ -1,14 +1,16 @@
 'use client'
-import NotFoundPage from '@/app/not-found'
 import Logo from '@/components/Logo'
 import Loading from '@/components/ui/loading'
+import routes from '@/configs/routes'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useAuthStore, useUserStore } from '@/store'
+import { useRouter } from 'next/navigation'
 import { Suspense, useEffect, useState } from 'react'
 import RightImage from './components/RightImage'
 import SetupProfileForm from './components/SetupProfileForm'
 
 const ProfileSetupContent = () => {
+	const router = useRouter()
 	const [accessToken, setAccessToken] = useState<string | null>(null)
 	const { isLoggedIn, hasHydrated } = useAuthStore()
 	const { user } = useUserStore()
@@ -18,11 +20,22 @@ const ProfileSetupContent = () => {
 		setAccessToken(storedAccessToken ?? '')
 	}, [])
 
-	if (!hasHydrated || accessToken === null) {
+	// Redirect users who shouldn't be here (not logged in, or already have profile)
+	useEffect(() => {
+		if (hasHydrated && accessToken !== null) {
+			if (!isLoggedIn || !accessToken.trim()) {
+				router.replace(routes.logIn)
+			} else if (user) {
+				// Already has profile, go to dashboard
+				router.replace(routes.dashboard)
+			}
+		}
+	}, [hasHydrated, isLoggedIn, accessToken, user, router])
+
+	// Show loading during hydration or redirect
+	if (!hasHydrated || accessToken === null || !isLoggedIn || !accessToken.trim() || user) {
 		return <Loading />
 	}
-
-	if (!(isLoggedIn && accessToken.trim() && !user)) return <NotFoundPage />
 
 	return (
 		<div className='flex lg:h-screen items-stretch justify-center'>

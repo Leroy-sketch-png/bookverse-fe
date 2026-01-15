@@ -135,7 +135,7 @@ export default function ReportsTab() {
 												<p className='text-xs text-stone mt-1'>
 													Filed on {format(new Date(dispute.createdAt), 'MMM d, yyyy')}
 													{dispute.disputedAmount && (
-														<> • Amount: ${dispute.disputedAmount.toFixed(2)}</>
+														<> • Amount: ₫{dispute.disputedAmount.toLocaleString('vi-VN')}</>
 													)}
 												</p>
 											</div>

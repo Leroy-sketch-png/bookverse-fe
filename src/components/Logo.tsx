@@ -34,7 +34,7 @@ export default function Logo({
 					)}
 				>
 					<span className='font-extrabold text-lg leading-[1]'>BookVerse</span>
-					<span className='font-semibold text-sm leading-[1]'>Hub</span>
+					<span className='font-medium text-xs leading-[1] text-walnut'>Marketplace</span>
 				</div>
 			)}
 		</Link>

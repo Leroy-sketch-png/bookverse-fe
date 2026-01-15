@@ -4,11 +4,11 @@ import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect, use } from 'react'
 import Loading from '@/components/ui/loading'
-import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import EditBookListingForm from './components/EditBookListingForm'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import { toast } from 'react-toastify'
 
 export default function EditListingPage({
 	params,
@@ -20,17 +20,27 @@ export default function EditListingPage({
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
 
+	// Redirect unauthenticated users to login
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
 		}
 	}, [hasHydrated, isLoggedIn, router])
 
-	if (!hasHydrated) return <Loading />
+	// Redirect non-sellers to become-seller onboarding
+	useEffect(() => {
+		if (hasHydrated && user && user.accountType === 'BUYER') {
+			toast.info('Become a seller to manage listings')
+			router.replace(routes.seller.onboarding)
+		}
+	}, [hasHydrated, user, router])
 
-	// Only sellers can edit listings
-	if (!user || !isLoggedIn || (user.accountType !== 'CASUAL_SELLER' && user.accountType !== 'PRO_SELLER')) {
-		return <NotFoundPage />
+	// Show loading during hydration or redirect
+	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
+
+	// Loading during redirect for buyers
+	if (user.accountType === 'BUYER') {
+		return <Loading />
 	}
 
 	return (

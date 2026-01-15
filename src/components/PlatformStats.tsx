@@ -1,6 +1,6 @@
 'use client'
 
-import { BookOpen, Users, ShoppingBag, Star, TrendingUp } from 'lucide-react'
+import { BookOpen, Users, ShoppingBag, Star, TrendingUp, Shield, Truck, MessageCircle } from 'lucide-react'
 import { usePublicStats } from '@/hooks/use-public-stats'
 import { designTokens } from '@/lib/design-tokens'
 
@@ -32,7 +32,7 @@ export default function PlatformStats() {
 		{
 			icon: Users,
 			value: stats.totalSellers,
-			label: 'Verified Sellers',
+			label: 'Active Sellers',
 			color: designTokens.colors.navy,
 		},
 		{
@@ -113,10 +113,10 @@ export default function PlatformStats() {
 					borderColor: designTokens.colors.border.light
 				}}
 			>
-				<TrustBadge icon='🔒' label='Secure Payments' />
-				<TrustBadge icon='✓' label='Verified Sellers' />
-				<TrustBadge icon='🚚' label='Fast Shipping' />
-				<TrustBadge icon='💬' label='24/7 Support' />
+				<TrustBadge icon={<Shield className='w-4 h-4' />} label='Secure Payments' />
+				<TrustBadge icon={<Users className='w-4 h-4' />} label='Active Sellers' />
+				<TrustBadge icon={<Truck className='w-4 h-4' />} label='Fast Shipping' />
+				<TrustBadge icon={<MessageCircle className='w-4 h-4' />} label='Community Support' />
 			</div>
 		</section>
 	)
@@ -181,13 +181,13 @@ function StatCard({ icon: Icon, value, label, color, isRating }: StatCardProps) 
 	)
 }
 
-function TrustBadge({ icon, label }: { icon: string; label: string }) {
+function TrustBadge({ icon, label }: { icon: React.ReactNode; label: string }) {
 	return (
 		<div 
 			className='flex items-center gap-2 text-sm'
 			style={{ color: designTokens.colors.text.secondary }}
 		>
-			<span className='text-lg'>{icon}</span>
+			<span style={{ color: designTokens.colors.burgundy }}>{icon}</span>
 			<span className='font-medium hidden sm:inline'>{label}</span>
 		</div>
 	)

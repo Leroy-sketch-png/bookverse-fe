@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import SellerAnalyticsClient from './components/SellerAnalyticsClient'
 import Loading from '@/components/ui/loading'
-import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 
 /**
@@ -17,28 +16,27 @@ import routes from '@/configs/routes'
  * If a user manipulates localStorage to fake seller access, they will see the UI
  * but all API calls will fail with 403 Forbidden.
  * 
- * This pattern is standard for SPAs - client-side checks improve UX, server-side
- * checks provide actual security.
+ * P6 Fix: Redirect non-sellers to onboarding instead of showing hostile 404.
  */
 function SellerDashboardContent() {
 	const { user } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
 
+	const isSeller =
+		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
+		} else if (hasHydrated && isLoggedIn && !isSeller) {
+			// P6 Fix: Guide non-sellers to become sellers instead of 404
+			router.push(routes.seller.onboarding)
 		}
-	}, [hasHydrated, isLoggedIn, router])
+	}, [hasHydrated, isLoggedIn, isSeller, router])
 
-	if (!hasHydrated) return <Loading />
-
-	// UX gate: Show 404 for non-sellers (actual security is backend @PreAuthorize)
-	const isSeller =
-		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
-	if (!user || !isLoggedIn || !isSeller) {
-		return <NotFoundPage />
-	}
+	// Show loading during hydration or redirect
+	if (!hasHydrated || !isLoggedIn || !isSeller) return <Loading />
 
 	return <SellerAnalyticsClient />
 }

@@ -3,7 +3,9 @@ import lottieAnimations from '@/assets/lottie-animations'
 import Logo from '@/components/Logo'
 import LottieAnimation from '@/components/LottieAnimation'
 import { Button } from '@/components/ui/button'
-import { ArrowLeft } from 'lucide-react'
+import routes from '@/configs/routes'
+import { ArrowLeft, Home } from 'lucide-react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 export default function NotFoundPage() {
@@ -16,6 +18,15 @@ export default function NotFoundPage() {
 		return 600
 	}
 	const router = useRouter()
+
+	// Safe back navigation with fallback
+	const handleGoBack = () => {
+		if (typeof window !== 'undefined' && window.history.length > 2) {
+			router.back()
+		} else {
+			router.push(routes.dashboard)
+		}
+	}
 
 	return (
 		<div className='relative min-h-screen flex flex-col p-6'>
@@ -33,22 +44,31 @@ export default function NotFoundPage() {
 						Whoops!
 					</p>
 					<p className='font-bold lg:text-3xl text-xl mt-2'>
-						Page not found 😓
+						Page not found
 					</p>
 					<p className='text-sm text-walnut mt-4 md:max-w-md'>
 						The page you&apos;re looking for doesn&apos;t exist, it may have
 						been deleted or moved to another URL.
 					</p>
-					<Button
-						onClick={() => router.back()}
-						className='w-fit rounded-full mt-8 group self-center md:self-start cursor-pointer'
-					>
-						<ArrowLeft
-							className='h-4 mr-2 ml-2 transition-all 
-                        group-hover:ml-0 group-hover:mr-4 ease-out'
-						/>
-						Go Back
-					</Button>
+					<div className='flex items-center gap-3 mt-8'>
+						<Button
+							onClick={handleGoBack}
+							variant='outline'
+							className='rounded-full group cursor-pointer'
+						>
+							<ArrowLeft
+								className='h-4 mr-2 transition-all 
+                        group-hover:mr-3 ease-out'
+							/>
+							Go Back
+						</Button>
+						<Button asChild className='rounded-full'>
+							<Link href={routes.dashboard}>
+								<Home className='h-4 mr-2' />
+								Go Home
+							</Link>
+						</Button>
+					</div>
 				</div>
 
 				<div className='flex justify-center select-none order-1 md:order-2'>

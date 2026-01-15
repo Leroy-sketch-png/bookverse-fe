@@ -57,7 +57,7 @@ const LandingPage = () => {
 								className='text-sm font-semibold text-burgundy 
 							uppercase tracking-wider'
 							>
-								Welcome to BookVerse Hub
+								Welcome to BookVerse
 							</span>
 						</div>
 
@@ -70,13 +70,13 @@ const LandingPage = () => {
 		bg-clip-text text-transparent'
 							>
 								<Typewriter
-									words={['Reading Universe']}
+									words={['Book Marketplace', 'Reading Journey', 'Literary Haven']}
 									loop={true}
 									cursor
 									cursorStyle='|'
 									typeSpeed={80}
 									deleteSpeed={40}
-									delaySpeed={1500}
+									delaySpeed={2000}
 								/>
 							</span>
 						</h1>

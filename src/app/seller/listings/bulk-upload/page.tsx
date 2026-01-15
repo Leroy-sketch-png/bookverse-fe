@@ -4,29 +4,61 @@ import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import Loading from '@/components/ui/loading'
-import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import BulkUploadForm from './components/BulkUploadForm'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Crown, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import ProBadge from '@/components/ProBadge'
+import { Button } from '@/components/ui/button'
 
 export default function BulkUploadPage() {
 	const { user } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
 
+	const isPro = user?.accountType === 'PRO_SELLER'
+	const isSeller =
+		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
+		} else if (hasHydrated && isLoggedIn && !isSeller) {
+			// P6 Fix: Guide non-sellers to become sellers
+			router.push(routes.seller.onboarding)
 		}
-	}, [hasHydrated, isLoggedIn, router])
+	}, [hasHydrated, isLoggedIn, isSeller, router])
 
-	if (!hasHydrated) return <Loading />
+	if (!hasHydrated || !isSeller) return <Loading />
 
-	// Only PRO sellers can access bulk upload
-	if (!user || !isLoggedIn || user.accountType !== 'PRO_SELLER') {
-		return <NotFoundPage />
+	// P6 Fix: Show helpful PRO upgrade CTA instead of hostile 404
+	if (!isPro) {
+		return (
+			<div className='min-h-screen bg-muted/30 py-16 px-4'>
+				<div className='max-w-2xl mx-auto text-center'>
+					<div className='w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-6'>
+						<Crown className='w-8 h-8 text-amber-600' />
+					</div>
+					<h1 className='text-3xl font-bold mb-4'>PRO Feature</h1>
+					<p className='text-muted-foreground mb-8 max-w-md mx-auto'>
+						Bulk Upload is exclusively available for PRO sellers. Upload up to 100 books at once with CSV import.
+					</p>
+					<div className='flex flex-col sm:flex-row gap-3 justify-center'>
+						<Link href={routes.seller.upgradeToPro}>
+							<Button size='lg' className='gap-2'>
+								<Sparkles className='w-4 h-4' />
+								Upgrade to PRO
+							</Button>
+						</Link>
+						<Link href={routes.seller.listings}>
+							<Button variant='outline' size='lg'>
+								Back to Products
+							</Button>
+						</Link>
+					</div>
+				</div>
+			</div>
+		)
 	}
 
 	return (

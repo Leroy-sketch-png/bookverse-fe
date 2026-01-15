@@ -61,11 +61,11 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 
 	const cleanPathname = (pathname || '/').split('?')[0]
 
-	// Hàm kiểm tra active menu
+	// Check if menu item is active
 	const isActive = (menuPath: string, exact = false) => {
 		if (!cleanPathname) return false
 		if (exact) return cleanPathname === menuPath
-		// active nếu menuPath là prefix của URL
+		// Active if menuPath is a prefix of current URL
 		return (
 			cleanPathname === menuPath || cleanPathname.startsWith(menuPath + '/')
 		)
@@ -77,7 +77,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			icon: HomeIcon,
 			href: '/home/dashboard',
 			activeColor: 'text-burgundy',
-			exact: true, // chỉ active khi đúng /home/dashboard
+			exact: true, // Only active when exactly at /home/dashboard
 			requiresAuth: false,
 			authAction: 'generic' as AuthRequiredAction,
 		},

@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { useQuickMood } from '@/hooks/use-mood'
 import { designTokens } from '@/lib/design-tokens'
-import { MOOD_PRESETS, MoodCategory, ReadingMood, MoodRecommendation } from '@/lib/@types/mood.type'
+import { MoodRecommendation } from '@/lib/@types/mood.type'
 import { Sparkles, RefreshCw, ChevronRight, Star, BookOpen, Coffee, Moon, Sun, Zap, Heart, Brain } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import routes from '@/configs/routes'
@@ -19,18 +19,6 @@ import routes from '@/configs/routes'
  * 
  * Literary aesthetic. Atmospheric. Almost magical.
  */
-
-// Mood icons mapped for visual richness
-const moodIcons: Record<string, React.ReactNode> = {
-	cozy: <Coffee className="w-5 h-5" />,
-	mysterious: <Moon className="w-5 h-5" />,
-	adventurous: <Zap className="w-5 h-5" />,
-	romantic: <Heart className="w-5 h-5" />,
-	intellectual: <Brain className="w-5 h-5" />,
-	melancholic: <Moon className="w-5 h-5" />,
-	inspiring: <Sun className="w-5 h-5" />,
-	relaxed: <Coffee className="w-5 h-5" />,
-}
 
 // Curated mood palette for visual variety
 const moodColors: Record<string, { bg: string; accent: string; text: string }> = {
@@ -131,7 +119,7 @@ const MoodBookCard = ({ book, index, moodColor }: { book: MoodRecommendation; in
 							className="font-bold text-sm"
 							style={{ color: moodColor.accent }}
 						>
-							${book.price.toFixed(2)}
+							₫{book.price.toLocaleString('vi-VN')}
 						</span>
 						<span 
 							className="text-xs px-2 py-0.5 rounded-full"

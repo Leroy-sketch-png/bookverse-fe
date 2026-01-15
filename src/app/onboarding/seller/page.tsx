@@ -4,7 +4,6 @@ import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import Loading from '@/components/ui/loading'
-import NotFoundPage from '@/app/not-found'
 import routes from '@/configs/routes'
 import SellerOnboardingForm from './components/SellerOnboardingForm'
 
@@ -13,6 +12,7 @@ export default function SellerOnboardingPage() {
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
 
+	// Redirect unauthenticated users to login
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
@@ -22,7 +22,7 @@ export default function SellerOnboardingPage() {
 	// Already a seller? Redirect to seller dashboard
 	useEffect(() => {
 		if (hasHydrated && user && (user.accountType === 'CASUAL_SELLER' || user.accountType === 'PRO_SELLER')) {
-			router.replace('/home/dashboard/seller')
+			router.replace(routes.seller.dashboard)
 		}
 	}, [hasHydrated, user, router])
 
@@ -36,12 +36,8 @@ export default function SellerOnboardingPage() {
 		}
 	}, [hasHydrated, user, router])
 
-	if (!hasHydrated) return <Loading />
-
-	// Must be logged in
-	if (!user || !isLoggedIn) {
-		return <NotFoundPage />
-	}
+	// Show loading during hydration or redirect
+	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
 
 	// Already a seller - show loading while redirecting
 	if (user.accountType === 'CASUAL_SELLER' || user.accountType === 'PRO_SELLER') {
