@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/configs/query-keys'
-import { addToCart, getCart, removeCartItem, updateCartItem, applyVoucher, removeVoucher } from '@/services/cart'
+import { addToCart, getCart, removeCartItem, updateCartItem, applyVoucher, removeVoucher, getAvailableVouchers } from '@/services/cart'
 import { AddToCartRequest, UpdateCartItemRequest } from '@/lib/@types'
 import { toast } from 'react-toastify'
 import { handleAxiosError } from '@/lib/utils'
@@ -9,6 +9,14 @@ export function useCart() {
 	return useQuery({
 		queryKey: queryKeys.cart,
 		queryFn: getCart,
+	})
+}
+
+export function useAvailableVouchers() {
+	return useQuery({
+		queryKey: ['vouchers', 'available'],
+		queryFn: getAvailableVouchers,
+		staleTime: 5 * 60 * 1000, // Cache for 5 minutes
 	})
 }
 

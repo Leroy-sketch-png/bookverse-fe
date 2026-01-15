@@ -38,3 +38,21 @@ export type BookLookupResponse = {
 	result: EnrichedBookResult
 	message: string
 }
+
+/**
+ * Market price statistics for a book.
+ * Used to show price suggestions when creating a listing.
+ */
+export type PriceStats = {
+	minPrice: number
+	maxPrice: number
+	avgPrice: number
+	totalListings: number
+	currency: string
+}
+
+export type PriceStatsResponse = {
+	code: number
+	result: PriceStats | null
+	message: string
+}

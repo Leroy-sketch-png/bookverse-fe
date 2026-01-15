@@ -21,6 +21,11 @@ import {
 import routes from '@/configs/routes'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { AnimatedCounter, AnimatedPercent } from '@/components/ui/animated-counter'
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { cn, formatCurrency } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { toast } from 'react-toastify'
@@ -223,9 +228,16 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 										{profile.displayName}
 									</h1>
 									{profile.isProSeller && (
-										<span className='inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-600 border border-amber-100'>
-											<ShieldCheck className='h-3.5 w-3.5' /> PRO Seller
-										</span>
+										<Tooltip>
+											<TooltipTrigger asChild>
+												<span className='inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-600 border border-amber-100 cursor-help'>
+													<ShieldCheck className='h-3.5 w-3.5' /> PRO Seller
+												</span>
+											</TooltipTrigger>
+											<TooltipContent className='max-w-xs text-center'>
+												Verified business with premium support and faster shipping
+											</TooltipContent>
+										</Tooltip>
 									)}
 									{profile.isVerified && (
 										<span className='inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-forest/10 text-forest border border-forest/20'>

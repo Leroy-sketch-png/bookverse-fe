@@ -13,11 +13,12 @@ import StatsOverview from './components/StatsOverview'
 import ProApplicationsTab from './components/ProApplicationsTab'
 import PayoutsTab from './components/PayoutsTab'
 import UsersTab from './components/UsersTab'
-import { LayoutDashboard, FileCheck, ArrowLeft, Wallet, Users } from 'lucide-react'
+import VouchersTab from './components/VouchersTab'
+import { LayoutDashboard, FileCheck, ArrowLeft, Wallet, Users, Ticket } from 'lucide-react'
 import Link from 'next/link'
 import { usePendingPayoutCount } from '@/hooks/use-admin'
 
-type AdminTab = 'overview' | 'pro-applications' | 'payouts' | 'users'
+type AdminTab = 'overview' | 'pro-applications' | 'payouts' | 'users' | 'vouchers'
 
 function AdminDashboardContent() {
 	const searchParams = useSearchParams()
@@ -68,6 +69,7 @@ function AdminDashboardContent() {
 			{ id: 'pro-applications', label: 'PRO Applications', icon: FileCheck },
 			{ id: 'payouts', label: 'Payouts', icon: Wallet, badge: pendingPayoutCount },
 			{ id: 'users', label: 'Users', icon: Users },
+			{ id: 'vouchers', label: 'Vouchers', icon: Ticket },
 		]
 
 	return (
@@ -145,6 +147,7 @@ function AdminDashboardContent() {
 				{activeTab === 'pro-applications' && <ProApplicationsTab />}
 				{activeTab === 'payouts' && <PayoutsTab />}
 				{activeTab === 'users' && <UsersTab />}
+				{activeTab === 'vouchers' && <VouchersTab />}
 			</div>
 		</div>
 	)

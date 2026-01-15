@@ -67,7 +67,16 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					onError={() => setImgError(true)}
 				/>
 
-				{/* Stock Badge - positioned to not overlap title */}
+				{/* Sold Out Badge */}
+				{listing.quantity === 0 && (
+					<div className='absolute inset-0 bg-black/40 z-10 flex items-center justify-center'>
+						<span className='bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg'>
+							SOLD OUT
+						</span>
+					</div>
+				)}
+
+				{/* Low Stock Badge - positioned to not overlap title */}
 				{listing.quantity <= 3 && listing.quantity > 0 && (
 					<span className='absolute top-2 left-2 z-10 bg-amber-500 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-sm'>
 						Only {listing.quantity} left

@@ -11,12 +11,14 @@ import {
 } from '@/components/ui/popover'
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { useAuthStore, useUserStore } from '@/store'
+import { useCart } from '@/hooks/use-cart'
 import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
 	Flag,
 	HeartIcon,
 	HomeIcon,
+	InboxIcon,
 	SearchIcon,
 	ShieldIcon,
 	ShoppingCartIcon,
@@ -36,9 +38,13 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	const pathname = usePathname()
 	const { isLoggedIn } = useAuthStore()
 	const { user } = useUserStore()
+	const { data: cart } = useCart()
 	const [searchText, setSearchText] = useState<string>('')
 	const [showAuthModal, setShowAuthModal] = useState(false)
 	const [authAction, setAuthAction] = useState<AuthRequiredAction>('generic')
+	
+	// Cart item count (0 if not logged in or no cart)
+	const cartItemCount = cart?.itemCount ?? 0
 	
 	// Prevent hydration mismatch from Radix components generating different IDs on server vs client
 	const [mounted, setMounted] = useState(false)
@@ -174,13 +180,12 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					<div className='items-center gap-3 lg:gap-4 hidden lg:flex'>
 						<SearchBar searchText={searchText} setSearchText={setSearchText} />
 						
-						{/* Notifications - only render Popover after mount to prevent hydration mismatch */}
+						{/* Notifications - honest empty state until real notification system exists */}
 						{mounted ? (
 							<Popover>
 								<PopoverTrigger asChild>
 									<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
 										<BellIcon className='text-walnut' size={22} />
-										<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
 									</button>
 								</PopoverTrigger>
 								<PopoverContent className='mr-4 w-80 p-4 shadow-xl border-linen'>
@@ -188,45 +193,36 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 										<h3 className='font-semibold text-charcoal'>
 											Notifications
 										</h3>
-										<span className='text-xs text-burgundy font-medium'>
-											3 new
-										</span>
 									</div>
-									<div className='space-y-3'>
-										<div className='p-3 bg-linen rounded-lg border border-stone/20'>
-											<p className='text-sm font-medium text-charcoal'>
-												New book recommendation
-											</p>
-											<p className='text-xs text-walnut mt-1'>
-												&apos;The Midnight Library&apos; matches your interests
-											</p>
-										</div>
-										<div className='p-3 rounded-lg border border-linen'>
-											<p className='text-sm font-medium text-charcoal'>
-												Reading goal achieved
-											</p>
-											<p className='text-xs text-walnut mt-1'>
-												You&apos;ve completed this week&apos;s reading target
-											</p>
-										</div>
+									<div className='flex flex-col items-center justify-center py-8 text-center'>
+										<InboxIcon className='text-walnut/40 mb-3' size={40} />
+										<p className='text-sm text-walnut'>
+											No notifications yet
+										</p>
+										<p className='text-xs text-walnut/60 mt-1'>
+											We&apos;ll notify you when something arrives
+										</p>
 									</div>
 									</PopoverContent>
 							</Popover>
 						) : (
 							<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
 								<BellIcon className='text-walnut' size={22} />
-								<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
 							</button>
 						)}
 
-						{/* Cart - protected for guests */}
+						{/* Cart - protected for guests, shows real item count */}
 						<Link
 							href='/home/cart'
 							onClick={handleCartClick}
 							className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'
 						>
 							<ShoppingCartIcon className='text-walnut' size={22} />
-							<span className='absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white'></span>
+							{cartItemCount > 0 && (
+								<span className='absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center bg-burgundy text-white text-xs font-medium rounded-full border-2 border-white px-1'>
+									{cartItemCount > 99 ? '99+' : cartItemCount}
+								</span>
+							)}
 						</Link>
 
 						{isLoggedIn ? <Profile user={user} /> : <LandingButtons />}

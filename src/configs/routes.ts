@@ -15,6 +15,9 @@ const routes = {
 	books: {
 		detail: (id: string) => `/books/${id}`,
 	},
+	listings: {
+		detail: (id: number | string) => `/listings/${id}`,
+	},
 	authors: {
 		list: '/authors',
 		detail: (id: number | string) => `/authors/${id}`,

@@ -32,9 +32,10 @@ import { useAddToCart } from '@/hooks/use-cart'
 import { useToggleWishlist, useWishlistStatus } from '@/hooks/use-wishlist'
 import { useAuthStore } from '@/store/authStore'
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
+import { ContactSellerModal } from '@/components/modals/ContactSellerModal'
 import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import { cn } from '@/lib/utils'
-import ListingReviews from '@/app/books/[id]/components/BookReviews'
+import ListingReviews from '@/app/(public)/books/[id]/components/BookReviews'
 
 interface ListingDetailClientProps {
 	listingId: number
@@ -77,6 +78,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 	const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0)
 	const [showAuthModal, setShowAuthModal] = useState(false)
 	const [authAction, setAuthAction] = useState<'cart' | 'wishlist'>('cart')
+	const [showContactModal, setShowContactModal] = useState(false)
 
 	const isInWishlist = wishlistStatus?.isWishlisted ?? false
 
@@ -316,7 +318,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 										</div>
 									</div>
 								</div>
-								<Button variant='outline' size='sm'>
+								<Button variant='outline' size='sm' onClick={() => setShowContactModal(true)}>
 									<MessageCircle className='w-4 h-4 mr-1' />
 									Contact
 								</Button>
@@ -461,6 +463,12 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 				open={showAuthModal}
 				onOpenChange={setShowAuthModal}
 				action={authAction}
+			/>
+			
+			<ContactSellerModal
+				open={showContactModal}
+				onOpenChange={setShowContactModal}
+				sellerName={listing?.seller?.name || 'Seller'}
 			/>
 		</>
 	)

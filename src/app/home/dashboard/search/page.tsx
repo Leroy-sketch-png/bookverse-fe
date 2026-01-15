@@ -78,6 +78,8 @@ function SearchPageContent() {
 	const { listings, meta, isLoading, isFetching } = useListings({
 		q: debouncedSearchText || undefined,
 		categoryId: selectedCategory,
+		// Pass condition filter to backend (supports single condition)
+		condition: selectedConditions.length === 1 ? selectedConditions[0].toUpperCase() : undefined,
 		...sortToParams(sortOption),
 		page: currentPage,
 		size: 20, // Standard page size for search results
@@ -86,11 +88,13 @@ function SearchPageContent() {
 	// Reset to page 1 when filters change
 	useEffect(() => {
 		setCurrentPage(1)
-	}, [debouncedSearchText, selectedCategory, sortOption])
+	}, [debouncedSearchText, selectedCategory, selectedConditions, sortOption])
 
-	// Client-side condition filter (conditions not in backend yet)
+	// Client-side filtering only for multiple conditions (backend supports single condition)
 	const filteredListings = useMemo(() => {
-		if (selectedConditions.length === 0) return listings
+		// If 0 or 1 condition selected, backend handles it
+		if (selectedConditions.length <= 1) return listings
+		// Multiple conditions: client-side filter (rare edge case)
 		return listings.filter(listing => selectedConditions.includes(listing.condition))
 	}, [listings, selectedConditions])
 

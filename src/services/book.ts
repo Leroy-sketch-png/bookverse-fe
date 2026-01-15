@@ -7,7 +7,7 @@
 
 import { apiEndpoints } from '@/configs/apis'
 import { api } from '@/lib/axios'
-import type { BookLookupResponse, EnrichedBookResult } from '@/lib/@types'
+import type { BookLookupResponse, EnrichedBookResult, PriceStats, PriceStatsResponse } from '@/lib/@types'
 
 /**
  * Lookup book by ISBN without creating in database.
@@ -19,5 +19,19 @@ import type { BookLookupResponse, EnrichedBookResult } from '@/lib/@types'
 export async function lookupBookByIsbn(isbn: string): Promise<EnrichedBookResult> {
 	const cleanIsbn = isbn.replace(/[\s-]/g, '') // Remove hyphens and spaces
 	const { data } = await api.get<BookLookupResponse>(apiEndpoints.book.lookupByIsbn(cleanIsbn))
+	return data.result
+}
+
+/**
+ * Get market price stats for a book by ISBN.
+ * Returns min/max/avg prices from active listings in our marketplace.
+ * Used to show price suggestions to sellers when creating a listing.
+ * 
+ * @param isbn ISBN-10 or ISBN-13 (hyphens allowed)
+ * @returns PriceStats or null if no listings exist
+ */
+export async function getBookPriceStats(isbn: string): Promise<PriceStats | null> {
+	const cleanIsbn = isbn.replace(/[\s-]/g, '')
+	const { data } = await api.get<PriceStatsResponse>(apiEndpoints.book.priceStats(cleanIsbn))
 	return data.result
 }

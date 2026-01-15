@@ -41,3 +41,18 @@ export const removeVoucher = async (): Promise<Cart> => {
 	const res = await api.patch<CartResponse>(apiEndpoints.cart.removeVoucher)
 	return res.data.result
 }
+
+export interface VoucherInfo {
+	id: number
+	code: string
+	discountType: 'PERCENTAGE' | 'FIXED_AMOUNT'
+	discountValue: number
+	minOrderValue: number | null
+	description: string | null
+	validTo: string
+}
+
+export const getAvailableVouchers = async (): Promise<VoucherInfo[]> => {
+	const res = await api.get<{ result: VoucherInfo[] }>(apiEndpoints.voucher.available)
+	return res.data.result
+}

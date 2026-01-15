@@ -8,6 +8,7 @@ import PlatformStats from '@/components/PlatformStats'
 import ForYouRecommendations from '@/components/ForYouRecommendations'
 import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
 import MoodPicks from '@/components/MoodPicks'
+import OnSaleSection from '@/components/OnSaleSection'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { useCategories } from '@/hooks/use-get-categories'
@@ -70,6 +71,9 @@ const HomePage = () => {
 
 			{/* 5. Mood Discovery — AI-powered atmospheric picks */}
 			<MoodPicks />
+			
+			{/* 5.5. On Sale — Listings with active promotions (only shows if items exist) */}
+			<OnSaleSection />
 
 			{/* 6. Continue Browsing (if has history) */}
 			{hasRecentlyViewed && (

@@ -37,6 +37,10 @@ export const apiEndpoints = {
 		applyVoucher: '/cart/voucher',
 		removeVoucher: '/cart/voucher',
 	},
+	voucher: {
+		available: '/vouchers/available',
+		getByCode: (code: string) => `/vouchers/${code}`,
+	},
 	category: {
 		getCategories: '/categories',
 		getTree: '/categories/tree',
@@ -56,6 +60,8 @@ export const apiEndpoints = {
 		getById: (id: number) => `/books/${id}`,
 		// ISBN lookup - returns enriched book data from OpenLibrary + Google Books (no DB write)
 		lookupByIsbn: (isbn: string) => `/books/lookup/${isbn}`,
+		// Price stats - returns min/max/avg prices from marketplace for price suggestions
+		priceStats: (isbn: string) => `/books/price-stats/${isbn}`,
 	},
 
 	// ─────────────────────────────────────────────────────────────────────────
@@ -84,6 +90,7 @@ export const apiEndpoints = {
 	listings: {
 		list: '/listings', // GET with filters: sortBy, status, page, size
 		get: (id: string) => `/listings/${id}`,
+		onSale: '/listings/on-sale', // GET listings with active promotions
 	},
 	wishlist: {
 		// Simple wishlist (add/remove listing directly)
@@ -94,7 +101,7 @@ export const apiEndpoints = {
 		count: '/wishlists/wishlist-count',
 	},
 	seller: {
-		register: '/user-profile/me/upgrade-to-seller',
+		register: '/me/upgrade-to-seller',
 		createListing: '/listings/simple',  // POST multipart form data for creating listings
 		listing: (id: number) => `/listings/${id}`,
 		sellerListings: '/seller/listings', // GET seller's own listings

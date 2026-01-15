@@ -18,9 +18,9 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 	const { id } = use(params)
 	const { author, loading: authorLoading, error } = useAuthor(id)
 	
-	// Get books by this author using search
+	// Get books by this author using authorId filter (not text search)
 	const { listings: books, isLoading: booksLoading } = useListings({
-		q: author?.name,
+		authorId: author?.id,
 		size: 20,
 	})
 
@@ -53,14 +53,14 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 	return (
 		<main className='min-h-screen bg-parchment'>
 			<div className='container mx-auto px-4 py-8'>
-				{/* Back Link */}
-				<Link
-					href={routes.authors.list}
+				{/* Back Link - uses browser history since /authors doesn't exist */}
+				<button
+					onClick={() => window.history.back()}
 					className='inline-flex items-center gap-2 text-walnut hover:text-charcoal mb-8'
 				>
 					<ArrowLeft className='w-4 h-4' />
-					All Authors
-				</Link>
+					Back
+				</button>
 
 				{/* Author Header */}
 				<div className='bg-white rounded shadow-literary p-8 mb-8'>

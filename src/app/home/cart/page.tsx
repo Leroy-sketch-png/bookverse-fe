@@ -14,7 +14,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import { useCart, useUpdateCartItem, useRemoveCartItem, useApplyVoucher, useRemoveVoucher } from '@/hooks/use-cart'
+import { useCart, useUpdateCartItem, useRemoveCartItem, useApplyVoucher, useRemoveVoucher, useAvailableVouchers } from '@/hooks/use-cart'
 import type { CartItem } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
 import { useAuthStore } from '@/store'
@@ -29,6 +29,7 @@ const CartPage = () => {
 	const removeCartItemMutation = useRemoveCartItem()
 	const applyVoucher = useApplyVoucher()
 	const removeVoucher = useRemoveVoucher()
+	const { data: availableVouchers } = useAvailableVouchers()
 
 	const [pendingUpdates, setPendingUpdates] = useState<Record<number, number>>({})
 	const [promoCode, setPromoCode] = useState('')
@@ -363,6 +364,29 @@ const CartPage = () => {
 												{applyVoucher.isPending ? 'Applying...' : 'Apply'}
 											</button>
 										</div>
+
+										{/* Available Vouchers */}
+										{availableVouchers && availableVouchers.length > 0 && (
+											<div className="mt-3">
+												<p className="text-xs text-stone mb-2">Available vouchers:</p>
+												<div className="flex flex-wrap gap-2">
+													{availableVouchers.map((v) => (
+														<button
+															key={v.id}
+															onClick={() => setPromoCode(v.code)}
+															className="text-xs px-2 py-1 bg-cream border border-stone/30 rounded-md hover:border-burgundy hover:text-burgundy transition-colors flex items-center gap-1"
+															title={v.description || `Min order: ${formatCurrency(v.minOrderValue)}`}
+														>
+															<TagIcon className="w-3 h-3" />
+															<span className="font-medium">{v.code}</span>
+															<span className="text-stone">
+																{v.discountType === 'PERCENTAGE' ? `${v.discountValue}% off` : `${formatCurrency(v.discountValue)} off`}
+															</span>
+														</button>
+													))}
+												</div>
+											</div>
+										)}
 									</div>
 								)}
 

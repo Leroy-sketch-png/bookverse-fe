@@ -25,6 +25,8 @@ export type GetListingsParams = {
 	bookId?: number
 	categoryId?: number
 	categorySlug?: string
+	authorId?: number // Filter by author ID
+	condition?: string // Filter by condition (NEW, LIKE_NEW, GOOD, ACCEPTABLE)
 	status?: ListingStatus
 	sortBy?: 'createdAt' | 'price' | 'viewCount' | 'soldCount' | 'publishedDate'
 	sortOrder?: 'asc' | 'desc'

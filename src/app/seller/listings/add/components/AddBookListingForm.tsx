@@ -17,29 +17,17 @@ import { ConditionSelector } from '@/components/ui/condition-selector'
 import { BookPreviewCard } from '@/components/ui/book-preview-card'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Upload, X, Save, Percent, Search, Loader2 } from 'lucide-react'
+import { Upload, X, Save, Percent, Search, Loader2, TrendingUp } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState, useRef, useMemo, useEffect, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useCreateBookListing } from '@/hooks/use-seller'
-import { useBookLookup } from '@/hooks/use-book-lookup'
+import { useBookLookup, useBookPriceStats } from '@/hooks/use-book-lookup'
+import { useCategories } from '@/hooks/use-get-categories'
 import { ListingStatus } from '@/lib/enums'
 import { useDebounce } from '@/hooks/use-debounce'
-
-const bookCategories = [
-	{ value: 'fiction', label: 'Fiction' },
-	{ value: 'non_fiction', label: 'Non-Fiction' },
-	{ value: 'science', label: 'Science' },
-	{ value: 'history', label: 'History' },
-	{ value: 'biography', label: 'Biography' },
-	{ value: 'self_help', label: 'Self-Help' },
-	{ value: 'technology', label: 'Technology' },
-	{ value: 'art', label: 'Art' },
-	{ value: 'children', label: 'Children' },
-	{ value: 'comics', label: 'Comics & Graphic Novels' },
-] as const
 
 const addBookListingSchema = z.object({
 	title: z
@@ -61,23 +49,9 @@ const addBookListingSchema = z.object({
 	condition: z.enum(['new', 'like_new', 'very_good', 'good', 'acceptable'], {
 		message: 'Please select the book condition',
 	}),
-	category: z.enum(
-		[
-			'fiction',
-			'non_fiction',
-			'science',
-			'history',
-			'biography',
-			'self_help',
-			'technology',
-			'art',
-			'children',
-			'comics',
-		],
-		{
-			message: 'Please select a category',
-		},
-	),
+	category: z
+		.string()
+		.min(1, 'Please select a category'),
 	price: z
 		.number()
 		.min(0.01, 'Price must be at least $0.01')
@@ -119,6 +93,7 @@ type AddBookListingFormData = z.infer<typeof addBookListingSchema>
 export default function AddBookListingForm() {
 	const router = useRouter()
 	const { mutate: createListing, isPending } = useCreateBookListing()
+	const { data: categories = [], isLoading: categoriesLoading } = useCategories()
 	const [imageFiles, setImageFiles] = useState<File[]>([])
 	const [imagePreviews, setImagePreviews] = useState<string[]>([])
 	const [isSavingDraft, setIsSavingDraft] = useState(false)
@@ -131,7 +106,7 @@ export default function AddBookListingForm() {
 			author: '',
 			isbn: '',
 			condition: 'good',
-			category: 'fiction',
+			category: '',
 			price: 0,
 			originalPrice: undefined,
 			stock: 1,
@@ -155,6 +130,9 @@ export default function AddBookListingForm() {
 		debouncedIsbn,
 		{ enabled: !hasAppliedLookup } // Don't re-lookup after applying
 	)
+	
+	// Fetch market price stats for the ISBN (for price suggestions)
+	const { data: priceStats } = useBookPriceStats(debouncedIsbn)
 
 	// Reset applied state when ISBN changes
 	useEffect(() => {
@@ -184,14 +162,14 @@ export default function AddBookListingForm() {
 			form.setValue('description', data.description.substring(0, 2000))
 		}
 		
-		// Map category if we have one
-		if (data.categories.length > 0) {
-			const validCategories = ['fiction', 'non_fiction', 'science', 'history', 'biography', 'self_help', 'technology', 'art', 'children', 'comics'] as const
+		// Map category if we have one — match against fetched categories
+		if (data.categories.length > 0 && categories.length > 0) {
+			const categorySlugs = categories.map(c => c.slug)
 			const matchedCategory = data.categories.find(cat => 
-				validCategories.includes(cat as typeof validCategories[number])
+				categorySlugs.includes(cat)
 			)
 			if (matchedCategory) {
-				form.setValue('category', matchedCategory as typeof validCategories[number])
+				form.setValue('category', matchedCategory)
 				// PRODUCT RULE: Category belongs to THE BOOK, not the seller
 				// Lock category when derived from authoritative source
 				setCategoryFromLookup(true)
@@ -200,7 +178,7 @@ export default function AddBookListingForm() {
 		
 		setHasAppliedLookup(true)
 		toast.success('Book data applied! Review and complete the remaining fields.')
-	}, [lookupResult, form])
+	}, [lookupResult, form, categories])
 
 	// Calculate discount percentage
 	const watchedPrice = form.watch('price')
@@ -503,14 +481,15 @@ export default function AddBookListingForm() {
 								<FormControl>
 									<select
 										{...field}
-										disabled={categoryFromLookup || isPending}
+										disabled={categoryFromLookup || isPending || categoriesLoading}
 										className={`w-full px-4 py-2 border border-border rounded-md bg-background transition-all focus:outline-none focus:ring-2 focus:ring-ring max-w-md ${
 											categoryFromLookup ? 'opacity-60 cursor-not-allowed' : ''
 										}`}
 									>
-										{bookCategories.map(cat => (
-											<option key={cat.value} value={cat.value}>
-												{cat.label}
+										<option value=''>Select a category...</option>
+										{categories.map(cat => (
+											<option key={cat.id} value={cat.slug}>
+												{cat.name}
 											</option>
 										))}
 									</select>
@@ -603,6 +582,20 @@ export default function AddBookListingForm() {
 											/>
 										</div>
 									</FormControl>
+									{/* Market Price Suggestion */}
+									{priceStats && (
+										<FormDescription className='flex items-center gap-1.5 text-blue-600'>
+											<TrendingUp className='h-3.5 w-3.5' />
+											<span>
+												Market range: ${priceStats.minPrice.toFixed(2)} – ${priceStats.maxPrice.toFixed(2)}
+												{priceStats.totalListings > 1 && (
+													<span className='text-muted-foreground ml-1'>
+														(avg ${priceStats.avgPrice.toFixed(2)} from {priceStats.totalListings} listings)
+													</span>
+												)}
+											</span>
+										</FormDescription>
+									)}
 									<FormMessage />
 								</FormItem>
 							)}

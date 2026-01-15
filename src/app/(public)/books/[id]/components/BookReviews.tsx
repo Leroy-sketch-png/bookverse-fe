@@ -288,8 +288,16 @@ export default function BookReviews({ listingId, sellerId }: ListingReviewsProps
 			{/* Reviews List */}
 			<div className='space-y-4'>
 				{reviews.length === 0 ? (
-					<div className='text-center py-12 text-muted-foreground'>
-						<p>No reviews yet for this listing.</p>
+					<div className='text-center py-16 px-4'>
+						<div className='w-16 h-16 mx-auto mb-4 rounded-full bg-linen flex items-center justify-center'>
+							<Star className='w-8 h-8 text-walnut' />
+						</div>
+						<h3 className='text-lg font-semibold text-charcoal mb-2'>
+							No reviews yet
+						</h3>
+						<p className='text-sm text-walnut max-w-sm mx-auto'>
+							Be the first to share your thoughts! Purchase this book and leave a review after delivery.
+						</p>
 					</div>
 				) : (
 					reviews.map((review: Review) => {

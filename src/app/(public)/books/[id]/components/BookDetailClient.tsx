@@ -1,7 +1,7 @@
 'use client'
 
 import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
-import RecommendedBooks from '@/app/books/[id]/components/RecommendedBooks'
+import RecommendedBooks from '@/app/(public)/books/[id]/components/RecommendedBooks'
 import routes from '@/configs/routes'
 import { useAddToCart } from '@/hooks/use-cart'
 import { useBookDetail } from '@/hooks/use-books'
