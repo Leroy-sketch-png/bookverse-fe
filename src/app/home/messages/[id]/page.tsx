@@ -34,6 +34,7 @@ import {
 	useSendMessage,
 	useMarkAsRead,
 } from '@/hooks/use-messaging'
+import { useWebSocket } from '@/hooks/use-websocket'
 import { useAuthStore } from '@/store'
 import routes from '@/configs/routes'
 import { formatCurrency } from '@/lib/utils'
@@ -53,14 +54,39 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 	const inputRef = useRef<HTMLInputElement>(null)
 
 	const [messageText, setMessageText] = useState('')
+	const [isOtherTyping, setIsOtherTyping] = useState(false)
 	const hasMarkedAsRead = useRef(false)
+	const typingTimeoutRef = useRef<NodeJS.Timeout>()
 	
 	const { data: conversation, isLoading, error } = useConversationDetail(
 		isValidId ? conversationId : 0,
 		{ enabled: isValidId }
 	)
-	const sendMessage = useSendMessage(conversationId)
+	const sendMessageMutation = useSendMessage(conversationId)
 	const { mutate: markAsReadMutate } = useMarkAsRead()
+
+	// WebSocket for real-time messaging
+	const { isConnected, sendMessage: wsSendMessage, sendTypingIndicator } = useWebSocket({
+		conversationId: isValidId ? conversationId : undefined,
+		onMessage: (message) => {
+			// Message will be added via query invalidation
+			// Scroll to bottom on new message
+			setTimeout(() => {
+				messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+			}, 100)
+		},
+		onTyping: (indicator) => {
+			// Show typing indicator from other user
+			if (indicator.userId !== parseInt(localStorage.getItem('userId') || '0', 10)) {
+				setIsOtherTyping(indicator.isTyping)
+				// Auto-hide after 3 seconds
+				if (indicator.isTyping) {
+					if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current)
+					typingTimeoutRef.current = setTimeout(() => setIsOtherTyping(false), 3000)
+				}
+			}
+		},
+	})
 
 	// Auth guard
 	useEffect(() => {
@@ -87,10 +113,23 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 		inputRef.current?.focus()
 	}, [])
 
-	const handleSend = () => {
-		if (!messageText.trim() || sendMessage.isPending) return
+	// Handle typing indicator debounce
+	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		setMessageText(e.target.value)
+		// Send typing indicator via WebSocket
+		if (isConnected && e.target.value.length > 0) {
+			sendTypingIndicator(true)
+		}
+	}
 
-		sendMessage.mutate(
+	const handleSend = () => {
+		if (!messageText.trim() || sendMessageMutation.isPending) return
+
+		// Stop typing indicator
+		sendTypingIndicator(false)
+
+		// Send via REST API (WebSocket broadcast happens on backend)
+		sendMessageMutation.mutate(
 			{ message: messageText.trim() },
 			{
 				onSuccess: () => {
@@ -211,24 +250,41 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 				</div>
 			</div>
 
+			{/* Typing Indicator */}
+			{isOtherTyping && (
+				<div className="border-t bg-muted/30 px-4 py-2">
+					<div className="mx-auto max-w-3xl">
+						<span className="text-sm text-muted-foreground italic">
+							{conversation?.otherParty.name} is typing...
+						</span>
+					</div>
+				</div>
+			)}
+
 			{/* Message Input */}
 			<div className="border-t bg-background p-4">
+				{/* Connection status indicator */}
+				{!isConnected && (
+					<div className="mx-auto mb-2 max-w-3xl text-center text-xs text-muted-foreground">
+						Connecting to real-time messaging...
+					</div>
+				)}
 				<div className="mx-auto flex max-w-3xl gap-2">
 					<Input
 						ref={inputRef}
 						value={messageText}
-						onChange={(e) => setMessageText(e.target.value)}
+						onChange={handleInputChange}
 						onKeyDown={handleKeyDown}
 						placeholder="Type a message..."
-						disabled={sendMessage.isPending}
+						disabled={sendMessageMutation.isPending}
 						className="flex-1"
 					/>
 					<Button
 						onClick={handleSend}
-						disabled={!messageText.trim() || sendMessage.isPending}
+						disabled={!messageText.trim() || sendMessageMutation.isPending}
 						size="icon"
 					>
-						{sendMessage.isPending ? (
+						{sendMessageMutation.isPending ? (
 							<Loader2 className="h-4 w-4 animate-spin" />
 						) : (
 							<Send className="h-4 w-4" />

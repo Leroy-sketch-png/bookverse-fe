@@ -1,36 +1,8 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
-import { Mail, Phone, MapPin, Check, Loader2 } from 'lucide-react'
-import { toast } from 'react-toastify'
+import { Mail, Phone, MapPin } from 'lucide-react'
 
 const ContactSection = () => {
-	const [email, setEmail] = useState('')
-	const [isSubmitting, setIsSubmitting] = useState(false)
-	const [isSubscribed, setIsSubscribed] = useState(false)
-
-	const handleSubscribe = async (e: FormEvent) => {
-		e.preventDefault()
-		
-		// Validate email format
-		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-		if (!emailRegex.test(email)) {
-			toast.error('Please enter a valid email address')
-			return
-		}
-
-		setIsSubmitting(true)
-		
-		// Simulate API call (replace with real endpoint when available)
-		// POST /api/newsletter/subscribe { email }
-		await new Promise(resolve => setTimeout(resolve, 800))
-		
-		setIsSubmitting(false)
-		setIsSubscribed(true)
-		toast.success('🎉 Welcome to BookVerse! Check your inbox for a confirmation.')
-		setEmail('')
-	}
-
 	return (
 		<section
 			id='contact'
@@ -45,53 +17,11 @@ const ContactSection = () => {
 				{/* Header */}
 				<div className='text-center mb-10'>
 					<h2 className='text-3xl md:text-4xl font-bold mb-2'>
-						Stay <span className='text-white/90'>Connected</span>
+						Get in <span className='text-white/90'>Touch</span>
 					</h2>
 					<p className='text-white/80 max-w-2xl mx-auto'>
-						Get weekly book recommendations, exclusive deals, and early access to new features.
+						Have questions? We&apos;d love to hear from you. Reach out through any of these channels.
 					</p>
-				</div>
-
-				{/* Newsletter Form */}
-				<div className='flex flex-col items-center justify-center gap-4 mb-10'>
-					{isSubscribed ? (
-						<div className='flex items-center gap-3 px-6 py-4 bg-white/20 rounded backdrop-blur-sm'>
-							<Check className='w-5 h-5 text-green-300' />
-							<span className='text-white font-medium'>
-								You&apos;re subscribed! Check your email.
-							</span>
-						</div>
-					) : (
-						<form onSubmit={handleSubscribe} className='flex flex-col sm:flex-row gap-3 w-full max-w-md'>
-							<input
-								type='email'
-								value={email}
-								onChange={(e) => setEmail(e.target.value)}
-								placeholder='Enter your email'
-								className='flex-1 px-4 py-3 rounded bg-white/10 border border-white/20 
-								text-white placeholder:text-white/50 focus:outline-none focus:border-white/50
-								transition-colors'
-								disabled={isSubmitting}
-								required
-							/>
-							<button
-								type='submit'
-								disabled={isSubmitting}
-								className='px-6 py-3 bg-white text-burgundy font-semibold rounded 
-								hover:bg-white/90 transition-colors disabled:opacity-70 flex items-center justify-center gap-2'
-							>
-								{isSubmitting ? (
-									<>
-										<Loader2 className='w-4 h-4 animate-spin' />
-										<span>Subscribing...</span>
-									</>
-								) : (
-									'Subscribe'
-								)}
-							</button>
-						</form>
-					)}
-					<p className='text-white/60 text-sm'>No spam, unsubscribe anytime.</p>
 				</div>
 
 				{/* Contact info */}
