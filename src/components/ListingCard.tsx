@@ -38,6 +38,10 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 	const discountPercent = hasDiscount 
 		? Math.round(((listing.originalPrice! - (listing.finalPrice ?? listing.price)) / listing.originalPrice!) * 100)
 		: 0
+	// P5 #153: Show absolute savings for more impact ("Save $15" > "-35%")
+	const savingsAmount = hasDiscount
+		? listing.originalPrice! - (listing.finalPrice ?? listing.price)
+		: 0
 
 	const conditionColors: Record<string, string> = {
 		NEW: 'bg-forest/10 text-forest',
@@ -73,9 +77,12 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					onError={() => setImgError(true)}
 				/>
 
-				{/* Discount Badge - top right */}
+				{/* Discount Badge - top right with savings amount */}
 				{hasDiscount && (
-					<span className='absolute top-2 right-2 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-0.5'>
+					<span 
+						className='absolute top-2 right-2 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-0.5'
+						title={`Save ${formatCurrency(savingsAmount)}`}
+					>
 						<Percent className='w-2.5 h-2.5' />
 						-{discountPercent}%
 					</span>

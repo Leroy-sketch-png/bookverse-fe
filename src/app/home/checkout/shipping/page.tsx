@@ -215,7 +215,7 @@ export default function ShippingPage() {
 				</Link>
 			</div>
 
-			<CheckoutSteps currentStep={1} />
+			<CheckoutSteps currentStep={1} expiresAt={session?.expiresAt} />
 
 			<div className='grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8'>
 				<div className='lg:col-span-2'>

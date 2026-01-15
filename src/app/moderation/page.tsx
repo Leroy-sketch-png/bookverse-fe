@@ -50,10 +50,10 @@ function ModerationDashboardContent() {
         }
     }, [hasHydrated, isLoggedIn, router])
 
-    // F3: Update URL when tab changes
+    // F3: Update URL when tab changes (P5 #174: use push for back button support)
     const handleTabChange = (tab: ModerationTab) => {
         setActiveTab(tab)
-        router.replace(`/moderation?tab=${tab}`, { scroll: false })
+        router.push(`/moderation?tab=${tab}`, { scroll: false })
     }
 
     if (!hasHydrated) return <Loading />

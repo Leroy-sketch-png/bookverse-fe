@@ -7,13 +7,15 @@ import AddressTab from './tabs/AddressTab'
 import WishlistTab from './tabs/WishlistTab'
 import SecureTab from '@/app/home/my-account/components/tabs/SecureTab'
 import ReportsTab from './tabs/ReportsTab'
+import SettingsTab from './tabs/SettingsTab'
 
 export default function MyAccountClient() {
 	const searchParams = useSearchParams()
 	const router = useRouter()
 	const tab = searchParams.get('tab')
 
-	const validTabs = ['profile', 'orders', 'addresses', 'wishlist', 'reports', 'security']
+	// P5 #172: Added 'settings' to valid tabs for buyer notification/privacy preferences
+	const validTabs = ['profile', 'orders', 'addresses', 'wishlist', 'settings', 'reports', 'security']
 	const isValid = validTabs.includes(tab ?? '')
 
 	useEffect(() => {
@@ -32,6 +34,7 @@ export default function MyAccountClient() {
 			{activeTab === 'orders' && <OrderHistory />}
 			{activeTab === 'addresses' && <AddressTab />}
 			{activeTab === 'wishlist' && <WishlistTab />}
+			{activeTab === 'settings' && <SettingsTab />}
 			{activeTab === 'reports' && <ReportsTab />}
 			{activeTab === 'security' && <SecureTab />}
 		</div>

@@ -1,7 +1,12 @@
 'use client'
 
-import { Mail, Phone, MapPin } from 'lucide-react'
+import { Mail } from 'lucide-react'
 
+/**
+ * P5 #124: Removed fake phone (555 prefix) and placeholder location.
+ * Real companies have real contact info or none at all.
+ * Email is kept as it's functional. Add phone/location when real info exists.
+ */
 const ContactSection = () => {
 	return (
 		<section
@@ -20,39 +25,24 @@ const ContactSection = () => {
 						Get in <span className='text-white/90'>Touch</span>
 					</h2>
 					<p className='text-white/80 max-w-2xl mx-auto'>
-						Have questions? We&apos;d love to hear from you. Reach out through any of these channels.
+						Have questions? We&apos;d love to hear from you. Reach out and we&apos;ll respond as soon as we can.
 					</p>
 				</div>
 
-				{/* Contact info */}
-				<div className='grid md:grid-cols-3 gap-6 text-white'>
+				{/* Contact info - P5 #124: Only show verified contact methods */}
+				<div className='flex justify-center'>
 					<div className='flex items-start gap-4'>
 						<div className='p-3 bg-white/20 rounded-lg'>
 							<Mail className='w-5 h-5 text-white' />
 						</div>
 						<div>
-							<h4 className='font-semibold'>Email</h4>
-							<p className='text-sm'>hello@bookverse.com</p>
-						</div>
-					</div>
-
-					<div className='flex items-start gap-4'>
-						<div className='p-3 bg-white/20 rounded-lg'>
-							<Phone className='w-5 h-5 text-white' />
-						</div>
-						<div>
-							<h4 className='font-semibold'>Phone</h4>
-							<p className='text-sm'>+1 (555) 123-4567</p>
-						</div>
-					</div>
-
-					<div className='flex items-start gap-4'>
-						<div className='p-3 bg-white/20 rounded-lg'>
-							<MapPin className='w-5 h-5 text-white' />
-						</div>
-						<div>
-							<h4 className='font-semibold'>Location</h4>
-							<p className='text-sm'>New York, USA</p>
+							<h4 className='font-semibold'>Email Us</h4>
+							<a 
+								href='mailto:hello@bookverse.com' 
+								className='text-sm hover:text-white/80 transition-colors'
+							>
+								hello@bookverse.com
+							</a>
 						</div>
 					</div>
 				</div>

@@ -25,6 +25,7 @@ import {
 	ShieldIcon,
 	ShoppingCartIcon,
 	StoreIcon,
+	User,
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -94,6 +95,19 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			requiresAuth: true, // Guests should see AuthRequiredModal
 			authAction: 'wishlist' as AuthRequiredAction,
 		},
+		// P5 #177: My Account now prominent in nav (was hidden in Profile dropdown, unfair vs Seller)
+		...(isLoggedIn
+			? [
+					{
+						name: 'Account',
+						icon: User,
+						href: '/home/my-account?tab=profile',
+						activeColor: 'text-burgundy',
+						requiresAuth: true,
+						authAction: 'generic' as AuthRequiredAction,
+					},
+				]
+			: []),
 		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 			? [
 					{
@@ -146,6 +160,15 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 		if (!isLoggedIn) {
 			e.preventDefault()
 			setAuthAction('cart')
+			setShowAuthModal(true)
+		}
+	}
+
+	// P5 #173: Handle messages click - show auth modal for guests (discoverability)
+	const handleMessagesClick = (e: React.MouseEvent) => {
+		if (!isLoggedIn) {
+			e.preventDefault()
+			setAuthAction('messages')
 			setShowAuthModal(true)
 		}
 	}
@@ -217,20 +240,19 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 							</button>
 						)}
 
-						{/* Messages - shows unread count badge */}
-						{isLoggedIn && (
-							<Link
-								href='/home/messages'
-								className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'
-							>
-								<MessageSquare className='text-walnut' size={22} />
-								{unreadMessagesCount > 0 && (
-									<span className='absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center bg-burgundy text-white text-xs font-medium rounded-full border-2 border-white px-1'>
-										{unreadMessagesCount > 99 ? '99+' : unreadMessagesCount}
-									</span>
-								)}
-							</Link>
-						)}
+						{/* Messages - P5 #173: Now visible to guests with auth modal (discoverability) */}
+						<Link
+							href='/home/messages'
+							onClick={handleMessagesClick}
+							className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'
+						>
+							<MessageSquare className='text-walnut' size={22} />
+							{isLoggedIn && unreadMessagesCount > 0 && (
+								<span className='absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center bg-burgundy text-white text-xs font-medium rounded-full border-2 border-white px-1'>
+									{unreadMessagesCount > 99 ? '99+' : unreadMessagesCount}
+								</span>
+							)}
+						</Link>
 
 						{/* Cart - protected for guests, shows real item count */}
 						<Link

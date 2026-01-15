@@ -1,9 +1,10 @@
 import React from 'react'
 import Link from 'next/link'
-import { FaFacebookF, FaTwitter, FaYoutube, FaInstagram } from 'react-icons/fa'
 
 /**
  * Footer link component - ALL links must work. No "Coming Soon" allowed.
+ * P5 #122: Removed dead social icons (no real accounts exist)
+ * P5 #122: Converted bottom links to proper <Link> components
  */
 const FooterLink = ({ children, href }: { children: React.ReactNode; href: string }) => (
 	<Link href={href} className='text-sm text-white/50 hover:text-white transition-colors'>
@@ -28,11 +29,12 @@ const Footer = () => {
 						<FooterLink href='/#about'>About Us</FooterLink>
 					</div>
 
-					{/* Customer Support */}
-					<div className='flex flex-col gap-3'>
-						<div className='font-oswald font-medium uppercase text-sm'>
-							Customer Support
-						</div>
+{/* Customer Support - P5 #180: Added Help Center link */}
+				<div className='flex flex-col gap-3'>
+					<div className='font-oswald font-medium uppercase text-sm'>
+						Customer Support
+					</div>
+					<FooterLink href='/policies/faq'>Help & FAQ</FooterLink>
 						<FooterLink href='/home/my-account'>My Orders</FooterLink>
 						<FooterLink href='/policies/shipping'>Shipping Policy</FooterLink>
 						<FooterLink href='/policies/returns'>Returns & Refunds</FooterLink>
@@ -51,22 +53,8 @@ const Footer = () => {
 				</div>
 				{/* LEFT END */}
 
-				{/* RIGHT START - Social Icons */}
-				<div className='flex gap-3 md:gap-4 justify-center lg:justify-start'>
-					<div className='w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/25 flex items-center justify-center text-black hover:bg-white/50 cursor-pointer transition-colors'>
-						<FaFacebookF size={18} className='md:w-5 md:h-5' />
-					</div>
-					<div className='w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/25 flex items-center justify-center text-black hover:bg-white/50 cursor-pointer transition-colors'>
-						<FaTwitter size={18} className='md:w-5 md:h-5' />
-					</div>
-					<div className='w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/25 flex items-center justify-center text-black hover:bg-white/50 cursor-pointer transition-colors'>
-						<FaYoutube size={18} className='md:w-5 md:h-5' />
-					</div>
-					<div className='w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/25 flex items-center justify-center text-black hover:bg-white/50 cursor-pointer transition-colors'>
-						<FaInstagram size={18} className='md:w-5 md:h-5' />
-					</div>
-				</div>
-				{/* RIGHT END */}
+				{/* Social icons removed - P5 #122: No real social accounts exist.
+				    Dead clickable buttons erode trust. Add back when real accounts are created. */}
 			</div>
 
 			<div className='w-full max-w-7xl px-5 md:px-8 lg:px-10 mx-auto flex justify-between mt-8 md:mt-10 lg:mt-12 flex-col md:flex-row gap-4 md:gap-0'>
@@ -76,20 +64,11 @@ const Footer = () => {
 				</div>
 				{/* LEFT END */}
 
-				{/* RIGHT START */}
+				{/* RIGHT START - P5 #122: Fixed dead links, now all go to real pages */}
 				<div className='flex gap-3 md:gap-5 text-center md:text-left flex-wrap justify-center md:justify-end'>
-					<div className='text-xs md:text-sm text-white/50 hover:text-white cursor-pointer transition-colors'>
-						Guides
-					</div>
-					<div className='text-xs md:text-sm text-white/50 hover:text-white cursor-pointer transition-colors'>
-						Terms of Sale
-					</div>
-					<div className='text-xs md:text-sm text-white/50 hover:text-white cursor-pointer transition-colors'>
-						Terms of Use
-					</div>
-					<div className='text-xs md:text-sm text-white/50 hover:text-white cursor-pointer transition-colors'>
-						Privacy Policy
-					</div>
+					<FooterLink href='/policies/shipping'>Shipping Guide</FooterLink>
+					<FooterLink href='/policies/terms'>Terms of Service</FooterLink>
+					<FooterLink href='/policies/privacy'>Privacy Policy</FooterLink>
 				</div>
 				{/* RIGHT END */}
 			</div>

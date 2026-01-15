@@ -52,8 +52,8 @@ function SearchPageContent() {
 
 	const { data: categories = [] } = useCategories()
 
-	// Debounce search text to avoid excessive API calls (P1 #14: 500ms is standard)
-	const debouncedSearchText = useDebounce(searchText, 500)
+	// P5 #165: Debounce 300ms for consistency with SearchBar autocomplete
+	const debouncedSearchText = useDebounce(searchText, 300)
 
 	// Read URL params on mount and when they change
 	useEffect(() => {

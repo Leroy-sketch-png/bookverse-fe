@@ -30,12 +30,12 @@ interface UseWebSocketReturn {
 
 export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketReturn {
 	const { conversationId, onMessage, onTyping, onError } = options
-	const { isLoggedIn, token } = useAuthStore()
+	const { isLoggedIn } = useAuthStore()
 	const queryClient = useQueryClient()
 	
 	const clientRef = useRef<Client | null>(null)
 	const [isConnected, setIsConnected] = useState(false)
-	const reconnectTimeoutRef = useRef<NodeJS.Timeout>()
+	const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 	const reconnectAttempts = useRef(0)
 	const maxReconnectAttempts = 5
 
@@ -43,6 +43,9 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 	 * Create and configure STOMP client
 	 */
 	const createClient = useCallback(() => {
+		// Token is stored in localStorage, not in AuthStore
+		const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null
+		
 		if (!isLoggedIn || !token) {
 			return null
 		}
@@ -148,7 +151,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 		}
 
 		return client
-	}, [isLoggedIn, token, conversationId, onMessage, onTyping, onError, queryClient])
+	}, [isLoggedIn, conversationId, onMessage, onTyping, onError, queryClient])
 
 	/**
 	 * Connect to WebSocket server
@@ -216,18 +219,18 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 
 	// Auto-connect when component mounts (if authenticated)
 	useEffect(() => {
-		if (isLoggedIn && token) {
+		if (isLoggedIn) {
 			connect()
 		}
 
 		return () => {
 			disconnect()
 		}
-	}, [isLoggedIn, token, connect, disconnect])
+	}, [isLoggedIn, connect, disconnect])
 
 	// Reconnect when conversation changes
 	useEffect(() => {
-		if (conversationId && isLoggedIn && token) {
+		if (conversationId && isLoggedIn) {
 			// Disconnect and reconnect to subscribe to new conversation
 			disconnect()
 			connect()

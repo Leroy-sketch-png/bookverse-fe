@@ -1,5 +1,9 @@
 import TrendingBooks from '@/components/TrendingBooks'
 
+/**
+ * P5 #161: Clarified "Trending" with specific time frame.
+ * "What people are looking at right now" → "Popular this week"
+ */
 const TrendingBookSection = () => {
 	return (
 		<section
@@ -8,9 +12,9 @@ const TrendingBookSection = () => {
             scroll-mt-24'
 		>
 			<div className='flex flex-col'>
-				<h2 className='text-xl font-bold'>Trending Books</h2>
+				<h2 className='text-xl font-bold'>Trending This Week</h2>
 				<p className='text-sm text-muted-foreground'>
-					What people are looking at right now
+					Most viewed books in the last 7 days
 				</p>
 			</div>
 

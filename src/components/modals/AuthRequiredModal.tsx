@@ -9,11 +9,12 @@ import {
 	DialogTitle,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { LogIn, UserPlus, ShoppingCart, Heart } from 'lucide-react'
+import { LogIn, UserPlus, ShoppingCart, Heart, MessageSquare } from 'lucide-react'
 import Link from 'next/link'
 import routes from '@/configs/routes'
 
-export type AuthRequiredAction = 'cart' | 'wishlist' | 'checkout' | 'review' | 'generic'
+// P5 #173: Added 'messages' action for guest discoverability
+export type AuthRequiredAction = 'cart' | 'wishlist' | 'checkout' | 'review' | 'messages' | 'generic'
 
 interface AuthRequiredModalProps {
 	open: boolean
@@ -43,6 +44,11 @@ const actionConfig: Record<AuthRequiredAction, { icon: React.ReactNode; title: s
 		icon: <UserPlus className='w-12 h-12 text-primary mx-auto mb-4' />,
 		title: 'Sign in to write a review',
 		description: 'Only verified buyers can write reviews. Sign in to share your experience.',
+	},
+	messages: {
+		icon: <MessageSquare className='w-12 h-12 text-navy mx-auto mb-4' />,
+		title: 'Sign in to message sellers',
+		description: 'Create an account or sign in to contact sellers and negotiate deals.',
 	},
 	generic: {
 		icon: <LogIn className='w-12 h-12 text-primary mx-auto mb-4' />,

@@ -1,3 +1,9 @@
+import { Library, Search, Zap, ShieldCheck } from 'lucide-react'
+
+/**
+ * P5 #123: Replaced emojis with Lucide icons for design system consistency.
+ * Design rule: NO emojis. Consistent icon library throughout app.
+ */
 const WhyChooseUs = () => {
 	return (
 		<div className='mt-16'>
@@ -7,7 +13,9 @@ const WhyChooseUs = () => {
 
 			<div className='grid sm:grid-cols-2 md:grid-cols-4 gap-6'>
 				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
-					<div className='text-3xl mb-3'>📚</div>
+					<div className='w-12 h-12 rounded-full bg-burgundy/10 flex items-center justify-center mx-auto mb-3'>
+						<Library className='w-6 h-6 text-burgundy' />
+					</div>
 					<p className='font-medium text-charcoal'>Vast Collection</p>
 					<p className='text-sm text-stone'>
 						Thousands of books across genres
@@ -15,19 +23,25 @@ const WhyChooseUs = () => {
 				</div>
 
 				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
-					<div className='text-3xl mb-3'>🔍</div>
+					<div className='w-12 h-12 rounded-full bg-forest/10 flex items-center justify-center mx-auto mb-3'>
+						<Search className='w-6 h-6 text-forest' />
+					</div>
 					<p className='font-medium text-charcoal'>Easy Discovery</p>
 					<p className='text-sm text-stone'>Browse by category and author</p>
 				</div>
 
 				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
-					<div className='text-3xl mb-3'>⚡</div>
+					<div className='w-12 h-12 rounded-full bg-navy/10 flex items-center justify-center mx-auto mb-3'>
+						<Zap className='w-6 h-6 text-navy' />
+					</div>
 					<p className='font-medium text-charcoal'>Fast & Smooth</p>
 					<p className='text-sm text-stone'>Seamless browsing experience</p>
 				</div>
 
 				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
-					<div className='text-3xl mb-3'>🔒</div>
+					<div className='w-12 h-12 rounded-full bg-copper/10 flex items-center justify-center mx-auto mb-3'>
+						<ShieldCheck className='w-6 h-6 text-copper' />
+					</div>
 					<p className='font-medium text-charcoal'>Secure Platform</p>
 					<p className='text-sm text-stone'>Safe and trusted checkout</p>
 				</div>

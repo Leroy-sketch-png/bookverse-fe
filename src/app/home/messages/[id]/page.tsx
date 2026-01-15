@@ -56,7 +56,7 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 	const [messageText, setMessageText] = useState('')
 	const [isOtherTyping, setIsOtherTyping] = useState(false)
 	const hasMarkedAsRead = useRef(false)
-	const typingTimeoutRef = useRef<NodeJS.Timeout>()
+	const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 	
 	const { data: conversation, isLoading, error } = useConversationDetail(
 		isValidId ? conversationId : 0,

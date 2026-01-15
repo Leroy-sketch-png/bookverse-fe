@@ -1,5 +1,10 @@
 import WhyChooseUs from '@/components/WhyChooseUs'
+import { BookOpen, Search, Heart } from 'lucide-react'
 
+/**
+ * P5 #123: Replaced emojis with Lucide icons for design system consistency.
+ * Design rule: NO emojis. Dashboard uses Lucide, landing should too.
+ */
 const AboutSection = () => {
 	return (
 		<section
@@ -29,22 +34,28 @@ const AboutSection = () => {
 						</p>
 					</div>
 
-					{/* Features */}
+					{/* Features - P5 #123: Now using Lucide icons */}
 					<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
 						<div className='bg-white p-5 rounded border border-linen'>
-							<div className='text-2xl mb-2'>📚</div>
+							<div className='w-10 h-10 rounded-lg bg-burgundy/10 flex items-center justify-center mb-2'>
+								<BookOpen className='w-5 h-5 text-burgundy' />
+							</div>
 							<p className='font-medium text-charcoal'>Smart Picks</p>
 							<p className='text-sm text-stone'>Books you&apos;ll love</p>
 						</div>
 
 						<div className='bg-white p-5 rounded border border-linen'>
-							<div className='text-2xl mb-2'>🔍</div>
+							<div className='w-10 h-10 rounded-lg bg-forest/10 flex items-center justify-center mb-2'>
+								<Search className='w-5 h-5 text-forest' />
+							</div>
 							<p className='font-medium text-charcoal'>Easy Search</p>
 							<p className='text-sm text-stone'>Find books fast</p>
 						</div>
 
 						<div className='bg-white p-5 rounded border border-linen'>
-							<div className='text-2xl mb-2'>❤️</div>
+							<div className='w-10 h-10 rounded-lg bg-copper/10 flex items-center justify-center mb-2'>
+								<Heart className='w-5 h-5 text-copper' />
+							</div>
 							<p className='font-medium text-charcoal'>For Book Lovers</p>
 							<p className='text-sm text-stone'>Built for readers</p>
 						</div>

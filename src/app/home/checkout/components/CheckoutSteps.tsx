@@ -2,9 +2,11 @@
 
 import { CheckCircleIcon } from 'lucide-react'
 import Link from 'next/link'
+import { SessionTimer } from './SessionTimer'
 
 interface CheckoutStepsProps {
 	currentStep: number
+	expiresAt?: string // P5 #155: Session expiration for countdown timer
 }
 
 const steps = [
@@ -13,13 +15,15 @@ const steps = [
 	{ id: 3, name: 'Confirmation', href: '/home/checkout/confirmation' },
 ]
 
-export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
+export default function CheckoutSteps({ currentStep, expiresAt }: CheckoutStepsProps) {
 	return (
 		<div className='mb-6 md:mb-8'>
 			<div className='flex justify-between items-center mb-4'>
 				<h1 className='text-2xl sm:text-3xl font-bold text-charcoal'>
 					Checkout
 				</h1>
+				{/* P5 #155: Show countdown timer when session has expiration */}
+				{expiresAt && <SessionTimer expiresAt={expiresAt} />}
 			</div>
 
 			<div className='bg-white rounded-lg shadow-sm p-4'>
