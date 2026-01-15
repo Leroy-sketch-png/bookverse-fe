@@ -1,15 +1,25 @@
 import React from 'react'
+import Link from 'next/link'
 import { FaFacebookF, FaTwitter, FaYoutube, FaInstagram } from 'react-icons/fa'
 
-const FooterLink = ({ children, comingSoon = false }: { children: React.ReactNode; comingSoon?: boolean }) => (
-	<div 
-		className={`font-oswald font-medium uppercase text-sm ${comingSoon ? 'text-white/50 cursor-not-allowed' : 'cursor-pointer hover:text-white/80'}`}
-		title={comingSoon ? 'Coming Soon' : undefined}
-	>
-		{children}
-		{comingSoon && <span className='ml-2 text-xs text-amber-400/80 normal-case'>(Soon)</span>}
-	</div>
-)
+const FooterLink = ({ children, comingSoon = false, href }: { children: React.ReactNode; comingSoon?: boolean; href?: string }) => {
+	if (href) {
+		return (
+			<Link href={href} className='text-sm text-white/50 hover:text-white transition-colors'>
+				{children}
+			</Link>
+		)
+	}
+	return (
+		<div 
+			className={`font-oswald font-medium uppercase text-sm ${comingSoon ? 'text-white/50 cursor-not-allowed' : 'cursor-pointer hover:text-white/80'}`}
+			title={comingSoon ? 'Coming Soon' : undefined}
+		>
+			{children}
+			{comingSoon && <span className='ml-2 text-xs text-amber-400/80 normal-case'>(Soon)</span>}
+		</div>
+	)
+}
 
 const Footer = () => {
 	return (
@@ -34,21 +44,11 @@ const Footer = () => {
 							<div className='font-oswald font-medium uppercase text-sm'>
 								Customer Support
 							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Order Status
-							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Shipping
-							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Returns & Refunds
-							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Payment Methods
-							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Contact Us
-							</div>
+							<FooterLink comingSoon>Order Status</FooterLink>
+							<FooterLink comingSoon>Shipping</FooterLink>
+							<FooterLink comingSoon>Returns & Refunds</FooterLink>
+							<FooterLink comingSoon>Payment Methods</FooterLink>
+							<FooterLink href='/#contact'>Contact Us</FooterLink>
 						</div>
 						{/* MENU END */}
 
@@ -57,18 +57,10 @@ const Footer = () => {
 							<div className='font-oswald font-medium uppercase text-sm'>
 								About BookVerse
 							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								News & Events
-							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Corporate Info
-							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Careers
-							</div>
-							<div className='text-sm text-white/50 hover:text-white cursor-pointer'>
-								Our Values
-							</div>
+							<FooterLink comingSoon>News & Events</FooterLink>
+							<FooterLink comingSoon>Corporate Info</FooterLink>
+							<FooterLink comingSoon>Careers</FooterLink>
+							<FooterLink href='/#about'>Our Values</FooterLink>
 						</div>
 						{/* MENU END */}
 					</div>

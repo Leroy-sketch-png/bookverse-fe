@@ -1,6 +1,6 @@
 'use client'
 
-import { Eye, ShoppingCart } from 'lucide-react'
+import { Eye, ShoppingCart, Percent } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
@@ -32,6 +32,12 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 	const coverImage = imgError
 		? DEFAULT_BOOK_COVER
 		: getListingCover(listing.photos, listing.book?.coverImage, listing.book?.title)
+
+	// Discount detection: originalPrice exists and is higher than current price
+	const hasDiscount = listing.originalPrice && listing.originalPrice > (listing.finalPrice ?? listing.price)
+	const discountPercent = hasDiscount 
+		? Math.round(((listing.originalPrice! - (listing.finalPrice ?? listing.price)) / listing.originalPrice!) * 100)
+		: 0
 
 	const conditionColors: Record<string, string> = {
 		NEW: 'bg-forest/10 text-forest',
@@ -66,6 +72,14 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					className='object-contain transition-transform duration-300 hover:scale-105'
 					onError={() => setImgError(true)}
 				/>
+
+				{/* Discount Badge - top right */}
+				{hasDiscount && (
+					<span className='absolute top-2 right-2 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-0.5'>
+						<Percent className='w-2.5 h-2.5' />
+						-{discountPercent}%
+					</span>
+				)}
 
 				{/* Sold Out Badge */}
 				{listing.quantity === 0 && (
@@ -126,10 +140,15 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 				</div>
 
 				{/* Price - anchored to bottom */}
-				<div className='mt-auto pt-2'>
+				<div className='mt-auto pt-2 flex items-baseline gap-2'>
 					<span className='text-lg font-bold text-burgundy'>
 						{formatCurrency(listing.finalPrice ?? listing.price)}
 					</span>
+					{hasDiscount && (
+						<span className='text-sm text-stone line-through'>
+							{formatCurrency(listing.originalPrice!)}
+						</span>
+					)}
 				</div>
 			</div>
 		</div>
