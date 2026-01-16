@@ -179,7 +179,7 @@ const PayoutsTab = () => {
 								<span>
 									<DialogTrigger asChild>
 										<Button
-											disabled={(balance?.availableForPayout ?? 0) < 10}
+										disabled={(balance?.availableForPayout ?? 0) < 100000}
 											className='gap-2'
 										>
 											<DollarSign className='w-4 h-4' />
@@ -188,9 +188,9 @@ const PayoutsTab = () => {
 									</DialogTrigger>
 								</span>
 							</TooltipTrigger>
-							{(balance?.availableForPayout ?? 0) < 10 && (
+							{(balance?.availableForPayout ?? 0) < 100000 && (
 								<TooltipContent>
-									<p>Minimum payout is $10.00. Your current balance: {formatCurrency(balance?.availableForPayout ?? 0)}</p>
+									<p>Minimum payout is ₫100,000. Your current balance: {formatCurrency(balance?.availableForPayout ?? 0)}</p>
 								</TooltipContent>
 							)}
 						</Tooltip>
@@ -199,7 +199,7 @@ const PayoutsTab = () => {
 						<DialogHeader>
 							<DialogTitle>Request Payout</DialogTitle>
 							<DialogDescription>
-								Enter the amount you wish to withdraw. Minimum payout is $10.00.
+								Enter the amount you wish to withdraw. Minimum payout is ₫100,000.
 							</DialogDescription>
 						</DialogHeader>
 
@@ -215,15 +215,15 @@ const PayoutsTab = () => {
 								<Label htmlFor='amount'>Payout Amount</Label>
 								<div className='relative'>
 									<span className='absolute left-3 top-1/2 -translate-y-1/2 text-stone'>
-										$
+										₫
 									</span>
 									<Input
 										id='amount'
 										type='number'
-										min='10'
+										min='100000'
 										max={balance?.availableForPayout ?? 0}
-										step='0.01'
-										placeholder='0.00'
+										step='1000'
+										placeholder='100000'
 										value={payoutAmount}
 										onChange={e => setPayoutAmount(e.target.value)}
 										className='pl-8'

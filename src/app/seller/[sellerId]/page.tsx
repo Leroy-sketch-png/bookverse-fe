@@ -11,7 +11,9 @@ async function getSellerForMetadata(sellerId: string) {
 	const baseUrl =
 		process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:8080/api'
 	try {
-		const res = await fetch(`${baseUrl}/sellers/${sellerId}/profile`, {
+		// API uses /seller/{sellerSlug}/profile (singular, matches PublicSellerController)
+		// sellerId here is actually the seller's username/slug from the URL
+		const res = await fetch(`${baseUrl}/seller/${sellerId}/profile`, {
 			next: { revalidate: 300 }, // Cache for 5 minutes
 		})
 		if (!res.ok) return null

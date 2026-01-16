@@ -1,10 +1,12 @@
 'use client'
 
-import { useState } from 'react'
-import { Bell, Eye, Mail, MessageSquare, ShoppingCart, Save, Check } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Bell, Eye, Mail, MessageSquare, ShoppingCart, Save, Check, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { toast } from 'react-toastify'
+import { updateProfile, getMe } from '@/services/users'
+import { handleAxiosError } from '@/lib/utils'
 
 /**
  * P5 #172: Settings tab for buyers.
@@ -48,7 +50,27 @@ export default function SettingsTab() {
 	const [notifications, setNotifications] = useState<NotificationSettings>(defaultNotifications)
 	const [privacy, setPrivacy] = useState<PrivacySettings>(defaultPrivacy)
 	const [isSaving, setIsSaving] = useState(false)
+	const [isLoading, setIsLoading] = useState(true)
 	const [hasChanges, setHasChanges] = useState(false)
+
+	// Load existing preferences on mount
+	useEffect(() => {
+		async function loadPreferences() {
+			try {
+				const { result } = await getMe()
+				if (result?.profile?.preferences) {
+					const saved = JSON.parse(result.profile.preferences)
+					if (saved.notifications) setNotifications(prev => ({ ...prev, ...saved.notifications }))
+					if (saved.privacy) setPrivacy(prev => ({ ...prev, ...saved.privacy }))
+				}
+			} catch {
+				// If preferences don't exist yet, use defaults
+			} finally {
+				setIsLoading(false)
+			}
+		}
+		loadPreferences()
+	}, [])
 
 	const handleNotificationChange = (key: keyof NotificationSettings, value: boolean) => {
 		setNotifications(prev => ({ ...prev, [key]: value }))
@@ -63,16 +85,24 @@ export default function SettingsTab() {
 	const handleSave = async () => {
 		setIsSaving(true)
 		try {
-			// TODO: API call to save settings
-			// await updateUserSettings({ notifications, privacy })
-			await new Promise(resolve => setTimeout(resolve, 500)) // Simulate API call
+			// Save preferences as JSON string in user profile
+			const preferencesJson = JSON.stringify({ notifications, privacy })
+			await updateProfile({ preferences: preferencesJson })
 			toast.success('Settings saved successfully')
 			setHasChanges(false)
-		} catch {
-			toast.error('Failed to save settings')
+		} catch (error) {
+			handleAxiosError(error)
 		} finally {
 			setIsSaving(false)
 		}
+	}
+
+	if (isLoading) {
+		return (
+			<div className='flex items-center justify-center py-12'>
+				<Loader2 className='w-6 h-6 animate-spin text-burgundy' />
+			</div>
+		)
 	}
 
 	return (

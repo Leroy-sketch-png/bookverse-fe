@@ -220,10 +220,7 @@ export default function PayoutsTab() {
 											<div className='flex items-center gap-2'>
 												<DollarSign className='w-4 h-4 text-green-400' />
 												<span className='text-lg font-bold text-white'>
-													{payout.amount.toLocaleString('en-US', {
-														minimumFractionDigits: 2,
-														maximumFractionDigits: 2,
-													})}
+													₫{payout.amount.toLocaleString('vi-VN')}
 												</span>
 											</div>
 										</td>
@@ -326,10 +323,7 @@ export default function PayoutsTab() {
 								<>
 									Are you sure you want to approve this payout of{' '}
 									<span className='font-bold text-green-400'>
-										${confirmAction.payout.amount.toLocaleString('en-US', {
-											minimumFractionDigits: 2,
-											maximumFractionDigits: 2,
-										})}
+										₫{confirmAction.payout.amount.toLocaleString('vi-VN')}
 									</span>{' '}
 									to <span className='font-medium text-white'>
 										{confirmAction.payout.sellerDisplayName || confirmAction.payout.sellerUsername}
@@ -342,10 +336,7 @@ export default function PayoutsTab() {
 									<p>
 										Are you sure you want to reject this payout request of{' '}
 										<span className='font-bold text-red-400'>
-											${confirmAction?.payout.amount.toLocaleString('en-US', {
-												minimumFractionDigits: 2,
-												maximumFractionDigits: 2,
-											})}
+												₫{confirmAction?.payout.amount.toLocaleString('vi-VN')}
 										</span>{' '}
 										from <span className='font-medium text-white'>
 											{confirmAction?.payout.sellerDisplayName || confirmAction?.payout.sellerUsername}
@@ -425,10 +416,7 @@ export default function PayoutsTab() {
 									<div className='flex items-center gap-4'>
 										<div className='text-center'>
 											<p className='text-lg font-bold text-slate-800'>
-												${payout.amount.toLocaleString('en-US', {
-													minimumFractionDigits: 2,
-													maximumFractionDigits: 2,
-												})}
+													₫{payout.amount.toLocaleString('vi-VN')}
 											</p>
 											<p className='text-xs text-slate-500 capitalize'>
 												{payout.method.replace('_', ' ')}

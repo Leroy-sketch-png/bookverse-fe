@@ -84,12 +84,12 @@ const editBookListingSchema = z.object({
 	),
 	price: z
 		.number()
-		.min(0.01, 'Price must be at least $0.01')
-		.max(10000, 'Price must be less than $10,000'),
+		.min(1000, 'Price must be at least ₫1,000')
+		.max(50000000, 'Price must be less than ₫50,000,000'),
 	originalPrice: z
 		.number()
 		.min(0, 'Original price cannot be negative')
-		.max(10000, 'Original price must be less than $10,000')
+		.max(50000000, 'Original price must be less than ₫50,000,000')
 		.optional(),
 	stock: z
 		.number()
@@ -525,17 +525,17 @@ export default function EditBookListingForm({
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel className='required'>
-										Selling Price (USD)
+										Selling Price (₫)
 									</FormLabel>
 									<FormControl>
 										<div className='relative'>
 											<span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
-												$
+												₫
 											</span>
 											<Input
 												type='number'
-												step='0.01'
-												placeholder='0.00'
+												step='1000'
+												placeholder='150000'
 												className='pl-7'
 												{...field}
 												onChange={e =>
@@ -558,12 +558,12 @@ export default function EditBookListingForm({
 									<FormControl>
 										<div className='relative'>
 											<span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
-												$
+												₫
 											</span>
 											<Input
 												type='number'
-												step='0.01'
-												placeholder='19.99'
+												step='1000'
+												placeholder='200000'
 												className='pl-7'
 												{...field}
 												value={field.value || ''}
