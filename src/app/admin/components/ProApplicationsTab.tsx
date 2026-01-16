@@ -22,7 +22,6 @@ import {
 	ChevronDown,
 	ChevronUp,
 	ExternalLink,
-	X,
 	Download,
 	FileImage,
 } from 'lucide-react'

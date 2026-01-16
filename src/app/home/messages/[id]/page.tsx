@@ -66,9 +66,9 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 	const { mutate: markAsReadMutate } = useMarkAsRead()
 
 	// WebSocket for real-time messaging
-	const { isConnected, sendMessage: wsSendMessage, sendTypingIndicator } = useWebSocket({
+	const { isConnected, sendTypingIndicator } = useWebSocket({
 		conversationId: isValidId ? conversationId : undefined,
-		onMessage: (message) => {
+		onMessage: () => {
 			// Message will be added via query invalidation
 			// Scroll to bottom on new message
 			setTimeout(() => {

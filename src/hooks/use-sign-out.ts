@@ -1,5 +1,4 @@
 import routes from '@/configs/routes'
-import { handleAxiosError } from '@/lib/utils'
 import { signOut } from '@/services'
 import { useAuthStore, useUserStore } from '@/store'
 import { useMutation, useQueryClient } from '@tanstack/react-query'

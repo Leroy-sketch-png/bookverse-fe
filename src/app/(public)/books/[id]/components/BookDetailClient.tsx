@@ -27,7 +27,7 @@ import {
 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter, usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { notFound } from 'next/navigation'
 import { useState, useEffect, useMemo } from 'react'
 import { useAuthStore } from '@/store'
@@ -47,9 +47,16 @@ const conditionLabels: Record<string, { label: string; color: string }> = {
 	ACCEPTABLE: { label: 'Acceptable', color: 'bg-orange-100 text-orange-700' },
 }
 
+// Condition ranking for sorting (NEW = 0, best condition)
+const conditionRank: Record<string, number> = {
+	NEW: 0,
+	LIKE_NEW: 1,
+	GOOD: 2,
+	ACCEPTABLE: 3,
+}
+
 const BookDetailClient = ({ id }: BookDetailClientProps) => {
 	const bookId = Number(id)
-	const router = useRouter()
 	const pathname = usePathname()
 	const { isLoggedIn } = useAuthStore()
 
@@ -67,14 +74,6 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 	const { listings: recommendedListings, loading: recommendedLoading } = useRecommendedBooks(true)
 	const { data: book, isLoading, isError } = useBookDetail(bookId)
 	const addToCart = useAddToCart()
-
-	// Condition ranking for sorting (NEW = 0, best condition)
-	const conditionRank: Record<string, number> = {
-		NEW: 0,
-		LIKE_NEW: 1,
-		GOOD: 2,
-		ACCEPTABLE: 3,
-	}
 
 	// Sort and filter listings
 	const sortedListings = useMemo(() => {
@@ -137,23 +136,6 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 		addToCart.mutate(
 			{ listingId: listing.id, quantity: 1 },
 			{
-				onSettled: () => setAddingListingId(null),
-			}
-		)
-	}
-
-	const handleBuyNow = (listing: ListingPreview) => {
-		if (!isLoggedIn) {
-			setAuthModalAction('cart')
-			setAuthModalOpen(true)
-			return
-		}
-
-		setAddingListingId(listing.id)
-		addToCart.mutate(
-			{ listingId: listing.id, quantity: 1 },
-			{
-				onSuccess: () => router.push('/home/checkout/shipping'),
 				onSettled: () => setAddingListingId(null),
 			}
 		)

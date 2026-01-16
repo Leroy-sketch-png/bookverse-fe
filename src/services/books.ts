@@ -1,10 +1,9 @@
 import { apiEndpoints } from '@/configs/apis'
 import {
-	Book,
 	BooksResult,
 	GetBooksParams,
-	ListingDetail,
 	BookDetail,
+	ListingDetail,
 	ApiResponse,
 } from '@/lib/@types'
 import { api } from '@/lib/axios'

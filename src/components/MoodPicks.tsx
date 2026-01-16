@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useQuickMood } from '@/hooks/use-mood'
 import { designTokens } from '@/lib/design-tokens'
 import { MoodRecommendation } from '@/lib/@types/mood.type'
-import { Sparkles, RefreshCw, ChevronRight, Star, BookOpen, Coffee, Moon, Sun, Zap, Heart, Brain } from 'lucide-react'
+import { Sparkles, RefreshCw, ChevronRight, Star, BookOpen, Coffee, Moon, Zap, Heart, Brain } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import routes from '@/configs/routes'
 

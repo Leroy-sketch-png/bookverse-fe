@@ -130,7 +130,7 @@ export default function EditBookListingForm({
 }) {
 	const router = useRouter()
 	const numericId = parseInt(listingId, 10)
-	const { data: listingData, isLoading, isError, error } = useGetBookListing(numericId)
+	const { data: listingData, isLoading, isError } = useGetBookListing(numericId)
 	const { mutate: updateListing, isPending } = useUpdateBookListing()
 	const [images, setImages] = useState<ImageFile[]>([])
 

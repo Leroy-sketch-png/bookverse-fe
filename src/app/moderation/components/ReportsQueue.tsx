@@ -19,7 +19,6 @@ import {
     ShoppingBag,
     Filter,
 } from 'lucide-react'
-import Loading from '@/components/ui/loading'
 import { formatDistanceToNow } from 'date-fns'
 import {
     AlertDialog,

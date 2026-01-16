@@ -54,12 +54,6 @@ const PopularBooks = () => {
 				modules={[Navigation, Autoplay]}
 				spaceBetween={20}
 				slidesPerView={1}
-				pagination={{
-					clickable: true,
-					bulletClass: 'swiper-pagination-bullet bg-linen opacity-70',
-					bulletActiveClass: 'bg-burgundy opacity-100',
-					el: '',
-				}}
 				onBeforeInit={swiper => {
 					if (typeof swiper.params.navigation !== 'boolean') {
 						// eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -79,6 +73,7 @@ const PopularBooks = () => {
 				autoplay={{
 					delay: 3500,
 					disableOnInteraction: false,
+					pauseOnMouseEnter: true,
 				}}
 				loop={books.length >= 5} // Only enable loop when we have enough slides
 				breakpoints={{

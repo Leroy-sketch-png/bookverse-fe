@@ -15,7 +15,6 @@ import type {
 	CreateConversationRequest,
 	SendMessageRequest,
 } from '@/lib/@types/messaging.type'
-import { toast } from 'react-toastify'
 import { handleAxiosError } from '@/lib/utils'
 import { useRouter } from 'next/navigation'
 

@@ -22,7 +22,7 @@ const MAX_RECENTLY_VIEWED = 12
 
 export const useRecentlyViewedStore = create<RecentlyViewedState>()(
 	persist(
-		(set, get) => ({
+		(set) => ({
 			books: [],
 
 			addBook: (book) => {

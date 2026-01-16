@@ -16,11 +16,8 @@ import {
     CheckCircle,
     XCircle,
     Eye,
-    ExternalLink,
-    ChevronDown,
     Filter,
 } from 'lucide-react'
-import Loading from '@/components/ui/loading'
 import { formatDistanceToNow } from 'date-fns'
 import { QueueSkeleton } from './QueueSkeleton'
 

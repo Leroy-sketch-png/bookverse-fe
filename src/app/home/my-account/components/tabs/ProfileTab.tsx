@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Edit3, User, Phone, MapPin, Loader2, Camera, Store, ArrowRight, Sparkles } from 'lucide-react'
+import { Edit3, User, Phone, MapPin, Loader2, Camera, Store, ArrowRight, Sparkles, Mail, AtSign } from 'lucide-react'
 import { useGetMe } from '@/hooks'
 import { useUpdateProfile, useUpdateAvatar } from '@/hooks/use-setup-profile'
 import { useState, useEffect, useRef } from 'react'
@@ -204,6 +204,33 @@ const ProfileTab = () => {
 			<Card className="border border-neutral-200 shadow-sm hover:shadow-md transition-shadow duration-300">
 				<CardContent className="p-6 md:p-8">
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+						{/* Email (Read-only) */}
+						<div className="flex flex-col gap-3">
+							<Label className="text-neutral-700 font-medium flex items-center gap-2">
+								<Mail className="w-4 h-4" />
+								Email
+							</Label>
+							<Input
+								value={userData?.email || ''}
+								className="bg-neutral-50 border-neutral-300 h-11 rounded-lg max-w-full md:max-w-md"
+								disabled
+							/>
+							<p className="text-xs text-neutral-500">Email cannot be changed</p>
+						</div>
+
+						{/* Username (Read-only) */}
+						<div className="flex flex-col gap-3">
+							<Label className="text-neutral-700 font-medium flex items-center gap-2">
+								<AtSign className="w-4 h-4" />
+								Username
+							</Label>
+							<Input
+								value={userData?.username || ''}
+								className="bg-neutral-50 border-neutral-300 h-11 rounded-lg max-w-full md:max-w-md"
+								disabled
+							/>
+						</div>
+
 						{/* Display Name */}
 						<div className="flex flex-col gap-3">
 							<Label className="text-neutral-700 font-medium flex items-center gap-2">

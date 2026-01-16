@@ -115,7 +115,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 		toggleWishlist(listingId, isInWishlist)
 	}
 
-	const photos = listing?.photos?.length 
+	const photos: string[] = listing?.photos?.length 
 		? listing.photos 
 		: [listing?.book?.coverImage ?? DEFAULT_BOOK_COVER]
 

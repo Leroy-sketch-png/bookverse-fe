@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
 import { ApplicationStatus } from '@/lib/@types'
 import {
-	AlertCircle,
 	CheckCircle2,
 	Clock,
 	FileSearch,

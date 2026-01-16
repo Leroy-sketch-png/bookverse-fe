@@ -59,7 +59,7 @@ const LoginForm = () => {
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		mutate(values, {
-			onSuccess: data => {
+			onSuccess: () => {
 				// Clear the pre-filled email from signup flow
 				clearEmailOtpVerified()
 				

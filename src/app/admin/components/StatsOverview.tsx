@@ -10,8 +10,6 @@ import {
 	TrendingUp,
 	TrendingDown,
 	Crown,
-	Store,
-	ShoppingBag,
 	Shield,
 	Scale,
 	UserCheck,

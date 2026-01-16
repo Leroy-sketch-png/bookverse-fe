@@ -23,10 +23,21 @@ import { useConversations } from '@/hooks/use-messaging'
 import { useAuthStore } from '@/store'
 import type { ConversationSummary } from '@/lib/@types/messaging.type'
 
+// Custom debounce hook for consistent 300ms pattern
+function useDebouncedValue<T>(value: T, delay: number = 300): T {
+	const [debouncedValue, setDebouncedValue] = useState(value)
+	useEffect(() => {
+		const timer = setTimeout(() => setDebouncedValue(value), delay)
+		return () => clearTimeout(timer)
+	}, [value, delay])
+	return debouncedValue
+}
+
 export default function MessagesPage() {
 	const router = useRouter()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const [searchQuery, setSearchQuery] = useState('')
+	const debouncedSearch = useDebouncedValue(searchQuery, 300)
 	const { data, isLoading, error } = useConversations(0)
 
 	// Auth guard - must be in useEffect to avoid render-time navigation
@@ -42,11 +53,12 @@ export default function MessagesPage() {
 	}
 
 	const conversations = data?.content || []
-	const filteredConversations = searchQuery
+	// Use debounced search for filtering (300ms delay for consistent pattern)
+	const filteredConversations = debouncedSearch
 		? conversations.filter((c) =>
-				c.otherParty.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-				c.listing?.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-				c.lastMessage?.preview.toLowerCase().includes(searchQuery.toLowerCase())
+				c.otherParty.name.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+				c.listing?.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+				c.lastMessage?.preview.toLowerCase().includes(debouncedSearch.toLowerCase())
 		  )
 		: conversations
 

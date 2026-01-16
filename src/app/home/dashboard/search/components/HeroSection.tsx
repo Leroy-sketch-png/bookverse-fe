@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Search, BookOpen, Star, Users, ShoppingBag } from 'lucide-react'
+import { Search, BookOpen, Star, Users } from 'lucide-react'
 import Image from 'next/image'
 import { usePublicStats } from '@/hooks/use-public-stats'
 

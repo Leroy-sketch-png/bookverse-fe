@@ -31,7 +31,6 @@ export default function CheckoutSteps({ currentStep, expiresAt }: CheckoutStepsP
 					{steps.map((step, index) => {
 						// P1 #17: Make completed steps clickable
 						const isCompleted = currentStep > step.id
-						const isCurrent = currentStep === step.id
 						const isClickable = isCompleted // Only completed steps are clickable
 
 						const StepContent = (

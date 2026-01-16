@@ -99,7 +99,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 			}
 
 			// Subscribe to user-specific notifications (unread updates)
-			client.subscribe('/user/queue/notifications', (frame: IMessage) => {
+			client.subscribe('/user/queue/notifications', () => {
 				try {
 					// Invalidate unread count when notification received
 					queryClient.invalidateQueries({ 

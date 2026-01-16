@@ -249,7 +249,7 @@ const ProductsTab = () => {
 	const handleBulkDelete = useCallback(() => {
 		const count = selectedIds.size
 		setDeleteConfirmation({ type: 'bulk', count })
-	}, [selectedIds, deleteListing, clearSelection])
+	}, [selectedIds.size])
 
 	// Export listings to CSV
 	const handleExportCSV = useCallback(() => {

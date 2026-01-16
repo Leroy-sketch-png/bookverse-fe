@@ -8,7 +8,7 @@ import routes from '@/configs/routes'
 import { useChangePassword } from '@/hooks'
 import { AuthChangePasswordRequest } from '@/lib/@types'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CheckCircle, Eye, EyeOff, Loader2, Lock, Shield } from 'lucide-react'
+import { CheckCircle, Eye, EyeOff, Loader2, Lock } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -62,7 +62,6 @@ const SecureTab = () => {
 	const [showCurrentPassword, setShowCurrentPassword] = useState(false)
 	const [showNewPassword, setShowNewPassword] = useState(false)
 	const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-	const [newPasswordValue, setNewPasswordValue] = useState('')
 
 	const { mutate: changePassword, isPending, isSuccess, reset: resetMutation } = useChangePassword()
 

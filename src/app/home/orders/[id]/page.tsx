@@ -248,7 +248,6 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 		// P1 Fix: Differentiate between 404 (not found) and 403 (forbidden)
 		const status = (error as { response?: { status?: number } })?.response?.status
 		const is403 = status === 403
-		const is404 = status === 404 || !order
 		
 		return (
 			<div className='container max-w-4xl mx-auto py-8 px-4'>
