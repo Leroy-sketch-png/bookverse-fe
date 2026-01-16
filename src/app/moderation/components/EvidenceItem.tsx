@@ -58,6 +58,7 @@ export default function EvidenceItem({ url, index, size = 'sm' }: EvidenceItemPr
                 rel='noopener noreferrer'
                 className={`${sizeClasses} bg-slate-700 rounded overflow-hidden hover:opacity-80 transition-opacity`}
             >
+                {/* eslint-disable-next-line @next/next/no-img-element -- Need onError handler for evidence fallback */}
                 <img
                     src={url}
                     alt={`Evidence ${index + 1}`}

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useQuickMood } from '@/hooks/use-mood'
 import { designTokens } from '@/lib/design-tokens'
 import { MoodRecommendation } from '@/lib/@types/mood.type'
@@ -57,10 +58,11 @@ const MoodBookCard = ({ book, index, moodColor }: { book: MoodRecommendation; in
 				{/* Book Cover */}
 				<div className="relative aspect-[2/3] overflow-hidden">
 					{book.coverUrl ? (
-						<img
+						<Image
 							src={book.coverUrl}
 							alt={book.title}
-							className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+							fill
+							className="object-cover transition-transform duration-500 group-hover:scale-105"
 						/>
 					) : (
 						<div 

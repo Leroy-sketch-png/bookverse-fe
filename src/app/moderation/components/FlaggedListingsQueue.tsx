@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { useFlaggedListings, useReviewFlaggedListing } from '@/hooks/use-moderation'
 import { formatCurrency } from '@/lib/utils'
 import type {
@@ -200,15 +201,16 @@ export default function FlaggedListingsQueue() {
                                     >
                                         <td className='px-4 py-4'>
                                             <div className='flex items-center gap-3'>
-                                                <div className='w-12 h-16 bg-slate-700 rounded overflow-hidden flex-shrink-0'>
+                                                <div className='w-12 h-16 bg-slate-700 rounded overflow-hidden flex-shrink-0 relative'>
                                                     {flag.listing.imageUrl ? (
-                                                        <img
+                                                        <Image
                                                             src={
                                                                 flag.listing
                                                                     .imageUrl
                                                             }
                                                             alt=''
-                                                            className='w-full h-full object-cover'
+                                                            fill
+                                                            className='object-cover'
                                                         />
                                                     ) : (
                                                         <div className='w-full h-full flex items-center justify-center'>
@@ -366,12 +368,13 @@ export default function FlaggedListingsQueue() {
                         <div className='p-6 space-y-6'>
                             {/* Listing Info */}
                             <div className='flex gap-4'>
-                                <div className='w-24 h-32 bg-slate-700 rounded overflow-hidden flex-shrink-0'>
+                                <div className='w-24 h-32 bg-slate-700 rounded overflow-hidden flex-shrink-0 relative'>
                                     {selectedListing.listing.imageUrl && (
-                                        <img
+                                        <Image
                                             src={selectedListing.listing.imageUrl}
                                             alt=''
-                                            className='w-full h-full object-cover'
+                                            fill
+                                            className='object-cover'
                                         />
                                     )}
                                 </div>
