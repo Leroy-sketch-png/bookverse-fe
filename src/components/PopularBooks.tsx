@@ -16,18 +16,8 @@ const PopularBooks = () => {
 	const { books, loading } = usePopularBooks(true)
 
 	return (
-		<section className='w-full relative md:mt-12 mt-6 md:mb-5 mb-16'>
-			<div className='flex md:items-end md:justify-between md:mb-6 mb-4 gap-4 md:flex-row flex-col'>
-				<div>
-					<h2 className='text-xl font-bold text-charcoal tracking-tight'>
-						Popular Picks
-					</h2>
-					<p className='mt-1 text-sm text-stone'>
-						Most loved and highly rated by readers
-					</p>
-				</div>
-			</div>
-
+		<div className='w-full relative'>
+			{/* Navigation arrows */}
 			<div
 				className='
 					absolute -bottom-10 z-10 flex items-center gap-2
@@ -37,6 +27,7 @@ const PopularBooks = () => {
 			>
 				<button
 					ref={prevRef}
+					aria-label='Previous books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
 					<ChevronLeft className='w-5 h-5 text-walnut' />
@@ -44,6 +35,7 @@ const PopularBooks = () => {
 
 				<button
 					ref={nextRef}
+					aria-label='Next books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
 					<ChevronRight className='w-5 h-5 text-walnut' />
@@ -97,7 +89,7 @@ const PopularBooks = () => {
 					))
 				)}
 			</Swiper>
-		</section>
+		</div>
 	)
 }
 

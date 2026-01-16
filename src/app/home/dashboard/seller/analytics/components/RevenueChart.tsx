@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Line } from 'react-chartjs-2'
+import { formatCurrency } from '@/lib/utils'
 import {
 	Chart as ChartJS,
 	CategoryScale,
@@ -94,7 +95,7 @@ export default function RevenueChart({
 						const value = context.parsed.y ?? 0
 						const index = context.dataIndex
 						const orders = revenueData?.data[index]?.orders || 0
-						return [`Revenue: ${value.toLocaleString()} đ`, `Orders: ${orders}`]
+						return [`Revenue: ${formatCurrency(value)}`, `Orders: ${orders}`]
 					},
 				},
 			},
@@ -123,11 +124,11 @@ export default function RevenueChart({
 					callback: (value: string | number) => {
 						const numValue = typeof value === 'string' ? parseFloat(value) : value
 						if (numValue >= 1000000) {
-							return `${(numValue / 1000000).toFixed(1)}M đ`
+							return `${(numValue / 1000000).toFixed(1)}M ₫`
 						} else if (numValue >= 1000) {
-							return `${(numValue / 1000).toFixed(0)}K đ`
+							return `${(numValue / 1000).toFixed(0)}K ₫`
 						}
-						return `${numValue} đ`
+						return `${numValue} ₫`
 					},
 				},
 			},
@@ -145,14 +146,14 @@ export default function RevenueChart({
 						<div className='mt-2 flex flex-wrap gap-4 text-sm text-muted-foreground'>
 							<span>
 								<strong className='text-foreground'>
-									{revenueData.summary.totalRevenue.toLocaleString()} đ
+									{formatCurrency(revenueData.summary.totalRevenue)}
 								</strong>{' '}
 								total
 							</span>
 							<span>•</span>
 							<span>
 								<strong className='text-foreground'>
-									{revenueData.summary.averageRevenue.toLocaleString()} đ
+									{formatCurrency(revenueData.summary.averageRevenue)}
 								</strong>{' '}
 								avg/day
 							</span>

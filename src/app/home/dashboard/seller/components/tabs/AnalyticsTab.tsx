@@ -137,7 +137,7 @@ const AnalyticsTab = () => {
 						<div>
 							<p className='text-sm text-muted-foreground'>Total Revenue</p>
 							<h3 className='text-xl font-semibold'>
-								${stats?.revenue?.total?.toLocaleString() || '0'}
+								{formatCurrency(stats?.revenue?.total || 0)}
 							</h3>
 						</div>
 						<div className='p-3 bg-green-100 dark:bg-green-900/30 rounded-lg'>
@@ -317,7 +317,7 @@ const AnalyticsTab = () => {
 										</p>
 									</div>
 									<p className='text-sm font-semibold'>
-										${product.revenue.toLocaleString()}
+										{formatCurrency(product.revenue)}
 									</p>
 								</div>
 							))

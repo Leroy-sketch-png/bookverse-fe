@@ -72,10 +72,10 @@ const HomePage = () => {
 			{/* 5. Mood Discovery — AI-powered atmospheric picks */}
 			<MoodPicks />
 			
-			{/* 5.5. On Sale — Listings with active promotions (only shows if items exist) */}
+			{/* 6. On Sale — Listings with active promotions (only shows if items exist) */}
 			<OnSaleSection />
 
-			{/* 6. Continue Browsing (if has history) */}
+			{/* 7. Continue Browsing (if has history) */}
 			{hasRecentlyViewed && (
 				<section>
 					<div className='flex items-center gap-3 mb-6'>
@@ -91,7 +91,7 @@ const HomePage = () => {
 				</section>
 			)}
 
-			{/* 4. Trending Now — Social proof */}
+			{/* 8. Trending Now — Social proof */}
 			<section>
 				<div className='flex items-center gap-3 mb-6'>
 					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.copper }} />
@@ -105,7 +105,7 @@ const HomePage = () => {
 				<TrendingBookSection />
 			</section>
 
-			{/* 5. Best Sellers — Trust signal */}
+			{/* 9. Best Sellers — Trust signal */}
 			<section>
 				<div className='flex items-center gap-3 mb-6'>
 					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.burgundy }} />
@@ -119,7 +119,7 @@ const HomePage = () => {
 				<PopularBooks />
 			</section>
 
-			{/* 6. New Releases — Freshness */}
+			{/* 10. New Releases — Freshness */}
 			<section>
 				<div className='flex items-center gap-3 mb-6'>
 					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.forest }} />
@@ -133,7 +133,7 @@ const HomePage = () => {
 				<NewReleasesSection />
 			</section>
 
-			{/* 7. Browse by Category — Elegant grid with icons */}
+			{/* 11. Browse by Category — Elegant grid with icons */}
 			<section>
 				<div className='flex items-center justify-between mb-6'>
 					<div className='flex items-center gap-3'>
@@ -216,7 +216,7 @@ const HomePage = () => {
 				)}
 			</section>
 
-			{/* 8. CTA for guests — Literary, not startup-speak */}
+			{/* 12. CTA for guests — Literary, not startup-speak */}
 			{!isLoggedIn && (
 				<section 
 					className='relative overflow-hidden rounded p-8 md:p-12 text-center'

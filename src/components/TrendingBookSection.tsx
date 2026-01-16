@@ -1,26 +1,13 @@
 import TrendingBooks from '@/components/TrendingBooks'
 
 /**
- * P5 #161: Clarified "Trending" with specific time frame.
- * "What people are looking at right now" → "Popular this week"
+ * TrendingBookSection — Wrapper for TrendingBooks carousel
+ * 
+ * NOTE: Header is controlled by the dashboard page wrapper, NOT here.
+ * This component just renders the carousel content.
  */
 const TrendingBookSection = () => {
-	return (
-		<section
-			id='trending'
-			className='px-4 md:px-6 flex flex-col md:gap-4 gap-3
-            scroll-mt-24'
-		>
-			<div className='flex flex-col'>
-				<h2 className='text-xl font-bold'>Trending This Week</h2>
-				<p className='text-sm text-muted-foreground'>
-					Most viewed books in the last 7 days
-				</p>
-			</div>
-
-			<TrendingBooks />
-		</section>
-	)
+	return <TrendingBooks />
 }
 
 export default TrendingBookSection

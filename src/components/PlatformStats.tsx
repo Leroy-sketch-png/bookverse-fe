@@ -51,7 +51,7 @@ export default function PlatformStats() {
 	]
 
 	return (
-		<section className='py-8'>
+		<section>
 			{/* Header */}
 			<div className='flex items-center justify-between mb-6'>
 				<div className='flex items-center gap-2'>
@@ -195,7 +195,7 @@ function TrustBadge({ icon, label }: { icon: React.ReactNode; label: string }) {
 
 function PlatformStatsSkeleton() {
 	return (
-		<section className='py-8'>
+		<section>
 			<div 
 				className='h-7 w-48 rounded-lg animate-pulse mb-6'
 				style={{ backgroundColor: designTokens.colors.parchment }}

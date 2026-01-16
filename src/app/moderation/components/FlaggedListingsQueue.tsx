@@ -208,7 +208,7 @@ export default function FlaggedListingsQueue() {
                                                                 flag.listing
                                                                     .imageUrl
                                                             }
-                                                            alt=''
+                                                            alt={flag.listing.title}
                                                             fill
                                                             className='object-cover'
                                                         />
@@ -372,7 +372,7 @@ export default function FlaggedListingsQueue() {
                                     {selectedListing.listing.imageUrl && (
                                         <Image
                                             src={selectedListing.listing.imageUrl}
-                                            alt=''
+                                            alt={selectedListing.listing.title}
                                             fill
                                             className='object-cover'
                                         />

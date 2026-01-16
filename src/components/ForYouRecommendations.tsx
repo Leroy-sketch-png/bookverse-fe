@@ -7,7 +7,7 @@ import { Sparkles, ArrowRight, BookOpen, Star, ShoppingBag } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Skeleton } from '@/components/ui/skeleton'
-import { cn } from '@/lib/utils'
+import { cn, formatCurrency } from '@/lib/utils'
 import { designTokens } from '@/lib/design-tokens'
 
 /**
@@ -33,7 +33,7 @@ export function ForYouRecommendations() {
 		JSON.parse(user.profile.preferences || '{}')?.onboardingCompleted
 
 	return (
-		<section className='py-8'>
+		<section>
 			{/* Header */}
 			<div className='flex items-center justify-between mb-6'>
 				<div className='flex items-center gap-3'>
@@ -179,7 +179,7 @@ function RecommendationCard({ listing }: { listing: any }) {
 				{/* Price & Stats */}
 				<div className='flex items-center justify-between'>
 					<span className='font-bold' style={{ color: designTokens.colors.burgundy }}>
-						₫{listing.price?.toLocaleString('vi-VN')}
+						{formatCurrency(listing.price)}
 					</span>
 					
 					<div className='flex items-center gap-2 text-xs' style={{ color: designTokens.colors.text.muted }}>

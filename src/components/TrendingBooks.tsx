@@ -20,13 +20,14 @@ const TrendingBooks = () => {
 		<section className='relative w-full mb-3'>
 			<div
 				className='
-					absolute -bottom-9 z-10 flex items-center gap-2
+					absolute -bottom-10 z-10 flex items-center gap-2
 					left-1/2 -translate-x-1/2
 					md:left-auto md:right-0 md:translate-x-0
 				'
 			>
 				<button
 					ref={prevRef}
+					aria-label='Previous books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
 					<ChevronLeft className='w-5 h-5 text-walnut' />
@@ -34,6 +35,7 @@ const TrendingBooks = () => {
 
 				<button
 					ref={nextRef}
+					aria-label='Next books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
 					<ChevronRight className='w-5 h-5 text-walnut' />

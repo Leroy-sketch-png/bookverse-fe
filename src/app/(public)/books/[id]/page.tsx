@@ -36,9 +36,9 @@ export async function generateMetadata({ params }: BookDetailPageProps): Promise
 	const description = book.description?.slice(0, 160) || 
 		`Buy "${book.title}" by ${authorNames} on Bookverse.`
 	
-	// MARKETPLACE: Show price range in metadata
+	// MARKETPLACE: Show price range in metadata (VND formatted)
 	const priceInfo = book.priceRange 
-		? `from ₫${book.priceRange.min.toLocaleString('vi-VN')}` 
+		? `from ${book.priceRange.min.toLocaleString()} VND` 
 		: ''
 	const sellerCount = book.totalListings || 0
 	const marketplaceInfo = sellerCount > 0 

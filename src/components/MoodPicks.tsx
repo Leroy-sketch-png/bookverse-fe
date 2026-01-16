@@ -10,6 +10,7 @@ import { MoodRecommendation } from '@/lib/@types/mood.type'
 import { Sparkles, RefreshCw, ChevronRight, Star, BookOpen, Coffee, Moon, Zap, Heart, Brain } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import routes from '@/configs/routes'
+import { formatCurrency } from '@/lib/utils'
 
 /**
  * MoodPicks — AI-Powered Reading Mood Discovery
@@ -121,7 +122,7 @@ const MoodBookCard = ({ book, index, moodColor }: { book: MoodRecommendation; in
 							className="font-bold text-sm"
 							style={{ color: moodColor.accent }}
 						>
-							₫{book.price.toLocaleString('vi-VN')}
+							{formatCurrency(book.price)}
 						</span>
 						<span 
 							className="text-xs px-2 py-0.5 rounded-full"

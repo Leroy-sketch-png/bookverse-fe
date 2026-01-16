@@ -17,6 +17,7 @@ import {
 import { useCart } from '@/hooks/use-cart'
 import { useAuthStore } from '@/store'
 import routes from '@/configs/routes'
+import { formatCurrency } from '@/lib/utils'
 
 export default function PaymentPage() {
 	const router = useRouter()
@@ -270,7 +271,7 @@ export default function PaymentPage() {
 												: 'bg-burgundy hover:bg-burgundy/90'
 									}`}
 								>
-									{isProcessing ? 'Processing...' : paymentError ? 'Try Again' : `Pay $${(cart?.summary?.total || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+									{isProcessing ? 'Processing...' : paymentError ? 'Try Again' : `Thanh toán ${formatCurrency(cart?.summary?.total || 0)}`}
 								</button>
 							</div>
 						</div>

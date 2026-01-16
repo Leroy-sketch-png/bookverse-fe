@@ -19,6 +19,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 import { useMyOrders } from '@/hooks/use-orders'
 import type { OrderStatus } from '@/lib/@types/order.type'
+import { formatCurrency } from '@/lib/utils'
 
 const PAGE_SIZE = 10
 
@@ -220,7 +221,7 @@ export default function OrderHistory() {
 												{order.items.length} item{order.items.length !== 1 ? 's' : ''}
 											</td>
 											<td className='px-6 py-4 font-semibold'>
-												${order.summary.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+												{formatCurrency(order.summary.total)}
 											</td>
 											<td className='px-6 py-4'>
 												<Badge variant={statusVariant(order.status)}>
@@ -282,7 +283,7 @@ export default function OrderHistory() {
 											{order.items.length} item{order.items.length !== 1 ? 's' : ''}
 										</span>
 										<span className='font-semibold'>
-											${order.summary.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+											{formatCurrency(order.summary.total)}
 										</span>
 									</div>
 								</Link>

@@ -19,8 +19,8 @@ export default function BooksError({
 	return (
 		<div className='min-h-[60vh] flex items-center justify-center'>
 			<div className='text-center px-4 max-w-lg'>
-				<div className='inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-6'>
-					<BookX className='w-8 h-8 text-red-600' />
+				<div className='inline-flex items-center justify-center w-16 h-16 bg-error/10 rounded-full mb-6'>
+					<BookX className='w-8 h-8 text-error' />
 				</div>
 
 				<h1 className='text-2xl font-bold text-charcoal mb-2'>

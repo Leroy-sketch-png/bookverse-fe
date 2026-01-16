@@ -19,8 +19,8 @@ export default function OrderDetailError({ error, reset }: ErrorProps) {
 	return (
 		<div className='container max-w-4xl mx-auto py-16 px-4'>
 			<div className='flex flex-col items-center justify-center text-center space-y-6'>
-				<div className='w-16 h-16 rounded-full bg-red-100 flex items-center justify-center'>
-					<AlertTriangle className='w-8 h-8 text-red-600' />
+				<div className='w-16 h-16 rounded-full bg-error/10 flex items-center justify-center'>
+					<AlertTriangle className='w-8 h-8 text-error' />
 				</div>
 				
 				<div className='space-y-2'>

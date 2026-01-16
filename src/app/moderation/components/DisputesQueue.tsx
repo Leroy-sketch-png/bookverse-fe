@@ -7,6 +7,7 @@ import type {
     DisputeStatus,
     ModerationActionRequest,
 } from '@/lib/@types/moderation.type'
+import { formatCurrency } from '@/lib/utils'
 import {
     Scale,
     AlertCircle,
@@ -161,8 +162,7 @@ export default function DisputesQueue() {
                                             Order #{dispute.order.orderNumber}
                                         </span>
                                         <span className='text-sm font-medium text-amber-400'>
-                                            $
-                                            {dispute.disputedAmount.toFixed(2)}{' '}
+                                            {formatCurrency(dispute.disputedAmount)}{' '}
                                             disputed
                                         </span>
                                     </div>
@@ -239,8 +239,8 @@ export default function DisputesQueue() {
                                     <div className='flex items-center gap-4 mt-3 text-xs text-slate-500'>
                                         <div className='flex items-center gap-1'>
                                             <DollarSign className='w-3 h-3' />
-                                            Order total: $
-                                            {dispute.order.total.toFixed(2)}
+                                            Order total:{' '}
+                                            {formatCurrency(dispute.order.total)}
                                         </div>
                                         <div className='flex items-center gap-1'>
                                             <Clock className='w-3 h-3' />

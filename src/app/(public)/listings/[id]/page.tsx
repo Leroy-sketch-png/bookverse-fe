@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 	
 	const title = listing.book?.title || listing.title || `Listing #${id}`
 	const condition = listing.condition?.replace('_', ' ').toLowerCase() || ''
-	const price = listing.price ? `₫${listing.price.toLocaleString('vi-VN')}` : ''
+	const price = listing.price ? `${listing.price.toLocaleString()} VND` : ''
 	const seller = listing.seller?.name || listing.seller?.displayName || 'a seller'
 	
 	return {

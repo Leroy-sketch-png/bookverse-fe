@@ -752,10 +752,7 @@ const OrdersTab = () => {
 										</div>
 									</div>
 									<p className='text-lg font-bold'>
-										₫{order.totalPrice.toLocaleString('vi-VN')}
-									</p>
-								</div>
-
+								{formatCurrency(order.totalPrice)}
 								{/* Order Content */}
 								<div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-4'>
 									{/* Book Info */}

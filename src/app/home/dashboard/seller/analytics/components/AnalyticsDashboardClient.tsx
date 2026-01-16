@@ -50,7 +50,7 @@ export default function AnalyticsDashboardClient() {
 			if (statsData?.result) {
 				csvContent.push('=== OVERVIEW STATISTICS ===')
 				csvContent.push(
-					`Total Revenue,${statsData.result.revenue.total.toLocaleString()} đ,${statsData.result.revenue.trend >= 0 ? '+' : ''}${statsData.result.revenue.trend}%`,
+					`Total Revenue,${statsData.result.revenue.total.toLocaleString()} ₫,${statsData.result.revenue.trend >= 0 ? '+' : ''}${statsData.result.revenue.trend}%`,
 				)
 				csvContent.push(
 					`Total Sales,${statsData.result.sales.total.toLocaleString()},${statsData.result.sales.trend >= 0 ? '+' : ''}${statsData.result.sales.trend}%`,
@@ -63,7 +63,7 @@ export default function AnalyticsDashboardClient() {
 				csvContent.push(`Delivered Orders,${statsData.result.orders.delivered}`)
 				if (statsData.result.avgOrderValue) {
 					csvContent.push(
-						`Average Order Value,${statsData.result.avgOrderValue.toLocaleString()} đ`,
+						`Average Order Value,${statsData.result.avgOrderValue.toLocaleString()} ₫`,
 					)
 				}
 				csvContent.push('')
@@ -139,7 +139,7 @@ export default function AnalyticsDashboardClient() {
 				)
 				csvContent.push(`Repeat Rate,${insights.repeatRate}%`)
 				csvContent.push(
-					`Avg Lifetime Value,${insights.avgLifetimeValue.toLocaleString()} đ`,
+					`Avg Lifetime Value,${insights.avgLifetimeValue.toLocaleString()} ₫`,
 				)
 				csvContent.push('')
 				csvContent.push('Top Regions:')

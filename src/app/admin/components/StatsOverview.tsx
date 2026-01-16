@@ -15,6 +15,7 @@ import {
 	UserCheck,
 	Calendar,
 } from 'lucide-react'
+import { formatCurrency } from '@/lib/utils'
 import {
 	Select,
 	SelectContent,
@@ -156,13 +157,13 @@ export default function StatsOverview() {
 						<TrendIndicator value={stats.revenue.trend} />
 					</div>
 					<p className='text-3xl font-bold text-white mb-1'>
-						${stats.revenue.total.toLocaleString()}
+						{formatCurrency(stats.revenue.total)}
 					</p>
 					<p className='text-sm text-slate-400'>Total Revenue</p>
 					<div className='mt-4 pt-4 border-t border-slate-700/50 grid grid-cols-2 gap-2 text-center'>
 						<div>
 							<p className='text-sm font-semibold text-emerald-400'>
-								${stats.revenue.platformFee.toLocaleString()}
+								{formatCurrency(stats.revenue.platformFee)}
 							</p>
 							<p className='text-xs text-slate-500'>Platform Fee</p>
 						</div>

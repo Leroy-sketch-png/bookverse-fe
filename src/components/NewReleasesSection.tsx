@@ -18,37 +18,30 @@ const NewReleasesSection = () => {
 	const { books, loading } = useNewRelease(true)
 
 	return (
-		<section className='relative px-4 md:px-6 flex flex-col gap-4 mb-8'>
-			{/* Header */}
-			<div className='flex items-center justify-between'>
-				<div>
-					<h2 className='text-xl font-semibold'>New Releases</h2>
-					<p className='text-sm text-muted-foreground'>
-						Fresh titles just arrived
-					</p>
-				</div>
-
-				<div
-					className='
-		absolute -bottom-9 z-10 flex items-center gap-2
-		left-1/2 -translate-x-1/2
-		md:left-auto md:right-0 md:translate-x-0
-	'
+		<div className='relative w-full'>
+			{/* Navigation arrows */}
+			<div
+				className='
+					absolute -bottom-10 z-10 flex items-center gap-2
+					left-1/2 -translate-x-1/2
+					md:left-auto md:right-0 md:translate-x-0
+				'
+			>
+				<button
+					ref={prevRef}
+					aria-label='Previous releases'
+					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
-					<button
-						ref={prevRef}
-						className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
-					>
-						<ChevronLeft className='w-5 h-5 text-walnut' />
-					</button>
+					<ChevronLeft className='w-5 h-5 text-walnut' />
+				</button>
 
-					<button
-						ref={nextRef}
-						className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
-					>
-						<ChevronRight className='w-5 h-5 text-walnut' />
-					</button>
-				</div>
+				<button
+					ref={nextRef}
+					aria-label='Next releases'
+					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
+				>
+					<ChevronRight className='w-5 h-5 text-walnut' />
+				</button>
 			</div>
 
 			{/* Swiper */}
@@ -92,7 +85,7 @@ const NewReleasesSection = () => {
 					))
 				)}
 			</Swiper>
-		</section>
+		</div>
 	)
 }
 
