@@ -22,6 +22,14 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='en'>
+			<head>
+				{/* PERFORMANCE: DNS prefetch for external resources */}
+				<link rel="dns-prefetch" href="//res.cloudinary.com" />
+				<link rel="dns-prefetch" href="//ui-avatars.com" />
+				
+				{/* PERFORMANCE: Preconnect to critical origins */}
+				<link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+			</head>
 			<body className={cn(
 				fonts.sans.variable,
 				fonts.serif.variable,

@@ -752,7 +752,10 @@ const OrdersTab = () => {
 										</div>
 									</div>
 									<p className='text-lg font-bold'>
-								{formatCurrency(order.totalPrice)}
+										{formatCurrency(order.totalPrice)}
+									</p>
+								</div>
+								
 								{/* Order Content */}
 								<div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-4'>
 									{/* Book Info */}

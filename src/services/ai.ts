@@ -1,7 +1,9 @@
 /**
  * AI Service — Frontend API calls for AI features
+ * 
+ * Uses dedicated aiApi instance with 45-second timeout for LLM calls.
  */
-import { api } from '@/lib/axios'
+import { aiApi } from '@/lib/axios'
 import { apiEndpoints } from '@/configs/apis'
 import type { 
 	RecommendationsResponse, 
@@ -26,7 +28,7 @@ export async function getRecommendations(
 		excludeIds.forEach(id => params.append('excludeIds', String(id)))
 	}
 	
-	const { data } = await api.get<RecommendationsResponse>(
+	const { data } = await aiApi.get<RecommendationsResponse>(
 		`${apiEndpoints.ai.recommendations}?${params.toString()}`
 	)
 	return data.result
@@ -36,7 +38,7 @@ export async function getRecommendations(
  * Parse natural language search query into structured filters.
  */
 export async function parseSearchQuery(query: string): Promise<SearchFilters> {
-	const { data } = await api.get<SearchFiltersResponse>(
+	const { data } = await aiApi.get<SearchFiltersResponse>(
 		apiEndpoints.ai.searchParse,
 		{ params: { query } }
 	)
@@ -47,7 +49,7 @@ export async function parseSearchQuery(query: string): Promise<SearchFilters> {
  * Get AI-generated review summary for a book.
  */
 export async function getReviewSummary(bookId: number): Promise<ReviewSummary | null> {
-	const { data } = await api.get<ReviewSummaryResponse>(
+	const { data } = await aiApi.get<ReviewSummaryResponse>(
 		apiEndpoints.ai.reviewSummary(bookId)
 	)
 	return data.result

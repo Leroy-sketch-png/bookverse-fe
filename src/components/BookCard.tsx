@@ -11,6 +11,10 @@ import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 interface BookCardProps {
 	book: BookCardType
 	className?: string
+	/** Priority loading for above-the-fold cards */
+	priority?: boolean
+	/** Sizes hint for responsive images (default: responsive) */
+	sizes?: string
 }
 
 /**
@@ -22,7 +26,7 @@ interface BookCardProps {
  * - Shows book rating, not seller info
  * - Clicking goes to /books/:id to compare sellers
  */
-const BookCard: React.FC<BookCardProps> = ({ book, className }) => {
+const BookCard: React.FC<BookCardProps> = ({ book, className, priority = false, sizes }) => {
 	const [imgError, setImgError] = useState(false)
 
 	const coverImage = imgError
@@ -32,6 +36,9 @@ const BookCard: React.FC<BookCardProps> = ({ book, className }) => {
 	const hasListings = book.totalListings > 0
 	const hasPriceRange = book.minPrice !== null && book.maxPrice !== null
 	const hasMultiplePrices = hasPriceRange && book.minPrice !== book.maxPrice
+	
+	// Responsive sizes: small screens show 2 cards, medium 3, large 4-5
+	const imageSizes = sizes || '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw'
 
 	return (
 		<Link
@@ -48,7 +55,9 @@ const BookCard: React.FC<BookCardProps> = ({ book, className }) => {
 					src={coverImage}
 					alt={book.title}
 					fill
-					sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
+					sizes={imageSizes}
+					priority={priority}
+					loading={priority ? 'eager' : 'lazy'}
 					className='object-contain transition-transform duration-300 hover:scale-105'
 					onError={() => setImgError(true)}
 				/>

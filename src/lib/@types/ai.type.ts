@@ -20,7 +20,7 @@ export type ListingCard = {
 	book: {
 		id: number
 		title: string
-		authors: string[]
+		authors: Array<{ id: number; name: string }> | string[]
 		coverUrl: string | null
 	}
 	seller: {

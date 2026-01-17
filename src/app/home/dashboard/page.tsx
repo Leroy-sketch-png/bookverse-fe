@@ -11,6 +11,7 @@ import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
 import MoodPicks from '@/components/MoodPicks'
 import OnSaleSection from '@/components/OnSaleSection'
 import Loading from '@/components/ui/loading'
+import { LazySection, AISectionSkeleton, SectionSkeleton } from '@/components/LazySection'
 import routes from '@/configs/routes'
 import { useCategories } from '@/hooks/use-get-categories'
 import { useGetMe } from '@/hooks'
@@ -83,106 +84,128 @@ const HomePage = () => {
 			{/* 4. Marketing Banner */}
 			<OfferBanner />
 
-			{/* 5. For You — Personalized Recommendations */}
-			<ForYouRecommendations />
+			{/* 5. For You — Personalized Recommendations (AI-powered, viewport-triggered) */}
+			<LazySection 
+				placeholderHeight="350px" 
+				skeleton={<AISectionSkeleton />}
+				rootMargin="200px"
+			>
+				<ForYouRecommendations />
+			</LazySection>
 
-			{/* 6. Mood Discovery — AI-powered atmospheric picks */}
-			<MoodPicks />
+			{/* 6. Mood Discovery — AI-powered atmospheric picks (viewport-triggered) */}
+			<LazySection 
+				placeholderHeight="400px" 
+				skeleton={<AISectionSkeleton />}
+				rootMargin="200px"
+			>
+				<MoodPicks />
+			</LazySection>
 			
 			{/* 7. On Sale — Listings with active promotions (only shows if items exist) */}
-			<OnSaleSection />
+			<LazySection placeholderHeight="300px" skeleton={<SectionSkeleton cardCount={4} />}>
+				<OnSaleSection />
+			</LazySection>
 
 			{/* 8. Popular Authors — #413 in audit: "I want more Haruki Murakami" had NO pathway */}
-			<section>
-				<div className='flex items-center justify-between mb-6'>
-					<div className='flex items-center gap-3'>
-						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.sage }} />
-						<h2 className='text-xl font-semibold' style={{ 
-							color: designTokens.colors.text.primary,
-							fontFamily: designTokens.typography.fontFamily.serif 
-						}}>
-							Popular Authors
-						</h2>
+			<LazySection placeholderHeight="250px" skeleton={<SectionSkeleton cardCount={6} />}>
+				<section>
+					<div className='flex items-center justify-between mb-6'>
+						<div className='flex items-center gap-3'>
+							<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.forest }} />
+							<h2 className='text-xl font-semibold' style={{ 
+								color: designTokens.colors.text.primary,
+								fontFamily: designTokens.typography.fontFamily.serif 
+							}}>
+								Popular Authors
+							</h2>
+						</div>
+						<Link 
+							href={routes.authors.list}
+							className='text-sm font-medium transition-colors hover:opacity-80'
+							style={{ color: designTokens.colors.forest }}
+						>
+							View All →
+						</Link>
 					</div>
-					<Link 
-						href={routes.authors.list}
-						className='text-sm font-medium transition-colors hover:opacity-80'
-						style={{ color: designTokens.colors.sage }}
-					>
-						View All →
-					</Link>
-				</div>
-				<PopularAuthors />
-			</section>
+					<PopularAuthors />
+				</section>
+			</LazySection>
 
 			{/* 9. Trending Now — Social proof */}
-			<section>
-				<div className='flex items-center justify-between mb-6'>
-					<div className='flex items-center gap-3'>
-						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.copper }} />
-						<h2 className='text-xl font-semibold' style={{ 
-							color: designTokens.colors.text.primary,
-							fontFamily: designTokens.typography.fontFamily.serif 
-						}}>
-							Trending Now
-						</h2>
+			<LazySection placeholderHeight="300px" skeleton={<SectionSkeleton cardCount={4} />}>
+				<section>
+					<div className='flex items-center justify-between mb-6'>
+						<div className='flex items-center gap-3'>
+							<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.copper }} />
+							<h2 className='text-xl font-semibold' style={{ 
+								color: designTokens.colors.text.primary,
+								fontFamily: designTokens.typography.fontFamily.serif 
+							}}>
+								Trending Now
+							</h2>
+						</div>
+						<Link 
+							href={`${routes.search}?sort=trending`}
+							className='text-sm font-medium transition-colors hover:opacity-80'
+							style={{ color: designTokens.colors.copper }}
+						>
+							View All →
+						</Link>
 					</div>
-					<Link 
-						href={`${routes.search}?sort=trending`}
-						className='text-sm font-medium transition-colors hover:opacity-80'
-						style={{ color: designTokens.colors.copper }}
-					>
-						View All →
-					</Link>
-				</div>
-				<TrendingBookSection />
-			</section>
+					<TrendingBookSection />
+				</section>
+			</LazySection>
 
 			{/* 10. Best Sellers — Trust signal */}
-			<section>
-				<div className='flex items-center justify-between mb-6'>
-					<div className='flex items-center gap-3'>
-						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.burgundy }} />
-						<h2 className='text-xl font-semibold' style={{ 
-							color: designTokens.colors.text.primary,
-							fontFamily: designTokens.typography.fontFamily.serif 
-						}}>
-							Best Sellers
-						</h2>
+			<LazySection placeholderHeight="300px" skeleton={<SectionSkeleton cardCount={4} />}>
+				<section>
+					<div className='flex items-center justify-between mb-6'>
+						<div className='flex items-center gap-3'>
+							<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.burgundy }} />
+							<h2 className='text-xl font-semibold' style={{ 
+								color: designTokens.colors.text.primary,
+								fontFamily: designTokens.typography.fontFamily.serif 
+							}}>
+								Best Sellers
+							</h2>
+						</div>
+						<Link 
+							href={`${routes.search}?sort=bestselling`}
+							className='text-sm font-medium transition-colors hover:opacity-80'
+							style={{ color: designTokens.colors.burgundy }}
+						>
+							View All →
+						</Link>
 					</div>
-					<Link 
-						href={`${routes.search}?sort=bestselling`}
-						className='text-sm font-medium transition-colors hover:opacity-80'
-						style={{ color: designTokens.colors.burgundy }}
-					>
-						View All →
-					</Link>
-				</div>
-				<PopularBooks />
-			</section>
+					<PopularBooks />
+				</section>
+			</LazySection>
 
-			{/* 11. New Releases — Freshness */}
-			<section>
-				<div className='flex items-center justify-between mb-6'>
-					<div className='flex items-center gap-3'>
-						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.forest }} />
-						<h2 className='text-xl font-semibold' style={{ 
-							color: designTokens.colors.text.primary,
-							fontFamily: designTokens.typography.fontFamily.serif 
-						}}>
-							Just Added
-						</h2>
+				{/* 11. New Releases — Freshness */}
+			<LazySection placeholderHeight="300px" skeleton={<SectionSkeleton cardCount={4} />}>
+				<section>
+					<div className='flex items-center justify-between mb-6'>
+						<div className='flex items-center gap-3'>
+							<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.forest }} />
+							<h2 className='text-xl font-semibold' style={{ 
+								color: designTokens.colors.text.primary,
+								fontFamily: designTokens.typography.fontFamily.serif 
+							}}>
+								Just Added
+							</h2>
+						</div>
+						<Link 
+							href={`${routes.search}?sort=newest`}
+							className='text-sm font-medium transition-colors hover:opacity-80'
+							style={{ color: designTokens.colors.forest }}
+						>
+							View All →
+						</Link>
 					</div>
-					<Link 
-						href={`${routes.search}?sort=newest`}
-						className='text-sm font-medium transition-colors hover:opacity-80'
-						style={{ color: designTokens.colors.forest }}
-					>
-						View All →
-					</Link>
-				</div>
-				<NewReleasesSection />
-			</section>
+					<NewReleasesSection />
+				</section>
+			</LazySection>
 
 			{/* 12. Browse by Category — Elegant grid with icons */}
 			<section>

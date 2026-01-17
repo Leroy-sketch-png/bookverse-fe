@@ -1,4 +1,5 @@
 import { queryKeys } from '@/configs/query-keys'
+import { STALE_TIMES, GC_TIMES } from '@/configs/query-client-config'
 import { getPopularListings } from '@/services/listings'
 import { useQuery } from '@tanstack/react-query'
 import { listingsToBookCards } from '@/lib/transform-listings-to-books'
@@ -13,7 +14,8 @@ export const usePopularBooks = (enabled: boolean = true) => {
 		queryKey: queryKeys.listings.popular,
 		queryFn: () => getPopularListings(20), // Fetch more to ensure variety after grouping
 		enabled,
-		staleTime: 5 * 60 * 1000, // 5 minutes
+		staleTime: STALE_TIMES.CATALOG,
+		gcTime: GC_TIMES.CATALOG,
 	})
 
 	// Transform listings to book cards (group by book, aggregate prices)

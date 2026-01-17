@@ -142,3 +142,41 @@ api.interceptors.response.use(
 		return Promise.reject(error)
 	},
 )
+
+/**
+ * Dedicated axios instance for AI endpoints.
+ * 
+ * AI calls hit external LLM providers (Groq, OpenRouter, etc.) which can take
+ * 10-30+ seconds due to:
+ * - Provider rotation and fallback on rate limits
+ * - LLM inference time
+ * - Network latency to external APIs
+ * 
+ * Using a separate instance prevents AI calls from blocking normal API timeout.
+ */
+export const aiApi = axios.create({
+	baseURL: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:8080/api',
+	headers: {
+		'Content-Type': 'application/json',
+	},
+	timeout: app.AXIOS_AI_TIMEOUT,
+})
+
+// Reuse the same interceptors for auth
+aiApi.interceptors.request.use(
+	config => {
+		const token = localStorage.getItem('accessToken')
+		if (token) {
+			config.headers!['Authorization'] = `Bearer ${token}`
+		}
+		return config
+	},
+	error => Promise.reject(error),
+)
+
+// For AI endpoints, we don't do token refresh - just pass errors through
+// If a 401 happens during AI call, user can retry after re-login
+aiApi.interceptors.response.use(
+	response => response,
+	error => Promise.reject(error),
+)

@@ -1,6 +1,7 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
+import { STALE_TIMES, GC_TIMES } from '@/configs/query-client-config'
 import { Category, FeaturedCategory } from '@/lib/@types'
 import { getCategories, getCategoryTree, getFeaturedCategories, getCategoryById, getSubcategories } from '@/services/categories'
 
@@ -11,7 +12,8 @@ export const useCategories = () => {
 	return useQuery<Category[]>({
 		queryKey: ['categories'],
 		queryFn: getCategories,
-		staleTime: 1000 * 60 * 10, // 10 minutes - categories rarely change
+		staleTime: STALE_TIMES.STATIC,
+		gcTime: GC_TIMES.STATIC,
 	})
 }
 
@@ -22,7 +24,8 @@ export const useCategoryTree = () => {
 	return useQuery<Category[]>({
 		queryKey: ['categories', 'tree'],
 		queryFn: getCategoryTree,
-		staleTime: 1000 * 60 * 10,
+		staleTime: STALE_TIMES.STATIC,
+		gcTime: GC_TIMES.STATIC,
 	})
 }
 
@@ -33,7 +36,8 @@ export const useFeaturedCategories = () => {
 	return useQuery<FeaturedCategory[]>({
 		queryKey: ['categories', 'featured'],
 		queryFn: getFeaturedCategories,
-		staleTime: 1000 * 60 * 10,
+		staleTime: STALE_TIMES.STATIC,
+		gcTime: GC_TIMES.STATIC,
 	})
 }
 
@@ -45,6 +49,8 @@ export const useCategory = (id: number) => {
 		queryKey: ['categories', id],
 		queryFn: () => getCategoryById(id),
 		enabled: !!id,
+		staleTime: STALE_TIMES.STATIC,
+		gcTime: GC_TIMES.STATIC,
 	})
 }
 
@@ -56,6 +62,7 @@ export const useSubcategories = (parentId: number) => {
 		queryKey: ['categories', parentId, 'subcategories'],
 		queryFn: () => getSubcategories(parentId),
 		enabled: !!parentId,
-		staleTime: 1000 * 60 * 10,
+		staleTime: STALE_TIMES.STATIC,
+		gcTime: GC_TIMES.STATIC,
 	})
 }

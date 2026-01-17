@@ -218,7 +218,9 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 								src={photos[selectedPhotoIndex]}
 								alt={listing.book?.title || 'Book'}
 								fill
-							sizes='(max-width: 1024px) 100vw, 50vw'
+								sizes='(max-width: 1024px) 100vw, 50vw'
+								className='object-cover'
+							/>
 							{photos.length > 1 && (
 								<>
 									<button
@@ -521,6 +523,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 				open={showReportModal}
 				onOpenChange={setShowReportModal}
 				listingId={listing?.id || 0}
+				listingTitle={listing?.book?.title || 'This listing'}
 			/>
 		</>
 	)
