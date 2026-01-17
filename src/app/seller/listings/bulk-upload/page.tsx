@@ -120,7 +120,7 @@ export default function BulkUploadPage() {
 								good, acceptable
 							</li>
 							<li>
-								<strong>price</strong> - Price in dollars (required, e.g. 19.99)
+								<strong>price</strong> - Price in VND (required, e.g. 150000)
 							</li>
 							<li>
 								<strong>stock</strong> - Quantity available (required, integer)

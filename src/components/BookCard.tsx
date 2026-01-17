@@ -2,7 +2,7 @@
 
 import { Star, Users } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import React, { useState } from 'react'
 import { BookCard as BookCardType } from '@/lib/@types'
 import { cn, formatCurrency } from '@/lib/utils'
@@ -23,26 +23,21 @@ interface BookCardProps {
  * - Clicking goes to /books/:id to compare sellers
  */
 const BookCard: React.FC<BookCardProps> = ({ book, className }) => {
-	const router = useRouter()
 	const [imgError, setImgError] = useState(false)
 
 	const coverImage = imgError
 		? DEFAULT_BOOK_COVER
 		: book.coverUrl ?? DEFAULT_BOOK_COVER
 
-	const handleClick = () => {
-		router.push(`/books/${book.id}`)
-	}
-
 	const hasListings = book.totalListings > 0
 	const hasPriceRange = book.minPrice !== null && book.maxPrice !== null
 	const hasMultiplePrices = hasPriceRange && book.minPrice !== book.maxPrice
 
 	return (
-		<div
-			onClick={handleClick}
+		<Link
+			href={`/books/${book.id}`}
 			className={cn(
-				'bg-white rounded border border-linen',
+				'block bg-white rounded border border-linen',
 				'shadow-literary hover:shadow-literary-lg transition cursor-pointer select-none',
 				className,
 			)}
@@ -104,7 +99,7 @@ const BookCard: React.FC<BookCardProps> = ({ book, className }) => {
 					)}
 				</div>
 			</div>
-		</div>
+		</Link>
 	)
 }
 

@@ -138,7 +138,7 @@ export default function Step2({
 							<FormItem>
 								<FormLabel>New password</FormLabel>
 								<FormControl>
-									<PasswordInput {...field} />
+									<PasswordInput autoComplete='new-password' {...field} />
 								</FormControl>
 
 								<FormMessage />
@@ -152,7 +152,7 @@ export default function Step2({
 							<FormItem>
 								<FormLabel>Confirm password</FormLabel>
 								<FormControl>
-									<PasswordInput {...field} />
+									<PasswordInput autoComplete='new-password' {...field} />
 								</FormControl>
 
 								<FormMessage />

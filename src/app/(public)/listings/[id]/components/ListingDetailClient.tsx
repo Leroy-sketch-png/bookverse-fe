@@ -36,6 +36,8 @@ import { ContactSellerModal } from '@/components/modals/ContactSellerModal'
 import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import { cn } from '@/lib/utils'
 import ListingReviews from '@/app/(public)/books/[id]/components/BookReviews'
+import { toast } from 'react-toastify'
+import { ReportListingModal } from '@/components/modals/ReportListingModal'
 
 interface ListingDetailClientProps {
 	listingId: number
@@ -79,6 +81,8 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 	const [showAuthModal, setShowAuthModal] = useState(false)
 	const [authAction, setAuthAction] = useState<'cart' | 'wishlist'>('cart')
 	const [showContactModal, setShowContactModal] = useState(false)
+	const [copied, setCopied] = useState(false)
+	const [showReportModal, setShowReportModal] = useState(false)
 
 	const isInWishlist = wishlistStatus?.isWishlisted ?? false
 
@@ -125,6 +129,38 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 
 	const nextPhoto = () => {
 		setSelectedPhotoIndex((prev) => (prev === photos.length - 1 ? 0 : prev + 1))
+	}
+
+	// Share functionality with Web Share API fallback
+	const handleShare = async () => {
+		const shareUrl = window.location.href
+		const shareTitle = listing?.book?.title || 'Check out this book on Bookverse'
+		const shareText = `${shareTitle} - ${formatCurrency(listing?.price || 0)} on Bookverse`
+
+		// Try Web Share API first (mobile, modern browsers)
+		if (navigator.share) {
+			try {
+				await navigator.share({
+					title: shareTitle,
+					text: shareText,
+					url: shareUrl,
+				})
+				return
+			} catch (err) {
+				// User cancelled or API failed, fall through to clipboard
+				if ((err as Error).name === 'AbortError') return
+			}
+		}
+
+		// Fallback: Copy to clipboard
+		try {
+			await navigator.clipboard.writeText(shareUrl)
+			setCopied(true)
+			toast.success('Link copied to clipboard!')
+			setTimeout(() => setCopied(false), 2000)
+		} catch {
+			toast.error('Failed to copy link')
+		}
 	}
 
 	if (isLoading) {
@@ -363,10 +399,10 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 								size='lg'
 								className='flex-1 bg-burgundy hover:bg-burgundy/90'
 								onClick={handleAddToCart}
-								disabled={listing.quantity === 0}
+								disabled={listing.quantity === 0 || addToCart.isPending}
 							>
 								<ShoppingCart className='w-5 h-5 mr-2' />
-								Add to Cart
+								{addToCart.isPending ? 'Adding...' : 'Add to Cart'}
 							</Button>
 							<Button 
 								variant='outline' 
@@ -377,8 +413,13 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 							>
 								<Heart className={cn('w-5 h-5', isInWishlist && 'fill-rose-500 text-rose-500')} />
 							</Button>
-							<Button variant='outline' size='lg'>
-								<Share2 className='w-5 h-5' />
+							<Button 
+								variant='outline' 
+								size='lg'
+								onClick={handleShare}
+								className={cn(copied && 'bg-forest/10 border-forest/20')}
+							>
+								<Share2 className={cn('w-5 h-5', copied && 'text-forest')} />
 							</Button>
 						</div>
 
@@ -400,7 +441,10 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 
 						{/* Report link */}
 						<div className='pt-4 border-t border-linen'>
-							<button className='text-sm text-stone hover:text-burgundy flex items-center gap-1'>
+							<button 
+								onClick={() => setShowReportModal(true)}
+								className='text-sm text-stone hover:text-burgundy flex items-center gap-1'
+							>
 								<Flag className='w-3.5 h-3.5' />
 								Report this listing
 							</button>
@@ -472,6 +516,12 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 				sellerId={listing?.seller?.id}
 				listingId={listing?.id}
 				listingTitle={listing?.book?.title}
+			/>
+
+			<ReportListingModal
+				open={showReportModal}
+				onOpenChange={setShowReportModal}
+				listingId={listing?.id || 0}
 			/>
 		</>
 	)

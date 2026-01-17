@@ -1,7 +1,7 @@
 'use client'
 
 import {
-	DollarSign,
+	Coins,
 	ShoppingCart,
 	TrendingUp,
 	Eye,
@@ -50,7 +50,7 @@ export default function StatsGrid({ period }: StatsGridProps) {
 			numericValue: stats?.revenue.total || 0,
 			type: 'currency' as const,
 			trend: stats?.revenue.trend || 0,
-			icon: DollarSign,
+			icon: Coins,
 			bgColor: 'bg-green-100 dark:bg-green-900/30',
 			iconColor: 'text-green-600',
 		},

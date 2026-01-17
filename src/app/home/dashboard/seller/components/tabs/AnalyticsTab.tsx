@@ -1,7 +1,7 @@
 'use client'
 import {
 	BarChart3,
-	DollarSign,
+	Coins,
 	ShoppingBag,
 	Users,
 	ArrowRight,
@@ -141,7 +141,7 @@ const AnalyticsTab = () => {
 							</h3>
 						</div>
 						<div className='p-3 bg-green-100 dark:bg-green-900/30 rounded-lg'>
-							<DollarSign className='text-green-600' size={20} />
+							<Coins className='text-green-600' size={20} />
 						</div>
 					</div>
 

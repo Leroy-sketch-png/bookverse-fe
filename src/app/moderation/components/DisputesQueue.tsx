@@ -15,7 +15,7 @@ import {
     XCircle,
     Eye,
     User,
-    DollarSign,
+    Coins,
     Filter,
     Clock,
     MessageSquare,
@@ -238,7 +238,7 @@ export default function DisputesQueue() {
                                     {/* Meta */}
                                     <div className='flex items-center gap-4 mt-3 text-xs text-slate-500'>
                                         <div className='flex items-center gap-1'>
-                                            <DollarSign className='w-3 h-3' />
+                                            <Coins className='w-3 h-3' />
                                             Order total:{' '}
                                             {formatCurrency(dispute.order.total)}
                                         </div>
@@ -492,7 +492,7 @@ export default function DisputesQueue() {
                                             disabled={resolveMutation.isPending}
                                             className='py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium transition-colors disabled:opacity-50'
                                         >
-                                            <DollarSign className='w-4 h-4 inline mr-2' />
+                                            <Coins className='w-4 h-4 inline mr-2' />
                                             Full Refund to Buyer
                                         </button>
                                         <button

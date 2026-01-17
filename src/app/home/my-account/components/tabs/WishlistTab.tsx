@@ -158,7 +158,7 @@ export default function WishlistTab() {
 									disabled={isAddingToCart || !item.inStock}
 								>
 									<ShoppingCart className="w-4 h-4 mr-1" />
-									Add to Cart
+									{isAddingToCart ? 'Adding...' : 'Add to Cart'}
 								</Button>
 								<Button
 									variant="outline"

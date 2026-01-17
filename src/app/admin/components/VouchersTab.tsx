@@ -32,7 +32,7 @@ import {
 	AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Plus, Pencil, Trash2, Ticket, Percent, DollarSign } from 'lucide-react'
+import { Plus, Pencil, Trash2, Ticket, Percent, Coins } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { formatCurrency } from '@/lib/utils'
 
@@ -237,7 +237,7 @@ export default function VouchersTab() {
 										{voucher.discountType === 'PERCENTAGE' ? (
 											<Percent className="w-5 h-5" />
 										) : (
-											<DollarSign className="w-5 h-5" />
+											<Coins className="w-5 h-5" />
 										)}
 									</div>
 									<div>

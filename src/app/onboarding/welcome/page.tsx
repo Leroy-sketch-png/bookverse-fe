@@ -123,7 +123,7 @@ export default function WelcomePage() {
 								<div>
 									<div className='font-medium'>Browse Books</div>
 									<div className='text-xs text-muted-foreground'>
-										Discover thousands of books from sellers worldwide
+										Discover thousands of books from our trusted community
 									</div>
 								</div>
 							</Button>

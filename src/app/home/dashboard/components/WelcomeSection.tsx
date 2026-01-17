@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { HeartIcon, Search, Sparkles } from 'lucide-react'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import type { User } from '@/lib/@types/user.type'
 
@@ -20,7 +20,6 @@ const getGreeting = () => {
 const VISIT_KEY = 'bookverse_has_visited'
 
 const WelcomeSection = ({ user }: WelcomeSectionProps) => {
-	const router = useRouter()
 	const [isReturningUser, setIsReturningUser] = useState(false)
 
 	useEffect(() => {
@@ -78,7 +77,8 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 
 				{/* Actions */}
 				<div className='flex flex-wrap gap-3 pt-1'>
-					<button
+					<Link
+						href='/home/dashboard/search'
 						className='
               inline-flex items-center gap-2
               rounded-xl bg-burgundy
@@ -88,13 +88,13 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
               hover:bg-burgundy/90
               active:scale-[0.98] cursor-pointer
             '
-						onClick={() => router.push('/home/dashboard/search')}
 					>
 						<Search className='h-4 w-4' />
 						Search books
-					</button>
+					</Link>
 
-					<button
+					<Link
+						href='/home/my-account?tab=wishlist'
 						className='
               inline-flex items-center gap-2
               rounded-xl border border-stone
@@ -105,11 +105,10 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
               hover:bg-parchment
               active:scale-[0.98] cursor-pointer
             '
-						onClick={() => router.push('/home/my-account?tab=wishlist')}
 					>
 						<HeartIcon className='h-4 w-4' />
 						My Wishlist
-					</button>
+					</Link>
 				</div>
 			</div>
 		</motion.div>

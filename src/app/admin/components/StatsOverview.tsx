@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { usePlatformStats } from '@/hooks/use-admin'
 import {
 	Users,
-	DollarSign,
+	Coins,
 	Package,
 	AlertTriangle,
 	TrendingUp,
@@ -152,7 +152,7 @@ export default function StatsOverview() {
 				<div className='bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 border border-emerald-500/20 rounded-xl p-6'>
 					<div className='flex items-center justify-between mb-4'>
 						<div className='p-2 bg-emerald-500/20 rounded-lg'>
-							<DollarSign className='w-5 h-5 text-emerald-400' />
+							<Coins className='w-5 h-5 text-emerald-400' />
 						</div>
 						<TrendIndicator value={stats.revenue.trend} />
 					</div>

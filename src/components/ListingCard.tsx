@@ -2,7 +2,7 @@
 
 import { Eye, ShoppingCart, Percent } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import React, { useState } from 'react'
 import { Listing } from '@/lib/@types'
 import { Badge } from '@/components/ui/badge'
@@ -25,7 +25,6 @@ interface ListingCardProps {
  * - listing.photos: string[]
  */
 const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
-	const router = useRouter()
 	const [imgError, setImgError] = useState(false)
 
 	// Use centralized image fallback logic
@@ -51,17 +50,11 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 		ACCEPTABLE: 'bg-copper/10 text-copper',
 	}
 
-	const handleClick = () => {
-		// Navigate to BOOK page (shows all sellers), not listing page
-		// This is the marketplace pattern: click listing card → see all sellers for this book
-		router.push(`/books/${listing.book?.id ?? listing.id}`)
-	}
-
 	return (
-		<div
-			onClick={handleClick}
+		<Link
+			href={`/books/${listing.book?.id ?? listing.id}`}
 			className={cn(
-				'bg-white rounded border border-linen',
+				'block bg-white rounded border border-linen',
 				'shadow-literary hover:shadow-literary-lg transition cursor-pointer select-none',
 				className,
 			)}
@@ -158,7 +151,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 					)}
 				</div>
 			</div>
-		</div>
+		</Link>
 	)
 }
 

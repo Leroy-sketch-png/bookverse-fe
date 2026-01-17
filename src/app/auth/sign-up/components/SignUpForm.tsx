@@ -127,7 +127,7 @@ const SignUpForm = () => {
 								<FormItem>
 									<FormLabel>Password</FormLabel>
 									<FormControl>
-										<PasswordInput {...field} />
+										<PasswordInput autoComplete='new-password' {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -140,7 +140,7 @@ const SignUpForm = () => {
 								<FormItem>
 									<FormLabel>Confirm Password</FormLabel>
 									<FormControl>
-										<PasswordInput {...field} />
+										<PasswordInput autoComplete='new-password' {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

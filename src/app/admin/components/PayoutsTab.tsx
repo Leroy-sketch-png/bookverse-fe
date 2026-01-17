@@ -29,7 +29,7 @@ import {
 	Check,
 	X,
 	Clock,
-	DollarSign,
+	Coins,
 	User,
 	ChevronLeft,
 	ChevronRight,
@@ -218,7 +218,7 @@ export default function PayoutsTab() {
 										{/* Amount */}
 										<td className='px-6 py-4'>
 											<div className='flex items-center gap-2'>
-												<DollarSign className='w-4 h-4 text-green-400' />
+												<Coins className='w-4 h-4 text-green-400' />
 												<span className='text-lg font-bold text-white'>
 													₫{payout.amount.toLocaleString('vi-VN')}
 												</span>

@@ -63,7 +63,7 @@ const PopularBooks = () => {
 					nextEl: nextRef.current,
 				}}
 				autoplay={{
-					delay: 3500,
+					delay: 4000,
 					disableOnInteraction: false,
 					pauseOnMouseEnter: true,
 				}}

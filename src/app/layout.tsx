@@ -25,7 +25,7 @@ export default function RootLayout({
 			<body className={cn(
 				fonts.sans.variable,
 				fonts.serif.variable,
-				'font-sans text-[0.9375rem]'
+				'font-sans text-[0.9375rem] min-h-screen flex flex-col'
 			)}>
 				<NextTopLoader
 					color='#11DCE8'
@@ -34,7 +34,9 @@ export default function RootLayout({
 					showSpinner={false}
 					shadow={false}
 				/>
-				<AppProviders>{children}</AppProviders>
+				<div className='flex-1'>
+					<AppProviders>{children}</AppProviders>
+				</div>
 				<Footer />
 				<ToastContainer
 					position='bottom-right'

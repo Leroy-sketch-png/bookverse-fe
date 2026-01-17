@@ -1,6 +1,6 @@
 'use client'
 
-import { useGetSellerStats } from '@/hooks/use-seller'
+import { useMyOrders } from '@/hooks/use-orders'
 import { Heart, MapPin, Shield, ShoppingCart, User, FileWarning, Settings } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 /**
  * P5 #172: Added Settings tab for buyers (notification preferences, privacy)
  * P5 #181: Renamed "Reports" to "My Reports" for clarity
+ * FIX: Removed incorrect useGetSellerStats call - buyers shouldn't call seller API
  */
 const tabs = [
 	{ name: 'Profile', value: 'profile', icon: User },
@@ -29,8 +30,9 @@ const SideBar = ({ onTabChange }: SideBarProps) => {
 	const currentTab = searchParams.get('tab') || 'profile'
 	const [activeTab, setActiveTab] = useState(currentTab)
 
-	const { data: statsData } = useGetSellerStats('30d')
-	const pendingOrdersCount = statsData?.result?.orders?.pending || 0
+	// Get pending orders count for badge (using buyer's own orders, not seller stats!)
+	const { data: ordersData } = useMyOrders({ status: 'PENDING', limit: 1 })
+	const pendingOrdersCount = ordersData?.meta?.totalItems || 0
 
 	useEffect(() => {
 		setActiveTab(currentTab)

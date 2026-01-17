@@ -124,7 +124,7 @@ const LoginForm = () => {
 								<FormItem>
 									<FormLabel>Password</FormLabel>
 									<FormControl>
-										<PasswordInput {...field} />
+									<PasswordInput autoComplete='current-password' {...field} />
 									</FormControl>
 									<FormMessage />
 									<Alignment align='right'>

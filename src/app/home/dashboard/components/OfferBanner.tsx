@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { designTokens } from '@/lib/design-tokens'
 
 // Banner configuration - can be driven by API/CMS in future
@@ -48,7 +48,6 @@ const BANNER_CONFIG = {
 }
 
 const OfferBanner = () => {
-	const router = useRouter()
 	const config = BANNER_CONFIG
 
 	return (
@@ -95,13 +94,13 @@ const OfferBanner = () => {
 
 					<p className='text-white/90 max-w-lg mb-6'>{config.description}</p>
 
-					<button
+					<Link
+						href={config.ctaLink}
 						className='group inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all cursor-pointer'
 						style={{
 							backgroundColor: designTokens.colors.ivory,
 							color: designTokens.colors.burgundy
 						}}
-						onClick={() => router.push(config.ctaLink)}
 					>
 						{config.ctaText}
 						<svg
@@ -117,7 +116,7 @@ const OfferBanner = () => {
 								d='M13 7l5 5m0 0l-5 5m5-5H6'
 							/>
 						</svg>
-					</button>
+					</Link>
 				</div>
 
 				{/* Right books stack */}

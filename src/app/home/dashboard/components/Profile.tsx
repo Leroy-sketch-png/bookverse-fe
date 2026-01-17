@@ -47,7 +47,14 @@ const Profile = ({ user }: ProfileProps) => {
 						<AvatarImage
 							src={user?.profile?.avatar || 'https://github.com/shadcn.png'}
 						/>
-						<AvatarFallback>CN</AvatarFallback>
+						<AvatarFallback>
+							{(user?.profile?.displayName || user?.username || 'U')
+								.split(' ')
+								.map(n => n[0])
+								.slice(0, 2)
+								.join('')
+								.toUpperCase()}
+						</AvatarFallback>
 					</Avatar>
 
 					<h2>{user?.profile?.displayName || user?.username}</h2>

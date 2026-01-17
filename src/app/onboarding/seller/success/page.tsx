@@ -110,7 +110,7 @@ export default function SellerRegistrationSuccess() {
 						<div className='text-center p-4 bg-parchment rounded'>
 							<TrendingUp className='w-8 h-8 text-burgundy mx-auto mb-2' />
 							<p className='text-sm text-walnut'>Total Sales</p>
-							<p className='text-2xl font-bold text-charcoal'>$0</p>
+							<p className='text-2xl font-bold text-charcoal'>₫0</p>
 						</div>
 						<div className='text-center p-4 bg-parchment rounded'>
 							<BookOpen className='w-8 h-8 text-burgundy mx-auto mb-2' />

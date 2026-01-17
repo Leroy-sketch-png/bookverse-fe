@@ -93,42 +93,69 @@ const HomePage = () => {
 
 			{/* 8. Trending Now — Social proof */}
 			<section>
-				<div className='flex items-center gap-3 mb-6'>
-					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.copper }} />
-					<h2 className='text-xl font-semibold' style={{ 
-						color: designTokens.colors.text.primary,
-						fontFamily: designTokens.typography.fontFamily.serif 
-					}}>
-						Trending Now
-					</h2>
+				<div className='flex items-center justify-between mb-6'>
+					<div className='flex items-center gap-3'>
+						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.copper }} />
+						<h2 className='text-xl font-semibold' style={{ 
+							color: designTokens.colors.text.primary,
+							fontFamily: designTokens.typography.fontFamily.serif 
+						}}>
+							Trending Now
+						</h2>
+					</div>
+					<Link 
+						href={`${routes.search}?sort=trending`}
+						className='text-sm font-medium transition-colors hover:opacity-80'
+						style={{ color: designTokens.colors.copper }}
+					>
+						View All →
+					</Link>
 				</div>
 				<TrendingBookSection />
 			</section>
 
 			{/* 9. Best Sellers — Trust signal */}
 			<section>
-				<div className='flex items-center gap-3 mb-6'>
-					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.burgundy }} />
-					<h2 className='text-xl font-semibold' style={{ 
-						color: designTokens.colors.text.primary,
-						fontFamily: designTokens.typography.fontFamily.serif 
-					}}>
-						Best Sellers
-					</h2>
+				<div className='flex items-center justify-between mb-6'>
+					<div className='flex items-center gap-3'>
+						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.burgundy }} />
+						<h2 className='text-xl font-semibold' style={{ 
+							color: designTokens.colors.text.primary,
+							fontFamily: designTokens.typography.fontFamily.serif 
+						}}>
+							Best Sellers
+						</h2>
+					</div>
+					<Link 
+						href={`${routes.search}?sort=bestselling`}
+						className='text-sm font-medium transition-colors hover:opacity-80'
+						style={{ color: designTokens.colors.burgundy }}
+					>
+						View All →
+					</Link>
 				</div>
 				<PopularBooks />
 			</section>
 
 			{/* 10. New Releases — Freshness */}
 			<section>
-				<div className='flex items-center gap-3 mb-6'>
-					<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.forest }} />
-					<h2 className='text-xl font-semibold' style={{ 
-						color: designTokens.colors.text.primary,
-						fontFamily: designTokens.typography.fontFamily.serif 
-					}}>
-						Just Added
-					</h2>
+				<div className='flex items-center justify-between mb-6'>
+					<div className='flex items-center gap-3'>
+						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.forest }} />
+						<h2 className='text-xl font-semibold' style={{ 
+							color: designTokens.colors.text.primary,
+							fontFamily: designTokens.typography.fontFamily.serif 
+						}}>
+							Just Added
+						</h2>
+					</div>
+					<Link 
+						href={`${routes.search}?sort=newest`}
+						className='text-sm font-medium transition-colors hover:opacity-80'
+						style={{ color: designTokens.colors.forest }}
+					>
+						View All →
+					</Link>
 				</div>
 				<NewReleasesSection />
 			</section>

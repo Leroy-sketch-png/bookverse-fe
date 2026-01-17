@@ -10,7 +10,7 @@ import { formatCurrency } from '@/lib/utils'
 import { getListingCover, DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import { BadgeCheck, Eye } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import React, { useState } from 'react'
 
 interface BookSlideProps {
@@ -20,7 +20,6 @@ interface BookSlideProps {
 }
 
 const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
-	const router = useRouter()
 	const [imgError, setImgError] = useState(false)
 	
 	// Support legacy 'book' prop during migration
@@ -36,8 +35,9 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 		: getListingCover(item.photos, item.book?.coverImage, item.book?.title)
 
 	return (
-		<div
-			className='bg-white rounded border border-linen 
+		<Link
+			href={`/books/${item.id}`}
+			className='block bg-white rounded border border-linen 
 			shadow-literary hover:shadow-literary-lg transition select-none'
 		>
 			{/* Cover */}
@@ -105,8 +105,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<button
-								onClick={() => router.push(`/books/${item.id}`)}
+							<span
 								className='flex items-center justify-center 
 								w-9 h-9 rounded-full 
 								border border-burgundy/20 
@@ -114,7 +113,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 								transition cursor-pointer'
 							>
 								<Eye className='w-4 h-4' />
-							</button>
+							</span>
 						</TooltipTrigger>
 						<TooltipContent>
 							<p>View details</p>
@@ -122,7 +121,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 					</Tooltip>
 				</div>
 			</div>
-		</div>
+		</Link>
 	)
 }
 

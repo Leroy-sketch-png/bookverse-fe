@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 import ListingCard from '@/components/ListingCard'
+import { EmptySearch } from '@/components/EmptyState'
 import { ListingItem } from '@/services/listings'
 import Pagination from './Pagination'
 
@@ -22,14 +23,7 @@ export default function ListingsGrid({ listings, pageSize = 8 }: Props) {
 	}, [listings, page, pageSize])
 
 	if (!listings.length) {
-		return (
-			<div className='text-center py-16'>
-				<p className='text-parchment0'>No books found matching your criteria.</p>
-				<p className='text-sm text-stone mt-2'>
-					Try adjusting your filters or search terms.
-				</p>
-			</div>
-		)
+		return <EmptySearch />
 	}
 
 	return (

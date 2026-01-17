@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import {
-	DollarSign,
+	Coins,
 	Wallet,
 	Clock,
 	CheckCircle2,
@@ -182,7 +182,7 @@ const PayoutsTab = () => {
 										disabled={(balance?.availableForPayout ?? 0) < 100000}
 											className='gap-2'
 										>
-											<DollarSign className='w-4 h-4' />
+											<Coins className='w-4 h-4' />
 											Request Payout
 										</Button>
 									</DialogTrigger>
