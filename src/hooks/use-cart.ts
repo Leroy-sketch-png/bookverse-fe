@@ -4,19 +4,26 @@ import { addToCart, getCart, removeCartItem, updateCartItem, applyVoucher, remov
 import { AddToCartRequest, UpdateCartItemRequest } from '@/lib/@types'
 import { toast } from 'react-toastify'
 import { handleAxiosError } from '@/lib/utils'
+import { useAuthStore } from '@/store/authStore'
 
 export function useCart() {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.cart,
 		queryFn: getCart,
+		enabled: isLoggedIn, // Only fetch cart when user is authenticated
 	})
 }
 
 export function useAvailableVouchers() {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: ['vouchers', 'available'],
 		queryFn: getAvailableVouchers,
 		staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+		enabled: isLoggedIn, // Only fetch vouchers when authenticated
 	})
 }
 

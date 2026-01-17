@@ -4,15 +4,19 @@ import { getMyOrders, getOrderById, cancelOrder } from '@/services/orders'
 import type { BuyerOrdersParams } from '@/lib/@types/order.type'
 import { toast } from 'react-toastify'
 import { handleAxiosError } from '@/lib/utils'
+import { useAuthStore } from '@/store/authStore'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Buyer Orders Hooks (per vision/features/buyer-flow.md §5)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function useMyOrders(params: BuyerOrdersParams = {}) {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.orders.myOrders(params),
 		queryFn: () => getMyOrders(params),
+		enabled: isLoggedIn, // Only fetch orders when authenticated
 	})
 }
 

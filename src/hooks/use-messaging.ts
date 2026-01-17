@@ -26,9 +26,12 @@ import { useRouter } from 'next/navigation'
  * Get all conversations for the current user
  */
 export function useConversations(page: number = 0) {
+	const { isLoggedIn } = useAuthStore()
+	
 	return useQuery({
 		queryKey: queryKeys.conversations.list(page),
 		queryFn: () => getConversations(page),
+		enabled: isLoggedIn, // Only fetch when authenticated
 		refetchInterval: 30000, // Refresh every 30 seconds
 	})
 }
