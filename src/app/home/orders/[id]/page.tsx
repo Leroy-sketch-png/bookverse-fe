@@ -354,6 +354,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 											src={primaryPhoto}
 											alt={title}
 											fill
+											sizes='64px'
 											className='object-cover'
 										/>
 									) : (

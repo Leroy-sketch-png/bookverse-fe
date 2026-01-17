@@ -218,10 +218,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 								src={photos[selectedPhotoIndex]}
 								alt={listing.book?.title || 'Book'}
 								fill
-								className='object-contain'
-								priority
-							/>
-							
+							sizes='(max-width: 1024px) 100vw, 50vw'
 							{photos.length > 1 && (
 								<>
 									<button
@@ -258,6 +255,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 											src={photo}
 											alt={`Photo ${index + 1}`}
 											fill
+											sizes='64px'
 											className='object-cover'
 										/>
 									</button>
@@ -487,6 +485,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 											src={related.book?.coverImage || DEFAULT_BOOK_COVER}
 											alt={related.book?.title || 'Book'}
 											fill
+											sizes='(max-width: 640px) 50vw, 150px'
 											className='object-contain rounded'
 										/>
 									</div>

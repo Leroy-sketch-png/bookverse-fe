@@ -114,8 +114,7 @@ export default function WishlistTab() {
 									<Image
 										src={item.listing.mainPhotoUrl || '/images/book-placeholder.svg'}
 										alt={item.listing.displayTitle}
-										fill
-										className="object-cover rounded"
+										fill									sizes='96px'										className="object-cover rounded"
 									/>
 								</div>
 							</Link>

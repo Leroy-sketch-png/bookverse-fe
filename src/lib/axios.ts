@@ -93,7 +93,12 @@ api.interceptors.response.use(
 				throw new Error('Refresh failed - no token returned')
 			} catch (err) {
 				processQueue(err, null)
+				
+				// P0 CRITICAL: Kill ALL zombie state to prevent infinite 401 loop
+				// Must clear BOTH localStorage AND Zustand persisted storage
 				localStorage.removeItem('accessToken')
+				localStorage.removeItem('bookverse-auth-storage') // Zustand persisted state
+				
 				toast.error('Your session has expired. Please log in again.', {
 					position: 'bottom-right',
 				})

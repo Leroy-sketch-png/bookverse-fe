@@ -243,6 +243,7 @@ export default function ProApplicationsTab() {
 									src={previewDoc.url}
 									alt={`Document ${previewDoc.index + 1}`}
 									fill
+									sizes='100vw'
 									className='object-contain'
 									unoptimized
 								/>
