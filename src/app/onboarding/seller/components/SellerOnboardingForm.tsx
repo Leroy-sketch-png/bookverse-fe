@@ -293,7 +293,8 @@ export default function SellerOnboardingForm() {
 											</SelectContent>
 										</Select>
 										<FormDescription>
-											How quickly can customers expect responses?
+											How quickly can customers expect a reply? This is shown on your shop profile and affects buyer trust. 
+											Faster response times typically lead to higher conversion rates.
 										</FormDescription>
 										<FormMessage />
 									</FormItem>

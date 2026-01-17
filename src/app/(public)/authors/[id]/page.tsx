@@ -53,14 +53,14 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 	return (
 		<main className='min-h-screen bg-parchment'>
 			<div className='container mx-auto px-4 py-8'>
-				{/* Back Link - uses browser history since /authors doesn't exist */}
-				<button
-					onClick={() => window.history.back()}
+				{/* Back Link - now properly links to /authors page */}
+				<Link
+					href={routes.authors.list}
 					className='inline-flex items-center gap-2 text-walnut hover:text-charcoal mb-8'
 				>
 					<ArrowLeft className='w-4 h-4' />
-					Back
-				</button>
+					All Authors
+				</Link>
 
 				{/* Author Header */}
 				<div className='bg-white rounded shadow-literary p-8 mb-8'>

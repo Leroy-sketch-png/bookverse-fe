@@ -2,22 +2,24 @@
 
 import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import SellerOnboardingForm from './components/SellerOnboardingForm'
+import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 
 export default function SellerOnboardingPage() {
 	const { user } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
+	const [showAuthModal, setShowAuthModal] = useState(false)
 
-	// Redirect unauthenticated users to login
+	// Show auth modal for unauthenticated users instead of silent redirect
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
-			router.push(routes.logIn)
+			setShowAuthModal(true)
 		}
-	}, [hasHydrated, isLoggedIn, router])
+	}, [hasHydrated, isLoggedIn])
 
 	// Already a seller? Redirect to seller dashboard
 	useEffect(() => {
@@ -36,11 +38,23 @@ export default function SellerOnboardingPage() {
 		}
 	}, [hasHydrated, user, router])
 
-	// Show loading during hydration or redirect
-	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
+	// Show loading during hydration
+	if (!hasHydrated) return <Loading />
+
+	// Show auth modal for guests with seller-specific context
+	if (!isLoggedIn) {
+		return (
+			<AuthRequiredModal
+				open={showAuthModal}
+				onOpenChange={(open) => !open && router.push(routes.dashboard)}
+				action='become_seller'
+				returnTo='/onboarding/seller'
+			/>
+		)
+	}
 
 	// Already a seller - show loading while redirecting
-	if (user.accountType === 'CASUAL_SELLER' || user.accountType === 'PRO_SELLER') {
+	if (user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER') {
 		return <Loading />
 	}
 

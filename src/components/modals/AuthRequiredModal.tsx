@@ -9,12 +9,13 @@ import {
 	DialogTitle,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { LogIn, UserPlus, ShoppingCart, Heart, MessageSquare } from 'lucide-react'
+import { LogIn, UserPlus, ShoppingCart, Heart, MessageSquare, Store } from 'lucide-react'
 import Link from 'next/link'
 import routes from '@/configs/routes'
 
 // P5 #173: Added 'messages' action for guest discoverability
-export type AuthRequiredAction = 'cart' | 'wishlist' | 'checkout' | 'review' | 'messages' | 'generic'
+// Rabbit Hole Fix: Added 'become_seller' for seller onboarding
+export type AuthRequiredAction = 'cart' | 'wishlist' | 'checkout' | 'review' | 'messages' | 'become_seller' | 'generic'
 
 interface AuthRequiredModalProps {
 	open: boolean
@@ -49,6 +50,11 @@ const actionConfig: Record<AuthRequiredAction, { icon: React.ReactNode; title: s
 		icon: <MessageSquare className='w-12 h-12 text-navy mx-auto mb-4' />,
 		title: 'Sign in to message sellers',
 		description: 'Create an account or sign in to contact sellers and negotiate deals.',
+	},
+	become_seller: {
+		icon: <Store className='w-12 h-12 text-burgundy mx-auto mb-4' />,
+		title: 'Sign in to become a seller',
+		description: 'Create an account or sign in to start selling your books on Bookverse.',
 	},
 	generic: {
 		icon: <LogIn className='w-12 h-12 text-primary mx-auto mb-4' />,

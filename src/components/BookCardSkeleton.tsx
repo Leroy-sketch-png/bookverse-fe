@@ -47,15 +47,19 @@ const BookCardSkeleton = () => {
 }
 
 /**
- * BookCarouselSkeleton — Grid of skeleton cards for carousels
+ * BookCarouselSkeleton — Responsive grid of skeleton cards for carousels
+ * 
+ * Matches ListingCard breakpoints for seamless loading states:
+ * - Mobile: 1 card
+ * - 480px: 2 cards
+ * - 768px: 3 cards  
+ * - 1024px: 4-5 cards
  */
 export const BookCarouselSkeleton = ({ count = 5 }: { count?: number }) => {
 	return (
-		<div className="flex gap-5 overflow-hidden">
+		<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
 			{Array.from({ length: count }).map((_, i) => (
-				<div key={i} className="flex-shrink-0 w-[200px]">
-					<BookCardSkeleton />
-				</div>
+				<BookCardSkeleton key={i} />
 			))}
 		</div>
 	)

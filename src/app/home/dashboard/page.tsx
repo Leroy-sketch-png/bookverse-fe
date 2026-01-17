@@ -4,6 +4,7 @@ import WelcomeSection from '@/app/home/dashboard/components/WelcomeSection'
 import NewReleasesSection from '@/components/NewReleasesSection'
 import TrendingBookSection from '@/components/TrendingBookSection'
 import PopularBooks from '@/components/PopularBooks'
+import PopularAuthors from '@/components/PopularAuthors'
 import PlatformStats from '@/components/PlatformStats'
 import ForYouRecommendations from '@/components/ForYouRecommendations'
 import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
@@ -59,23 +60,8 @@ const HomePage = () => {
 		<div className='space-y-10 md:py-6 py-4'>
 			{/* 1. Personalized Welcome */}
 			<WelcomeSection user={user} />
-			
-			{/* 2. Platform Stats — Social Proof (builds trust) */}
-			<PlatformStats />
 
-			{/* 3. Marketing Banner */}
-			<OfferBanner />
-
-			{/* 4. For You — Personalized Recommendations */}
-			<ForYouRecommendations />
-
-			{/* 5. Mood Discovery — AI-powered atmospheric picks */}
-			<MoodPicks />
-			
-			{/* 6. On Sale — Listings with active promotions (only shows if items exist) */}
-			<OnSaleSection />
-
-			{/* 7. Continue Browsing (if has history) */}
+			{/* 2. Continue Browsing — FIRST for returning users (if has history) */}
 			{hasRecentlyViewed && (
 				<section>
 					<div className='flex items-center gap-3 mb-6'>
@@ -90,8 +76,46 @@ const HomePage = () => {
 					<RecentlyViewedBooks showHeader={false} />
 				</section>
 			)}
+			
+			{/* 3. Platform Stats — Social Proof (builds trust) */}
+			<PlatformStats />
 
-			{/* 8. Trending Now — Social proof */}
+			{/* 4. Marketing Banner */}
+			<OfferBanner />
+
+			{/* 5. For You — Personalized Recommendations */}
+			<ForYouRecommendations />
+
+			{/* 6. Mood Discovery — AI-powered atmospheric picks */}
+			<MoodPicks />
+			
+			{/* 7. On Sale — Listings with active promotions (only shows if items exist) */}
+			<OnSaleSection />
+
+			{/* 8. Popular Authors — #413 in audit: "I want more Haruki Murakami" had NO pathway */}
+			<section>
+				<div className='flex items-center justify-between mb-6'>
+					<div className='flex items-center gap-3'>
+						<div className='w-1 h-6 rounded-full' style={{ backgroundColor: designTokens.colors.sage }} />
+						<h2 className='text-xl font-semibold' style={{ 
+							color: designTokens.colors.text.primary,
+							fontFamily: designTokens.typography.fontFamily.serif 
+						}}>
+							Popular Authors
+						</h2>
+					</div>
+					<Link 
+						href={routes.authors.list}
+						className='text-sm font-medium transition-colors hover:opacity-80'
+						style={{ color: designTokens.colors.sage }}
+					>
+						View All →
+					</Link>
+				</div>
+				<PopularAuthors />
+			</section>
+
+			{/* 9. Trending Now — Social proof */}
 			<section>
 				<div className='flex items-center justify-between mb-6'>
 					<div className='flex items-center gap-3'>
@@ -114,7 +138,7 @@ const HomePage = () => {
 				<TrendingBookSection />
 			</section>
 
-			{/* 9. Best Sellers — Trust signal */}
+			{/* 10. Best Sellers — Trust signal */}
 			<section>
 				<div className='flex items-center justify-between mb-6'>
 					<div className='flex items-center gap-3'>
@@ -137,7 +161,7 @@ const HomePage = () => {
 				<PopularBooks />
 			</section>
 
-			{/* 10. New Releases — Freshness */}
+			{/* 11. New Releases — Freshness */}
 			<section>
 				<div className='flex items-center justify-between mb-6'>
 					<div className='flex items-center gap-3'>
@@ -160,7 +184,7 @@ const HomePage = () => {
 				<NewReleasesSection />
 			</section>
 
-			{/* 11. Browse by Category — Elegant grid with icons */}
+			{/* 12. Browse by Category — Elegant grid with icons */}
 			<section>
 				<div className='flex items-center justify-between mb-6'>
 					<div className='flex items-center gap-3'>
@@ -243,7 +267,7 @@ const HomePage = () => {
 				)}
 			</section>
 
-			{/* 12. CTA for guests — Literary, not startup-speak */}
+			{/* 13. CTA for guests — Literary, not startup-speak */}
 			{!isLoggedIn && (
 				<section 
 					className='relative overflow-hidden rounded p-8 md:p-12 text-center'
