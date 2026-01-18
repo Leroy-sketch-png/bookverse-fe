@@ -72,7 +72,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 	const unreadMessagesCount = unreadCount ?? 0
 	
 	// Wishlist count (0 if not logged in or no wishlist items)
-	const wishlistCount = wishlistCountData?.count ?? 0
+	const wishlistCount = wishlistCountData ?? 0
 	
 	// Prevent hydration mismatch from Radix components generating different IDs on server vs client
 	const [mounted, setMounted] = useState(false)

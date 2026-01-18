@@ -41,14 +41,14 @@ export default function NotFoundPage() {
                 text-center md:text-left w-full order-2 md:order-1'
 				>
 					<p className='font-bold lg:text-[4rem] text-[2rem] leading-tight text-center'>
-						Whoops!
+						Page Not Found
 					</p>
 					<p className='font-bold lg:text-3xl text-xl mt-2'>
-						Page not found
+						This chapter seems to be missing
 					</p>
 					<p className='text-sm text-walnut mt-4 md:max-w-md'>
-						The page you&apos;re looking for doesn&apos;t exist, it may have
-						been deleted or moved to another URL.
+						The page you&apos;re looking for doesn&apos;t exist. It may have
+						been removed or the link might be incorrect.
 					</p>
 					<div className='flex items-center gap-3 mt-8'>
 						<Button

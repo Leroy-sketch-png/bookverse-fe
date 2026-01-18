@@ -3,6 +3,7 @@
 import { useRefreshToken } from '@/hooks'
 import { RefreshTokenResponse } from '@/lib/@types'
 import { decodeJWT } from '@/lib/utils'
+import { storage } from '@/lib/storage'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export default function PollingClient() {
@@ -12,7 +13,7 @@ export default function PollingClient() {
 	const isFetching = useRef(false)
 
 	useEffect(() => {
-		const token = localStorage.getItem('accessToken') ?? ''
+		const token = storage.getAccessToken() ?? ''
 		setAccessToken(token)
 	}, [])
 
@@ -29,7 +30,7 @@ export default function PollingClient() {
 					{ token },
 					{
 						onSuccess: (data: RefreshTokenResponse) => {
-							localStorage.setItem('accessToken', data.result.token)
+							storage.setAccessToken(data.result.token)
 							setAccessToken(data.result.token)
 							scheduleRefresh(data.result.token)
 						},

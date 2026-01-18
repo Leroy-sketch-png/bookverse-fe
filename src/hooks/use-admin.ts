@@ -64,7 +64,7 @@ export function useApproveProApplication() {
 			queryClient.invalidateQueries({ queryKey: ['admin', 'pro-applications'] })
 			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
 		},
-		onError: (error: any) => handleAxiosError(error),
+		onError: (error: unknown) => handleAxiosError(error),
 	})
 }
 
@@ -84,7 +84,7 @@ export function useRejectProApplication() {
 			queryClient.invalidateQueries({ queryKey: ['admin', 'pro-applications'] })
 			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
 		},
-		onError: (error: any) => handleAxiosError(error),
+		onError: (error: unknown) => handleAxiosError(error),
 	})
 }
 
@@ -117,7 +117,7 @@ export function useApprovePayout() {
 			queryClient.invalidateQueries({ queryKey: ['admin', 'payouts'] })
 			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
 		},
-		onError: (error: any) => handleAxiosError(error),
+		onError: (error: unknown) => handleAxiosError(error),
 	})
 }
 
@@ -132,7 +132,7 @@ export function useRejectPayout() {
 			queryClient.invalidateQueries({ queryKey: ['admin', 'payouts'] })
 			queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] })
 		},
-		onError: (error: any) => handleAxiosError(error),
+		onError: (error: unknown) => handleAxiosError(error),
 	})
 }
 

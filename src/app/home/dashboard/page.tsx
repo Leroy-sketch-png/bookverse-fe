@@ -47,8 +47,8 @@ const HomePage = () => {
 		if (data) setUser(data.result)
 	}, [data, setUser])
 
-	const profileNotFound =
-		(error as any)?.response?.data?.message === 'Profile not found'
+	const axiosErr = error as { response?: { data?: { message?: string } } }
+	const profileNotFound = axiosErr?.response?.data?.message === 'Profile not found'
 
 	if (profileNotFound) {
 		router.push(routes.setupProfile)

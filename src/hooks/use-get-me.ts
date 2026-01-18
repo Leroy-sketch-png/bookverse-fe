@@ -1,8 +1,10 @@
 import queryKeys from '@/configs/query-keys'
 import { GetMeResponse } from '@/lib/@types'
+import { storage } from '@/lib/storage'
 import { getMe } from '@/services'
 import { useAuthStore, useUserStore } from '@/store'
 import { useQuery } from '@tanstack/react-query'
+import { AxiosError } from 'axios'
 import { useEffect } from 'react'
 
 /**
@@ -25,9 +27,10 @@ export const useGetMe = (enabled: boolean) => {
 		refetchOnMount: true,
 		refetchOnWindowFocus: false,
 		enabled,
-		retry: (failureCount, error: any) => {
+		retry: (failureCount, error: unknown) => {
 			// Don't retry on 401 — token is definitively invalid
-			if (error?.response?.status === 401) return false
+			const axiosErr = error as AxiosError
+			if (axiosErr?.response?.status === 401) return false
 			// Retry other errors up to 1 time
 			return failureCount < 1
 		},
@@ -36,10 +39,10 @@ export const useGetMe = (enabled: boolean) => {
 	// Clear auth state on 401 — this kills the zombie session
 	useEffect(() => {
 		if (query.error) {
-			const status = (query.error as any)?.response?.status
-			if (status === 401) {
+			const axiosErr = query.error as AxiosError
+			if (axiosErr?.response?.status === 401) {
 				console.warn('[useGetMe] 401 received — clearing stale auth state')
-				localStorage.removeItem('accessToken')
+				storage.clearAuth()
 				setIsLoggedIn(false)
 				setUser(null)
 			}

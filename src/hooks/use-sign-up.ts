@@ -11,6 +11,6 @@ export function useSignUp() {
 		onSuccess: (data: SignUpResponse, variables) => {
 			setEmailOtpVerified(variables.email)
 		},
-		onError: (error: any) => handleAxiosError(error),
+		onError: (error: unknown) => handleAxiosError(error),
 	})
 }

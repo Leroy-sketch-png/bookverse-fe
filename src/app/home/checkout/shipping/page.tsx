@@ -344,20 +344,27 @@ export default function ShippingPage() {
 											</label>
 											<input
 												type='text'
-													autoComplete='address-level2'
-													value={newAddress.city}
-													onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
-													placeholder='Ho Chi Minh City'
-													className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
-												/>
-											</div>
-											<div>
-												<label className='block text-sm font-medium text-walnut mb-2'>
-													Postal Code
-												</label>
-												<input
-													type='text'
-													autoComplete='postal-code'
+												autoComplete='address-level2'
+												value={newAddress.city}
+												onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
+												placeholder='Ho Chi Minh City'
+												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
+											/>
+										</div>
+										<div>
+											<label className='block text-sm font-medium text-walnut mb-2'>
+												Postal Code
+											</label>
+											<input
+												type='text'
+												autoComplete='postal-code'
+												value={newAddress.postalCode || ''}
+												onChange={(e) => setNewAddress({ ...newAddress, postalCode: e.target.value })}
+												placeholder='700000'
+												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
+											/>
+										</div>
+									</div>
 
 									{addresses && addresses.length > 0 && (
 										<div className='flex gap-3'>

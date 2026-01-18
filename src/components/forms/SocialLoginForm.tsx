@@ -59,8 +59,9 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 								await getMe()
 								// Profile exists, go to dashboard
 								router.push(routes.dashboard)
-							} catch (err: any) {
-								if (err?.response?.data?.message === 'Profile not found') {
+							} catch (err: unknown) {
+								const axiosErr = err as { response?: { data?: { message?: string } } }
+								if (axiosErr?.response?.data?.message === 'Profile not found') {
 									// New user, needs profile setup
 									router.push(routes.setupProfile)
 								} else {

@@ -59,13 +59,13 @@ const STATUS_FALLBACK_MESSAGES: Record<number, string> = {
 	504: 'Request timed out. Please try again.',
 }
 
-export function handleAxiosError(error: any) {
+export function handleAxiosError(error: unknown) {
 	if (!error || typeof error !== 'object') {
 		toast.error('An unexpected error occurred.')
 		return
 	}
 
-	const axiosError = error as AxiosError
+	const axiosError = error as AxiosError<{ message?: string }>
 
 	if (!axiosError.response) {
 		// Network error or timeout
@@ -80,7 +80,7 @@ export function handleAxiosError(error: any) {
 	}
 
 	const status = axiosError.response.status
-	const backendMessage = (axiosError.response.data as any)?.message
+	const backendMessage = axiosError.response.data?.message
 	
 	// Check if we have a user-friendly mapping for this message
 	const mappedMessage = backendMessage && USER_FRIENDLY_ERROR_MESSAGES[backendMessage]

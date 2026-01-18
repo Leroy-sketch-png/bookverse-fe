@@ -113,6 +113,15 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 		inputRef.current?.focus()
 	}, [])
 
+	// Cleanup typing timeout on unmount
+	useEffect(() => {
+		return () => {
+			if (typingTimeoutRef.current) {
+				clearTimeout(typingTimeoutRef.current)
+			}
+		}
+	}, [])
+
 	// Handle typing indicator debounce
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		setMessageText(e.target.value)

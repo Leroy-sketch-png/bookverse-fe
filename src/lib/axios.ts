@@ -4,6 +4,7 @@ import routes from '@/configs/routes'
 import { refreshToken } from '@/services'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import { storage, STORAGE_KEYS } from '@/lib/storage'
 
 // Flag to prevent multiple refresh attempts
 let isRefreshing = false
@@ -35,7 +36,7 @@ export const api = axios.create({
 
 api.interceptors.request.use(
 	config => {
-		const token = localStorage.getItem('accessToken')
+		const token = storage.getAccessToken()
 		if (token) {
 			config.headers!['Authorization'] = `Bearer ${token}`
 		}
@@ -55,7 +56,7 @@ api.interceptors.response.use(
 		
 		// CRITICAL: Check if there was ever a token. If not, this is a guest hitting a protected endpoint.
 		// Don't show "session expired" — they never HAD a session.
-		const hadToken = localStorage.getItem('accessToken') !== null
+		const hadToken = storage.getAccessToken() !== null
 		
 		if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint && !isMeEndpoint && hadToken) {
 			originalRequest._retry = true
@@ -77,14 +78,14 @@ api.interceptors.response.use(
 				// Current: BE accepts accessToken for refresh (grace period)
 				// Post-sprint: BE returns separate refreshToken, set as HttpOnly cookie
 				// See: vision/features/auth.md
-				const currentToken = localStorage.getItem('accessToken')
+				const currentToken = storage.getAccessToken()
 				if (!currentToken) {
 					throw new Error('No token available')
 				}
 
 				const data = await refreshToken({ token: currentToken })
 				if (data.result?.token) {
-					localStorage.setItem('accessToken', data.result.token)
+					storage.setAccessToken(data.result.token)
 					processQueue(null, data.result.token)
 					originalRequest.headers['Authorization'] = `Bearer ${data.result.token}`
 					return api(originalRequest)
@@ -96,8 +97,10 @@ api.interceptors.response.use(
 				
 				// P0 CRITICAL: Kill ALL zombie state to prevent infinite 401 loop
 				// Must clear BOTH localStorage AND Zustand persisted storage
-				localStorage.removeItem('accessToken')
-				localStorage.removeItem('bookverse-auth-storage') // Zustand persisted state
+				storage.clearAuth()
+				if (typeof window !== 'undefined') {
+					localStorage.removeItem('bookverse-auth-storage') // Zustand persisted state
+				}
 				
 				toast.error('Your session has expired. Please log in again.', {
 					position: 'bottom-right',

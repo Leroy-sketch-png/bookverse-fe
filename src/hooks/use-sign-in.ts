@@ -13,6 +13,6 @@ export function useSignIn() {
 			setIsLoggedIn(true)
 			localStorage.setItem('accessToken', data.result.token)
 		},
-		onError: (error: any) => handleAxiosError(error),
+		onError: (error: unknown) => handleAxiosError(error),
 	})
 }

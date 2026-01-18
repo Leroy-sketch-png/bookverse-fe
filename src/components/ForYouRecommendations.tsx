@@ -172,7 +172,7 @@ function RecommendationCard({ listing }: { listing: any }) {
 				{/* Author */}
 				{listing.book?.authors?.length > 0 && (
 					<p className='text-xs mb-2 line-clamp-1' style={{ color: designTokens.colors.text.muted }}>
-						{listing.book.authors.map((a: any) => typeof a === 'string' ? a : a.name).join(', ')}
+						{listing.book.authors.map((a: { name?: string } | string) => typeof a === 'string' ? a : a.name).join(', ')}
 					</p>
 				)}
 

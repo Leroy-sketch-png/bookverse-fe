@@ -1,6 +1,7 @@
 'use client'
 import { useAuthStore, useUserStore } from '@/store'
 import { useEffect } from 'react'
+import { storage } from '@/lib/storage'
 
 /**
  * AuthSyncGuard - Defense against Zombie Sessions
@@ -32,16 +33,20 @@ export const AuthSyncGuard = ({ children }: { children: React.ReactNode }) => {
 		const oldKeys = ['auth-storage', 'user-storage', 'app-storage']
 		oldKeys.forEach(key => {
 			if (localStorage.getItem(key)) {
-				console.warn(`[AuthSyncGuard] Removing polluted old key: ${key}`)
+				if (process.env.NODE_ENV === 'development') {
+					console.warn(`[AuthSyncGuard] Removing polluted old key: ${key}`)
+				}
 				localStorage.removeItem(key)
 			}
 		})
 
 		// If we think we're logged in, verify there's actually a token
 		if (isLoggedIn) {
-			const token = localStorage.getItem('accessToken')
+			const token = storage.getAccessToken()
 			if (!token) {
-				console.warn('[AuthSyncGuard] isLoggedIn=true but no token found — clearing zombie state')
+				if (process.env.NODE_ENV === 'development') {
+					console.warn('[AuthSyncGuard] isLoggedIn=true but no token found — clearing zombie state')
+				}
 				setIsLoggedIn(false)
 				setUser(null)
 			}

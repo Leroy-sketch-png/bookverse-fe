@@ -13,7 +13,7 @@ export function useSubmitReport() {
 		onSuccess: (data) => {
 			toast.success(data.message || 'Report submitted successfully')
 		},
-		onError: (error: any) => {
+		onError: (error: unknown) => {
 			handleAxiosError(error)
 		},
 	})

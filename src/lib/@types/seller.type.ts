@@ -363,6 +363,7 @@ export type SellerBalance = {
 	completedPayouts: number
 	availableForPayout: number
 	commissionRate: number
+	minPayoutAmount: number // Minimum payout threshold from backend
 }
 
 export type PayoutRequest = {
