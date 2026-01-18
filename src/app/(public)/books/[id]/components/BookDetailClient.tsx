@@ -351,12 +351,58 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 					<div className='mt-6'>
 						{activeTab === 'description' && (
 							<div className='space-y-8'>
+								{/* Famous First Line - Marketing Gold! */}
+								{book.firstLine && (
+									<div className='bg-gradient-to-r from-amber-50 to-transparent border-l-4 border-amber-400 px-6 py-4 rounded-r-lg'>
+										<p className='text-xs uppercase tracking-wide text-amber-600 font-semibold mb-2'>
+											Opening Line
+										</p>
+										<p className='text-lg italic text-walnut leading-relaxed'>
+											"{book.firstLine}"
+										</p>
+									</div>
+								)}
+
 								{/* Description */}
 								<div>
 									<p className='text-walnut leading-relaxed max-w-3xl'>
 										{book.description || 'No description available for this book.'}
 									</p>
 								</div>
+
+								{/* Table of Contents - Collapsible Preview */}
+								{book.tableOfContents && book.tableOfContents.length > 0 && (
+									<div className='border rounded-lg overflow-hidden'>
+										<details className='group'>
+											<summary className='flex items-center justify-between px-6 py-4 bg-linen cursor-pointer hover:bg-stone/10 transition'>
+												<span className='font-semibold text-walnut'>
+													📖 Table of Contents ({book.tableOfContents.length} chapters)
+												</span>
+												<span className='text-stone text-sm group-open:hidden'>
+													Click to expand
+												</span>
+												<span className='text-stone text-sm hidden group-open:block'>
+													Click to collapse
+												</span>
+											</summary>
+											<div className='px-6 py-4 bg-white max-h-80 overflow-y-auto'>
+												<ol className='space-y-2'>
+													{book.tableOfContents.map((entry, idx) => (
+														<li
+															key={idx}
+															className='flex items-baseline gap-3 text-sm py-1.5 border-b border-linen last:border-0'
+														>
+															<span className='text-stone font-medium min-w-[80px]'>
+																{entry.label || `Chapter ${idx + 1}`}
+															</span>
+															<span className='text-walnut'>{entry.title}</span>
+														</li>
+													))}
+												</ol>
+											</div>
+										</details>
+									</div>
+								)}
 
 								{/* Book Details Grid */}
 								<div className='grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t'>
@@ -391,6 +437,99 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										</div>
 									)}
 								</div>
+
+								{/* External Links - Google Books, Open Library, Goodreads */}
+								{(book.googleBooksId || book.openLibraryId || book.goodreadsId) && (
+									<div className='flex flex-wrap gap-3 pt-4 border-t'>
+										<p className='text-sm text-stone w-full mb-1'>Learn more about this book:</p>
+										{book.googleBooksId && (
+											<a
+												href={`https://books.google.com/books?id=${book.googleBooksId}`}
+												target='_blank'
+												rel='noopener noreferrer'
+												className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm hover:bg-blue-100 transition'
+											>
+												<svg className='w-4 h-4' viewBox='0 0 24 24' fill='currentColor'>
+													<path d='M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z'/>
+												</svg>
+												Google Books Preview
+											</a>
+										)}
+										{book.goodreadsId && (
+											<a
+												href={`https://www.goodreads.com/book/show/${book.goodreadsId}`}
+												target='_blank'
+												rel='noopener noreferrer'
+												className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 text-amber-700 text-sm hover:bg-amber-100 transition'
+											>
+												<svg className='w-4 h-4' viewBox='0 0 24 24' fill='currentColor'>
+													<path d='M11.43 23.995c-3.608-.208-6.274-2.077-6.448-5.078.695.007 1.375-.013 2.07-.006.224 1.342 1.065 2.43 2.683 3.026 1.356.496 2.853.479 4.225.072 1.724-.51 2.892-1.588 3.048-3.098.036-1.313-.175-2.666-.234-3.997-.139.1-.275.196-.412.294-1.137.804-2.444 1.348-3.838 1.594-2.137.376-4.344.14-6.242-.97-1.563-.914-2.736-2.242-3.196-3.91-.39-1.411-.437-3.022-.126-4.397.4-1.773 1.303-3.321 2.755-4.527 1.256-1.044 2.755-1.64 4.418-1.836 1.662-.196 3.28.055 4.808.719 1.16.504 2.068 1.251 2.803 2.144V0h2.088v16.994c.032 2.474-.398 4.793-2.128 6.717-1.258 1.398-3.028 2.087-4.94 2.285h-1.334v-.001zm3.83-10.912c1.178-.62 2.178-1.468 2.673-2.672.394-.96.537-2.013.43-3.04-.093-.905-.315-1.747-.862-2.5-.88-1.213-2.127-1.914-3.538-2.28-1.42-.369-2.867-.342-4.297.01-1.197.294-2.245.843-3.024 1.745-1.085 1.255-1.466 2.724-1.385 4.268.07 1.32.502 2.509 1.389 3.478.948 1.036 2.166 1.67 3.56 1.965 1.772.377 3.525.27 5.054-.974z'/>
+												</svg>
+												Goodreads Reviews
+											</a>
+										)}
+										{book.openLibraryId && (
+											<a
+												href={`https://openlibrary.org/books/${book.openLibraryId}`}
+												target='_blank'
+												rel='noopener noreferrer'
+												className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-green-700 text-sm hover:bg-green-100 transition'
+											>
+												<svg className='w-4 h-4' viewBox='0 0 24 24' fill='currentColor'>
+													<path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/>
+												</svg>
+												Open Library
+											</a>
+										)}
+									</div>
+								)}
+
+								{/* Subject Context - Places, People, Time Periods */}
+								{((book.subjectPlaces && book.subjectPlaces.length > 0) ||
+									(book.subjectPeople && book.subjectPeople.length > 0) ||
+									(book.subjectTimes && book.subjectTimes.length > 0)) && (
+									<div className='space-y-3 pt-4 border-t'>
+										<p className='text-sm text-stone font-medium'>Story Context</p>
+										<div className='flex flex-wrap gap-4'>
+											{book.subjectPlaces && book.subjectPlaces.length > 0 && (
+												<div className='flex items-start gap-2'>
+													<span className='text-base'>📍</span>
+													<div>
+														<p className='text-xs text-stone uppercase tracking-wide'>Settings</p>
+														<p className='text-sm text-walnut'>
+															{book.subjectPlaces.slice(0, 5).join(' • ')}
+															{book.subjectPlaces.length > 5 && ` +${book.subjectPlaces.length - 5} more`}
+														</p>
+													</div>
+												</div>
+											)}
+											{book.subjectPeople && book.subjectPeople.length > 0 && (
+												<div className='flex items-start gap-2'>
+													<span className='text-base'>👤</span>
+													<div>
+														<p className='text-xs text-stone uppercase tracking-wide'>Characters</p>
+														<p className='text-sm text-walnut'>
+															{book.subjectPeople.slice(0, 5).join(' • ')}
+															{book.subjectPeople.length > 5 && ` +${book.subjectPeople.length - 5} more`}
+														</p>
+													</div>
+												</div>
+											)}
+											{book.subjectTimes && book.subjectTimes.length > 0 && (
+												<div className='flex items-start gap-2'>
+													<span className='text-base'>🕐</span>
+													<div>
+														<p className='text-xs text-stone uppercase tracking-wide'>Time Period</p>
+														<p className='text-sm text-walnut'>
+															{book.subjectTimes.slice(0, 3).join(' • ')}
+															{book.subjectTimes.length > 3 && ` +${book.subjectTimes.length - 3} more`}
+														</p>
+													</div>
+												</div>
+											)}
+										</div>
+									</div>
+								)}
 							</div>
 						)}
 
