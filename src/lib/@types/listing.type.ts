@@ -348,8 +348,12 @@ export interface BookDetail {
 	subjectPeople?: string[]
 	subjectTimes?: string[]
 	externalLinks?: { title: string; url: string }[]
+	/** Table of contents - chapter titles for book preview */
+	tableOfContents?: { label: string; title: string }[]
 	openLibraryId?: string
 	goodreadsId?: string
+	/** Google Books ID for cross-platform linking */
+	googleBooksId?: string
 	
 	/** Average rating across all reviews */
 	averageRating?: number
