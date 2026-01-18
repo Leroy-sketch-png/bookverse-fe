@@ -12,7 +12,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
-import { MessageCircle, Send, Check, Loader2, AlertCircle } from 'lucide-react'
+import { MessageCircle, Send, Check, Loader2 } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { useAuthStore } from '@/store/authStore'
 import { useCreateConversation } from '@/hooks/use-messaging'
@@ -163,15 +163,6 @@ export function ContactSellerModal({
 								{message.length}/2000 characters
 							</p>
 						</div>
-
-						{!isLoggedIn && (
-							<div className="flex items-start gap-2 p-3 bg-linen rounded text-sm">
-								<AlertCircle className="w-4 h-4 text-burgundy flex-shrink-0 mt-0.5" />
-								<p className="text-walnut">
-									You&apos;ll need to be logged in to send messages.
-								</p>
-							</div>
-						)}
 					</form>
 				)}
 				
@@ -185,7 +176,7 @@ export function ContactSellerModal({
 					{!isSuccess && (
 						<Button
 							onClick={handleSubmit}
-							disabled={createConversation.isPending || !message.trim() || !isLoggedIn}
+							disabled={createConversation.isPending || !message.trim()}
 							className="gap-2"
 						>
 							{createConversation.isPending ? (

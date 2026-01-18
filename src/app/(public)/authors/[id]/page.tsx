@@ -171,7 +171,7 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 							{books.map((listing) => (
 								<Link
 									key={listing.id}
-									href={routes.bookDetail(listing.id)}
+									href={routes.listings.detail(listing.id)}
 									className='group'
 								>
 									<div className='relative aspect-[2/3] rounded-lg overflow-hidden bg-parchment mb-2 shadow-sm group-hover:shadow-md transition-shadow'>

@@ -12,7 +12,9 @@ import {
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { useAuthStore, useUserStore } from '@/store'
 import { useCart } from '@/hooks/use-cart'
+import { useGetMe } from '@/hooks/use-get-me'
 import { useUnreadCount } from '@/hooks/use-messaging'
+import { useWishlistCount } from '@/hooks/use-wishlist'
 import { RoleEnum } from '@/lib/enums'
 import {
 	BellIcon,
@@ -39,19 +41,38 @@ interface HomeLayoutProps {
 
 export default function HomeLayout({ children }: HomeLayoutProps) {
 	const pathname = usePathname()
-	const { isLoggedIn } = useAuthStore()
-	const { user } = useUserStore()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
+	const { user, setUser } = useUserStore()
 	const { data: cart } = useCart()
 	const { data: unreadCount } = useUnreadCount()
+	const { data: wishlistCountData } = useWishlistCount()
 	const [searchText, setSearchText] = useState<string>('')
 	const [showAuthModal, setShowAuthModal] = useState(false)
 	const [authAction, setAuthAction] = useState<AuthRequiredAction>('generic')
+	
+	// POKE #16 FIX: Fetch fresh user data at layout level to prevent role flickering
+	// Previously, layout used stale persisted user while page component fetched fresh data
+	// This caused nav tabs to show wrong roles briefly on page load
+	const { data: freshUserData, isLoading: isUserLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	// Sync fresh user to store (same pattern as dashboard page)
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	// Use fresh data for role decisions, fall back to persisted only if not loading
+	// While loading, we DON'T trust persisted data for role-based nav items
+	const roleDataReady = !isLoggedIn || (isLoggedIn && !isUserLoading && !!freshUserData)
+	const roleUser = freshUserData?.result ?? (roleDataReady ? user : null)
 	
 	// Cart item count (0 if not logged in or no cart)
 	const cartItemCount = cart?.itemCount ?? 0
 	
 	// Unread messages count (0 if not logged in or no messages)
 	const unreadMessagesCount = unreadCount ?? 0
+	
+	// Wishlist count (0 if not logged in or no wishlist items)
+	const wishlistCount = wishlistCountData?.count ?? 0
 	
 	// Prevent hydration mismatch from Radix components generating different IDs on server vs client
 	const [mounted, setMounted] = useState(false)
@@ -94,6 +115,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 			href: '/home/my-account?tab=wishlist',
 			requiresAuth: true, // Guests should see AuthRequiredModal
 			authAction: 'wishlist' as AuthRequiredAction,
+			badgeCount: wishlistCount,
 		},
 		// P5 #177: My Account now prominent in nav (was hidden in Profile dropdown, unfair vs Seller)
 		...(isLoggedIn
@@ -108,7 +130,8 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					},
 				]
 			: []),
-		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+		// POKE #16: Use roleUser (fresh data when available) to prevent stale role flickering
+		...(roleUser?.accountType === 'CASUAL_SELLER' || roleUser?.accountType === 'PRO_SELLER'
 			? [
 					{
 						name: 'Seller',
@@ -120,7 +143,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					},
 				]
 			: []),
-		...(user?.roles?.includes(RoleEnum.MODERATOR)
+		...(roleUser?.roles?.includes(RoleEnum.MODERATOR)
 			? [
 					{
 						name: 'Moderation',
@@ -132,7 +155,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 					},
 				]
 			: []),
-		...(user?.roles?.includes(RoleEnum.ADMIN)
+		...(roleUser?.roles?.includes(RoleEnum.ADMIN)
 			? [
 					{
 						name: 'Admin',
@@ -187,6 +210,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						{navItems.map(item => {
 							const Icon = item.icon
 							const active = isActive(item.href, item.exact)
+							const badgeCount = (item as { badgeCount?: number }).badgeCount ?? 0
 							return (
 								<Link
 									key={item.name}
@@ -198,7 +222,14 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 												: 'text-walnut hover:text-charcoal'
 									}`}
 								>
-									<Icon size={20} />
+									<div className='relative'>
+										<Icon size={20} />
+										{badgeCount > 0 && (
+											<span className='absolute -top-2 -right-2 bg-burgundy text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 flex items-center justify-center px-1'>
+												{badgeCount > 99 ? '99+' : badgeCount}
+											</span>
+										)}
+									</div>
 									<span className='text-xs font-medium'>{item.name}</span>
 								</Link>
 							)

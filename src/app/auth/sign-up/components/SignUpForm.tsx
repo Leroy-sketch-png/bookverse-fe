@@ -13,12 +13,31 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { PasswordInput } from '@/components/ui/password-input'
 import routes from '@/configs/routes'
 import { useSignUp } from '@/hooks'
-import { encryptPayload } from '@/lib/utils'
+import { encryptPayload, cn } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { omit } from 'lodash'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
+import { useMemo } from 'react'
 import z from 'zod'
+
+/**
+ * Password strength calculator
+ */
+function getPasswordStrength(password: string): { score: number; label: string; color: string } {
+	let score = 0
+	if (password.length >= 8) score++
+	if (password.length >= 12) score++
+	if (/[a-z]/.test(password)) score++
+	if (/[A-Z]/.test(password)) score++
+	if (/\d/.test(password)) score++
+	if (/[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)) score++
+	
+	if (score <= 2) return { score, label: 'Weak', color: 'bg-red-500' }
+	if (score <= 4) return { score, label: 'Fair', color: 'bg-amber-500' }
+	if (score <= 5) return { score, label: 'Good', color: 'bg-forest' }
+	return { score, label: 'Strong', color: 'bg-forest' }
+}
 
 /**
  * P0 Security Fix #4 & #9: Strong password and username validation.
@@ -123,15 +142,40 @@ const SignUpForm = () => {
 						<FormField
 							control={form.control}
 							name='password'
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Password</FormLabel>
-									<FormControl>
-										<PasswordInput autoComplete='new-password' {...field} />
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
+							render={({ field }) => {
+								const strength = getPasswordStrength(field.value || '')
+								return (
+									<FormItem>
+										<FormLabel>Password</FormLabel>
+										<FormControl>
+											<PasswordInput autoComplete='new-password' {...field} />
+										</FormControl>
+										{field.value && (
+											<div className='mt-2 space-y-1'>
+												<div className='flex gap-1'>
+													{[1, 2, 3, 4, 5, 6].map((i) => (
+														<div
+															key={i}
+															className={cn(
+																'h-1.5 flex-1 rounded-full transition-colors',
+																i <= strength.score ? strength.color : 'bg-gray-200'
+															)}
+														/>
+													))}
+												</div>
+												<p className={cn(
+													'text-xs',
+													strength.score <= 2 ? 'text-red-600' : 
+													strength.score <= 4 ? 'text-amber-600' : 'text-forest'
+												)}>
+													{strength.label}
+												</p>
+											</div>
+										)}
+										<FormMessage />
+									</FormItem>
+								)
+							}}
 						/>
 						<FormField
 							control={form.control}

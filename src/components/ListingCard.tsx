@@ -52,7 +52,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 
 	return (
 		<Link
-			href={`/books/${listing.book?.id ?? listing.id}`}
+			href={`/listings/${listing.id}`}
 			className={cn(
 				'block bg-white rounded border border-linen',
 				'shadow-literary hover:shadow-literary-lg transition cursor-pointer select-none',

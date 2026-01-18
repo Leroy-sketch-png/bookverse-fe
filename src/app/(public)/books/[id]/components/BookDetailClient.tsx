@@ -12,7 +12,6 @@ import { ReportListingModal } from '@/components/modals/ReportListingModal'
 import { formatCurrency } from '@/lib/utils'
 import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import {
-	ArrowLeft,
 	ArrowUpDown,
 	ChevronRight,
 	Crown,
@@ -198,15 +197,6 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 						{book.title}
 					</span>
 				</nav>
-
-				{/* BACK */}
-				<Link
-					href={routes.dashboard}
-					className='inline-flex items-center gap-2 text-walnut hover:text-charcoal mb-8'
-				>
-					<ArrowLeft className='w-4 h-4' />
-					Back to shop
-				</Link>
 
 				{/* ================= TOP SECTION ================= */}
 				<div className='grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12'>
@@ -578,13 +568,21 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 																		)}
 																	</button>
 																	<Link
+																		href={`/listings/${listing.id}`}
+																		className='rounded-full border px-3 py-2 text-sm hover:bg-linen flex items-center gap-1'
+																		title='View full listing details, photos, seller notes'
+																	>
+																		<ChevronRight className='w-4 h-4' />
+																		Details
+																	</Link>
+																	<Link
 																		href={routes.seller.publicProfile(
 																			listing.seller.id.toString()
 																		)}
 																		className='rounded-full border px-3 py-2 text-sm hover:bg-linen flex items-center gap-1'
+																		title='View seller shop'
 																	>
 																		<Store className='w-4 h-4' />
-																		Shop
 																	</Link>
 																	<button
 																		onClick={() => handleReport(listing)}

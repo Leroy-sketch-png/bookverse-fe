@@ -3,6 +3,7 @@
 import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import ProSellerUpgradeCard from './components/ProSellerUpgradeCard'
@@ -11,9 +12,19 @@ import Link from 'next/link'
 import { toast } from 'react-toastify'
 
 export default function UpgradeToProPage() {
-	const { user } = useUserStore()
+	const { setUser } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
+	
+	// Use fresh API data for role check
+	const { data: freshUserData, isLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	const user = freshUserData?.result
+	const isCasualSeller = user?.accountType === 'CASUAL_SELLER'
 
 	// Redirect unauthenticated users to login
 	useEffect(() => {
@@ -24,24 +35,19 @@ export default function UpgradeToProPage() {
 
 	// Redirect buyers to become-seller, PRO sellers to their dashboard
 	useEffect(() => {
-		if (hasHydrated && user) {
-			if (user.accountType === 'BUYER') {
+		if (hasHydrated && isLoggedIn && !isLoading && freshUserData) {
+			if (user?.accountType === 'BUYER') {
 				toast.info('Become a seller first to upgrade to PRO')
 				router.replace(routes.seller.onboarding)
-			} else if (user.accountType === 'PRO_SELLER') {
+			} else if (user?.accountType === 'PRO_SELLER') {
 				toast.info('You are already a PRO seller!')
 				router.replace(routes.seller.dashboard)
 			}
 		}
-	}, [hasHydrated, user, router])
+	}, [hasHydrated, isLoggedIn, isLoading, freshUserData, user, router])
 
-	// Show loading during hydration or redirect
-	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
-
-	// Still loading during redirect
-	if (user.accountType === 'BUYER' || user.accountType === 'PRO_SELLER') {
-		return <Loading />
-	}
+	// Show loading during hydration, fetch, or redirect
+	if (!hasHydrated || !isLoggedIn || isLoading || !isCasualSeller) return <Loading />
 
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-orange-500 to-orange-600 py-8 px-4 sm:px-6 lg:px-8'>

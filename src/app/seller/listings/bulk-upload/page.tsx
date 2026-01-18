@@ -3,6 +3,7 @@
 import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import BulkUploadForm from './components/BulkUploadForm'
@@ -12,9 +13,18 @@ import ProBadge from '@/components/ProBadge'
 import { Button } from '@/components/ui/button'
 
 export default function BulkUploadPage() {
-	const { user } = useUserStore()
+	const { setUser } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
+	
+	// Use fresh API data for role check
+	const { data: freshUserData, isLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	const user = freshUserData?.result
 
 	const isPro = user?.accountType === 'PRO_SELLER'
 	const isSeller =
@@ -23,13 +33,13 @@ export default function BulkUploadPage() {
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {
 			router.push(routes.logIn)
-		} else if (hasHydrated && isLoggedIn && !isSeller) {
+		} else if (hasHydrated && isLoggedIn && !isLoading && freshUserData && !isSeller) {
 			// P6 Fix: Guide non-sellers to become sellers
 			router.push(routes.seller.onboarding)
 		}
-	}, [hasHydrated, isLoggedIn, isSeller, router])
+	}, [hasHydrated, isLoggedIn, isLoading, freshUserData, isSeller, router])
 
-	if (!hasHydrated || !isSeller) return <Loading />
+	if (!hasHydrated || isLoading || !isSeller) return <Loading />
 
 	// P6 Fix: Show helpful PRO upgrade CTA instead of hostile 404
 	if (!isPro) {

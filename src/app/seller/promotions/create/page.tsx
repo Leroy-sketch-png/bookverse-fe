@@ -13,13 +13,23 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { CreatePromotionDto } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
 import { useUserStore, useAuthStore } from '@/store'
+import { useGetMe } from '@/hooks/use-get-me'
 import { useRouter } from 'next/navigation'
 import Loading from '@/components/ui/loading'
 
 const CreatePromotionPage = () => {
-	const { user } = useUserStore()
+	const { setUser } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
+	
+	// Use fresh API data for role check
+	const { data: freshUserData, isLoading: userLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	const user = freshUserData?.result
 
 	// Auth guard - redirect to login if not authenticated
 	useEffect(() => {
@@ -47,8 +57,8 @@ const CreatePromotionPage = () => {
 		Partial<Record<keyof CreatePromotionDto, string>>
 	>({})
 
-	// Loading state while hydrating
-	if (!hasHydrated) return <Loading />
+	// Loading state while hydrating or fetching user
+	if (!hasHydrated || userLoading) return <Loading />
 
 	// PRO seller guard - show upgrade prompt for non-PRO sellers
 	if (!user || user.accountType !== 'PRO_SELLER') {

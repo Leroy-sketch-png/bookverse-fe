@@ -365,7 +365,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 											{listings.map(listing => (
 												<Link
 													key={listing.id}
-													href={`/books/${listing.id}`}
+														href={`/listings/${listing.id}`}
 													className='border border-linen rounded overflow-hidden shadow-literary hover:shadow-literary-lg transition-all group'
 												>
 													<div className='relative h-48 bg-parchment'>

@@ -127,7 +127,7 @@ function RecommendationCard({ listing }: { listing: any }) {
 	
 	return (
 		<Link 
-			href={`/home/dashboard/book/${listing.id}`}
+			href={`/listings/${listing.id}`}
 			className='group block rounded border overflow-hidden hover:shadow-literary-lg transition-all duration-200'
 			style={{ 
 				backgroundColor: designTokens.colors.ivory,

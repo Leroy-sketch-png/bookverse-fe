@@ -87,7 +87,7 @@ export default function RecentlyViewedBooks({
 							<X className='w-3 h-3' />
 						</button>
 
-						<Link href={`/books/${book.listingId}`} className={compact ? 'flex items-center gap-3 flex-1' : 'block'}>
+						<Link href={`/listings/${book.listingId}`} className={compact ? 'flex items-center gap-3 flex-1' : 'block'}>
 							{compact ? (
 								<>
 									{/* Compact layout */}

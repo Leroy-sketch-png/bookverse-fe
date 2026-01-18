@@ -13,6 +13,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { UpdatePromotionDto } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
 import { useUserStore, useAuthStore } from '@/store'
+import { useGetMe } from '@/hooks/use-get-me'
 import { useRouter, useParams } from 'next/navigation'
 import Loading from '@/components/ui/loading'
 import NotFoundPage from '@/app/not-found'
@@ -21,9 +22,18 @@ const EditPromotionPage = () => {
 	const params = useParams()
 	const promotionId = parseInt(params.id as string, 10)
 
-	const { user } = useUserStore()
+	const { setUser } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
+	
+	// Use fresh API data for role check
+	const { data: freshUserData, isLoading: userLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	const user = freshUserData?.result
 
 	// Auth guard - redirect to login if not authenticated
 	useEffect(() => {

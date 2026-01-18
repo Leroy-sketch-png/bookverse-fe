@@ -36,7 +36,7 @@ const BookSlide: React.FC<BookSlideProps> = ({ listing, book }) => {
 
 	return (
 		<Link
-			href={`/books/${item.id}`}
+			href={`/listings/${item.id}`}
 			className='block bg-white rounded border border-linen 
 			shadow-literary hover:shadow-literary-lg transition select-none'
 		>

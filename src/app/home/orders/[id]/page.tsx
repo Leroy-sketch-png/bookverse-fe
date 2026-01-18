@@ -75,6 +75,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 	const { mutate: createReview, isPending: isSubmittingReview } = useCreateReview()
 	
 	const [cancelReason, setCancelReason] = useState('Changed my mind')
+	const [customCancelReason, setCustomCancelReason] = useState('')
 	const [isDisputeModalOpen, setIsDisputeModalOpen] = useState(false)
 	
 	// Auth guard - redirect guests to login
@@ -126,7 +127,10 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 		)
 	}
 
+	const [hoverRating, setHoverRating] = useState(0)
+
 	const renderStars = (rating: number, interactive = false) => {
+		const displayRating = interactive && hoverRating > 0 ? hoverRating : rating
 		return (
 			<div className='flex gap-1'>
 				{[1, 2, 3, 4, 5].map((star) => (
@@ -135,11 +139,13 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 						type='button'
 						disabled={!interactive}
 						onClick={() => interactive && setReviewRating(star)}
+						onMouseEnter={() => interactive && setHoverRating(star)}
+						onMouseLeave={() => interactive && setHoverRating(0)}
 						className={`${interactive ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}`}
 					>
 						<Star
 							className={`w-6 h-6 ${
-								star <= rating
+								star <= displayRating
 									? 'fill-gold text-gold'
 									: 'text-stone'
 							}`}
@@ -204,10 +210,13 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 
 	const handleCancelOrder = async () => {
 		if (!order) return
+		const finalReason = cancelReason === 'Other' && customCancelReason.trim() 
+			? customCancelReason.trim() 
+			: cancelReason
 		try {
 			await cancelOrder.mutateAsync({
 				orderId: order.id.toString(),
-				reason: cancelReason,
+				reason: finalReason,
 			})
 			toast.success('Order cancelled successfully')
 			refetch()
@@ -365,7 +374,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 								</div>
 								<div className='flex-1 min-w-0'>
 									<Link
-										href={`/books/${item.listing?.id}`}
+												href={`/listings/${item.listing?.id}`}
 										className='font-medium hover:text-primary transition-colors line-clamp-1'
 									>
 										{title}
@@ -564,7 +573,8 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 											cannot be undone.
 										</AlertDialogDescription>
 									</AlertDialogHeader>
-									<div className='py-4'>
+								<div className='py-4 space-y-4'>
+									<div>
 										<label className='text-sm font-medium'>Reason for cancellation</label>
 										<Select value={cancelReason} onValueChange={setCancelReason}>
 											<SelectTrigger className='mt-2'>
@@ -578,6 +588,19 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 												<SelectItem value='Other'>Other</SelectItem>
 											</SelectContent>
 										</Select>
+									</div>
+									{cancelReason === 'Other' && (
+										<div>
+											<label className='text-sm font-medium'>Please specify</label>
+											<input
+												type='text'
+												value={customCancelReason}
+												onChange={(e) => setCustomCancelReason(e.target.value)}
+												placeholder='Enter your reason...'
+												className='mt-2 w-full px-3 py-2 border border-stone rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-burgundy focus:border-burgundy'
+											/>
+										</div>
+									)}
 									</div>
 									<AlertDialogFooter>
 										<AlertDialogCancel>Keep Order</AlertDialogCancel>

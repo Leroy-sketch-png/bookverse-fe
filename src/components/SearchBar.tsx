@@ -57,7 +57,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 
 	const handleSuggestionClick = (listing: Listing) => {
 		setOpen(false)
-		router.push(routes.bookDetail(listing.id))
+		router.push(routes.listings.detail(listing.id))
 	}
 
 	const handleKeyDown = (e: React.KeyboardEvent) => {

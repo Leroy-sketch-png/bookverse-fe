@@ -175,3 +175,143 @@ export const formatCurrency = (
 		maximumFractionDigits: 0,
 	}).format(price)
 }
+
+/**
+ * Centralized date formatting utilities.
+ * Consistent formatting across the entire application.
+ * Uses browser's locale by default for optimal UX.
+ */
+
+export type DateFormatStyle = 'short' | 'medium' | 'long' | 'full' | 'relative' | 'datetime' | 'time'
+
+/**
+ * Format a date/time value consistently across the app.
+ * 
+ * @param date - Date string, Date object, or timestamp
+ * @param style - Formatting style:
+ *   - 'short': "Jan 15" or "Jan 15, 2024" (if not current year)
+ *   - 'medium': "January 15, 2024"
+ *   - 'long': "January 15, 2024, 2:30 PM"
+ *   - 'full': "Monday, January 15, 2024"
+ *   - 'relative': "2 hours ago", "Yesterday", "Jan 15"
+ *   - 'datetime': "Jan 15, 2024 at 2:30 PM"
+ *   - 'time': "2:30 PM"
+ * @returns Formatted date string, or '—' if invalid
+ */
+export const formatDate = (
+	date: string | Date | number | null | undefined,
+	style: DateFormatStyle = 'medium'
+): string => {
+	if (!date) return '—'
+	
+	const d = date instanceof Date ? date : new Date(date)
+	if (isNaN(d.getTime())) return '—'
+	
+	const now = new Date()
+	const isCurrentYear = d.getFullYear() === now.getFullYear()
+	
+	switch (style) {
+		case 'short':
+			return d.toLocaleDateString(undefined, {
+				month: 'short',
+				day: 'numeric',
+				...(isCurrentYear ? {} : { year: 'numeric' }),
+			})
+		
+		case 'medium':
+			return d.toLocaleDateString(undefined, {
+				year: 'numeric',
+				month: 'long',
+				day: 'numeric',
+			})
+		
+		case 'long':
+			return d.toLocaleDateString(undefined, {
+				year: 'numeric',
+				month: 'long',
+				day: 'numeric',
+				hour: '2-digit',
+				minute: '2-digit',
+			})
+		
+		case 'full':
+			return d.toLocaleDateString(undefined, {
+				weekday: 'long',
+				year: 'numeric',
+				month: 'long',
+				day: 'numeric',
+			})
+		
+		case 'relative':
+			return formatRelativeDate(d)
+		
+		case 'datetime':
+			return d.toLocaleDateString(undefined, {
+				month: 'short',
+				day: 'numeric',
+				year: 'numeric',
+			}) + ' at ' + d.toLocaleTimeString(undefined, {
+				hour: '2-digit',
+				minute: '2-digit',
+			})
+		
+		case 'time':
+			return d.toLocaleTimeString(undefined, {
+				hour: '2-digit',
+				minute: '2-digit',
+			})
+		
+		default:
+			return d.toLocaleDateString()
+	}
+}
+
+/**
+ * Format a date as relative time (e.g., "2 hours ago", "Yesterday").
+ * Falls back to short date format for older dates.
+ */
+function formatRelativeDate(date: Date): string {
+	const now = new Date()
+	const diffMs = now.getTime() - date.getTime()
+	const diffSecs = Math.floor(diffMs / 1000)
+	const diffMins = Math.floor(diffSecs / 60)
+	const diffHours = Math.floor(diffMins / 60)
+	const diffDays = Math.floor(diffHours / 24)
+	
+	if (diffSecs < 60) return 'Just now'
+	if (diffMins < 60) return `${diffMins} minute${diffMins !== 1 ? 's' : ''} ago`
+	if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`
+	if (diffDays === 1) return 'Yesterday'
+	if (diffDays < 7) return `${diffDays} days ago`
+	
+	// For older dates, use short format
+	return formatDate(date, 'short')
+}
+
+/**
+ * Format a date range (e.g., "Jan 15 - Jan 20, 2024").
+ */
+export const formatDateRange = (
+	startDate: string | Date | null | undefined,
+	endDate: string | Date | null | undefined
+): string => {
+	if (!startDate || !endDate) return '—'
+	
+	const start = startDate instanceof Date ? startDate : new Date(startDate)
+	const end = endDate instanceof Date ? endDate : new Date(endDate)
+	
+	if (isNaN(start.getTime()) || isNaN(end.getTime())) return '—'
+	
+	const sameYear = start.getFullYear() === end.getFullYear()
+	const sameMonth = sameYear && start.getMonth() === end.getMonth()
+	
+	if (sameMonth) {
+		return `${start.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} - ${end.toLocaleDateString(undefined, { day: 'numeric', year: 'numeric' })}`
+	}
+	
+	if (sameYear) {
+		return `${start.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} - ${end.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`
+	}
+	
+	return `${formatDate(start, 'short')} - ${formatDate(end, 'short')}`
+}

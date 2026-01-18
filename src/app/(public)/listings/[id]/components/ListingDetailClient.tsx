@@ -31,6 +31,7 @@ import routes from '@/configs/routes'
 import { useAddToCart } from '@/hooks/use-cart'
 import { useToggleWishlist, useWishlistStatus } from '@/hooks/use-wishlist'
 import { useAuthStore } from '@/store/authStore'
+import { useUserStore } from '@/store/userStore'
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { ContactSellerModal } from '@/components/modals/ContactSellerModal'
 import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
@@ -74,12 +75,13 @@ const conditionLabels: Record<string, { label: string; color: string; descriptio
 export default function ListingDetailClient({ listingId }: ListingDetailClientProps) {
 	const router = useRouter()
 	const { isLoggedIn } = useAuthStore()
+	const { user } = useUserStore()
 	const addToCart = useAddToCart()
 	const { toggle: toggleWishlist, isPending: wishlistPending } = useToggleWishlist()
 	const { data: wishlistStatus } = useWishlistStatus(listingId)
 	const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0)
 	const [showAuthModal, setShowAuthModal] = useState(false)
-	const [authAction, setAuthAction] = useState<'cart' | 'wishlist'>('cart')
+	const [authAction, setAuthAction] = useState<'cart' | 'wishlist' | 'messages'>('cart')
 	const [showContactModal, setShowContactModal] = useState(false)
 	const [copied, setCopied] = useState(false)
 	const [showReportModal, setShowReportModal] = useState(false)
@@ -91,6 +93,18 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 		queryFn: () => getListingById(String(listingId)),
 		enabled: !!listingId,
 	})
+	
+	// POKE #21: Check if current user owns this listing (to hide self-actions)
+	const isOwner = isLoggedIn && user?.id && listing?.seller?.id === user.id
+
+	const handleContactSeller = () => {
+		if (!isLoggedIn) {
+			setAuthAction('messages')
+			setShowAuthModal(true)
+			return
+		}
+		setShowContactModal(true)
+	}
 
 	const handleAddToCart = () => {
 		if (!isLoggedIn) {
@@ -201,11 +215,11 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 				{/* Breadcrumb */}
 				<nav className='flex items-center gap-2 text-sm text-stone mb-6'>
 					<Link 
-						href={`/books/${listing.book?.id}`}
+						href={listing.book?.id ? `/books/${listing.book.id}` : '/home/dashboard/search'}
 						className='flex items-center gap-1 hover:text-burgundy transition-colors'
 					>
 						<ArrowLeft className='w-4 h-4' />
-						<span>Back to all sellers</span>
+						<span>{listing.book?.id ? 'Back to all sellers' : 'Back to search'}</span>
 					</Link>
 				</nav>
 
@@ -354,10 +368,12 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 										</div>
 									</div>
 								</div>
-								<Button variant='outline' size='sm' onClick={() => setShowContactModal(true)}>
-									<MessageCircle className='w-4 h-4 mr-1' />
-									Contact
-								</Button>
+								{!isOwner && (
+									<Button variant='outline' size='sm' onClick={handleContactSeller}>
+										<MessageCircle className='w-4 h-4 mr-1' />
+										Contact
+									</Button>
+								)}
 							</div>
 
 							{/* Seller stats */}
@@ -370,7 +386,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 								</div>
 								<div>
 									<p className='text-lg font-semibold text-charcoal'>
-										{listing.seller?.responseTime || '< 24h'}
+										{listing.seller?.responseTime || '—'}
 									</p>
 									<p className='text-xs text-stone'>Response</p>
 								</div>
@@ -393,49 +409,66 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 							</div>
 						)}
 
-						{/* Action Buttons */}
-						<div className='flex gap-3'>
-							<Button
-								size='lg'
-								className='flex-1 bg-burgundy hover:bg-burgundy/90'
-								onClick={handleAddToCart}
-								disabled={listing.quantity === 0 || addToCart.isPending}
-							>
-								<ShoppingCart className='w-5 h-5 mr-2' />
-								{addToCart.isPending ? 'Adding...' : 'Add to Cart'}
-							</Button>
-							<Button 
-								variant='outline' 
-								size='lg'
-								onClick={handleToggleWishlist}
-								disabled={wishlistPending}
-								className={cn(isInWishlist && 'bg-rose-50 border-rose-200')}
-							>
-								<Heart className={cn('w-5 h-5', isInWishlist && 'fill-rose-500 text-rose-500')} />
-							</Button>
-							<Button 
-								variant='outline' 
-								size='lg'
-								onClick={handleShare}
-								className={cn(copied && 'bg-forest/10 border-forest/20')}
-							>
-								<Share2 className={cn('w-5 h-5', copied && 'text-forest')} />
-							</Button>
-						</div>
+						{/* Action Buttons - Hidden for owner viewing their own listing */}
+						{isOwner ? (
+							<div className='bg-amber-50 border border-amber-200 rounded-lg p-4 text-center'>
+								<p className='text-amber-800 font-medium'>This is your listing</p>
+								<Link 
+									href={`/seller/listings/${listingId}/edit`}
+									className='text-sm text-burgundy hover:underline mt-1 inline-block'
+								>
+									Edit listing →
+								</Link>
+							</div>
+						) : (
+							<div className='flex gap-3'>
+								<Button
+									size='lg'
+									className={cn(
+										'flex-1',
+										listing.quantity === 0 
+											? 'bg-stone hover:bg-stone cursor-not-allowed' 
+											: 'bg-burgundy hover:bg-burgundy/90'
+									)}
+									onClick={handleAddToCart}
+									disabled={listing.quantity === 0 || addToCart.isPending}
+								>
+									<ShoppingCart className='w-5 h-5 mr-2' />
+									{listing.quantity === 0 ? 'Sold Out' : addToCart.isPending ? 'Adding...' : 'Add to Cart'}
+								</Button>
+								<Button 
+									variant='outline' 
+									size='lg'
+									onClick={handleToggleWishlist}
+									disabled={wishlistPending}
+									className={cn(isInWishlist && 'bg-rose-50 border-rose-200')}
+								>
+									<Heart className={cn('w-5 h-5', isInWishlist && 'fill-rose-500 text-rose-500')} />
+								</Button>
+								<Button 
+									variant='outline' 
+									size='lg'
+									onClick={handleShare}
+									className={cn(copied && 'bg-forest/10 border-forest/20')}
+								>
+									<Share2 className={cn('w-5 h-5', copied && 'text-forest')} />
+								</Button>
+							</div>
+						)}
 
-						{/* Trust badges */}
-						<div className='flex flex-wrap gap-4 text-sm text-stone'>
-							<div className='flex items-center gap-1'>
-								<Shield className='w-4 h-4 text-forest' />
-								<span>Buyer Protection</span>
-							</div>
-							<div className='flex items-center gap-1'>
-								<Truck className='w-4 h-4' />
-								<span>Ships in 1-3 days</span>
-							</div>
-							<div className='flex items-center gap-1'>
-								<Clock className='w-4 h-4' />
-								<span>30-day returns</span>
+{/* Trust badges - Platform guarantees only, no fabricated seller metrics */}
+							<div className='flex flex-wrap gap-4 text-sm text-stone'>
+								<div className='flex items-center gap-1'>
+									<Shield className='w-4 h-4 text-forest' />
+									<span>Buyer Protection</span>
+								</div>
+								<div className='flex items-center gap-1'>
+									<Truck className='w-4 h-4' />
+									<span>Tracked Shipping</span>
+								</div>
+								<div className='flex items-center gap-1'>
+									<Clock className='w-4 h-4' />
+									<span>7-day Returns</span>
 							</div>
 						</div>
 

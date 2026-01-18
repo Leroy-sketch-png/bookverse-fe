@@ -4,15 +4,26 @@ import { Suspense } from 'react'
 import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import AnalyticsDashboardClient from './components/AnalyticsDashboardClient'
 import { toast } from 'react-toastify'
 
 function AnalyticsDashboardContent() {
-	const { user } = useUserStore()
+	const { setUser } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
+	
+	// Use fresh API data for role check
+	const { data: freshUserData, isLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	const user = freshUserData?.result
+	const isSeller = user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 
 	// Redirect unauthenticated users to login
 	useEffect(() => {
@@ -23,19 +34,14 @@ function AnalyticsDashboardContent() {
 
 	// Redirect buyers to become-seller onboarding
 	useEffect(() => {
-		if (hasHydrated && user && user.accountType === 'BUYER') {
+		if (hasHydrated && isLoggedIn && !isLoading && freshUserData && !isSeller) {
 			toast.info('Become a seller to access analytics')
 			router.replace(routes.seller.onboarding)
 		}
-	}, [hasHydrated, user, router])
+	}, [hasHydrated, isLoggedIn, isLoading, freshUserData, isSeller, router])
 
-	// Show loading during hydration or redirect
-	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
-
-	// Loading during redirect for buyers
-	if (user.accountType === 'BUYER') {
-		return <Loading />
-	}
+	// Show loading during hydration, fetch, or redirect
+	if (!hasHydrated || !isLoggedIn || isLoading || !isSeller) return <Loading />
 
 	return <AnalyticsDashboardClient />
 }

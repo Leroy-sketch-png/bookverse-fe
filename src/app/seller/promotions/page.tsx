@@ -22,21 +22,34 @@ import {
 	Play,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { LoadingButton } from '@/components/ui/loading-button'
 import {
 	useGetPromotions,
 	useDeletePromotion,
 	useUpdatePromotion,
 } from '@/hooks/use-seller'
-import { useUserStore } from '@/store'
+import { useUserStore, useAuthStore } from '@/store'
+import { useGetMe } from '@/hooks/use-get-me'
 import { Promotion } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
+import Loading from '@/components/ui/loading'
 
 type DeleteConfirmation = { id: number; name: string } | null
 
 const PromotionsPage = () => {
-	const user = useUserStore(state => state.user)
+	const { setUser } = useUserStore()
+	const { hasHydrated, isLoggedIn } = useAuthStore()
+	
+	// Use fresh API data for role check
+	const { data: freshUserData, isLoading: userLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	const user = freshUserData?.result
+	
 	const { data: promotionsData, isLoading } = useGetPromotions()
 	const { mutate: deletePromotion, isPending: isDeleting } = useDeletePromotion()
 	const { mutate: updatePromotion } = useUpdatePromotion()
@@ -49,6 +62,9 @@ const PromotionsPage = () => {
 
 	// Check if user is PRO seller
 	const isPro = user?.accountType === 'PRO_SELLER'
+	
+	// Show loading while fetching user data
+	if (!hasHydrated || userLoading) return <Loading />
 
 	if (!isPro) {
 		return (

@@ -3,6 +3,7 @@
 import { useUserStore, useAuthStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { useEffect, use } from 'react'
+import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import EditBookListingForm from './components/EditBookListingForm'
@@ -16,9 +17,19 @@ export default function EditListingPage({
 	params: Promise<{ id: string }>
 }) {
 	const { id } = use(params)
-	const { user } = useUserStore()
+	const { setUser } = useUserStore()
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const router = useRouter()
+	
+	// Use fresh API data for role check
+	const { data: freshUserData, isLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
+	
+	const user = freshUserData?.result
+	const isSeller = user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
 
 	// Redirect unauthenticated users to login
 	useEffect(() => {
@@ -29,19 +40,14 @@ export default function EditListingPage({
 
 	// Redirect non-sellers to become-seller onboarding
 	useEffect(() => {
-		if (hasHydrated && user && user.accountType === 'BUYER') {
+		if (hasHydrated && isLoggedIn && !isLoading && freshUserData && !isSeller) {
 			toast.info('Become a seller to manage listings')
 			router.replace(routes.seller.onboarding)
 		}
-	}, [hasHydrated, user, router])
+	}, [hasHydrated, isLoggedIn, isLoading, freshUserData, isSeller, router])
 
-	// Show loading during hydration or redirect
-	if (!hasHydrated || !user || !isLoggedIn) return <Loading />
-
-	// Loading during redirect for buyers
-	if (user.accountType === 'BUYER') {
-		return <Loading />
-	}
+	// Show loading during hydration, fetch, or redirect
+	if (!hasHydrated || !isLoggedIn || isLoading || !isSeller) return <Loading />
 
 	return (
 		<div className='container mx-auto px-4 py-8 max-w-4xl'>

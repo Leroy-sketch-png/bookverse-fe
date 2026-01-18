@@ -14,9 +14,23 @@ import {
 import { Button } from '@/components/ui/button'
 import routes from '@/configs/routes'
 import confetti from 'canvas-confetti'
+import { useGetMe } from '@/hooks/use-get-me'
+import { useUserStore, useAuthStore } from '@/store'
 
 export default function SellerRegistrationSuccess() {
 	const [showContent, setShowContent] = useState(false)
+	const { hasHydrated, isLoggedIn } = useAuthStore()
+	const { setUser } = useUserStore()
+	
+	// POKE #18 FIX: Refresh user data to update accountType from BUYER → CASUAL_SELLER
+	// Without this, clicking "List Your First Book" would redirect back to onboarding
+	// because the store still has stale BUYER accountType
+	const { data: freshUserData } = useGetMe(hasHydrated && isLoggedIn === true)
+	
+	// Sync fresh user to store so subsequent pages see correct accountType
+	useEffect(() => {
+		if (freshUserData) setUser(freshUserData.result)
+	}, [freshUserData, setUser])
 
 	useEffect(() => {
 		// Trigger confetti celebration

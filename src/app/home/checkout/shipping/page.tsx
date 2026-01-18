@@ -287,6 +287,7 @@ export default function ShippingPage() {
 											</label>
 											<input
 												type='text'
+												autoComplete='name'
 												value={newAddress.fullName}
 												onChange={(e) => setNewAddress({ ...newAddress, fullName: e.target.value })}
 												placeholder='Enter your full name'
@@ -299,6 +300,7 @@ export default function ShippingPage() {
 											</label>
 											<input
 												type='tel'
+												autoComplete='tel'
 												value={newAddress.phoneNumber}
 												onChange={(e) => setNewAddress({ ...newAddress, phoneNumber: e.target.value })}
 												placeholder='0901234567'
@@ -313,6 +315,7 @@ export default function ShippingPage() {
 										</label>
 										<input
 											type='text'
+											autoComplete='street-address'
 											value={newAddress.addressLine1}
 											onChange={(e) => setNewAddress({ ...newAddress, addressLine1: e.target.value })}
 											placeholder='123 Nguyen Hue Street'
@@ -326,6 +329,7 @@ export default function ShippingPage() {
 										</label>
 										<input
 											type='text'
+											autoComplete='address-line2'
 											value={newAddress.addressLine2 || ''}
 											onChange={(e) => setNewAddress({ ...newAddress, addressLine2: e.target.value })}
 											placeholder='Apartment 5B'
@@ -340,25 +344,20 @@ export default function ShippingPage() {
 											</label>
 											<input
 												type='text'
-												value={newAddress.city}
-												onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
-												placeholder='Ho Chi Minh City'
-												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
-											/>
-										</div>
-										<div>
-											<label className='block text-sm font-medium text-walnut mb-2'>
-												Postal Code *
-											</label>
-											<input
-												type='text'
-												value={newAddress.postalCode}
-												onChange={(e) => setNewAddress({ ...newAddress, postalCode: e.target.value })}
-												placeholder='700000'
-												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
-											/>
-										</div>
-									</div>
+													autoComplete='address-level2'
+													value={newAddress.city}
+													onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
+													placeholder='Ho Chi Minh City'
+													className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
+												/>
+											</div>
+											<div>
+												<label className='block text-sm font-medium text-walnut mb-2'>
+													Postal Code
+												</label>
+												<input
+													type='text'
+													autoComplete='postal-code'
 
 									{addresses && addresses.length > 0 && (
 										<div className='flex gap-3'>
@@ -370,7 +369,7 @@ export default function ShippingPage() {
 											</button>
 											<button
 												onClick={handleAddNewAddress}
-												disabled={!newAddress.fullName || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
+													disabled={!newAddress.fullName || !newAddress.phoneNumber || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
 												className='px-4 py-2 bg-burgundy text-white rounded-lg hover:bg-burgundy/90 transition-colors text-sm disabled:opacity-50'
 											>
 												{updateCheckout.isPending ? 'Saving...' : 'Save Address'}

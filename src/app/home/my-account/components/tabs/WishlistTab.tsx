@@ -109,7 +109,7 @@ export default function WishlistTab() {
 					{items.map((item) => (
 						<div key={item.id} className="flex gap-4 p-4 border rounded-lg hover:shadow-sm transition">
 							{/* Book Cover - Backend: ListingSummaryResponse (flat) */}
-							<Link href={routes.books.detail(String(item.listing.id))}>
+							<Link href={routes.listings.detail(item.listing.id)}>
 								<div className="relative w-24 h-32 flex-shrink-0">
 									<Image
 										src={item.listing.mainPhotoUrl || '/images/book-placeholder.svg'}
@@ -121,7 +121,7 @@ export default function WishlistTab() {
 
 							{/* Book Details - Backend: ListingSummaryResponse (flat) */}
 							<div className="flex-1 min-w-0">
-								<Link href={routes.books.detail(String(item.listing.id))}>
+								<Link href={routes.listings.detail(item.listing.id)}>
 									<h3 className="font-semibold text-lg hover:text-primary transition line-clamp-2">
 										{item.listing.displayTitle}
 									</h3>
