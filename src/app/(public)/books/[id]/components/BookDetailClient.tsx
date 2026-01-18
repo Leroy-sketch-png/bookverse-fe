@@ -2,6 +2,7 @@
 
 import RecentlyViewedBooks from '@/components/RecentlyViewedBooks'
 import RecommendedBooks from '@/app/(public)/books/[id]/components/RecommendedBooks'
+import { AIReviewSummary } from '@/app/(public)/books/[id]/components/AIReviewSummary'
 import routes from '@/configs/routes'
 import { useAddToCart } from '@/hooks/use-cart'
 import { useBookDetail } from '@/hooks/use-books'
@@ -369,6 +370,9 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										{book.description || 'No description available for this book.'}
 									</p>
 								</div>
+
+								{/* AI Review Summary - Shows when there are enough reviews */}
+								<AIReviewSummary bookId={book.id} totalReviews={book.totalReviews || 0} />
 
 								{/* Table of Contents - Collapsible Preview */}
 								{book.tableOfContents && book.tableOfContents.length > 0 && (

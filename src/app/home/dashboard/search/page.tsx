@@ -1,6 +1,6 @@
 'use client'
 
-import { Filter, Loader2 } from 'lucide-react'
+import { Filter, Loader2, Sparkles } from 'lucide-react'
 import { useState, useEffect, Suspense, useMemo, useCallback } from 'react'
 import { useSearchParams } from 'next/navigation'
 
@@ -13,6 +13,7 @@ import SortSelect from '@/app/home/dashboard/search/components/SortSelect'
 
 import { useInfiniteListings } from '@/hooks/use-listings'
 import { useCategories } from '@/hooks/use-get-categories'
+import { useSearchParse } from '@/hooks/use-ai'
 import { GetListingsParams } from '@/services/listings'
 import { useDebounce } from '@/hooks/use-debounce'
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer'
@@ -42,18 +43,101 @@ const sortToParams = (sort: SortOption): Pick<GetListingsParams, 'sortBy' | 'sor
 	}
 }
 
+// Detect if query looks like natural language (has price/condition hints)
+const looksLikeNaturalLanguage = (query: string): boolean => {
+	const nlPatterns = [
+		/under\s+\d+/i,           // "under 50000"
+		/below\s+\d+/i,           // "below 100k"
+		/less than\s+\d+/i,       // "less than 200000"
+		/cheap/i,                  // "cheap"
+		/affordable/i,             // "affordable"
+		/new\s+condition/i,        // "new condition"
+		/like\s+new/i,             // "like new"
+		/good\s+condition/i,       // "good condition"
+		/VND|đ|dong/i,             // Currency references
+		/mystery|thriller|romance|fantasy|sci-?fi/i, // Genre hints
+	]
+	return nlPatterns.some(pattern => pattern.test(query))
+}
+
 function SearchPageContent() {
 	const searchParams = useSearchParams()
 	const [showFilters, setShowFilters] = useState(false)
 	const [searchText, setSearchText] = useState('')
 	const [selectedCategory, setSelectedCategory] = useState<number | undefined>()
 	const [selectedConditions, setSelectedConditions] = useState<string[]>([])
+	const [aiParsingEnabled, setAiParsingEnabled] = useState(true)
 	const [sortOption, setSortOption] = useState<SortOption>('newest')
 
 	const { data: categories = [] } = useCategories()
 
 	// P5 #165: Debounce 300ms for consistency with SearchBar autocomplete
 	const debouncedSearchText = useDebounce(searchText, 300)
+	
+	// AI-powered natural language search parsing
+	// Only trigger AI parsing if query looks like natural language (has price/condition hints)
+	const shouldParseWithAI = aiParsingEnabled && 
+		debouncedSearchText.length > 5 && 
+		looksLikeNaturalLanguage(debouncedSearchText)
+	
+	const { 
+		data: aiFilters, 
+		isLoading: isAiParsing,
+		isSuccess: aiParseSuccess,
+	} = useSearchParse(shouldParseWithAI ? debouncedSearchText : '')
+	
+	// Track if we applied AI filters (for visual indicator)
+	const [appliedAiFilters, setAppliedAiFilters] = useState<string[]>([])
+	// Track the query we last applied AI filters for (prevent re-applying)
+	const [lastAiParsedQuery, setLastAiParsedQuery] = useState('')
+	
+	// Apply AI-extracted filters when they arrive
+	useEffect(() => {
+		if (!aiFilters || !aiParseSuccess) {
+			if (appliedAiFilters.length > 0) {
+				setAppliedAiFilters([])
+			}
+			return
+		}
+		
+		// Don't re-apply filters for the same query
+		if (lastAiParsedQuery === debouncedSearchText) {
+			return
+		}
+		
+		const applied: string[] = []
+		
+		// Apply category if AI detected one
+		if (aiFilters.categories && aiFilters.categories.length > 0) {
+			const aiCategory = aiFilters.categories[0].toLowerCase()
+			const matchedCategory = categories.find(
+				cat => cat.slug?.toLowerCase() === aiCategory ||
+				       cat.name.toLowerCase().includes(aiCategory)
+			)
+			if (matchedCategory) {
+				setSelectedCategory(matchedCategory.id)
+				applied.push(`category: ${matchedCategory.name}`)
+			}
+		}
+		
+		// Apply max price filter if AI detected one (now with backend support!)
+		if (aiFilters.maxPrice) {
+			applied.push(`max ${aiFilters.maxPrice.toLocaleString()}đ`)
+		}
+		
+		// Apply condition if AI detected one
+		if (aiFilters.condition) {
+			const normalizedCondition = aiFilters.condition.toUpperCase()
+			setSelectedConditions([normalizedCondition])
+			applied.push(`condition: ${aiFilters.condition}`)
+		}
+		
+		if (applied.length > 0) {
+			setAppliedAiFilters(applied)
+			setLastAiParsedQuery(debouncedSearchText)
+		}
+	// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [aiFilters, aiParseSuccess, categories, debouncedSearchText])
 
 	// Read URL params on mount and when they change
 	useEffect(() => {
@@ -74,6 +158,9 @@ function SearchPageContent() {
 	}, [searchParams, categories])
 
 	// Infinite scroll: pass query to API
+	// Use AI-parsed searchTerms if available, otherwise use raw search text
+	const effectiveSearchText = aiFilters?.searchTerms || debouncedSearchText
+	
 	const { 
 		listings, 
 		meta, 
@@ -83,10 +170,12 @@ function SearchPageContent() {
 		fetchNextPage,
 		hasNextPage 
 	} = useInfiniteListings({
-		q: debouncedSearchText || undefined,
+		q: effectiveSearchText || undefined,
 		categoryId: selectedCategory,
 		// Pass condition filter to backend (supports single condition)
 		condition: selectedConditions.length === 1 ? selectedConditions[0].toUpperCase() : undefined,
+		// AI-extracted price filter (backend now supports minPrice/maxPrice)
+		maxPrice: aiFilters?.maxPrice || undefined,
 		...sortToParams(sortOption),
 		size: 20, // Standard page size for search results
 	})
@@ -127,23 +216,51 @@ function SearchPageContent() {
 
 				<section className='lg:col-span-3'>
 					<div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4'>
-						<div className='flex items-center gap-2'>
-							<h2 className='text-xl font-semibold'>
-								{/* P2 #25: Show server total, indicate if client-filtered */}
-								{meta?.totalItems ?? filteredListings.length} results
-								{selectedConditions.length > 0 && filteredListings.length !== (meta?.totalItems ?? 0) && (
-									<span className='text-muted-foreground font-normal text-sm ml-1'>
-										({filteredListings.length} shown)
-									</span>
+						<div className='flex flex-col gap-1'>
+							<div className='flex items-center gap-2'>
+								<h2 className='text-xl font-semibold'>
+									{/* P2 #25: Show server total, indicate if client-filtered */}
+									{meta?.totalItems ?? filteredListings.length} results
+									{selectedConditions.length > 0 && filteredListings.length !== (meta?.totalItems ?? 0) && (
+										<span className='text-muted-foreground font-normal text-sm ml-1'>
+											({filteredListings.length} shown)
+										</span>
+									)}
+									{debouncedSearchText && (
+										<span className='text-muted-foreground font-normal'>
+											{' '}for &quot;{debouncedSearchText}&quot;
+										</span>
+									)}
+								</h2>
+								{isFetching && (
+									<Loader2 className='w-4 h-4 animate-spin text-burgundy' />
 								)}
-								{debouncedSearchText && (
-									<span className='text-muted-foreground font-normal'>
-										{' '}for &quot;{debouncedSearchText}&quot;
-									</span>
-								)}
-							</h2>
-							{isFetching && (
-								<Loader2 className='w-4 h-4 animate-spin text-burgundy' />
+							</div>
+							
+							{/* AI Parsing Indicator */}
+							{isAiParsing && (
+								<div className='flex items-center gap-1.5 text-xs text-amber-600'>
+									<Sparkles className='w-3 h-3 animate-pulse' />
+									<span>AI is understanding your search...</span>
+								</div>
+							)}
+							{appliedAiFilters.length > 0 && (
+								<div className='flex items-center gap-1.5 text-xs text-emerald-600'>
+									<Sparkles className='w-3 h-3' />
+									<span>AI applied: {appliedAiFilters.join(', ')}</span>
+									<button 
+										onClick={() => {
+											setAppliedAiFilters([])
+											setAiParsingEnabled(false)
+											setLastAiParsedQuery('')
+											setSelectedConditions([])
+											setSelectedCategory(undefined)
+										}}
+										className='ml-1 text-stone hover:text-burgundy underline'
+									>
+										clear
+									</button>
+								</div>
 							)}
 						</div>
 

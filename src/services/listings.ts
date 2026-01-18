@@ -27,6 +27,8 @@ export type GetListingsParams = {
 	categorySlug?: string
 	authorId?: number // Filter by author ID
 	condition?: string // Filter by condition (NEW, LIKE_NEW, GOOD, ACCEPTABLE)
+	minPrice?: number // Minimum price filter (AI search integration)
+	maxPrice?: number // Maximum price filter (AI search: "under 50000" → maxPrice=50000)
 	status?: ListingStatus
 	sortBy?: 'createdAt' | 'price' | 'viewCount' | 'soldCount' | 'publishedDate'
 	sortOrder?: 'asc' | 'desc'
