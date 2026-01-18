@@ -52,7 +52,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 
 	const isLoading = isProfileLoading && !profile
 
-	const coverImage = profile?.coverImageUrl || '/images/stack-of-books.svg'
+	const coverImage = '/images/stack-of-books.svg'
 	const avatarImage = profile?.avatarUrl || '/images/logo.png'
 
 	// Share functionality with Web Share API fallback

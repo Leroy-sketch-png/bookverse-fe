@@ -142,7 +142,6 @@ export type SellerProfile = {
 	username: string
 	displayName: string
 	avatarUrl?: string
-	coverImageUrl?: string
 	bio?: string
 	location?: string
 	memberSince: string

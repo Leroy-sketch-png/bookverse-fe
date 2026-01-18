@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { FileWarning, ChevronLeft, ChevronRight, AlertCircle, CheckCircle2, Clock, XCircle } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
+import { formatCurrency } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -135,7 +136,7 @@ export default function ReportsTab() {
 												<p className='text-xs text-stone mt-1'>
 													Filed on {format(new Date(dispute.createdAt), 'MMM d, yyyy')}
 													{dispute.disputedAmount && (
-														<> • Amount: ₫{dispute.disputedAmount.toLocaleString('vi-VN')}</>
+														<> • Amount: {formatCurrency(dispute.disputedAmount)}</>
 													)}
 												</p>
 											</div>
