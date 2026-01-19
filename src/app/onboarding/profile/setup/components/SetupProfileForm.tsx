@@ -180,7 +180,7 @@ const SetupProfileForm = () => {
 		<>
 			<div className='md:mb-4 mb-2 flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Profile Setup</h1>
-				<p className='md:text-sm text-xs text-parchment0'>
+				<p className='md:text-sm text-xs text-walnut'>
 					Since this is your first time logging in, we&apos;d like to know a bit
 					more about you to complete your profile.
 				</p>

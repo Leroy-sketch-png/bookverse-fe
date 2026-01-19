@@ -8,6 +8,7 @@ import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import EditBookListingForm from './components/EditBookListingForm'
 import { toast } from 'react-toastify'
+import { Edit3 } from 'lucide-react'
 
 export default function EditListingPage({
 	params,
@@ -51,8 +52,13 @@ export default function EditListingPage({
 		<div className='container mx-auto px-4 py-8 max-w-4xl'>
 			{/* NO IN-PAGE BACK BUTTON - SellerToolsHeader provides navigation */}
 			<div className='mb-8'>
-				<h1 className='text-3xl font-bold'>Edit Book Listing</h1>
-				<p className='text-muted-foreground mt-2'>
+				<div className='flex items-center gap-3 mb-3'>
+					<div className='w-10 h-10 rounded-full bg-burgundy/10 flex items-center justify-center'>
+						<Edit3 className='w-5 h-5 text-burgundy' />
+					</div>
+					<h1 className='text-3xl font-bold text-charcoal'>Edit Book Listing</h1>
+				</div>
+				<p className='text-walnut ml-13'>
 					Update your book listing information
 				</p>
 			</div>

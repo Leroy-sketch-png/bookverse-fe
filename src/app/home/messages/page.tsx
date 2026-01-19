@@ -3,13 +3,11 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import Link from 'next/link'
 import { formatDistanceToNow } from 'date-fns'
 import {
 	MessageSquare,
 	Search,
 	Inbox,
-	ArrowLeft,
 } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
@@ -17,11 +15,11 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import routes from '@/configs/routes'
 
 import { useConversations } from '@/hooks/use-messaging'
 import { useAuthStore } from '@/store'
 import type { ConversationSummary } from '@/lib/@types/messaging.type'
+import routes from '@/configs/routes'
 
 // Custom debounce hook for consistent 300ms pattern
 function useDebouncedValue<T>(value: T, delay: number = 300): T {
@@ -64,19 +62,12 @@ export default function MessagesPage() {
 
 	return (
 		<div className="container mx-auto max-w-4xl px-4 py-6">
-			{/* Header */}
-			<div className="mb-6 flex items-center gap-4">
-				<Button variant="ghost" size="icon" asChild>
-					<Link href={routes.dashboard}>
-						<ArrowLeft className="h-5 w-5" />
-					</Link>
-				</Button>
-				<div>
-					<h1 className="text-2xl font-bold">Messages</h1>
-					<p className="text-muted-foreground text-sm">
-						Your conversations with sellers and buyers
-					</p>
-				</div>
+			{/* Header - No back button needed, dashboard layout provides navigation */}
+			<div className="mb-6">
+				<h1 className="text-2xl font-bold text-charcoal">Messages</h1>
+				<p className="text-walnut text-sm">
+					Your conversations with sellers and buyers
+				</p>
 			</div>
 
 			{/* Search */}

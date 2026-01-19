@@ -49,8 +49,8 @@ export default function BulkUploadPage() {
 					<div className='w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-6'>
 						<Crown className='w-8 h-8 text-amber-600' />
 					</div>
-					<h1 className='text-3xl font-bold mb-4'>PRO Feature</h1>
-					<p className='text-muted-foreground mb-8 max-w-md mx-auto'>
+					<h1 className='text-3xl font-bold text-charcoal mb-4'>PRO Feature</h1>
+					<p className='text-walnut mb-8 max-w-md mx-auto'>
 						Bulk Upload is exclusively available for PRO sellers. Upload up to 100 books at once with CSV import.
 					</p>
 					<div className='flex flex-col sm:flex-row gap-3 justify-center'>
@@ -77,12 +77,12 @@ export default function BulkUploadPage() {
 				{/* Header - NO BACK LINK, SellerToolsHeader handles navigation */}
 				<div className='mb-8'>
 					<div className='flex items-center gap-3 mb-2'>
-						<h1 className='text-3xl font-bold text-foreground'>
+						<h1 className='text-3xl font-bold text-charcoal'>
 							Bulk Upload Books
 						</h1>
 						<ProBadge variant='compact' />
 					</div>
-					<p className='text-muted-foreground'>
+					<p className='text-walnut'>
 						Upload multiple book listings at once using a CSV file (up to 100
 						books per upload)
 					</p>

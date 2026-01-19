@@ -4,11 +4,12 @@ import { useAuthor } from '@/hooks/use-authors'
 import { useListings } from '@/hooks/use-listings'
 import routes from '@/configs/routes'
 import { formatCurrency } from '@/lib/utils'
-import { Award, BookOpen, Calendar, Globe, MapPin } from 'lucide-react'
+import { Award, BookOpen, Calendar, Globe, MapPin, Search, ArrowRight, Sparkles } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { use } from 'react'
+import { Button } from '@/components/ui/button'
 
 interface AuthorDetailPageProps {
 	params: Promise<{ id: string }>
@@ -55,24 +56,31 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 			<div className='container mx-auto px-4 py-8'>
 				{/* NO IN-PAGE BACK BUTTON - PublicBrowsingHeader handles navigation */}
 
-				{/* Author Header */}
-				<div className='bg-white rounded shadow-literary p-8 mb-8'>
-					<div className='flex flex-col md:flex-row gap-8'>
-						{/* Avatar */}
-						<div className='flex-shrink-0'>
-							<div className='relative w-48 h-48 rounded-full overflow-hidden border-4 border-linen'>
-								<Image
-									src={avatarUrl}
-									alt={author.name}
-									fill
-									className='object-cover'
-									priority
-								/>
+				{/* Author Header - Enhanced with gradient accent and polish */}
+				<div className='bg-white rounded-lg shadow-literary overflow-hidden mb-8'>
+					{/* Decorative header bar */}
+					<div className='h-2 bg-gradient-to-r from-burgundy via-burgundy/80 to-burgundy/60' />
+					
+					<div className='p-8'>
+						<div className='flex flex-col md:flex-row gap-8'>
+							{/* Avatar with ring effect */}
+							<div className='flex-shrink-0 mx-auto md:mx-0'>
+								<div className='relative'>
+									<div className='absolute -inset-2 bg-gradient-to-br from-burgundy/20 to-transparent rounded-full blur-sm' />
+									<div className='relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white shadow-lg'>
+										<Image
+											src={avatarUrl}
+											alt={author.name}
+											fill
+											className='object-cover'
+											priority
+										/>
+									</div>
+								</div>
 							</div>
-						</div>
 
-						{/* Info */}
-						<div className='flex-1'>
+							{/* Info */}
+							<div className='flex-1 text-center md:text-left'>
 							<h1 className='text-3xl font-bold text-charcoal mb-2'>
 								{author.name}
 							</h1>
@@ -135,15 +143,26 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 									{author.bio}
 								</p>
 							)}
+							</div>
 						</div>
 					</div>
 				</div>
 
 				{/* Books by Author */}
 				<section>
-					<h2 className='text-2xl font-bold text-charcoal mb-6'>
-						Books by {author.name}
-					</h2>
+					<div className='flex items-center gap-3 mb-6'>
+						<div className='w-10 h-10 rounded-full bg-burgundy/10 flex items-center justify-center'>
+							<BookOpen className='w-5 h-5 text-burgundy' />
+						</div>
+						<h2 className='text-2xl font-bold text-charcoal'>
+							Books by {author.name}
+						</h2>
+						{books.length > 0 && (
+							<span className='ml-auto text-sm text-walnut bg-linen px-3 py-1 rounded-full'>
+								{books.length} {books.length === 1 ? 'listing' : 'listings'} available
+							</span>
+						)}
+					</div>
 
 					{booksLoading ? (
 						<div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6'>
@@ -155,9 +174,24 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 							))}
 						</div>
 					) : books.length === 0 ? (
-						<div className='text-center py-12 text-stone'>
-							<BookOpen className='w-12 h-12 mx-auto mb-4 opacity-50' />
-							<p>No books found for this author</p>
+						<div className='bg-white rounded-lg shadow-literary p-10 text-center'>
+							<div className='w-16 h-16 rounded-full bg-linen flex items-center justify-center mx-auto mb-4'>
+								<Search className='w-8 h-8 text-stone' />
+							</div>
+							<h3 className='text-lg font-semibold text-charcoal mb-2'>
+								No listings yet
+							</h3>
+							<p className='text-walnut mb-6 max-w-sm mx-auto'>
+								We don&apos;t have any books by {author.name} listed right now. 
+								Check back later or browse our full catalog.
+							</p>
+							<Button asChild variant='default' className='bg-burgundy hover:bg-burgundy/90'>
+								<Link href={routes.dashboard}>
+									<Sparkles className='w-4 h-4 mr-2' />
+									Browse All Books
+									<ArrowRight className='w-4 h-4 ml-2' />
+								</Link>
+							</Button>
 						</div>
 					) : (
 						<div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6'>

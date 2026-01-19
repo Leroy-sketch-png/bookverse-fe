@@ -2,7 +2,7 @@
 
 import React, { Suspense, useState } from 'react'
 import Loading from '@/components/ui/loading'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, User } from 'lucide-react'
 import SideBar from '@/app/home/my-account/components/SideBar'
 
 interface MyAccountLayoutProps {
@@ -16,8 +16,13 @@ export default function MyAccountLayout({ children }: MyAccountLayoutProps) {
 		<Suspense fallback={<Loading />}>
 			<main className='flex flex-col md:py-8 py-4 md:gap-5 gap-4 md:pl-8 pl-4'>
 				<div className='flex flex-col md:gap-2 relative'>
-					<h1 className='md:text-3xl font-bold flex justify-between items-center'>
-						My Account
+					<h1 className='md:text-3xl text-2xl font-bold flex justify-between items-center text-charcoal'>
+						<div className='flex items-center gap-3'>
+							<div className='w-10 h-10 rounded-full bg-burgundy/10 flex items-center justify-center'>
+								<User className='w-5 h-5 text-burgundy' />
+							</div>
+							My Account
+						</div>
 						<button
 							className='md:hidden inline-flex items-center p-2 rounded-md border border-stone'
 							onClick={() => setIsSidebarOpen(true)}
@@ -25,7 +30,7 @@ export default function MyAccountLayout({ children }: MyAccountLayoutProps) {
 							<Menu className='w-5 h-5' />
 						</button>
 					</h1>
-					<p className='text-sm text-parchment0 max-w-2xl md:mr-0 mr-14'>
+					<p className='text-sm text-walnut max-w-2xl md:mr-0 mr-14 ml-13'>
 						Manage your profile, orders, addresses, and account settings.
 					</p>
 				</div>

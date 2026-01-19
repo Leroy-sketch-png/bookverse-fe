@@ -109,7 +109,7 @@ const VerifyOtpForm = () => {
 		<>
 			<div className='md:mb-4 mb-2 flex flex-col items-center just-center text-center'>
 				<h1 className='text-2xl font-bold'>Email Verification</h1>
-				<p className='md:text-sm text-xs text-parchment0'>
+				<p className='md:text-sm text-xs text-walnut'>
 					We&apos;ve sent a code to your email. Please enter it below.
 				</p>
 				<button

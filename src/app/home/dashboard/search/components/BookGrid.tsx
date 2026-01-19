@@ -22,7 +22,7 @@ export default function BookGrid({ books, pageSize = 8 }: Props) {
 
 	if (!books.length) {
 		return (
-			<p className='text-center text-sm text-parchment0 mt-10'>No books found</p>
+			<p className='text-center text-sm text-walnut mt-10'>No books found</p>
 		)
 	}
 

@@ -8,6 +8,7 @@ import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import SellerOnboardingForm from './components/SellerOnboardingForm'
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
+import { Store } from 'lucide-react'
 
 export default function SellerOnboardingPage() {
 	const { setUser } = useUserStore()
@@ -71,13 +72,16 @@ export default function SellerOnboardingPage() {
 
 	// BUYER accounts can access to become sellers
 	return (
-		<div className='min-h-screen bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center p-4 sm:p-6 lg:p-8'>
+		<div className='min-h-screen bg-gradient-to-br from-burgundy via-burgundy/90 to-burgundy/80 flex items-center justify-center p-4 sm:p-6 lg:p-8'>
 			<div className='w-full max-w-2xl'>
-				<div className='mb-6 text-center'>
-					<h1 className='text-3xl font-bold text-primary-foreground mb-2'>
+				<div className='mb-8 text-center'>
+					<div className='inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full mb-4'>
+						<Store className='w-8 h-8 text-white' />
+					</div>
+					<h1 className='text-3xl font-bold text-white mb-2'>
 						Become a Seller
 					</h1>
-					<p className='text-primary-foreground/80'>
+					<p className='text-white/80'>
 						Start selling your books on Bookverse
 					</p>
 				</div>

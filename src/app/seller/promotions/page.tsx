@@ -20,6 +20,8 @@ import {
 	TrendingUp,
 	Pause,
 	Play,
+	Crown,
+	Sparkles,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
@@ -68,16 +70,28 @@ const PromotionsPage = () => {
 
 	if (!isPro) {
 		return (
-			<div className='container mx-auto px-4 py-12'>
+			<div className='min-h-screen bg-muted/30 py-16 px-4'>
 				<div className='max-w-2xl mx-auto text-center'>
-					<h1 className='text-3xl font-bold mb-4'>PRO Feature</h1>
-					<p className='text-muted-foreground mb-8'>
-						Promotions Manager is only available for PRO sellers. Upgrade your
-						account to create time-limited offers and boost your sales.
+					<div className='w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-6'>
+						<Crown className='w-8 h-8 text-amber-600' />
+					</div>
+					<h1 className='text-3xl font-bold text-charcoal mb-4'>PRO Feature</h1>
+					<p className='text-walnut mb-8 max-w-md mx-auto'>
+						Promotions Manager is exclusively available for PRO sellers. Create time-limited offers and boost your sales with powerful promotion tools.
 					</p>
-					<Link href={routes.seller.upgradeToPro}>
-						<Button size='lg'>Upgrade to PRO</Button>
-					</Link>
+					<div className='flex flex-col sm:flex-row gap-3 justify-center'>
+						<Link href={routes.seller.upgradeToPro}>
+							<Button size='lg' className='gap-2'>
+								<Sparkles className='w-4 h-4' />
+								Upgrade to PRO
+							</Button>
+						</Link>
+						<Link href={routes.seller.listings}>
+							<Button variant='outline' size='lg'>
+								Back to Products
+							</Button>
+						</Link>
+					</div>
 				</div>
 			</div>
 		)

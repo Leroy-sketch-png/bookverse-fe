@@ -16,7 +16,7 @@ export default function SectionIntro({
 					{title}
 				</h2>
 
-				<p className='text-sm text-parchment0 max-w-2xl'>{description}</p>
+				<p className='text-sm text-walnut max-w-2xl'>{description}</p>
 			</div>
 		</section>
 	)

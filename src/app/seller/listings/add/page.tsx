@@ -7,6 +7,7 @@ import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import AddBookListingForm from './components/AddBookListingForm'
+import { Package } from 'lucide-react'
 
 export default function AddBookListingPage() {
 	const { setUser } = useUserStore()
@@ -42,9 +43,14 @@ export default function AddBookListingPage() {
 	return (
 		<div className='container max-w-4xl mx-auto py-8 px-4'>
 			{/* NO IN-PAGE BACK BUTTON - SellerToolsHeader provides navigation */}
-			<div className='mb-6'>
-				<h1 className='text-3xl font-bold mb-2'>Add Book Listing</h1>
-				<p className='text-muted-foreground'>
+			<div className='mb-8'>
+				<div className='flex items-center gap-3 mb-3'>
+					<div className='w-10 h-10 rounded-full bg-burgundy/10 flex items-center justify-center'>
+						<Package className='w-5 h-5 text-burgundy' />
+					</div>
+					<h1 className='text-3xl font-bold text-charcoal'>Add Book Listing</h1>
+				</div>
+				<p className='text-walnut ml-13'>
 					Create a new listing to sell your book
 				</p>
 			</div>

@@ -52,7 +52,7 @@ export default function CheckoutSteps({ currentStep, expiresAt }: CheckoutStepsP
 									className={`text-xs mt-2 font-medium ${
 										currentStep >= step.id
 											? 'text-burgundy'
-											: 'text-parchment0'
+											: 'text-stone'
 									} ${isClickable ? 'hover:underline' : ''}`}
 								>
 									{step.name}

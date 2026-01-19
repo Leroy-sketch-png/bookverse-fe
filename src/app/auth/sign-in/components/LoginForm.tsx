@@ -92,7 +92,7 @@ const LoginForm = () => {
 		<>
 			<div className='md:mb-8 mb-6 flex flex-col items-center justify-center text-center'>
 				<h1 className='text-2xl font-bold'>Welcome to Bookverse</h1>
-				<p className='md:text-sm text-xs text-parchment0'>
+				<p className='md:text-sm text-xs text-walnut'>
 					Sign in to access your account.
 				</p>
 			</div>
