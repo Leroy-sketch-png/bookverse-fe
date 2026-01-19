@@ -7,7 +7,7 @@ import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import BulkUploadForm from './components/BulkUploadForm'
-import { ArrowLeft, Crown, Sparkles } from 'lucide-react'
+import { Crown, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import ProBadge from '@/components/ProBadge'
 import { Button } from '@/components/ui/button'
@@ -74,16 +74,8 @@ export default function BulkUploadPage() {
 	return (
 		<div className='min-h-screen bg-muted/30 py-8 px-4 sm:px-6 lg:px-8'>
 			<div className='max-w-7xl mx-auto'>
-				{/* Header */}
+				{/* Header - NO BACK LINK, SellerToolsHeader handles navigation */}
 				<div className='mb-8'>
-					<Link
-						href={routes.seller.listings}
-						className='inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-4'
-					>
-						<ArrowLeft className='w-4 h-4' />
-						<span className='text-sm font-medium'>Back to Products</span>
-					</Link>
-
 					<div className='flex items-center gap-3 mb-2'>
 						<h1 className='text-3xl font-bold text-foreground'>
 							Bulk Upload Books

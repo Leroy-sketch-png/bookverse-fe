@@ -7,8 +7,7 @@ import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import ProSellerUpgradeCard from './components/ProSellerUpgradeCard'
-import { ArrowLeft, Crown } from 'lucide-react'
-import Link from 'next/link'
+import { Crown } from 'lucide-react'
 import { toast } from 'react-toastify'
 
 export default function UpgradeToProPage() {
@@ -52,14 +51,7 @@ export default function UpgradeToProPage() {
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-orange-500 to-orange-600 py-8 px-4 sm:px-6 lg:px-8'>
 			<div className='max-w-xl mx-auto'>
-				{/* Back Button */}
-				<Link
-					href={routes.seller.dashboard}
-					className='inline-flex items-center gap-2 text-white/90 hover:text-white transition-colors mb-6'
-				>
-					<ArrowLeft className='w-4 h-4' />
-					<span className='text-sm font-medium'>Back to Dashboard</span>
-				</Link>
+				{/* NO IN-PAGE BACK BUTTON - SellerToolsHeader provides navigation */}
 
 				{/* Header */}
 				<div className='text-center mb-8'>

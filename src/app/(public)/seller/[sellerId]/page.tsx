@@ -76,4 +76,3 @@ export default function SellerProfilePage({ params }: Props) {
 	const { sellerId } = use(params)
 	return <SellerProfileClient sellerId={sellerId} />
 }
-

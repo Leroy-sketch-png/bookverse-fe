@@ -10,6 +10,7 @@ import { useRecommendedBooks } from '@/hooks/use-recommend-books'
 import { ImageLightbox } from '@/components/ImageLightbox'
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { ReportListingModal } from '@/components/modals/ReportListingModal'
+import { AnimatedTabs } from '@/components/ui/animated-tabs'
 import { formatCurrency } from '@/lib/utils'
 import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import {
@@ -250,10 +251,10 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 									))}
 
 								{book.averageRating ? (
-									<span className='flex items-center gap-1 rounded-full bg-yellow-50 px-3 py-1 font-semibold text-yellow-600'>
-										<Star className='w-4 h-4 fill-yellow-400' />
+									<span className='flex items-center gap-1 rounded-full bg-gold/10 px-3 py-1 font-semibold text-gold'>
+										<Star className='w-4 h-4 fill-gold text-gold' />
 										{book.averageRating.toFixed(1)}
-										<span className='text-yellow-500'>({book.totalReviews})</span>
+										<span className='text-gold/80'>({book.totalReviews})</span>
 									</span>
 								) : (
 									<span className='rounded-full bg-linen px-3 py-1 text-stone'>
@@ -328,30 +329,29 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 
 				{/* ================= TABS ================= */}
 				<div className='mt-20 rounded bg-white p-8 shadow-literary'>
-					<div className='flex gap-10 border-b font-semibold'>
-						{['description', 'sellers'].map((tab) => (
-							<button
-								key={tab}
-								onClick={() => setActiveTab(tab as typeof activeTab)}
-								className={`pb-3 capitalize transition flex items-center gap-2 ${
-									activeTab === tab
-										? 'border-b-2 border-burgundy text-burgundy'
-										: 'text-stone hover:text-walnut'
-								}`}
-							>
-								{tab}
-								{tab === 'sellers' && hasListings && (
-									<span className='text-xs bg-burgundy/10 text-burgundy px-2 py-0.5 rounded-full'>
-										{book.totalListings}
-									</span>
-								)}
-							</button>
-						))}
+					{/* Using reusable AnimatedTabs component */}
+					<div className='border-b pb-0'>
+						<AnimatedTabs
+							tabs={[
+								{ id: 'description', label: 'Description' },
+								{ id: 'sellers', label: 'Sellers', badge: hasListings ? book.totalListings : undefined },
+							]}
+							activeTab={activeTab}
+							onTabChange={(id) => setActiveTab(id as typeof activeTab)}
+							layoutId='book-detail-tab-indicator'
+							ariaLabel='Book information tabs'
+							gap='gap-10'
+						/>
 					</div>
 
 					<div className='mt-6'>
 						{activeTab === 'description' && (
-							<div className='space-y-8'>
+							<div 
+								id='description-panel'
+								role='tabpanel'
+								aria-labelledby='description-tab'
+								className='space-y-8'
+							>
 								{/* Famous First Line - Marketing Gold! */}
 								{book.firstLine && (
 									<div className='bg-gradient-to-r from-amber-50 to-transparent border-l-4 border-amber-400 px-6 py-4 rounded-r-lg'>
@@ -538,7 +538,11 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 						)}
 
 						{activeTab === 'sellers' && (
-							<div>
+							<div
+								id='sellers-panel'
+								role='tabpanel'
+								aria-labelledby='sellers-tab'
+							>
 								{hasListings ? (
 									<div className='space-y-4'>
 										{/* Sorting & Filtering Controls */}
@@ -633,11 +637,11 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 																		>
 																			{listing.seller.name}
 																			{listing.seller.isPro && (
-																				<Crown className='w-4 h-4 text-yellow-500' />
+																				<Crown className='w-4 h-4 text-gold' />
 																			)}
 																		</Link>
 																		<p className='text-xs text-stone flex items-center gap-1'>
-																			<Star className='w-3 h-3 fill-yellow-400 text-yellow-400' />
+																			<Star className='w-3 h-3 fill-gold text-gold' />
 																			{listing.seller.rating?.toFixed(1) || 'New'}
 																		</p>
 																	</div>

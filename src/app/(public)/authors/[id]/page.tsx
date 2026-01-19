@@ -4,7 +4,7 @@ import { useAuthor } from '@/hooks/use-authors'
 import { useListings } from '@/hooks/use-listings'
 import routes from '@/configs/routes'
 import { formatCurrency } from '@/lib/utils'
-import { ArrowLeft, Award, BookOpen, Calendar, Globe, MapPin } from 'lucide-react'
+import { Award, BookOpen, Calendar, Globe, MapPin } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -53,14 +53,7 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 	return (
 		<main className='min-h-screen bg-parchment'>
 			<div className='container mx-auto px-4 py-8'>
-				{/* Back Link - now properly links to /authors page */}
-				<Link
-					href={routes.authors.list}
-					className='inline-flex items-center gap-2 text-walnut hover:text-charcoal mb-8'
-				>
-					<ArrowLeft className='w-4 h-4' />
-					All Authors
-				</Link>
+				{/* NO IN-PAGE BACK BUTTON - PublicBrowsingHeader handles navigation */}
 
 				{/* Author Header */}
 				<div className='bg-white rounded shadow-literary p-8 mb-8'>

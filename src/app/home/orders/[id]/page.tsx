@@ -666,7 +666,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 				<DialogContent className='sm:max-w-md'>
 					<DialogHeader>
 						<DialogTitle className='flex items-center gap-2'>
-							<Star className='w-5 h-5 text-yellow-400' />
+							<Star className='w-5 h-5 text-gold' />
 							Write a Review
 						</DialogTitle>
 						<DialogDescription>

@@ -13,6 +13,7 @@ import {
 	Share2,
 	Check,
 } from 'lucide-react'
+import ProBadge from '@/components/ProBadge'
 import {
 	useGetSellerProfile,
 	useGetSellerProfileListings,
@@ -21,11 +22,7 @@ import {
 import routes from '@/configs/routes'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { AnimatedCounter, AnimatedPercent } from '@/components/ui/animated-counter'
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from '@/components/ui/tooltip'
+import { AnimatedTabs } from '@/components/ui/animated-tabs'
 import { cn, formatCurrency } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { toast } from 'react-toastify'
@@ -34,6 +31,12 @@ interface SellerProfileClientProps {
 	sellerId: string
 }
 
+/**
+ * Seller Profile Client Component
+ * 
+ * NOTE: This page is under (public) layout which provides PublicBrowsingHeader
+ * with back button, home, cart, and search. NO in-page back button needed.
+ */
 const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 	const [activeTab, setActiveTab] = useState<'listings' | 'reviews'>('listings')
 	const [copied, setCopied] = useState(false)
@@ -105,7 +108,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 				label: 'Average Rating',
 				numericValue: profile.stats.averageRating,
 				type: 'rating' as const,
-				icon: <Star className='h-5 w-5 text-yellow-500' />,
+				icon: <Star className='h-5 w-5 text-gold fill-gold' />,
 			},
 			{
 				label: 'Fulfillment Rate',
@@ -157,7 +160,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 							<p className='text-sm text-stone flex items-center gap-1'>
 								{stat.label}
 								{isVerifiedStat(stat.label) && (
-									<span className='text-[10px] text-forest bg-forest/10 px-1.5 py-0.5 rounded-full font-medium'>
+									<span className='text-xs text-forest bg-forest/10 px-1.5 py-0.5 rounded-full font-medium'>
 										Verified
 									</span>
 								)}
@@ -213,7 +216,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 
 	return (
 		<div className='pb-16'>
-			{/* Cover banner - h-48 matches team's standard for hero images */}
+			{/* Cover banner - NO IN-PAGE BACK BUTTON - Layout header handles navigation */}
 			<div
 				className='h-48 sm:h-64 w-full bg-cover bg-center'
 				style={{
@@ -238,18 +241,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 									<h1 className='text-2xl font-bold text-charcoal'>
 										{profile.displayName}
 									</h1>
-									{profile.isProSeller && (
-										<Tooltip>
-											<TooltipTrigger asChild>
-												<span className='inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-600 border border-amber-100 cursor-help'>
-													<ShieldCheck className='h-3.5 w-3.5' /> PRO Seller
-												</span>
-											</TooltipTrigger>
-											<TooltipContent className='max-w-xs text-center'>
-												Verified business with premium support and faster shipping
-											</TooltipContent>
-										</Tooltip>
-									)}
+									{profile.isProSeller && <ProBadge variant='compact' />}
 									{profile.isVerified && (
 										<span className='inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-forest/10 text-forest border border-forest/20'>
 											<ShieldCheck className='h-3.5 w-3.5' /> Verified
@@ -261,19 +253,19 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 						</div>
 
 						<div className='flex-1 space-y-4'>
-								<div className='flex flex-col gap-4 text-sm text-walnut'>
-									<p className='leading-relaxed text-base text-walnut'>
-										{profile.bio}
-									</p>
-									<div className='flex flex-wrap gap-4 text-sm text-stone'>
-										{profile.location && (
-											<span className='inline-flex items-center gap-2'>
-												<MapPin className='h-4 w-4 text-burgundy' />{' '}
-												{profile.location}
-											</span>
-										)}
+							<div className='flex flex-col gap-4 text-sm text-walnut'>
+								<p className='leading-relaxed text-base text-walnut'>
+									{profile.bio}
+								</p>
+								<div className='flex flex-wrap gap-4 text-sm text-stone'>
+									{profile.location && (
 										<span className='inline-flex items-center gap-2'>
-											<Clock className='h-4 w-4 text-burgundy' /> Member since{' '}
+											<MapPin className='h-4 w-4 text-burgundy' />{' '}
+											{profile.location}
+										</span>
+									)}
+									<span className='inline-flex items-center gap-2'>
+										<Clock className='h-4 w-4 text-burgundy' /> Member since{' '}
 									</span>
 								</div>
 							</div>
@@ -309,41 +301,28 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 			<div className='max-w-6xl mx-auto px-6 mt-10 space-y-6'>
 				<div className='bg-white border border-linen rounded shadow-literary'>
 					<div className='flex flex-col sm:flex-row items-center justify-between border-b border-linen px-6 py-4 gap-4'>
-						<div className='flex gap-6 text-sm font-semibold'>
-							<button
-								onClick={() => setActiveTab('listings')}
-								className={cn(
-									'pb-2 border-b-2 transition-colors',
-									activeTab === 'listings'
-										? 'text-burgundy border-burgundy'
-										: 'text-stone border-transparent hover:text-walnut',
-								)}
-							>
-								Active Listings
-							</button>
-							<button
-								onClick={() => setActiveTab('reviews')}
-								className={cn(
-									'pb-2 border-b-2 transition-colors',
-									activeTab === 'reviews'
-										? 'text-burgundy border-burgundy'
-										: 'text-stone border-transparent hover:text-walnut',
-								)}
-							>
-								Reviews
-							</button>
-						</div>
-<div className='flex items-center gap-3 text-sm text-stone'>
-								{activeTab === 'listings' && (
-									<span>{listings.length} active listings</span>
-								)}
-								{activeTab === 'reviews' && reviewStats && (
-									<div className='flex items-center gap-2'>
-										<span className='font-semibold text-charcoal text-base'>
-											{reviewStats.averageRating.toFixed(1)}
-										</span>
-										<Star className='h-4 w-4 text-yellow-400 fill-yellow-400' />
-										<span className='text-stone'>
+						{/* Using reusable AnimatedTabs component */}
+						<AnimatedTabs
+							tabs={[
+								{ id: 'listings', label: 'Active Listings' },
+								{ id: 'reviews', label: 'Reviews' },
+							]}
+							activeTab={activeTab}
+							onTabChange={(id) => setActiveTab(id as 'listings' | 'reviews')}
+							layoutId='seller-tab-indicator'
+							ariaLabel='Seller content tabs'
+						/>
+						<div className='flex items-center gap-3 text-sm text-stone'>
+							{activeTab === 'listings' && (
+								<span>{listings.length} active listings</span>
+							)}
+							{activeTab === 'reviews' && reviewStats && (
+								<div className='flex items-center gap-2'>
+									<span className='font-semibold text-charcoal text-base'>
+										{reviewStats.averageRating.toFixed(1)}
+									</span>
+									<Star className='h-4 w-4 text-gold fill-gold' />
+									<span className='text-stone'>
 										({reviewStats.totalReviews} reviews)
 									</span>
 								</div>
@@ -353,19 +332,23 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 
 					<div className='p-6'>
 						{activeTab === 'listings' && (
-							<div>
+							<div
+								id='listings-panel'
+								role='tabpanel'
+								aria-labelledby='listings-tab'
+							>
 								{isListingsLoading ? (
 									<div className='flex items-center justify-center py-20'>
 										<LoadingButton text='Fetching listings...' />
 									</div>
 								) : listings.length ? (
 									<>
-										{/* Listing cards - h-48 matches team's standard for product images */}
+										{/* Listing cards */}
 										<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
 											{listings.map(listing => (
 												<Link
 													key={listing.id}
-														href={`/listings/${listing.id}`}
+													href={`/listings/${listing.id}`}
 													className='border border-linen rounded overflow-hidden shadow-literary hover:shadow-literary-lg transition-all group'
 												>
 													<div className='relative h-48 bg-parchment'>
@@ -402,7 +385,11 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 						)}
 
 						{activeTab === 'reviews' && (
-							<div>
+							<div
+								id='reviews-panel'
+								role='tabpanel'
+								aria-labelledby='reviews-tab'
+							>
 								{isReviewsLoading ? (
 									<div className='flex items-center justify-center py-20'>
 										<LoadingButton text='Fetching reviews...' />
@@ -423,7 +410,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 															{review.reviewerName}
 														</p>
 														<div className='flex items-center gap-2 text-sm text-stone'>
-															<div className='flex items-center gap-1 text-yellow-500'>
+															<div className='flex items-center gap-1 text-gold'>
 																{Array.from({ length: 5 }).map((_, index) => (
 																	<Star
 																		key={index}
@@ -431,7 +418,7 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 																		className={cn(
 																			'fill-current',
 																			index < review.rating
-																				? 'text-yellow-400'
+																				? 'text-gold'
 																				: 'text-stone/30',
 																		)}
 																	/>

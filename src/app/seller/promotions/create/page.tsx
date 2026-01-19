@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import routes from '@/configs/routes'
-import { ArrowLeft, Crown } from 'lucide-react'
+import { Crown } from 'lucide-react'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useCreatePromotion, useGetSellerListings } from '@/hooks/use-seller'
@@ -64,15 +64,7 @@ const CreatePromotionPage = () => {
 	if (!user || user.accountType !== 'PRO_SELLER') {
 		return (
 			<div className='container mx-auto px-4 py-8 max-w-3xl'>
-				<div className='mb-6'>
-					<Link href={routes.seller.promotions}>
-						<Button variant='ghost' size='sm'>
-							<ArrowLeft className='mr-2 h-4 w-4' />
-							Back to Promotions
-						</Button>
-					</Link>
-				</div>
-
+				{/* NO IN-PAGE BACK BUTTON - SellerToolsHeader provides navigation */}
 				<div className='text-center py-16 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-200'>
 					<Crown className='w-16 h-16 mx-auto mb-4 text-amber-500' />
 					<h2 className='text-2xl font-bold mb-2'>PRO Feature</h2>
@@ -151,15 +143,7 @@ const CreatePromotionPage = () => {
 
 	return (
 		<div className='container mx-auto px-4 py-8 max-w-3xl'>
-			<div className='mb-6'>
-				<Link href={routes.seller.promotions}>
-					<Button variant='ghost' size='sm'>
-						<ArrowLeft className='mr-2 h-4 w-4' />
-						Back to Promotions
-					</Button>
-				</Link>
-			</div>
-
+			{/* NO IN-PAGE BACK BUTTON - SellerToolsHeader provides navigation */}
 			<div className='bg-card border border-border rounded-lg p-6'>
 				<h1 className='text-2xl font-bold mb-2'>Create Promotion</h1>
 				<p className='text-muted-foreground mb-6'>

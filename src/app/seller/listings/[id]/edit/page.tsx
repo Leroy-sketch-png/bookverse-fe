@@ -7,8 +7,6 @@ import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import EditBookListingForm from './components/EditBookListingForm'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
 import { toast } from 'react-toastify'
 
 export default function EditListingPage({
@@ -51,14 +49,7 @@ export default function EditListingPage({
 
 	return (
 		<div className='container mx-auto px-4 py-8 max-w-4xl'>
-			<Link
-				href={routes.seller.listings}
-				className='inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors mb-6'
-			>
-				<ArrowLeft className='w-4 h-4' />
-				<span className='text-sm font-medium'>Back to Products</span>
-			</Link>
-
+			{/* NO IN-PAGE BACK BUTTON - SellerToolsHeader provides navigation */}
 			<div className='mb-8'>
 				<h1 className='text-3xl font-bold'>Edit Book Listing</h1>
 				<p className='text-muted-foreground mt-2'>

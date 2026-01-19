@@ -8,7 +8,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { 
-	ArrowLeft, 
 	ChevronLeft, 
 	ChevronRight,
 	Star, 
@@ -212,14 +211,14 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 	return (
 		<>
 			<div className='container mx-auto px-4 py-8'>
-				{/* Breadcrumb */}
+				{/* NO IN-PAGE BACK BUTTON - PublicBrowsingHeader handles navigation */}
+				{/* Contextual breadcrumb kept for "where am I" context */}
 				<nav className='flex items-center gap-2 text-sm text-stone mb-6'>
 					<Link 
 						href={listing.book?.id ? `/books/${listing.book.id}` : '/home/dashboard/search'}
-						className='flex items-center gap-1 hover:text-burgundy transition-colors'
+						className='hover:text-burgundy transition-colors'
 					>
-						<ArrowLeft className='w-4 h-4' />
-						<span>{listing.book?.id ? 'Back to all sellers' : 'Back to search'}</span>
+						<span>{listing.book?.id ? 'See all sellers for this book' : 'Browse more books'}</span>
 					</Link>
 				</nav>
 

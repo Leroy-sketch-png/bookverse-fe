@@ -7,8 +7,6 @@ import { useGetMe } from '@/hooks/use-get-me'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import AddBookListingForm from './components/AddBookListingForm'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
 
 export default function AddBookListingPage() {
 	const { setUser } = useUserStore()
@@ -43,14 +41,7 @@ export default function AddBookListingPage() {
 
 	return (
 		<div className='container max-w-4xl mx-auto py-8 px-4'>
-			<Link
-				href={routes.seller.listings}
-				className='inline-flex items-center gap-2 text-walnut hover:text-charcoal transition-colors mb-6'
-			>
-				<ArrowLeft className='w-4 h-4' />
-				<span className='text-sm font-medium'>Back to Products</span>
-			</Link>
-
+			{/* NO IN-PAGE BACK BUTTON - SellerToolsHeader provides navigation */}
 			<div className='mb-6'>
 				<h1 className='text-3xl font-bold mb-2'>Add Book Listing</h1>
 				<p className='text-muted-foreground'>
