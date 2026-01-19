@@ -627,7 +627,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 																	<div>
 																		<Link
 																			href={routes.seller.publicProfile(
-																				listing.seller.id.toString()
+																				listing.seller.username
 																			)}
 																			className='font-medium hover:text-burgundy flex items-center gap-1'
 																		>
@@ -720,7 +720,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 																	</Link>
 																	<Link
 																		href={routes.seller.publicProfile(
-																			listing.seller.id.toString()
+																			listing.seller.username
 																		)}
 																		className='rounded-full border px-3 py-2 text-sm hover:bg-linen flex items-center gap-1'
 																		title='View seller shop'

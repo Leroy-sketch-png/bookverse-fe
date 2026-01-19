@@ -348,7 +348,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 									</div>
 									<div>
 										<Link 
-											href={`/seller/${listing.seller?.id}`}
+											href={`/seller/${listing.seller?.username || listing.seller?.id}`}
 											className='font-semibold text-charcoal hover:text-burgundy transition-colors'
 										>
 											{listing.seller?.name || 'Unknown Seller'}

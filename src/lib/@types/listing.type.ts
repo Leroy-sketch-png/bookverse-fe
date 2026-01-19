@@ -132,9 +132,11 @@ export type BookCardsResult = PaginatedResult<BookCard>
 
 /**
  * Compact seller info for listing cards
+ * username is the URL-safe identifier for /seller/{username} links
  */
 export interface SellerCompact {
 	id: number
+	username: string  // URL slug for seller profile links
 	name: string
 	avatar: string | null
 	isPro: boolean
@@ -304,6 +306,7 @@ export interface PriceRange {
  */
 export interface SellerCompactPreview {
 	id: number
+	username: string // URL slug for /seller/{username} links
 	name: string
 	avatar: string | null
 	isPro: boolean

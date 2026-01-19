@@ -199,7 +199,7 @@ const SettingsTab = () => {
 				<div className='flex gap-2'>
 					{user && (
 						<Link
-							href={routes.seller.publicProfile(String(user.id))}
+							href={routes.seller.publicProfile(user.username)}
 							target='_blank'
 							rel='noopener noreferrer'
 						>

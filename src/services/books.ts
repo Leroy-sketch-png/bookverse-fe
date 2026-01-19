@@ -46,9 +46,8 @@ export const getTrendingBooks = async (): Promise<BooksResult> => {
 	return getBooks({ page: 0, limit: 6 })
 }
 
-export const getAIPicks = async (): Promise<BooksResult> => {
-	return getBooks({ page: 0, limit: 6 })
-}
+// NOTE: AI-powered recommendations use services/ai.ts → getRecommendations()
+// which calls /api/ai/recommendations — REAL AI with personalization
 
 // Note: Review services have moved to reviews.ts
 // Reviews are now transaction-based (on order items, not books)
