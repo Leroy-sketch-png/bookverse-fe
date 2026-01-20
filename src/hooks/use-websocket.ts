@@ -9,6 +9,7 @@ import SockJS from 'sockjs-client'
 import { useAuthStore } from '@/store/authStore'
 import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/configs/query-keys'
+import { storage } from '@/lib/storage'
 import type { Message, TypingIndicator } from '@/lib/@types/messaging.type'
 
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:8080/ws'
@@ -43,8 +44,8 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 	 * Create and configure STOMP client
 	 */
 	const createClient = useCallback(() => {
-		// Token is stored in localStorage, not in AuthStore
-		const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null
+		// Use storage abstraction for consistency and SSR-safety
+		const token = storage.getAccessToken()
 		
 		if (!isLoggedIn || !token) {
 			return null

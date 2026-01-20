@@ -9,6 +9,7 @@ import {
 import routes from '@/configs/routes'
 import { useSignOut } from '@/hooks'
 import { User } from '@/lib/@types'
+import { storage } from '@/lib/storage'
 import { useRouter } from 'next/navigation'
 
 interface ProfileProps {
@@ -20,7 +21,7 @@ const Profile = ({ user }: ProfileProps) => {
 	const router = useRouter()
 
 	function handleSignOut() {
-		const accessToken = localStorage.getItem('accessToken')
+		const accessToken = storage.getAccessToken()
 		if (!accessToken) {
 			router.push(routes.logIn)
 			return

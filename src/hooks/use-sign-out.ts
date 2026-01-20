@@ -1,4 +1,5 @@
 import routes from '@/configs/routes'
+import { storage } from '@/lib/storage'
 import { signOut } from '@/services'
 import { useAuthStore, useUserStore } from '@/store'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -20,8 +21,8 @@ export const useSignOut = () => {
 	 * This should ALWAYS run, regardless of backend success/failure.
 	 */
 	const clearLocalState = () => {
-		// Clear localStorage
-		localStorage.removeItem('accessToken')
+		// Clear localStorage using storage abstraction
+		storage.removeAccessToken()
 		
 		// Clear Zustand stores
 		setIsLoggedIn(false)

@@ -168,7 +168,7 @@ export const aiApi = axios.create({
 // Reuse the same interceptors for auth
 aiApi.interceptors.request.use(
 	config => {
-		const token = localStorage.getItem('accessToken')
+		const token = storage.getAccessToken()
 		if (token) {
 			config.headers!['Authorization'] = `Bearer ${token}`
 		}

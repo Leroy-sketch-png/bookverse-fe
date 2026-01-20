@@ -3,6 +3,7 @@ import Logo from '@/components/Logo'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { storage } from '@/lib/storage'
 import { useAuthStore, useUserStore } from '@/store'
 import { useRouter } from 'next/navigation'
 import { Suspense, useEffect, useState } from 'react'
@@ -16,7 +17,7 @@ const ProfileSetupContent = () => {
 	const { user } = useUserStore()
 
 	useEffect(() => {
-		const storedAccessToken = localStorage.getItem('accessToken')
+		const storedAccessToken = storage.getAccessToken()
 		setAccessToken(storedAccessToken ?? '')
 	}, [])
 

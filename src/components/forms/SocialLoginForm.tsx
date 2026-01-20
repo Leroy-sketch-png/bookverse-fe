@@ -3,6 +3,7 @@ import { SocialLoginButton } from '@/components/ui/social-login-button'
 import routes from '@/configs/routes'
 import { useGoogle } from '@/hooks'
 import { SignInGoogleResponse } from '@/lib/@types'
+import { storage } from '@/lib/storage'
 import { handleAxiosError } from '@/lib/utils'
 import { getMe } from '@/services/users'
 import { useAuthStore } from '@/store'
@@ -39,7 +40,7 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 							toast.success('Login successful!', {
 								position: 'bottom-right',
 							})
-							localStorage.setItem('accessToken', data.result.token)
+							storage.setAccessToken(data.result.token)
 							setIsLoggedIn(true)
 
 							// Check for redirect after login (e.g., from checkout)

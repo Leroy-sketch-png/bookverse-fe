@@ -1,4 +1,5 @@
 import { SignInResponse } from '@/lib/@types'
+import { storage } from '@/lib/storage'
 import { handleAxiosError } from '@/lib/utils'
 import { signIn } from '@/services/auth'
 import { useAuthStore } from '@/store'
@@ -11,7 +12,7 @@ export function useSignIn() {
 		mutationFn: signIn,
 		onSuccess: (data: SignInResponse) => {
 			setIsLoggedIn(true)
-			localStorage.setItem('accessToken', data.result.token)
+			storage.setAccessToken(data.result.token)
 		},
 		onError: (error: unknown) => handleAxiosError(error),
 	})
