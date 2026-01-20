@@ -13,6 +13,12 @@ import { storage } from '@/lib/storage'
 import type { Message, TypingIndicator } from '@/lib/@types/messaging.type'
 
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:8080/ws'
+const isDev = process.env.NODE_ENV === 'development'
+
+// Debug logging - only in development
+const wsLog = (...args: unknown[]) => {
+	if (isDev) console.log('[WebSocket]', ...args)
+}
 
 interface UseWebSocketOptions {
 	conversationId?: number
@@ -57,7 +63,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 				Authorization: `Bearer ${token}`,
 			},
 			debug: (str) => {
-				if (process.env.NODE_ENV === 'development') {
+				if (isDev) {
 					console.log('[STOMP]', str)
 				}
 			},
@@ -67,7 +73,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 		})
 
 		client.onConnect = () => {
-			console.log('[WebSocket] Connected')
+			wsLog('Connected')
 			setIsConnected(true)
 			reconnectAttempts.current = 0
 
@@ -134,14 +140,14 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 		}
 
 		client.onDisconnect = () => {
-			console.log('[WebSocket] Disconnected')
+			wsLog('Disconnected')
 			setIsConnected(false)
 			
 			// Attempt reconnection
 			if (reconnectAttempts.current < maxReconnectAttempts) {
 				reconnectAttempts.current++
 				const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000)
-				console.log(`[WebSocket] Reconnecting in ${delay}ms (attempt ${reconnectAttempts.current})`)
+				wsLog(`Reconnecting in ${delay}ms (attempt ${reconnectAttempts.current})`)
 				
 				reconnectTimeoutRef.current = setTimeout(() => {
 					if (clientRef.current && !clientRef.current.connected) {
