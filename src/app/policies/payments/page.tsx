@@ -56,10 +56,10 @@ export default function PaymentMethodsPage() {
 								<li><strong>3D Secure:</strong> Additional verification for supported cards</li>
 							</ul>
 							<div className='flex items-center gap-4 mt-4 pt-4 border-t'>
-								<div className='bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium'>
+								<div className='bg-success/10 text-success px-3 py-1 rounded-full text-sm font-medium'>
 									✓ PCI Compliant
 								</div>
-								<div className='bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium'>
+								<div className='bg-navy/10 text-navy px-3 py-1 rounded-full text-sm font-medium'>
 									✓ SSL Secured
 								</div>
 							</div>

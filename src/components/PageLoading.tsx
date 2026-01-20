@@ -263,7 +263,7 @@ export function CartSkeleton() {
 				<div className='h-8 bg-linen rounded w-32 mb-8' />
 
 				{/* Cart items */}
-				<div className='bg-white rounded-2xl p-6 mb-6'>
+				<div className='bg-white rounded-lg p-6 mb-6'>
 					{[1, 2, 3].map(i => (
 						<div key={i} className='flex gap-4 py-4 border-t first:border-0'>
 							<div className='h-28 w-20 bg-linen rounded-lg' />
@@ -281,7 +281,7 @@ export function CartSkeleton() {
 				</div>
 
 				{/* Summary */}
-				<div className='bg-white rounded-2xl p-6'>
+				<div className='bg-white rounded-lg p-6'>
 					<div className='space-y-3'>
 						<div className='flex justify-between'>
 							<div className='h-4 bg-linen rounded w-24' />
@@ -318,7 +318,7 @@ export function CheckoutSkeleton() {
 
 				<div className='grid lg:grid-cols-3 gap-8'>
 					{/* Form area */}
-					<div className='lg:col-span-2 bg-white rounded-2xl p-6'>
+					<div className='lg:col-span-2 bg-white rounded-lg p-6'>
 						<div className='h-6 bg-linen rounded w-40 mb-6' />
 						<div className='space-y-4'>
 							{[1, 2, 3, 4].map(i => (
@@ -331,7 +331,7 @@ export function CheckoutSkeleton() {
 					</div>
 
 					{/* Summary sidebar */}
-					<div className='bg-white rounded-2xl p-6 h-fit'>
+					<div className='bg-white rounded-lg p-6 h-fit'>
 						<div className='h-6 bg-linen rounded w-32 mb-4' />
 						<div className='space-y-3'>
 							{[1, 2].map(i => (

@@ -88,9 +88,9 @@ export default function ReturnsPolicyPage() {
 					</section>
 
 					{/* Non-Returnable */}
-					<section className='bg-red-50 rounded-lg p-6 border border-red-200'>
-						<h2 className='text-lg font-semibold text-red-800 mb-3'>Non-Returnable Items</h2>
-						<ul className='list-disc list-inside space-y-2 text-red-700'>
+					<section className='bg-error/5 rounded-lg p-6 border border-error/20'>
+						<h2 className='text-lg font-semibold text-error mb-3'>Non-Returnable Items</h2>
+						<ul className='list-disc list-inside space-y-2 text-error/80'>
 							<li>Items marked as &quot;Final Sale&quot; or &quot;No Returns&quot;</li>
 							<li>Items with buyer-caused damage</li>
 							<li>Returns requested after the 7-day window</li>

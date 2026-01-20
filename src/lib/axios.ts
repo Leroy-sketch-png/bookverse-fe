@@ -4,7 +4,7 @@ import routes from '@/configs/routes'
 import { refreshToken } from '@/services'
 import axios from 'axios'
 import { toast } from 'react-toastify'
-import { storage, STORAGE_KEYS } from '@/lib/storage'
+import { storage } from '@/lib/storage'
 
 // Flag to prevent multiple refresh attempts
 let isRefreshing = false

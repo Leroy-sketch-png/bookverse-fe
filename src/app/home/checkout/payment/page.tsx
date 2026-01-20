@@ -258,6 +258,7 @@ export default function PaymentPage() {
 									Back
 								</Link>
 								<button
+									type='button'
 									onClick={() => {
 										setPaymentError(null) // Clear previous error on retry
 										handleStripeCheckout()

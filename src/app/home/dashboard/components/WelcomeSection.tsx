@@ -41,11 +41,11 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 			animate={{ opacity: 1 }}
 			transition={{ duration: 0.3 }}
 			className='
-        relative overflow-hidden rounded-2xl
+        relative overflow-hidden rounded-lg
         bg-gradient-to-br from-white via-parchment/40 to-white
         border border-burgundy/10
         px-6 py-5
-        shadow-sm
+        shadow-literary
         min-h-[180px] md:min-h-[160px]
       '
 		>
@@ -81,10 +81,10 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 						href='/home/dashboard/search'
 						className='
               inline-flex items-center gap-2
-              rounded-xl bg-burgundy
+              rounded-sm bg-burgundy
               px-5 py-2.5
               text-sm font-medium text-white
-              transition
+              transition-literary
               hover:bg-burgundy/90
               active:scale-[0.98] cursor-pointer
             '
@@ -93,22 +93,24 @@ const WelcomeSection = ({ user }: WelcomeSectionProps) => {
 						Search books
 					</Link>
 
-					<Link
-						href='/home/my-account?tab=wishlist'
-						className='
-              inline-flex items-center gap-2
-              rounded-xl border border-stone
-              bg-white
-              px-5 py-2.5
-              text-sm font-medium text-walnut
-              transition
-              hover:bg-parchment
-              active:scale-[0.98] cursor-pointer
-            '
-					>
-						<HeartIcon className='h-4 w-4' />
-						My Wishlist
-					</Link>
+					{user && (
+						<Link
+							href='/home/my-account?tab=wishlist'
+							className='
+								inline-flex items-center gap-2
+								rounded-sm border border-stone
+								bg-white
+								px-5 py-2.5
+								text-sm font-medium text-walnut
+								transition-literary
+								hover:bg-parchment
+								active:scale-[0.98] cursor-pointer
+							'
+						>
+							<HeartIcon className='h-4 w-4' />
+							My Wishlist
+						</Link>
+					)}
 				</div>
 			</div>
 		</motion.div>

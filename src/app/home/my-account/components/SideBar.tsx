@@ -56,6 +56,9 @@ const SideBar = ({ onTabChange }: SideBarProps) => {
 
 				return (
 					<button
+						type='button'
+						role='tab'
+						aria-selected={isActive}
 						key={t.value}
 						onClick={() => handleTabClick(t.value)}
 						className={`flex items-center gap-3 px-4 py-2 cursor-pointer rounded-md text-sm font-medium transition-colors duration-150 relative

@@ -113,6 +113,9 @@ function AdminDashboardContent() {
 							return (
 								<button
 									key={tab.id}
+									type='button'
+									role='tab'
+									aria-selected={isActive}
 									onClick={() => handleTabChange(tab.id)}
 									className={`
                     relative px-4 py-3 text-sm font-medium transition-colors

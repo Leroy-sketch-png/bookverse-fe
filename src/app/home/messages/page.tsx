@@ -154,8 +154,16 @@ function ConversationCard({ conversation, onClick }: ConversationCardProps) {
 
 	return (
 		<Card
-			className="cursor-pointer transition-colors hover:bg-accent/50"
+			className="cursor-pointer transition-colors hover:bg-accent/50 focus:outline-none focus:ring-2 focus:ring-burgundy"
 			onClick={onClick}
+			onKeyDown={(e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault()
+					onClick()
+				}
+			}}
+			role="button"
+			tabIndex={0}
 		>
 			<CardContent className="flex gap-4 p-4">
 				{/* Avatar */}

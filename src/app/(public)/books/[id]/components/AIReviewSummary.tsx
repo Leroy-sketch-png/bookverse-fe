@@ -2,7 +2,6 @@
 
 import { useReviewSummary } from '@/hooks/use-ai'
 import { Loader2, Sparkles, ThumbsUp, ThumbsDown, Target, AlertCircle, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 
 interface AIReviewSummaryProps {
 	bookId: number

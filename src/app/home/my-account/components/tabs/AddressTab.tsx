@@ -390,12 +390,13 @@ export default function AddressTab() {
 													</AlertDialogDescription>
 												</AlertDialogHeader>
 												<AlertDialogFooter>
-													<AlertDialogCancel>Cancel</AlertDialogCancel>
+													<AlertDialogCancel disabled={deleteAddress.isPending}>Cancel</AlertDialogCancel>
 													<AlertDialogAction
 														onClick={() => handleDelete(address.id)}
 														className='bg-destructive text-destructive-foreground hover:bg-destructive/90'
+														disabled={deleteAddress.isPending}
 													>
-														Delete
+														{deleteAddress.isPending ? 'Deleting...' : 'Delete'}
 													</AlertDialogAction>
 												</AlertDialogFooter>
 											</AlertDialogContent>

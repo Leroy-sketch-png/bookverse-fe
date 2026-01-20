@@ -336,6 +336,7 @@ export default function BulkUploadForm() {
 								setFile(null)
 								setParsedRows([])
 							}}
+							disabled={isPending}
 							className='flex-1'
 						>
 							Cancel

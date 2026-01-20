@@ -48,6 +48,7 @@ export function PublicBrowsingHeader() {
 					{/* Left section: Back button + Logo */}
 					<div className="flex items-center gap-3">
 						<button
+							type='button'
 							onClick={handleBack}
 							className="p-2 rounded-lg hover:bg-linen transition-colors text-walnut hover:text-charcoal"
 							aria-label="Go back"

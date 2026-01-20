@@ -256,11 +256,13 @@ export default function DisputesQueue() {
                                 {/* Actions */}
                                 <div className='flex items-center gap-2'>
                                     <button
+                                        type='button'
                                         onClick={() =>
                                             setSelectedDispute(dispute)
                                         }
                                         className='p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors'
                                         title='View Details'
+                                        aria-label='View dispute details'
                                     >
                                         <Eye className='w-4 h-4' />
                                     </button>
@@ -289,16 +291,20 @@ export default function DisputesQueue() {
                             </p>
                             <div className='flex gap-2'>
                                 <button
+                                    type='button'
                                     onClick={() => setPage((p) => p - 1)}
                                     disabled={!meta.hasPrev}
                                     className='px-3 py-1 bg-slate-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed'
+                                    aria-label='Previous page'
                                 >
                                     Previous
                                 </button>
                                 <button
+                                    type='button'
                                     onClick={() => setPage((p) => p + 1)}
                                     disabled={!meta.hasNext}
                                     className='px-3 py-1 bg-slate-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed'
+                                    aria-label='Next page'
                                 >
                                     Next
                                 </button>
@@ -323,8 +329,10 @@ export default function DisputesQueue() {
                                     </p>
                                 </div>
                                 <button
+                                    type='button'
                                     onClick={() => setSelectedDispute(null)}
                                     className='text-slate-400 hover:text-white'
+                                    aria-label='Close dispute details'
                                 >
                                     <XCircle className='w-5 h-5' />
                                 </button>
@@ -481,6 +489,7 @@ export default function DisputesQueue() {
                                     </h4>
                                     <div className='grid grid-cols-2 gap-3'>
                                         <button
+                                            type='button'
                                             onClick={() =>
                                                 handleResolve(
                                                     selectedDispute.id,
@@ -496,6 +505,7 @@ export default function DisputesQueue() {
                                             Full Refund to Buyer
                                         </button>
                                         <button
+                                            type='button'
                                             onClick={() =>
                                                 handleResolve(
                                                     selectedDispute.id,
@@ -510,6 +520,7 @@ export default function DisputesQueue() {
                                             Dismiss (Favor Seller)
                                         </button>
                                         <button
+                                            type='button'
                                             onClick={() =>
                                                 handleResolve(
                                                     selectedDispute.id,
@@ -523,6 +534,7 @@ export default function DisputesQueue() {
                                             Warn Seller
                                         </button>
                                         <button
+                                            type='button'
                                             onClick={() =>
                                                 setConfirmAction({
                                                     disputeId: selectedDispute.id,
@@ -541,6 +553,7 @@ export default function DisputesQueue() {
                                     {/* Escalate Option */}
                                     <div className='mt-4 pt-4 border-t border-slate-700'>
                                         <button
+                                            type='button'
                                             onClick={() =>
                                                 handleResolve(
                                                     selectedDispute.id,

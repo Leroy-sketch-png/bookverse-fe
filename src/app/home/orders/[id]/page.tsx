@@ -603,7 +603,7 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps) {
 									)}
 									</div>
 									<AlertDialogFooter>
-										<AlertDialogCancel>Keep Order</AlertDialogCancel>
+										<AlertDialogCancel disabled={cancelOrder.isPending}>Keep Order</AlertDialogCancel>
 										<AlertDialogAction
 											onClick={handleCancelOrder}
 											className='bg-destructive text-destructive-foreground hover:bg-destructive/90'

@@ -75,6 +75,7 @@ export function AnimatedTabs({
 				return (
 					<button
 						key={tab.id}
+						type='button'
 						role='tab'
 						aria-selected={isActive}
 						aria-controls={`${tab.id}-panel`}

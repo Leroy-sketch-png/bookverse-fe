@@ -196,6 +196,7 @@ export default function PayoutsTab() {
 												</div>
 												<div>
 													<button
+														type='button'
 														onClick={() => {
 															if (payout.sellerId) {
 																setHistoryView({
@@ -367,18 +368,28 @@ export default function PayoutsTab() {
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel className='bg-slate-700 text-white border-slate-600 hover:bg-slate-600'>
+						<AlertDialogCancel 
+							className='bg-slate-700 text-white border-slate-600 hover:bg-slate-600'
+							disabled={approveMutation.isPending || rejectMutation.isPending}
+						>
 							Cancel
 						</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={executeAction}
-							disabled={confirmAction?.type === 'reject' && !rejectReason.trim()}
+							disabled={
+								(confirmAction?.type === 'reject' && !rejectReason.trim()) ||
+								approveMutation.isPending ||
+								rejectMutation.isPending
+							}
 							className={
 								confirmAction?.type === 'approve'
 									? 'bg-green-600 hover:bg-green-700'
 									: 'bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed'
 							}
 						>
+							{(approveMutation.isPending || rejectMutation.isPending) && (
+								<Loader2 className='w-4 h-4 mr-2 animate-spin' />
+							)}
 							{confirmAction?.type === 'approve' ? 'Approve Payout' : 'Reject Payout'}
 						</AlertDialogAction>
 					</AlertDialogFooter>
@@ -387,13 +398,13 @@ export default function PayoutsTab() {
 
 			{/* F8: Seller Payout History Dialog */}
 			<Dialog open={!!historyView} onOpenChange={(open) => { if (!open) { setHistoryView(null); setHistoryPage(1); } }}>
-				<DialogContent className='max-w-2xl max-h-[80vh] overflow-y-auto'>
+				<DialogContent className='max-w-2xl max-h-[80vh] overflow-y-auto bg-slate-800 border-slate-700 text-white'>
 					<DialogHeader>
 						<DialogTitle className='flex items-center gap-2'>
 							<History className='w-5 h-5 text-sky-400' />
 							Payout History: {historyView?.sellerName}
 						</DialogTitle>
-						<DialogDescription>
+						<DialogDescription className='text-slate-400'>
 							All payout requests from this seller
 						</DialogDescription>
 					</DialogHeader>
@@ -412,19 +423,19 @@ export default function PayoutsTab() {
 							{historyData.result.data.map((payout) => (
 								<div
 									key={payout.id}
-									className='flex items-center justify-between p-4 bg-slate-50 rounded-lg border'
+									className='flex items-center justify-between p-4 bg-slate-700/50 rounded-lg border border-slate-600'
 								>
 									<div className='flex items-center gap-4'>
 										<div className='text-center'>
-											<p className='text-lg font-bold text-slate-800'>
+											<p className='text-lg font-bold text-white'>
 													{formatCurrency(payout.amount)}
 											</p>
-											<p className='text-xs text-slate-500 capitalize'>
+											<p className='text-xs text-slate-400 capitalize'>
 												{payout.method.replace('_', ' ')}
 											</p>
 										</div>
-										<div className='border-l pl-4'>
-											<p className='text-sm text-slate-600'>
+										<div className='border-l border-slate-600 pl-4'>
+											<p className='text-sm text-slate-300'>
 												{format(new Date(payout.createdAt), 'MMM d, yyyy')}
 											</p>
 											<p className='text-xs text-slate-400'>
@@ -436,16 +447,16 @@ export default function PayoutsTab() {
 										<Badge
 											className={
 												payout.status === 'COMPLETED'
-													? 'bg-green-100 text-green-700'
+													? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
 													: payout.status === 'PENDING'
-														? 'bg-yellow-100 text-yellow-700'
-														: 'bg-red-100 text-red-700'
+														? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
+														: 'bg-red-500/20 text-red-400 border border-red-500/30'
 											}
 										>
 											{payout.status}
 										</Badge>
 										{payout.rejectionReason && (
-											<p className='text-xs text-red-500 mt-1 max-w-[200px] truncate'>
+											<p className='text-xs text-red-400 mt-1 max-w-[200px] truncate'>
 												{payout.rejectionReason}
 											</p>
 										)}
@@ -464,7 +475,7 @@ export default function PayoutsTab() {
 									>
 										<ChevronLeft className='w-4 h-4' />
 									</Button>
-									<span className='text-sm text-slate-600'>
+									<span className='text-sm text-slate-400'>
 										Page {historyData.result.meta.page} of {historyData.result.meta.totalPages}
 									</span>
 									<Button

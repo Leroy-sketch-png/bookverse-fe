@@ -760,21 +760,21 @@ const OrdersTab = () => {
 								<div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-4'>
 									{/* Book Info */}
 									<div className='space-y-3'>
-										{order.books.map((item, index) => (
+										{(order.books ?? []).map((item, index) => (
 											<div key={index} className='flex items-start gap-4'>
 												<div className='w-12 h-16 sm:w-16 sm:h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
 													<Image
 														src={item.image || '/images/placeholder-book.jpg'}
-														alt={item.title}
+														alt={item.title || 'Book'}
 														fill
 														className='object-cover'
 														sizes='64px'
 													/>
 												</div>
 												<div className='min-w-0'>
-													<p className='font-medium truncate'>{item.title}</p>
+													<p className='font-medium truncate'>{item.title || 'Unknown Book'}</p>
 													<p className='text-sm text-muted-foreground'>
-														Qty: {item.quantity} × {formatCurrency(item.price)}
+														Qty: {item.quantity ?? 1} × {formatCurrency(item.price ?? 0)}
 													</p>
 												</div>
 											</div>

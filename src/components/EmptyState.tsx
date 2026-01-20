@@ -59,6 +59,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
 					</Link>
 				) : (
 					<button
+						type='button'
 						onClick={action.onClick}
 						className='inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-burgundy text-white font-medium hover:opacity-90 transition'
 					>

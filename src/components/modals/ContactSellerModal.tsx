@@ -170,6 +170,7 @@ export function ContactSellerModal({
 					<Button
 						variant="outline"
 						onClick={handleClose}
+						disabled={createConversation.isPending}
 					>
 						{isSuccess ? 'Close' : 'Cancel'}
 					</Button>

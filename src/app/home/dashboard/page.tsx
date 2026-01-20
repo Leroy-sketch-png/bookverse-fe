@@ -336,7 +336,7 @@ const HomePage = () => {
 							{/* Sign In first (existing users = primary action) */}
 							<Link
 								href={routes.logIn}
-								className='px-8 py-3 rounded-lg font-semibold transition shadow-lg hover:shadow-xl'
+								className='px-8 py-3 rounded-sm font-semibold transition-literary shadow-literary hover:shadow-literary-lg'
 								style={{ 
 									backgroundColor: designTokens.colors.ivory,
 									color: designTokens.colors.burgundy,
@@ -347,7 +347,7 @@ const HomePage = () => {
 							{/* Create Account second (new users = secondary action) */}
 							<Link
 								href={routes.signUp}
-								className='border-2 border-white/50 text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition'
+								className='border-2 border-white/50 text-white px-8 py-3 rounded-sm font-semibold hover:bg-white/10 transition-literary'
 							>
 								Create Account
 							</Link>

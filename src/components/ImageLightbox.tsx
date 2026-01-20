@@ -49,30 +49,38 @@ export function ImageLightbox({ src, alt, children }: ImageLightboxProps) {
 				{/* Controls */}
 				<div className='absolute top-4 right-4 z-10 flex items-center gap-2'>
 					<button
+						type='button'
 						onClick={handleZoomOut}
 						className='p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors'
 						title='Zoom out'
+						aria-label='Zoom out'
 					>
 						<ZoomOut className='w-5 h-5' />
 					</button>
 					<button
+						type='button'
 						onClick={handleReset}
 						className='px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm transition-colors'
 						title='Reset zoom'
+						aria-label='Reset zoom to 100%'
 					>
 						{Math.round(zoom * 100)}%
 					</button>
 					<button
+						type='button'
 						onClick={handleZoomIn}
 						className='p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors'
 						title='Zoom in'
+						aria-label='Zoom in'
 					>
 						<ZoomIn className='w-5 h-5' />
 					</button>
 					<button
+						type='button'
 						onClick={() => setOpen(false)}
 						className='p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors ml-2'
 						title='Close'
+						aria-label='Close lightbox'
 					>
 						<X className='w-5 h-5' />
 					</button>

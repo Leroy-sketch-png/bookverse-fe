@@ -123,6 +123,7 @@ export default function ProApplicationsTab() {
 				{(['all', 'PENDING', 'APPROVED', 'REJECTED'] as const).map(status => (
 					<button
 						key={status}
+						type='button'
 						onClick={() => handleStatusFilter(status)}
 						className={`
               px-4 py-2 rounded-lg text-sm font-medium transition-colors
@@ -132,6 +133,7 @@ export default function ProApplicationsTab() {
 									: 'bg-slate-800 text-slate-300 hover:bg-slate-700'
 							}
             `}
+						aria-pressed={params.status === status}
 					>
 						{status === 'all' ? 'All' : status}
 					</button>
@@ -187,9 +189,11 @@ export default function ProApplicationsTab() {
 			{meta && meta.totalPages > 1 && (
 				<div className='flex justify-center gap-2'>
 					<button
+						type='button'
 						onClick={() => setParams(p => ({ ...p, page: (p.page || 1) - 1 }))}
 						disabled={!meta.hasPrev}
 						className='px-4 py-2 rounded-lg bg-slate-800 text-slate-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-700'
+						aria-label='Go to previous page'
 					>
 						Previous
 					</button>
@@ -197,9 +201,11 @@ export default function ProApplicationsTab() {
 						Page {meta.page} of {meta.totalPages}
 					</span>
 					<button
+						type='button'
 						onClick={() => setParams(p => ({ ...p, page: (p.page || 1) + 1 }))}
 						disabled={!meta.hasNext}
 						className='px-4 py-2 rounded-lg bg-slate-800 text-slate-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-700'
+						aria-label='Go to next page'
 					>
 						Next
 					</button>
@@ -208,16 +214,16 @@ export default function ProApplicationsTab() {
 
 			{/* Document Preview Dialog */}
 			<Dialog open={!!previewDoc} onOpenChange={(open) => !open && setPreviewDoc(null)}>
-				<DialogContent className='max-w-4xl max-h-[90vh] p-0'>
-					<DialogHeader className='px-6 py-4 border-b'>
-						<DialogTitle className='flex items-center justify-between'>
+				<DialogContent className='max-w-4xl max-h-[90vh] p-0 bg-slate-800 border-slate-700'>
+					<DialogHeader className='px-6 py-4 border-b border-slate-700'>
+						<DialogTitle className='flex items-center justify-between text-white'>
 							<span>Document {previewDoc ? previewDoc.index + 1 : ''}</span>
 							<div className='flex items-center gap-2'>
 								<a
 									href={previewDoc?.url}
 									target='_blank'
 									rel='noopener noreferrer'
-									className='inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-slate-100 hover:bg-slate-200 rounded-md transition-colors'
+									className='inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-md transition-colors'
 								>
 									<ExternalLink className='w-4 h-4' />
 									Open
@@ -225,7 +231,7 @@ export default function ProApplicationsTab() {
 								<a
 									href={previewDoc?.url}
 									download
-									className='inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-slate-100 hover:bg-slate-200 rounded-md transition-colors'
+									className='inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-md transition-colors'
 								>
 									<Download className='w-4 h-4' />
 									Download
@@ -237,7 +243,7 @@ export default function ProApplicationsTab() {
 						</DialogDescription>
 					</DialogHeader>
 					{previewDoc && (
-						<div className='relative w-full h-[70vh] bg-slate-100'>
+						<div className='relative w-full h-[70vh] bg-slate-900'>
 							{/\.(jpg|jpeg|png|gif|webp)$/i.test(previewDoc.url) ? (
 								<Image
 									src={previewDoc.url}
@@ -323,8 +329,17 @@ function ApplicationCard({
 		<div className='bg-slate-800/50 border border-slate-700/50 rounded-xl overflow-hidden'>
 			{/* Header - Always visible */}
 			<div
-				className='p-4 flex items-center justify-between cursor-pointer hover:bg-slate-800/80 transition-colors'
+				className='p-4 flex items-center justify-between cursor-pointer hover:bg-slate-800/80 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500'
 				onClick={onToggle}
+				onKeyDown={(e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault()
+						onToggle()
+					}
+				}}
+				role='button'
+				tabIndex={0}
+				aria-expanded={isExpanded}
 			>
 				<div className='flex items-center gap-4'>
 					<div className='w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center text-white font-bold'>

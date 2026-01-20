@@ -244,7 +244,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						{mounted ? (
 							<Popover>
 								<PopoverTrigger asChild>
-									<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
+									<button className='relative p-2 rounded-lg hover:bg-linen transition-literary'>
 										<BellIcon className='text-walnut' size={22} />
 									</button>
 								</PopoverTrigger>
@@ -266,7 +266,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 									</PopoverContent>
 							</Popover>
 						) : (
-							<button className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'>
+							<button className='relative p-2 rounded-lg hover:bg-linen transition-literary'>
 								<BellIcon className='text-walnut' size={22} />
 							</button>
 						)}
@@ -275,7 +275,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						<Link
 							href='/home/messages'
 							onClick={handleMessagesClick}
-							className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'
+							className='relative p-2 rounded-lg hover:bg-linen transition-literary'
 						>
 							<MessageSquare className='text-walnut' size={22} />
 							{isLoggedIn && unreadMessagesCount > 0 && (
@@ -289,7 +289,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 						<Link
 							href='/home/cart'
 							onClick={handleCartClick}
-							className='relative p-2 rounded-xl hover:bg-linen transition-colors duration-200'
+							className='relative p-2 rounded-lg hover:bg-linen transition-literary'
 						>
 							<ShoppingCartIcon className='text-walnut' size={22} />
 							{cartItemCount > 0 && (

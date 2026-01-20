@@ -54,6 +54,7 @@ export default function RecentlyViewedBooks({
 					</div>
 					{displayBooks.length > 0 && (
 						<button
+							type='button'
 							onClick={clearAll}
 							className='text-xs text-stone hover:text-walnut transition-colors'
 						>
@@ -77,12 +78,14 @@ export default function RecentlyViewedBooks({
 					>
 						{/* Remove button */}
 						<button
+							type='button'
 							onClick={(e) => {
 								e.preventDefault()
 								removeBook(book.listingId)
 							}}
 							className='absolute top-1 right-1 z-10 p-1 rounded-full bg-ivory/80 text-stone opacity-0 group-hover:opacity-100 hover:bg-ivory hover:text-walnut transition-all'
 							title='Remove from recently viewed'
+							aria-label='Remove from recently viewed'
 						>
 							<X className='w-3 h-3' />
 						</button>

@@ -152,8 +152,8 @@ const ProductsTab = () => {
 			total: pagination?.totalItems ?? all.length,
 			active: all.filter(l => l.status === 'ACTIVE').length,
 			outOfStock: all.filter(l => l.status === 'SOLD_OUT').length,
-			lowStock: all.filter(l => l.stock > 0 && l.stock <= 5).length,
-			totalSold: all.reduce((sum, l) => sum + l.sold, 0),
+			lowStock: all.filter(l => (l.stock ?? 0) > 0 && (l.stock ?? 0) <= 5).length,
+			totalSold: all.reduce((sum, l) => sum + (l.sold ?? 0), 0),
 		}
 	}, [listings, pagination])
 
@@ -339,7 +339,7 @@ const ProductsTab = () => {
 		}
 		return (
 			<span
-				className={`px-2 py-1 rounded-full text-xs font-medium border ${badges[status] || badges.DRAFT}`}
+				className={`px-2 py-1 rounded-full text-xs font-medium border whitespace-nowrap ${badges[status] || badges.DRAFT}`}
 			>
 				{labels[status] || status}
 			</span>
@@ -628,7 +628,7 @@ const ProductsTab = () => {
 											src={
 												listing.images?.[0] || '/images/placeholder-book.jpg'
 											}
-											alt={listing.title}
+											alt={listing.title || 'Book cover'}
 											fill
 											className='object-cover'
 											sizes='64px'
@@ -822,7 +822,7 @@ const ProductsTab = () => {
 																listing.images?.[0] ||
 																'/images/placeholder-book.jpg'
 															}
-															alt={listing.title}
+															alt={listing.title || 'Book cover'}
 															fill
 															className='object-cover'
 															sizes='48px'

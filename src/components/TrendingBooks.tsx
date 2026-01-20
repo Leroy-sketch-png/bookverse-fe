@@ -17,7 +17,8 @@ const TrendingBooks = () => {
 	const { books, loading } = useTrendingBooks(true)
 
 	return (
-		<section className='relative w-full mb-3'>
+		<section className='relative w-full mb-3 pb-14'>
+			{/* Navigation arrows - pb-14 reserves space for -bottom-10 position */}
 			<div
 				className='
 					absolute -bottom-10 z-10 flex items-center gap-2
@@ -27,6 +28,7 @@ const TrendingBooks = () => {
 			>
 				<button
 					ref={prevRef}
+					type='button'
 					aria-label='Previous books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
@@ -35,6 +37,7 @@ const TrendingBooks = () => {
 
 				<button
 					ref={nextRef}
+					type='button'
 					aria-label='Next books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>

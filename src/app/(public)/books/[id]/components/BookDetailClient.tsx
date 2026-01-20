@@ -42,10 +42,10 @@ interface BookDetailClientProps {
 }
 
 const conditionLabels: Record<string, { label: string; color: string }> = {
-	NEW: { label: 'New', color: 'bg-green-100 text-green-700' },
-	LIKE_NEW: { label: 'Like New', color: 'bg-emerald-100 text-emerald-700' },
-	GOOD: { label: 'Good', color: 'bg-yellow-100 text-yellow-700' },
-	ACCEPTABLE: { label: 'Acceptable', color: 'bg-orange-100 text-orange-700' },
+	NEW: { label: 'New', color: 'bg-success/15 text-success' },
+	LIKE_NEW: { label: 'Like New', color: 'bg-info/15 text-info' },
+	GOOD: { label: 'Good', color: 'bg-warning/15 text-warning' },
+	ACCEPTABLE: { label: 'Acceptable', color: 'bg-parchment text-walnut' },
 }
 
 // Condition ranking for sorting (NEW = 0, best condition)
@@ -302,6 +302,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 							{hasListings && (
 								<div className='flex gap-3'>
 									<button
+										type='button'
 										onClick={() => handleAddToCart(book.listings![0])}
 										disabled={addToCart.isPending}
 										className='flex-1 rounded-full bg-charcoal text-white py-3 font-semibold hover:bg-walnut disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2'
@@ -316,6 +317,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 										)}
 									</button>
 									<button
+										type='button'
 										onClick={() => setActiveTab('sellers')}
 										className='rounded-full border border-charcoal text-charcoal px-6 py-3 font-semibold hover:bg-linen'
 									>
@@ -359,7 +361,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 											Opening Line
 										</p>
 										<p className='text-lg italic text-walnut leading-relaxed'>
-											"{book.firstLine}"
+											&ldquo;{book.firstLine}&rdquo;
 										</p>
 									</div>
 								)}
@@ -586,6 +588,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 											<div className='text-center py-8'>
 												<p className='text-stone'>No sellers match your filter.</p>
 												<button
+													type='button'
 													onClick={() => setConditionFilter(null)}
 													className='text-burgundy hover:underline mt-2'
 												>
@@ -699,6 +702,7 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 															<td className='py-4'>
 																<div className='flex items-center justify-end gap-2'>
 																	<button
+																		type='button'
 																		onClick={() => handleAddToCart(listing)}
 																		disabled={
 																			addToCart.isPending || listing.quantity === 0
@@ -732,9 +736,11 @@ const BookDetailClient = ({ id }: BookDetailClientProps) => {
 																		<Store className='w-4 h-4' />
 																	</Link>
 																	<button
+																		type='button'
 																		onClick={() => handleReport(listing)}
 																		className='rounded-full border border-red-200 text-red-600 p-2 hover:bg-red-50'
 																		title='Report listing'
+																		aria-label='Report listing'
 																	>
 																		<Flag className='w-4 h-4' />
 																	</button>

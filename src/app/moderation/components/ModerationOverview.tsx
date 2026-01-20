@@ -154,6 +154,7 @@ export default function ModerationOverview({ onTabChange }: ModerationOverviewPr
                 </h3>
                 <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                     <button 
+                        type='button'
                         onClick={() => onTabChange('listings')}
                         className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'
                     >
@@ -170,6 +171,7 @@ export default function ModerationOverview({ onTabChange }: ModerationOverviewPr
                         </div>
                     </button>
                     <button 
+                        type='button'
                         onClick={() => onTabChange('reports')}
                         className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'
                     >
@@ -184,6 +186,7 @@ export default function ModerationOverview({ onTabChange }: ModerationOverviewPr
                         </div>
                     </button>
                     <button 
+                        type='button'
                         onClick={() => onTabChange('disputes')}
                         className='flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left'
                     >

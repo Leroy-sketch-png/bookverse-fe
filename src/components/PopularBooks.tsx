@@ -16,8 +16,8 @@ const PopularBooks = () => {
 	const { books, loading } = usePopularBooks(true)
 
 	return (
-		<div className='w-full relative'>
-			{/* Navigation arrows */}
+		<div className='w-full relative pb-14'>
+			{/* Navigation arrows - pb-14 on container reserves space for -bottom-10 position */}
 			<div
 				className='
 					absolute -bottom-10 z-10 flex items-center gap-2
@@ -27,6 +27,7 @@ const PopularBooks = () => {
 			>
 				<button
 					ref={prevRef}
+					type='button'
 					aria-label='Previous books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
@@ -35,6 +36,7 @@ const PopularBooks = () => {
 
 				<button
 					ref={nextRef}
+					type='button'
 					aria-label='Next books'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>

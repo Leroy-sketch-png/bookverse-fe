@@ -195,6 +195,7 @@ const CartPage = () => {
 														<div className="flex items-center justify-between mt-2 sm:hidden">
 															<div className="flex items-center gap-2">
 																<button
+																	type='button'
 																	onClick={() =>
 																		handleQuantityChange(
 																			item.listing.id,
@@ -203,6 +204,7 @@ const CartPage = () => {
 																	}
 																	disabled={updateCartItem.isPending}
 																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																	aria-label='Decrease quantity'
 																>
 																	<MinusIcon className="w-3 h-3" />
 																</button>
@@ -210,6 +212,7 @@ const CartPage = () => {
 																	{getDisplayQuantity(item)}
 																</span>
 																<button
+																	type='button'
 																	onClick={() =>
 																		handleQuantityChange(
 																			item.listing.id,
@@ -218,12 +221,14 @@ const CartPage = () => {
 																	}
 																	disabled={updateCartItem.isPending}
 																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																	aria-label='Increase quantity'
 																>
 																	<PlusIcon className="w-3 h-3" />
 																</button>
 															</div>
 
 															<button
+																type='button'
 																onClick={() => handleRemoveItem(item)}
 																disabled={removeCartItemMutation.isPending}
 																className="flex items-center gap-1 text-error hover:text-error/80 text-xs font-medium transition-colors disabled:opacity-50"
@@ -238,6 +243,7 @@ const CartPage = () => {
 													<div className="hidden sm:flex flex-col items-end gap-3">
 														<div className="flex items-center gap-2">
 															<button
+																type='button'
 																onClick={() =>
 																	handleQuantityChange(
 																		item.listing.id,
@@ -246,6 +252,7 @@ const CartPage = () => {
 																}
 																disabled={updateCartItem.isPending}
 																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																aria-label='Decrease quantity'
 															>
 																<MinusIcon className="w-4 h-4" />
 															</button>
@@ -253,6 +260,7 @@ const CartPage = () => {
 																{getDisplayQuantity(item)}
 															</span>
 															<button
+																type='button'
 																onClick={() =>
 																	handleQuantityChange(
 																		item.listing.id,
@@ -261,12 +269,14 @@ const CartPage = () => {
 																}
 																disabled={updateCartItem.isPending}
 																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																aria-label='Increase quantity'
 															>
 																<PlusIcon className="w-4 h-4" />
 															</button>
 														</div>
 
 														<button
+															type='button'
 															onClick={() => handleRemoveItem(item)}
 															disabled={removeCartItemMutation.isPending}
 															className="flex items-center gap-1 text-error hover:text-error/80 text-sm font-medium transition-colors disabled:opacity-50"
@@ -334,10 +344,12 @@ const CartPage = () => {
 												</span>
 											</div>
 											<button
-												onClick={handleRemoveVoucher}
-												disabled={removeVoucher.isPending}
-												className="p-1 text-green-600 hover:text-green-800 disabled:opacity-50"
-												title="Remove promo code"
+													type='button'
+													onClick={handleRemoveVoucher}
+													disabled={removeVoucher.isPending}
+													className="p-1 text-green-600 hover:text-green-800 disabled:opacity-50"
+													title="Remove promo code"
+													aria-label='Remove promo code'
 											>
 												<XIcon className="w-4 h-4" />
 											</button>
@@ -356,6 +368,7 @@ const CartPage = () => {
 												className="flex-1 px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm"
 											/>
 											<button
+												type='button'
 												onClick={handleApplyPromo}
 												disabled={!promoCode.trim() || applyVoucher.isPending}
 												className="px-3 sm:px-4 py-2 bg-parchment text-walnut font-medium rounded-lg hover:bg-linen transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
@@ -371,6 +384,7 @@ const CartPage = () => {
 												<div className="flex flex-wrap gap-2">
 													{availableVouchers.map((v) => (
 														<button
+															type='button'
 															key={v.id}
 															onClick={() => setPromoCode(v.code)}
 															className="text-xs px-2 py-1 bg-cream border border-stone/30 rounded-md hover:border-burgundy hover:text-burgundy transition-colors flex items-center gap-1"
@@ -418,12 +432,14 @@ const CartPage = () => {
 							</p>
 							<div className="flex gap-3 justify-end">
 								<button
+									type='button'
 									onClick={() => setItemToRemove(null)}
 									className="px-4 py-2 text-walnut font-medium hover:bg-parchment rounded-lg transition-colors"
 								>
 									Cancel
 								</button>
 								<button
+									type='button'
 									onClick={confirmRemoveItem}
 									disabled={removeCartItemMutation.isPending}
 									className="px-4 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50"

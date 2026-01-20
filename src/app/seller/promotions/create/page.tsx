@@ -283,11 +283,14 @@ const CreatePromotionPage = () => {
 						<Button type='submit' disabled={isPending}>
 							{isPending ? 'Creating...' : 'Create Promotion'}
 						</Button>
-						<Link href={routes.seller.promotions}>
-							<Button type='button' variant='outline'>
-								Cancel
-							</Button>
-						</Link>
+						<Button 
+							type='button' 
+							variant='outline'
+							disabled={isPending}
+							onClick={() => router.push(routes.seller.promotions)}
+						>
+							Cancel
+						</Button>
 					</div>
 				</form>
 			</div>

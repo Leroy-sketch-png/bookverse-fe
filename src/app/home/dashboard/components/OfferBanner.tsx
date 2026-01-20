@@ -52,7 +52,7 @@ const OfferBanner = () => {
 
 	return (
 		<div
-			className='relative overflow-hidden rounded-2xl p-6 md:p-8 mt-6 md:mt-8 min-h-[280px] md:min-h-[300px]'
+			className='relative overflow-hidden rounded-lg p-6 md:p-8 mt-6 md:mt-8 min-h-[280px] md:min-h-[300px]'
 			style={{
 				background: `linear-gradient(135deg, ${designTokens.colors.burgundy} 0%, ${designTokens.colors.walnut} 100%)`
 			}}
@@ -123,7 +123,7 @@ const OfferBanner = () => {
 				<div className='relative w-full h-[220px] flex-shrink-0 md:block hidden'>
 					{/* Subtle glow */}
 					<div 
-						className='absolute inset-0 rounded-2xl blur-xl scale-110'
+						className='absolute inset-0 rounded-lg blur-xl scale-110'
 						style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
 					/>
 

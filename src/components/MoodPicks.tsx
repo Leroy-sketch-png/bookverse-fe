@@ -214,6 +214,7 @@ const MoodPicks = () => {
 							return (
 								<button
 									key={mood.name}
+									type="button"
 									onClick={() => setSelectedMood(mood.name)}
 									className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-300"
 									style={{
@@ -221,6 +222,7 @@ const MoodPicks = () => {
 										color: isActive ? '#fff' : currentMoodColor.text,
 										transform: isActive ? 'scale(1.05)' : 'scale(1)',
 									}}
+									aria-pressed={isActive}
 								>
 									{mood.icon}
 									{mood.label}
@@ -228,6 +230,7 @@ const MoodPicks = () => {
 							)
 						})}
 						<button
+							type="button"
 							onClick={() => refetch()}
 							disabled={isFetching}
 							className="flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-300 hover:bg-white/80"
@@ -236,6 +239,7 @@ const MoodPicks = () => {
 								color: currentMoodColor.text,
 							}}
 							title="Refresh recommendations"
+							aria-label="Refresh recommendations"
 						>
 							<RefreshCw className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
 						</button>
@@ -278,7 +282,7 @@ const MoodPicks = () => {
 					<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
 						{moodData.recommendations.slice(0, 6).map((book, index) => (
 							<MoodBookCard 
-								key={book.listingId} 
+								key={`${book.listingId}-${index}`} 
 								book={book} 
 								index={index}
 								moodColor={currentMoodColor}

@@ -18,7 +18,7 @@ const NewReleasesSection = () => {
 	const { books, loading } = useNewRelease(true)
 
 	return (
-		<div className='relative w-full'>
+		<div className='relative w-full pb-14'>
 			{/* Navigation arrows */}
 			<div
 				className='
@@ -29,6 +29,7 @@ const NewReleasesSection = () => {
 			>
 				<button
 					ref={prevRef}
+					type='button'
 					aria-label='Previous releases'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>
@@ -37,6 +38,7 @@ const NewReleasesSection = () => {
 
 				<button
 					ref={nextRef}
+					type='button'
 					aria-label='Next releases'
 					className='bg-ivory border border-linen shadow-literary rounded-full p-2 hover:bg-parchment transition-literary'
 				>

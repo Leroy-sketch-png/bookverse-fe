@@ -237,14 +237,18 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 							{photos.length > 1 && (
 								<>
 									<button
+										type='button'
 										onClick={prevPhoto}
 										className='absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-md hover:bg-white transition-colors'
+										aria-label='Previous photo'
 									>
 										<ChevronLeft className='w-5 h-5' />
 									</button>
 									<button
+										type='button'
 										onClick={nextPhoto}
 										className='absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-md hover:bg-white transition-colors'
+										aria-label='Next photo'
 									>
 										<ChevronRight className='w-5 h-5' />
 									</button>
@@ -257,6 +261,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 							<div className='flex gap-2 overflow-x-auto py-2'>
 								{photos.map((photo, index) => (
 									<button
+										type='button'
 										key={index}
 										onClick={() => setSelectedPhotoIndex(index)}
 										className={cn(
@@ -265,6 +270,8 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 												? 'border-burgundy' 
 												: 'border-linen hover:border-stone'
 										)}
+										aria-label={`View photo ${index + 1}`}
+										aria-pressed={selectedPhotoIndex === index}
 									>
 										<Image
 											src={photo}
@@ -474,6 +481,7 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 						{/* Report link */}
 						<div className='pt-4 border-t border-linen'>
 							<button 
+								type='button'
 								onClick={() => setShowReportModal(true)}
 								className='text-sm text-stone hover:text-burgundy flex items-center gap-1'
 							>

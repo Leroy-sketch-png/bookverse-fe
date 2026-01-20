@@ -42,7 +42,7 @@ export function LazySection({
 	eager = false,
 	priority = 'low',
 }: LazySectionProps) {
-	const [isVisible, setIsVisible] = useState(eager)
+	const [_isVisible, setIsVisible] = useState(eager)
 	const [hasBeenVisible, setHasBeenVisible] = useState(eager)
 	const ref = useRef<HTMLDivElement>(null)
 

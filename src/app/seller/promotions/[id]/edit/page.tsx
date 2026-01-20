@@ -27,7 +27,7 @@ const EditPromotionPage = () => {
 	const router = useRouter()
 	
 	// Use fresh API data for role check
-	const { data: freshUserData, isLoading: userLoading } = useGetMe(hasHydrated && isLoggedIn === true)
+	const { data: freshUserData } = useGetMe(hasHydrated && isLoggedIn === true)
 	
 	useEffect(() => {
 		if (freshUserData) setUser(freshUserData.result)
@@ -350,11 +350,14 @@ const EditPromotionPage = () => {
 						<Button type='submit' disabled={isPending}>
 							{isPending ? 'Saving...' : 'Save Changes'}
 						</Button>
-						<Link href={routes.seller.promotions}>
-							<Button type='button' variant='outline'>
-								Cancel
-							</Button>
-						</Link>
+						<Button 
+							type='button' 
+							variant='outline'
+							disabled={isPending}
+							onClick={() => router.push(routes.seller.promotions)}
+						>
+							Cancel
+						</Button>
 					</div>
 				</form>
 			</div>

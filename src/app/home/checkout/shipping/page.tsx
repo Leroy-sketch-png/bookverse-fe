@@ -235,7 +235,16 @@ export default function ShippingPage() {
 										<div
 											key={addr.id}
 											onClick={() => setSelectedAddressId(addr.id)}
-											className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
+											onKeyDown={(e) => {
+												if (e.key === 'Enter' || e.key === ' ') {
+													e.preventDefault()
+													setSelectedAddressId(addr.id)
+												}
+											}}
+											role="radio"
+											aria-checked={selectedAddressId === addr.id}
+											tabIndex={0}
+											className={`p-4 border-2 rounded-lg cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-burgundy ${
 												selectedAddressId === addr.id
 													? 'border-burgundy bg-burgundy/5'
 													: 'border-linen hover:border-stone'
@@ -268,6 +277,7 @@ export default function ShippingPage() {
 									))}
 
 									<button
+										type='button'
 										onClick={() => setShowNewAddressForm(true)}
 										className='w-full p-4 border-2 border-dashed border-stone rounded-lg text-walnut hover:border-burgundy/60 hover:text-burgundy transition-colors flex items-center justify-center gap-2'
 									>
@@ -369,12 +379,14 @@ export default function ShippingPage() {
 									{addresses && addresses.length > 0 && (
 										<div className='flex gap-3'>
 											<button
+												type='button'
 												onClick={() => setShowNewAddressForm(false)}
 												className='px-4 py-2 border border-stone text-walnut rounded-lg hover:bg-linen transition-colors text-sm'
 											>
 												Cancel
 											</button>
 											<button
+												type='button'
 												onClick={handleAddNewAddress}
 													disabled={!newAddress.fullName || !newAddress.phoneNumber || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
 												className='px-4 py-2 bg-burgundy text-white rounded-lg hover:bg-burgundy/90 transition-colors text-sm disabled:opacity-50'
@@ -396,6 +408,7 @@ export default function ShippingPage() {
 									Back to Cart
 								</Link>
 								<button
+									type='button'
 									onClick={handleContinue}
 									disabled={!selectedAddressId || updateCheckout.isPending}
 									className='px-6 py-3 bg-burgundy text-white rounded-lg font-semibold hover:bg-burgundy/90 transition-colors text-center text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed'

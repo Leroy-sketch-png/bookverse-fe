@@ -101,7 +101,7 @@ export default function StatsOverview() {
 						<SelectTrigger className='w-40 bg-slate-800 border-slate-700 text-white'>
 							<SelectValue />
 						</SelectTrigger>
-						<SelectContent>
+						<SelectContent className='bg-slate-800 border-slate-700 text-white'>
 							{PERIOD_OPTIONS.map(opt => (
 								<SelectItem key={opt.value} value={opt.value}>
 									{opt.label}

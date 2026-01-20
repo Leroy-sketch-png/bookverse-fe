@@ -55,6 +55,7 @@ export function BookverseNavbar() {
 				{tabs.map(tab => (
 					<NavigationMenuItem key={tab.id}>
 						<button
+							type='button'
 							ref={el => {
 								itemRefs.current[tab.id] = el
 							}}

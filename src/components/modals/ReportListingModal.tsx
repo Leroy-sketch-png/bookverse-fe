@@ -158,7 +158,8 @@ export function ReportListingModal({
 								<button
 									type='button'
 									onClick={handleClose}
-									className='flex-1 px-4 py-2 border border-stone text-walnut rounded-lg font-medium hover:bg-parchment transition-colors'
+									disabled={submitReport.isPending}
+									className='flex-1 px-4 py-2 border border-stone text-walnut rounded-lg font-medium hover:bg-parchment transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
 								>
 									Cancel
 								</button>

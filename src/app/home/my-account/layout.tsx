@@ -24,8 +24,10 @@ export default function MyAccountLayout({ children }: MyAccountLayoutProps) {
 							My Account
 						</div>
 						<button
+							type='button'
 							className='md:hidden inline-flex items-center p-2 rounded-md border border-stone'
 							onClick={() => setIsSidebarOpen(true)}
+							aria-label='Open navigation menu'
 						>
 							<Menu className='w-5 h-5' />
 						</button>
@@ -49,8 +51,10 @@ export default function MyAccountLayout({ children }: MyAccountLayoutProps) {
 
 							<div className='w-64 h-full bg-white shadow-md p-4 relative'>
 								<button
+									type='button'
 									className='absolute top-4 right-4'
 									onClick={() => setIsSidebarOpen(false)}
+									aria-label='Close navigation menu'
 								>
 									<X className='w-5 h-5' />
 								</button>

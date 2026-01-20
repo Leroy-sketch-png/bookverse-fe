@@ -29,8 +29,10 @@ export function OfflineBanner() {
 				You&apos;re offline. Some features may be unavailable.
 			</span>
 			<button
+				type="button"
 				onClick={() => window.location.reload()}
 				className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-600 rounded-full text-sm font-medium hover:bg-amber-700 transition"
+				aria-label="Retry connection"
 			>
 				<RefreshCw className="w-3.5 h-3.5" />
 				Retry

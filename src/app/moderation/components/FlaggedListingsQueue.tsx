@@ -269,17 +269,20 @@ export default function FlaggedListingsQueue() {
                                         <td className='px-4 py-4 text-right'>
                                             <div className='flex items-center justify-end gap-2'>
                                                 <button
+                                                    type='button'
                                                     onClick={() =>
                                                         setSelectedListing(flag)
                                                     }
                                                     className='p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors'
                                                     title='Review'
+                                                    aria-label='Review flagged listing'
                                                 >
                                                     <Eye className='w-4 h-4' />
                                                 </button>
                                                 {flag.status === 'PENDING' && (
                                                     <>
                                                         <button
+                                                            type='button'
                                                             onClick={() =>
                                                                 handleAction(
                                                                     flag.id,
@@ -291,10 +294,12 @@ export default function FlaggedListingsQueue() {
                                                             }
                                                             className='p-2 text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-colors'
                                                             title='Approve'
+                                                            aria-label='Approve listing'
                                                         >
                                                             <CheckCircle className='w-4 h-4' />
                                                         </button>
                                                         <button
+                                                            type='button'
                                                             onClick={() =>
                                                                 handleAction(
                                                                     flag.id,
@@ -306,6 +311,7 @@ export default function FlaggedListingsQueue() {
                                                             }
                                                             className='p-2 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors'
                                                             title='Remove'
+                                                            aria-label='Remove listing'
                                                         >
                                                             <XCircle className='w-4 h-4' />
                                                         </button>
@@ -328,16 +334,20 @@ export default function FlaggedListingsQueue() {
                             </p>
                             <div className='flex gap-2'>
                                 <button
+                                    type='button'
                                     onClick={() => setPage((p) => p - 1)}
                                     disabled={!meta.hasPrev}
                                     className='px-3 py-1 bg-slate-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed'
+                                    aria-label='Previous page'
                                 >
                                     Previous
                                 </button>
                                 <button
+                                    type='button'
                                     onClick={() => setPage((p) => p + 1)}
                                     disabled={!meta.hasNext}
                                     className='px-3 py-1 bg-slate-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed'
+                                    aria-label='Next page'
                                 >
                                     Next
                                 </button>
@@ -357,8 +367,10 @@ export default function FlaggedListingsQueue() {
                                     Review Flagged Listing
                                 </h2>
                                 <button
+                                    type='button'
                                     onClick={() => setSelectedListing(null)}
                                     className='text-slate-400 hover:text-white'
+                                    aria-label='Close review modal'
                                 >
                                     <XCircle className='w-5 h-5' />
                                 </button>
@@ -450,6 +462,7 @@ export default function FlaggedListingsQueue() {
                             {/* Actions */}
                             <div className='flex gap-3'>
                                 <button
+                                    type='button'
                                     onClick={() =>
                                         handleAction(
                                             selectedListing.id,
@@ -463,6 +476,7 @@ export default function FlaggedListingsQueue() {
                                     Approve
                                 </button>
                                 <button
+                                    type='button'
                                     onClick={() =>
                                         handleAction(
                                             selectedListing.id,
@@ -476,6 +490,7 @@ export default function FlaggedListingsQueue() {
                                     Request Changes
                                 </button>
                                 <button
+                                    type='button'
                                     onClick={() =>
                                         handleAction(
                                             selectedListing.id,

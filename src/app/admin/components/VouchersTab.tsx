@@ -294,7 +294,7 @@ export default function VouchersTab() {
 			<Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
 				<DialogContent className="bg-slate-800 border-slate-700 text-white">
 					<DialogHeader>
-						<DialogTitle>
+						<DialogTitle className="text-white">
 							{editingVoucher ? 'Edit Voucher' : 'Create Voucher'}
 						</DialogTitle>
 						<DialogDescription className="text-slate-400">
@@ -311,7 +311,7 @@ export default function VouchersTab() {
 									value={formData.code}
 									onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
 									placeholder="e.g. SUMMER20"
-									className="bg-slate-700 border-slate-600"
+									className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
 									required
 								/>
 							</div>
@@ -323,10 +323,10 @@ export default function VouchersTab() {
 										setFormData({ ...formData, discountType: value })
 									}
 								>
-									<SelectTrigger className="bg-slate-700 border-slate-600">
+									<SelectTrigger className="bg-slate-700 border-slate-600 text-white">
 										<SelectValue />
 									</SelectTrigger>
-									<SelectContent className="bg-slate-700 border-slate-600">
+									<SelectContent className="bg-slate-700 border-slate-600 text-white">
 										<SelectItem value="PERCENTAGE">Percentage (%)</SelectItem>
 										<SelectItem value="FIXED_AMOUNT">Fixed Amount ($)</SelectItem>
 									</SelectContent>
@@ -343,7 +343,7 @@ export default function VouchersTab() {
 									value={formData.discountValue}
 									onChange={(e) => setFormData({ ...formData, discountValue: e.target.value })}
 									placeholder={formData.discountType === 'PERCENTAGE' ? 'e.g. 20' : 'e.g. 50000'}
-									className="bg-slate-700 border-slate-600"
+									className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
 									min="0"
 									step="0.01"
 									required
@@ -356,7 +356,7 @@ export default function VouchersTab() {
 									value={formData.minOrderValue}
 									onChange={(e) => setFormData({ ...formData, minOrderValue: e.target.value })}
 									placeholder="Optional"
-									className="bg-slate-700 border-slate-600"
+									className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
 									min="0"
 									step="0.01"
 								/>
@@ -369,7 +369,7 @@ export default function VouchersTab() {
 									type="date"
 									value={formData.validTo}
 									onChange={(e) => setFormData({ ...formData, validTo: e.target.value })}
-									className="bg-slate-700 border-slate-600"
+									className="bg-slate-700 border-slate-600 text-white"
 									required
 								/>
 							</div>
@@ -379,7 +379,7 @@ export default function VouchersTab() {
 									type="number"
 									value={formData.maxUsagePerUser}
 									onChange={(e) => setFormData({ ...formData, maxUsagePerUser: e.target.value })}
-									className="bg-slate-700 border-slate-600"
+									className="bg-slate-700 border-slate-600 text-white"
 									min="1"
 									required
 								/>
@@ -391,11 +391,16 @@ export default function VouchersTab() {
 								value={formData.description}
 								onChange={(e) => setFormData({ ...formData, description: e.target.value })}
 								placeholder="e.g. Summer sale discount"
-								className="bg-slate-700 border-slate-600"
+								className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
 							/>
 						</div>
 						<DialogFooter>
-							<Button type="button" variant="outline" onClick={handleCloseDialog}>
+							<Button 
+								type="button" 
+								variant="outline" 
+								onClick={handleCloseDialog}
+								disabled={createMutation.isPending || updateMutation.isPending}
+							>
 								Cancel
 							</Button>
 							<Button
@@ -424,12 +429,16 @@ export default function VouchersTab() {
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel className="bg-slate-700 text-white hover:bg-slate-600">
+						<AlertDialogCancel 
+							className="bg-slate-700 text-white hover:bg-slate-600"
+							disabled={deleteMutation.isPending}
+						>
 							Cancel
 						</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={() => deleteVoucherId && deleteMutation.mutate(deleteVoucherId)}
-							className="bg-red-600 hover:bg-red-700"
+							disabled={deleteMutation.isPending}
+							className="bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							{deleteMutation.isPending ? 'Deleting...' : 'Delete'}
 						</AlertDialogAction>

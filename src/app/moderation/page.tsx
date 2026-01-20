@@ -142,6 +142,7 @@ function ModerationDashboardContent() {
                             const isActive = activeTab === tab.id
                             return (
                                 <button
+                                    type='button'
                                     key={tab.id}
                                     onClick={() => handleTabChange(tab.id)}
                                     className={`
@@ -153,6 +154,8 @@ function ModerationDashboardContent() {
                                                 : 'text-slate-400 hover:text-slate-200'
                                         }
                                     `}
+                                    aria-selected={isActive}
+                                    role='tab'
                                 >
                                     <Icon className='w-4 h-4' />
                                     {tab.label}

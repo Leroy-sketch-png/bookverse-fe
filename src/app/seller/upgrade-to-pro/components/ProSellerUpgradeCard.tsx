@@ -96,6 +96,7 @@ export default function ProSellerUpgradeCard({ onUpgradeStarted }: ProSellerUpgr
 
                 {/* Upgrade Button */}
                 <button
+                    type='button'
                     onClick={handleUpgrade}
                     disabled={isLoading}
                     className={`w-full py-3 px-4 rounded-lg font-semibold text-white transition-colors flex items-center justify-center gap-2 ${

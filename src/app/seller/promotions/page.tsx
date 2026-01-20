@@ -341,7 +341,7 @@ const PromotionsPage = () => {
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
 						<AlertDialogAction 
 							onClick={confirmDelete} 
 							className='bg-red-600 hover:bg-red-700'

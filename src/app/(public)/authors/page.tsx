@@ -155,8 +155,8 @@ function AuthorCard({ author }: { author: Author }) {
 		<Link
 			href={routes.authors.detail(author.id)}
 			className={cn(
-				'group flex flex-col items-center p-6 bg-white rounded-xl border border-walnut/10',
-				'hover:shadow-lg hover:border-walnut/30 transition-all duration-200'
+				'group flex flex-col items-center p-6 bg-white rounded-lg border border-walnut/10 shadow-literary',
+				'hover:shadow-literary-lg hover:border-walnut/30 transition-literary'
 			)}
 		>
 			<div className='relative w-24 h-24 rounded-full overflow-hidden mb-4 ring-2 ring-walnut/10 group-hover:ring-walnut/30 transition-all'>
@@ -187,7 +187,7 @@ function AuthorCard({ author }: { author: Author }) {
 
 function AuthorCardSkeleton() {
 	return (
-		<div className='flex flex-col items-center p-6 bg-white rounded-xl border border-walnut/10 animate-pulse'>
+		<div className='flex flex-col items-center p-6 bg-white rounded-lg border border-walnut/10 animate-pulse shadow-literary'>
 			<div className='w-24 h-24 rounded-full bg-linen mb-4' />
 			<div className='h-5 w-32 bg-linen rounded mb-2' />
 			<div className='h-4 w-20 bg-parchment rounded mb-2' />

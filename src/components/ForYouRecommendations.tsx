@@ -144,12 +144,12 @@ function RecommendationCard({ listing }: { listing: any }) {
 					className='object-cover group-hover:scale-105 transition-transform duration-300'
 				/>
 				
-				{/* Condition badge */}
+				{/* Condition badge — uses semantic colors from design tokens */}
 				<div className={cn(
 					'absolute top-2 left-2 px-2 py-0.5 rounded-full text-xs font-medium',
-					listing.condition === 'NEW' && 'bg-green-100 text-green-700',
-					listing.condition === 'LIKE_NEW' && 'bg-sky-100 text-sky-700',
-					listing.condition === 'GOOD' && 'bg-amber-100 text-amber-700',
+					listing.condition === 'NEW' && 'bg-success/15 text-success',
+					listing.condition === 'LIKE_NEW' && 'bg-info/15 text-info',
+					listing.condition === 'GOOD' && 'bg-warning/15 text-warning',
 					listing.condition === 'ACCEPTABLE' && 'bg-parchment text-walnut'
 				)}>
 					{listing.condition?.replace('_', ' ').toLowerCase()}

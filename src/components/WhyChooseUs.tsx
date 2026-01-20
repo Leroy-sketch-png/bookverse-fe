@@ -12,7 +12,7 @@ const WhyChooseUs = () => {
 			</h3>
 
 			<div className='grid sm:grid-cols-2 md:grid-cols-4 gap-6'>
-				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
+				<div className='bg-ivory p-6 rounded-lg border border-linen text-center shadow-literary'>
 					<div className='w-12 h-12 rounded-full bg-burgundy/10 flex items-center justify-center mx-auto mb-3'>
 						<Library className='w-6 h-6 text-burgundy' />
 					</div>
@@ -22,7 +22,7 @@ const WhyChooseUs = () => {
 					</p>
 				</div>
 
-				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
+				<div className='bg-ivory p-6 rounded-lg border border-linen text-center shadow-literary'>
 					<div className='w-12 h-12 rounded-full bg-forest/10 flex items-center justify-center mx-auto mb-3'>
 						<Search className='w-6 h-6 text-forest' />
 					</div>
@@ -30,7 +30,7 @@ const WhyChooseUs = () => {
 					<p className='text-sm text-stone'>Browse by category and author</p>
 				</div>
 
-				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
+				<div className='bg-ivory p-6 rounded-lg border border-linen text-center shadow-literary'>
 					<div className='w-12 h-12 rounded-full bg-navy/10 flex items-center justify-center mx-auto mb-3'>
 						<Zap className='w-6 h-6 text-navy' />
 					</div>
@@ -38,7 +38,7 @@ const WhyChooseUs = () => {
 					<p className='text-sm text-stone'>Seamless browsing experience</p>
 				</div>
 
-				<div className='bg-ivory p-6 rounded-xl border border-linen text-center'>
+				<div className='bg-ivory p-6 rounded-lg border border-linen text-center shadow-literary'>
 					<div className='w-12 h-12 rounded-full bg-copper/10 flex items-center justify-center mx-auto mb-3'>
 						<ShieldCheck className='w-6 h-6 text-copper' />
 					</div>

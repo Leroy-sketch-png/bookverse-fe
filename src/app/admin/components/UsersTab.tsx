@@ -22,7 +22,6 @@ import {
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -70,11 +69,11 @@ import {
 import type { AdminUser, RoleName } from '@/lib/@types/admin.type'
 
 const ROLES: { value: RoleName; label: string; color: string }[] = [
-	{ value: 'ROLE_USER', label: 'User', color: 'bg-slate-100 text-slate-700' },
-	{ value: 'ROLE_SELLER', label: 'Seller', color: 'bg-blue-100 text-blue-700' },
-	{ value: 'ROLE_PRO_SELLER', label: 'PRO Seller', color: 'bg-amber-100 text-amber-700' },
-	{ value: 'ROLE_MODERATOR', label: 'Moderator', color: 'bg-purple-100 text-purple-700' },
-	{ value: 'ROLE_ADMIN', label: 'Admin', color: 'bg-red-100 text-red-700' },
+	{ value: 'ROLE_USER', label: 'User', color: 'bg-slate-700/50 text-slate-300' },
+	{ value: 'ROLE_SELLER', label: 'Seller', color: 'bg-sky-500/20 text-sky-400' },
+	{ value: 'ROLE_PRO_SELLER', label: 'PRO Seller', color: 'bg-amber-500/20 text-amber-400' },
+	{ value: 'ROLE_MODERATOR', label: 'Moderator', color: 'bg-purple-500/20 text-purple-400' },
+	{ value: 'ROLE_ADMIN', label: 'Admin', color: 'bg-red-500/20 text-red-400' },
 ]
 
 export default function UsersTab() {
@@ -238,33 +237,31 @@ export default function UsersTab() {
 					<Skeleton className='h-10 flex-1' />
 					<Skeleton className='h-10 w-32' />
 				</div>
-				<Card>
-					<CardContent className='p-0'>
+				<div className='bg-slate-800/50 border border-slate-700/50 rounded-xl'>
+					<div className='p-0'>
 						{[...Array(5)].map((_, i) => (
-							<div key={i} className='flex items-center gap-4 p-4 border-b'>
-								<Skeleton className='h-10 w-10 rounded-full' />
+							<div key={i} className='flex items-center gap-4 p-4 border-b border-slate-700/50'>
+								<Skeleton className='h-10 w-10 rounded-full bg-slate-700' />
 								<div className='flex-1 space-y-2'>
-									<Skeleton className='h-4 w-48' />
-									<Skeleton className='h-3 w-32' />
+									<Skeleton className='h-4 w-48 bg-slate-700' />
+									<Skeleton className='h-3 w-32 bg-slate-700' />
 								</div>
-								<Skeleton className='h-8 w-20' />
+								<Skeleton className='h-8 w-20 bg-slate-700' />
 							</div>
 						))}
-					</CardContent>
-				</Card>
+					</div>
+				</div>
 			</div>
 		)
 	}
 
 	if (error) {
 		return (
-			<Card>
-				<CardContent className='py-12 text-center'>
-					<Users className='w-12 h-12 text-red-400 mx-auto mb-4' />
-					<h3 className='text-lg font-medium text-slate-700'>Failed to load users</h3>
-					<p className='text-sm text-slate-500 mt-1'>Please try again later.</p>
-				</CardContent>
-			</Card>
+			<div className='bg-red-500/10 border border-red-500/20 rounded-xl p-6 text-center'>
+				<Users className='w-12 h-12 text-red-400 mx-auto mb-4' />
+				<h3 className='text-lg font-medium text-white'>Failed to load users</h3>
+				<p className='text-sm text-slate-400 mt-1'>Please try again later.</p>
+			</div>
 		)
 	}
 
@@ -279,7 +276,7 @@ export default function UsersTab() {
 							placeholder='Search by username or email...'
 							value={searchInput}
 							onChange={(e) => setSearchInput(e.target.value)}
-							className='pl-9'
+							className='pl-9 bg-slate-700 border-slate-600 text-white placeholder:text-slate-400'
 						/>
 					</div>
 					<Button type='submit' variant='secondary'>
@@ -293,10 +290,10 @@ export default function UsersTab() {
 						setPage(1)
 					}}
 				>
-					<SelectTrigger className='w-44'>
+					<SelectTrigger className='w-44 bg-slate-700 border-slate-600 text-white'>
 						<SelectValue placeholder='Filter by role' />
 					</SelectTrigger>
-					<SelectContent>
+					<SelectContent className='bg-slate-800 border-slate-700 text-white'>
 						<SelectItem value='all'>All Roles</SelectItem>
 						{ROLES.map((role) => (
 							<SelectItem key={role.value} value={role.value}>
@@ -309,8 +306,8 @@ export default function UsersTab() {
 
 			{/* F10: Bulk Actions Bar */}
 			{selectedUsers.size > 0 && (
-				<div className='flex items-center gap-4 p-3 bg-sky-50 border border-sky-200 rounded-lg'>
-					<span className='text-sm font-medium text-sky-700'>
+				<div className='flex items-center gap-4 p-3 bg-sky-500/10 border border-sky-500/20 rounded-lg'>
+					<span className='text-sm font-medium text-sky-400'>
 						{selectedUsers.size} user{selectedUsers.size > 1 ? 's' : ''} selected
 					</span>
 					<div className='flex-1' />
@@ -319,7 +316,7 @@ export default function UsersTab() {
 						size='sm'
 						onClick={handleBulkReactivate}
 						disabled={bulkActionInProgress}
-						className='text-green-600 border-green-300 hover:bg-green-50'
+						className='text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10'
 					>
 						<Check className='w-4 h-4 mr-1' />
 						Reactivate
@@ -329,38 +326,38 @@ export default function UsersTab() {
 						size='sm'
 						onClick={handleBulkSuspend}
 						disabled={bulkActionInProgress}
-						className='text-red-600 border-red-300 hover:bg-red-50'
+						className='text-red-400 border-red-500/30 hover:bg-red-500/10'
 					>
 						<Ban className='w-4 h-4 mr-1' />
 						Suspend
 					</Button>
-					<Button variant='ghost' size='sm' onClick={clearSelection}>
+					<Button variant='ghost' size='sm' onClick={clearSelection} className='text-slate-400 hover:text-white'>
 						Clear
 					</Button>
 				</div>
 			)}
 
 			{/* Users Table */}
-			<Card>
-				<CardHeader>
-					<CardTitle className='flex items-center gap-2'>
+			<div className='bg-slate-800/50 border border-slate-700/50 rounded-xl'>
+				<div className='p-4 border-b border-slate-700/50'>
+					<h2 className='flex items-center gap-2 text-white font-semibold'>
 						<UserCog className='w-5 h-5' />
 						User Management
 						{meta && (
-							<span className='text-sm font-normal text-slate-500'>
+							<span className='text-sm font-normal text-slate-400'>
 								({meta.totalItems} users)
 							</span>
 						)}
-					</CardTitle>
-				</CardHeader>
-				<CardContent className='p-0'>
+					</h2>
+				</div>
+				<div className='p-0'>
 					{users.length === 0 ? (
 						<div className='flex flex-col items-center justify-center py-16 text-center'>
-							<div className='p-4 bg-slate-100 rounded-full mb-4'>
+							<div className='p-4 bg-slate-700/30 rounded-full mb-4'>
 								<Users className='w-10 h-10 text-slate-400' />
 							</div>
-							<h3 className='text-lg font-semibold text-slate-700 mb-2'>No Users Found</h3>
-							<p className='text-slate-500 max-w-md'>
+							<h3 className='text-lg font-semibold text-white mb-2'>No Users Found</h3>
+							<p className='text-slate-400 max-w-md'>
 								{search
 									? `No users match "${search}". Try a different search term.`
 									: roleFilter !== 'all'
@@ -369,15 +366,15 @@ export default function UsersTab() {
 							</p>
 						</div>
 					) : (
-						<div className='divide-y'>
+						<div className='divide-y divide-slate-700/50'>
 							{/* Select All Row */}
-							<div className='flex items-center gap-4 p-3 bg-slate-50 border-b'>
+							<div className='flex items-center gap-4 p-3 bg-slate-800/30 border-b border-slate-700/50'>
 								<Checkbox
 									checked={selectedUsers.size === users.length && users.length > 0}
 									onCheckedChange={toggleSelectAll}
 									className='ml-1'
 								/>
-								<span className='text-sm text-slate-500'>
+								<span className='text-sm text-slate-400'>
 									{selectedUsers.size === users.length && users.length > 0 ? 'Deselect all' : 'Select all on this page'}
 								</span>
 							</div>
@@ -385,7 +382,7 @@ export default function UsersTab() {
 							{users.map((user) => (
 								<div
 									key={user.id}
-									className={`flex items-center gap-4 p-4 hover:bg-slate-50 transition-colors ${selectedUsers.has(user.id) ? 'bg-sky-50' : ''}`}
+									className={`flex items-center gap-4 p-4 hover:bg-slate-700/30 transition-colors ${selectedUsers.has(user.id) ? 'bg-sky-500/10' : ''}`}
 								>
 									{/* F10: Selection Checkbox */}
 									<Checkbox
@@ -394,21 +391,21 @@ export default function UsersTab() {
 									/>
 
 									{/* Avatar */}
-									<div className='w-10 h-10 rounded-full bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center text-white font-medium'>
+									<div className='w-10 h-10 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 flex items-center justify-center text-white font-medium'>
 										{user.username.slice(0, 2).toUpperCase()}
 									</div>
 
 									{/* Info */}
 									<div className='flex-1 min-w-0'>
 										<div className='flex items-center gap-2'>
-											<span className='font-medium truncate'>{user.username}</span>
+											<span className='font-medium truncate text-white'>{user.username}</span>
 											{!user.enabled && (
 												<Badge variant='destructive' className='text-xs'>
 													Suspended
 												</Badge>
 											)}
 										</div>
-										<p className='text-sm text-slate-500 truncate'>{user.email}</p>
+										<p className='text-sm text-slate-400 truncate'>{user.email}</p>
 									</div>
 
 									{/* Roles */}
@@ -468,7 +465,7 @@ export default function UsersTab() {
 																role: role,
 															})
 														}
-														className='text-red-600'
+															className='text-red-400'
 													>
 														<ShieldOff className='w-4 h-4 mr-2' />
 														Remove{' '}
@@ -482,7 +479,7 @@ export default function UsersTab() {
 											{user.enabled ? (
 												<DropdownMenuItem
 													onClick={() => setSuspendDialog({ open: true, user })}
-													className='text-red-600'
+													className='text-red-400'
 												>
 													<Ban className='w-4 h-4 mr-2' />
 													Suspend Account
@@ -490,7 +487,7 @@ export default function UsersTab() {
 											) : (
 												<DropdownMenuItem
 													onClick={() => setReactivateDialog({ open: true, user })}
-													className='text-green-600'
+													className='text-emerald-400'
 												>
 													<Check className='w-4 h-4 mr-2' />
 													Reactivate Account
@@ -502,8 +499,8 @@ export default function UsersTab() {
 							))}
 						</div>
 					)}
-				</CardContent>
-			</Card>
+				</div>
+			</div>
 
 			{/* Pagination */}
 			{meta && meta.totalPages > 1 && (
@@ -516,7 +513,7 @@ export default function UsersTab() {
 					>
 						<ChevronLeft className='w-4 h-4' />
 					</Button>
-					<span className='text-sm text-slate-600'>
+					<span className='text-sm text-slate-400'>
 						Page {meta.page} of {meta.totalPages}
 					</span>
 					<Button
@@ -535,10 +532,10 @@ export default function UsersTab() {
 				open={suspendDialog.open}
 				onOpenChange={(open) => !open && setSuspendDialog({ open: false, user: null })}
 			>
-				<AlertDialogContent>
+				<AlertDialogContent className='bg-slate-800 border-slate-700'>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Suspend User Account</AlertDialogTitle>
-						<AlertDialogDescription>
+						<AlertDialogTitle className='text-white'>Suspend User Account</AlertDialogTitle>
+						<AlertDialogDescription className='text-slate-300'>
 							Are you sure you want to suspend{' '}
 							<strong>{suspendDialog.user?.username}</strong>? They will not be able
 							to log in until reactivated.
@@ -550,10 +547,11 @@ export default function UsersTab() {
 							value={suspendReason}
 							onChange={(e) => setSuspendReason(e.target.value)}
 							rows={3}
+							className='bg-slate-700 border-slate-600 text-white placeholder:text-slate-400'
 						/>
 					</div>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel disabled={suspendUserMutation.isPending}>Cancel</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={handleSuspend}
 							className='bg-red-600 hover:bg-red-700'
@@ -573,16 +571,16 @@ export default function UsersTab() {
 				open={reactivateDialog.open}
 				onOpenChange={(open) => !open && setReactivateDialog({ open: false, user: null })}
 			>
-				<AlertDialogContent>
+				<AlertDialogContent className='bg-slate-800 border-slate-700'>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Reactivate User Account</AlertDialogTitle>
-						<AlertDialogDescription>
+						<AlertDialogTitle className='text-white'>Reactivate User Account</AlertDialogTitle>
+						<AlertDialogDescription className='text-slate-300'>
 							Reactivate <strong>{reactivateDialog.user?.username}</strong>? They
 							will be able to log in again.
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel disabled={reactivateUserMutation.isPending}>Cancel</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={handleReactivate}
 							className='bg-green-600 hover:bg-green-700'
@@ -604,12 +602,12 @@ export default function UsersTab() {
 					!open && setRoleDialog({ open: false, user: null, action: 'add', role: null })
 				}
 			>
-				<AlertDialogContent>
+				<AlertDialogContent className='bg-slate-800 border-slate-700'>
 					<AlertDialogHeader>
-						<AlertDialogTitle>
+						<AlertDialogTitle className='text-white'>
 							{roleDialog.action === 'add' ? 'Add Role' : 'Remove Role'}
 						</AlertDialogTitle>
-						<AlertDialogDescription>
+						<AlertDialogDescription className='text-slate-300'>
 							{roleDialog.action === 'add' ? 'Add' : 'Remove'} the{' '}
 							<strong>
 								{ROLES.find((r) => r.value === roleDialog.role)?.label ||
@@ -620,7 +618,7 @@ export default function UsersTab() {
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel disabled={assignRole.isPending || removeRoleMutation.isPending}>Cancel</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={handleRoleAction}
 							disabled={assignRole.isPending || removeRoleMutation.isPending}
@@ -636,7 +634,7 @@ export default function UsersTab() {
 
 			{/* User Detail Dialog */}
 			<Dialog open={!!detailUser} onOpenChange={(open) => !open && setDetailUser(null)}>
-				<DialogContent className='sm:max-w-md'>
+				<DialogContent className='sm:max-w-md bg-slate-800 border-slate-700 text-white'>
 					<DialogHeader>
 						<DialogTitle className='flex items-center gap-3'>
 							<div className='w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg'>
@@ -663,13 +661,13 @@ export default function UsersTab() {
 									</Badge>
 								)}
 								{detailUser.isVerified && (
-									<Badge className='bg-green-100 text-green-700'>
+									<Badge className='bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'>
 										<ShieldCheck className='w-3 h-3 mr-1' />
 										Email Verified
 									</Badge>
 								)}
 								{detailUser.profile?.isProSeller && (
-									<Badge className='bg-amber-100 text-amber-700'>PRO Seller</Badge>
+									<Badge className='bg-amber-500/20 text-amber-400 border border-amber-500/30'>PRO Seller</Badge>
 								)}
 							</div>
 

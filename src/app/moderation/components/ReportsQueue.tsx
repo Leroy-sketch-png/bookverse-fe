@@ -254,15 +254,18 @@ export default function ReportsQueue() {
                                 {/* Actions */}
                                 <div className='flex items-center gap-2'>
                                     <button
+                                        type='button'
                                         onClick={() => setSelectedReport(report)}
                                         className='p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors'
                                         title='View Details'
+                                        aria-label='View report details'
                                     >
                                         <Eye className='w-4 h-4' />
                                     </button>
                                     {report.status === 'OPEN' && (
                                         <>
                                             <button
+                                                type='button'
                                                 onClick={() =>
                                                     handleAction(
                                                         report.id,
@@ -273,6 +276,7 @@ export default function ReportsQueue() {
                                                 disabled={actionMutation.isPending}
                                                 className='p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors'
                                                 title='Dismiss'
+                                                aria-label='Dismiss report'
                                             >
                                                 <XCircle className='w-4 h-4' />
                                             </button>
@@ -303,16 +307,20 @@ export default function ReportsQueue() {
                             </p>
                             <div className='flex gap-2'>
                                 <button
+                                    type='button'
                                     onClick={() => setPage((p) => p - 1)}
                                     disabled={!meta.hasPrev}
                                     className='px-3 py-1 bg-slate-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed'
+                                    aria-label='Previous page'
                                 >
                                     Previous
                                 </button>
                                 <button
+                                    type='button'
                                     onClick={() => setPage((p) => p + 1)}
                                     disabled={!meta.hasNext}
                                     className='px-3 py-1 bg-slate-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed'
+                                    aria-label='Next page'
                                 >
                                     Next
                                 </button>
@@ -332,8 +340,10 @@ export default function ReportsQueue() {
                                     Report Details
                                 </h2>
                                 <button
+                                    type='button'
                                     onClick={() => setSelectedReport(null)}
                                     className='text-slate-400 hover:text-white'
+                                    aria-label='Close report details'
                                 >
                                     <XCircle className='w-5 h-5' />
                                 </button>
@@ -441,6 +451,7 @@ export default function ReportsQueue() {
                             {selectedReport.status === 'OPEN' && (
                                 <div className='flex gap-3'>
                                     <button
+                                        type='button'
                                         onClick={() =>
                                             handleAction(
                                                 selectedReport.id,
@@ -454,6 +465,7 @@ export default function ReportsQueue() {
                                         Warn User
                                     </button>
                                     <button
+                                        type='button'
                                         onClick={() =>
                                             setConfirmAction({
                                                 reportId: selectedReport.id,
@@ -468,6 +480,7 @@ export default function ReportsQueue() {
                                         Suspend
                                     </button>
                                     <button
+                                        type='button'
                                         onClick={() =>
                                             handleAction(
                                                 selectedReport.id,

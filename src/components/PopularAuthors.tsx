@@ -58,14 +58,16 @@ export default function PopularAuthors() {
 							'w-24 text-center transition-transform hover:scale-105'
 						)}
 					>
-						<div className='relative w-20 h-20 rounded-full overflow-hidden mb-2 ring-2 ring-transparent group-hover:ring-walnut/30 transition-all'>
-							<Image
-								src={avatarUrl}
-								alt={author.name}
-								fill
-								className='object-cover'
-								sizes='80px'
-							/>
+						<div className='relative w-20 h-20 mb-2 p-0.5 rounded-full'>
+							<div className='w-full h-full rounded-full overflow-hidden ring-2 ring-transparent group-hover:ring-walnut/30 transition-all'>
+								<Image
+									src={avatarUrl}
+									alt={author.name}
+									fill
+									className='object-cover'
+									sizes='80px'
+								/>
+							</div>
 						</div>
 						<span 
 							className='text-sm font-medium line-clamp-1'
