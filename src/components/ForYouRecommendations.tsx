@@ -9,6 +9,8 @@ import Link from 'next/link'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn, formatCurrency } from '@/lib/utils'
 import { designTokens } from '@/lib/design-tokens'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
+import type { ListingCard } from '@/lib/@types/ai.type'
 
 /**
  * For You Recommendations — Personalized Book Suggestions
@@ -122,8 +124,8 @@ export function ForYouRecommendations() {
 /**
  * Individual recommendation card
  */
-function RecommendationCard({ listing }: { listing: any }) {
-	const imageUrl = listing.book?.coverUrl || listing.imageUrl || '/images/placeholder-book.png'
+function RecommendationCard({ listing }: { listing: ListingCard }) {
+	const imageUrl = listing.book?.coverUrl || listing.imageUrl || DEFAULT_BOOK_COVER
 	
 	return (
 		<Link 
@@ -142,6 +144,7 @@ function RecommendationCard({ listing }: { listing: any }) {
 					fill
 					sizes='(max-width: 768px) 50vw, 25vw'
 					className='object-cover group-hover:scale-105 transition-transform duration-300'
+					onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 				/>
 				
 				{/* Condition badge — uses semantic colors from design tokens */}

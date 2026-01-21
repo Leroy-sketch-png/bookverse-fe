@@ -1,6 +1,7 @@
 import { apiEndpoints } from '@/configs/apis'
 import {
 	AnalyticsPeriod,
+	BookListing,
 	BookListingDto,
 	BookListingResponse,
 	BookListingsResponse,
@@ -9,7 +10,9 @@ import {
 	ConversionFunnelResponse,
 	CreatePromotionDto,
 	CustomerInsightsResponse,
+	ListingApiResponse,
 	PaginatedBookListingsResponse,
+	PaginatedListingApiResponse,
 	PaginatedSellerOrdersResponse,
 	ProApplicationStatusResponse,
 	PromotionResponse,
@@ -33,6 +36,43 @@ import {
 	UpdatePromotionDto,
 } from '@/lib/@types'
 import { api } from '@/lib/axios'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Transform Functions (Backend → Frontend)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Transform backend ListingResponse (nested structure) to frontend BookListing (flat).
+ * Backend: { book: { title, authors }, seller: { id }, stats: { views, sold } }
+ * Frontend: { title, author, sellerId, views, sold }
+ */
+function transformListingApiToBookListing(response: ListingApiResponse): BookListing {
+	return {
+		id: response.id,
+		sellerId: response.seller.id,
+		title: response.book?.title || 'Untitled',
+		author: response.book?.authors?.map(a => a.name).join(', ') || 'Unknown Author',
+		isbn: response.book?.isbn,
+		publisher: '', // Not in API response
+		publishYear: 0, // Not in API response  
+		category: response.category?.name || '',
+		condition: response.condition,
+		conditionNotes: undefined,
+		price: response.price,
+		originalPrice: response.originalPrice,
+		stock: response.quantity ?? 0,
+		sold: response.stats?.soldCount ?? 0,
+		views: response.stats?.views ?? 0,
+		favorites: response.stats?.favorites ?? 0,
+		description: '', // Not in list response
+		images: response.photos ?? [],
+		status: response.status,
+		createdAt: new Date(response.createdAt),
+		updatedAt: new Date(response.createdAt), // Not provided separately
+	}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 
 // Helper to convert period string to days number (BE uses 'days' param)
 const periodToDays = (period: AnalyticsPeriod): number => {
@@ -65,10 +105,15 @@ export const registerAsSeller = async (
 }
 
 export const getSellerListings = async (): Promise<BookListingsResponse> => {
-	const response = await api.get<BookListingsResponse>(
+	// Backend returns nested ListingApiResponse[], transform to flat BookListing[]
+	const response = await api.get<{ code: number; result: ListingApiResponse[] }>(
 		apiEndpoints.seller.sellerListings,
 	)
-	return response.data
+	
+	return {
+		code: response.data.code,
+		result: response.data.result.map(transformListingApiToBookListing),
+	}
 }
 
 export const getSellerListingsPaginated = async (
@@ -89,8 +134,18 @@ export const getSellerListingsPaginated = async (
 		? `${apiEndpoints.seller.sellerListings}?${queryString}`
 		: apiEndpoints.seller.sellerListings
 
-	const response = await api.get<PaginatedBookListingsResponse>(url)
-	return response.data
+	// Backend returns nested ListingApiResponse, transform to flat BookListing
+	const response = await api.get<PaginatedListingApiResponse>(url)
+	
+	const transformedData = response.data.result.data.map(transformListingApiToBookListing)
+	
+	return {
+		code: response.data.code,
+		result: {
+			data: transformedData,
+			meta: response.data.result.meta,
+		},
+	}
 }
 
 export const createBookListing = async (

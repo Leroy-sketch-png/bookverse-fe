@@ -32,6 +32,7 @@ import {
 	X,
 } from 'lucide-react'
 import Image from 'next/image'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import Papa from 'papaparse'
 import { useCallback, useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
@@ -764,12 +765,12 @@ const OrdersTab = () => {
 											<div key={index} className='flex items-start gap-4'>
 												<div className='w-12 h-16 sm:w-16 sm:h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
 													<Image
-														src={item.image || '/images/book-placeholder.svg'}
+														src={item.image || DEFAULT_BOOK_COVER}
 														alt={item.title || 'Book'}
 														fill
 														className='object-cover'
 														sizes='64px'
-														onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
+														onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 													/>
 												</div>
 												<div className='min-w-0'>

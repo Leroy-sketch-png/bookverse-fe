@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import SalesChart from '../SalesChart'
 import routes from '@/configs/routes'
 import { Button } from '@/components/ui/button'
@@ -350,12 +351,12 @@ const AnalyticsTab = () => {
 								>
 									<div className='w-10 h-12 bg-muted rounded overflow-hidden relative flex-shrink-0'>
 										<Image
-											src={product.imageUrl || '/images/book-placeholder.svg'}
+											src={product.imageUrl || DEFAULT_BOOK_COVER}
 											alt={product.title}
 											fill
 											className='object-cover'
 											sizes='40px'
-											onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
+											onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 										/>
 									</div>
 									<div className='flex-1 min-w-0'>

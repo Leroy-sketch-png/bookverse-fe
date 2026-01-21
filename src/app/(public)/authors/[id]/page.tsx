@@ -4,6 +4,7 @@ import { useAuthor } from '@/hooks/use-authors'
 import { useListings } from '@/hooks/use-listings'
 import routes from '@/configs/routes'
 import { formatCurrency } from '@/lib/utils'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import { Award, BookOpen, Calendar, Globe, MapPin, Search, ArrowRight, Sparkles } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -203,10 +204,11 @@ const AuthorDetailPage = ({ params }: AuthorDetailPageProps) => {
 								>
 									<div className='relative aspect-[2/3] rounded-lg overflow-hidden bg-parchment mb-2 shadow-sm group-hover:shadow-md transition-shadow'>
 										<Image
-											src={listing.book.coverImage || '/images/placeholder-book.png'}
+											src={listing.book.coverImage || DEFAULT_BOOK_COVER}
 											alt={listing.book.title}
 											fill
 											className='object-cover group-hover:scale-105 transition-transform'
+											onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 										/>
 									</div>
 									<h3 className='font-medium text-charcoal line-clamp-2 group-hover:text-primary transition-colors'>

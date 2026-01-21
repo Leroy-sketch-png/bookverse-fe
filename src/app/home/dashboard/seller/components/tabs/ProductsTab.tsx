@@ -48,6 +48,7 @@ import {
 	X,
 } from 'lucide-react'
 import Image from 'next/image'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import Link from 'next/link'
 import Papa from 'papaparse'
 import { useCallback, useMemo, useState } from 'react'
@@ -116,8 +117,8 @@ const ProductsTab = () => {
 	const paginationMeta = useMemo(() => {
 		if (!data?.result) return null
 		
-		// BE PagedResponse returns: { data: [], meta: { page, totalPages, totalItems, limit, hasNext, hasPrev } }
-		const meta = 'meta' in data.result ? (data.result as any).meta : null
+		// PaginatedBookListingsResponse.result has { data, meta } structure
+		const meta = data.result.meta
 
 		if (meta && typeof meta.totalItems === 'number' && typeof meta.totalPages === 'number') {
 			return {
@@ -626,13 +627,13 @@ const ProductsTab = () => {
 									<div className='w-16 h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
 										<Image
 											src={
-												listing.images?.[0] || '/images/book-placeholder.svg'
+												listing.images?.[0] || DEFAULT_BOOK_COVER
 											}
 											alt={listing.title || 'Book cover'}
 											fill
 											className='object-cover'
 											sizes='64px'
-											onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
+											onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 										/>
 									</div>
 
@@ -821,13 +822,13 @@ const ProductsTab = () => {
 														<Image
 															src={
 																listing.images?.[0] ||
-																'/images/book-placeholder.svg'
-															}
-															alt={listing.title || 'Book cover'}
-															fill
-															className='object-cover'
-															sizes='48px'
-															onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
+																	DEFAULT_BOOK_COVER
+																}
+																alt={listing.title || 'Book cover'}
+																fill
+																className='object-cover'
+																sizes='48px'
+																onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 														/>
 													</div>
 													<div className='min-w-0'>

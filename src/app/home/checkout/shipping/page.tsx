@@ -77,7 +77,7 @@ export default function ShippingPage() {
 	// Handle stale session (404) - clear and create new
 	useEffect(() => {
 		if (sessionError && sessionId && !createSession.isPending) {
-			console.log('[Checkout] Session not found (stale), creating new session...')
+			// Session was stale/deleted - silently recreate
 			sessionStorage.removeItem('checkoutSessionId')
 			setSessionId(null)
 			createSession.mutate(undefined, {

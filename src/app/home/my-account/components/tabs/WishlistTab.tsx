@@ -14,6 +14,7 @@ import {
 import routes from '@/configs/routes'
 import { useWishlistItems, useRemoveFromWishlist } from '@/hooks/use-wishlist'
 import { WishlistItem } from '@/lib/@types/wishlist.type'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 import { formatCurrency } from '@/lib/utils'
 import { Heart, ShoppingCart, Trash2 } from 'lucide-react'
 import Image from 'next/image'
@@ -105,7 +106,8 @@ export default function WishlistTab() {
 							<Link href={routes.listings.detail(item.listing.id)}>
 								<div className="relative w-24 h-32 flex-shrink-0">
 									<Image
-										src={item.listing.mainPhotoUrl || '/images/book-placeholder.svg'}
+										src={item.listing.mainPhotoUrl || DEFAULT_BOOK_COVER}
+											onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 										alt={item.listing.displayTitle}
 										fill									sizes='96px'										className="object-cover rounded"
 									/>

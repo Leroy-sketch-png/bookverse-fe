@@ -16,8 +16,11 @@ import { api } from '@/lib/axios'
  * 
  * Backend returns: { id, userId, displayName, avatarUrl, preferences, roles, ... }
  * Frontend expects: { id, email, username, profile: { displayName, avatar, preferences }, roles, ... }
+ * 
+ * NOTE: Using `any` because backend ProfileResponse type is not yet defined.
+ * TODO: Define ProfileResponse in @/lib/@types and type this properly.
  */
-function transformProfileResponseToUser(backendResponse: any): User {
+function transformProfileResponseToUser(backendResponse: Record<string, unknown>): User {
 	return {
 		id: backendResponse.userId || backendResponse.id,
 		email: backendResponse.email || '', // Backend ProfileResponse doesn't include email

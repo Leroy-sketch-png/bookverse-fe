@@ -199,6 +199,70 @@ export type SellerStatsResponse = {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Backend API Response Types (matches ListingResponse.java)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * What the backend ACTUALLY returns for listings.
+ * Uses nested structures per Vision API_CONTRACTS.md §Listings.
+ * This differs from the legacy flat BookListing type used in the UI.
+ */
+export type ListingApiResponse = {
+	id: number
+	book: {
+		id: number
+		title: string
+		authors: Array<{ id: number; name: string }>
+		isbn?: string
+		coverImage?: string
+	}
+	category?: {
+		id: number
+		name: string
+		slug: string
+	}
+	seller: {
+		id: number
+		username: string
+		name: string
+		avatar?: string
+		isPro: boolean
+		rating?: number
+	}
+	price: number
+	originalPrice?: number
+	finalPrice?: number
+	condition: string
+	status: ListingStatus
+	quantity: number
+	photos: string[]
+	stats: {
+		views: number
+		favorites: number
+		soldCount: number
+	}
+	createdAt: string
+}
+
+/**
+ * Paginated response wrapper for listing API responses
+ */
+export type PaginatedListingApiResponse = {
+	code: number
+	result: {
+		data: ListingApiResponse[]
+		meta: {
+			page: number
+			totalPages: number
+			totalItems: number
+			limit: number
+			hasNext: boolean
+			hasPrev: boolean
+		}
+	}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Type Aliases (for service layer compatibility)
 // ─────────────────────────────────────────────────────────────────────────────
 

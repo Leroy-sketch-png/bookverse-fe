@@ -257,11 +257,55 @@ export interface UpdateListingRequest {
 export type ListingsResult = PaginatedResult<Listing>
 
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
 // Legacy Types (for gradual migration)
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * @deprecated Use Listing instead
+ * @deprecated LEGACY FLAT TYPE - Use `Listing` instead
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ * MIGRATION GUIDE
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * BookListing is a FLAT structure from legacy code. The Vision-compliant
+ * `Listing` type uses NESTED structures that match the backend API exactly.
+ *
+ * FIELD MAPPING:
+ * ─────────────────────────────────────────────────────────────────────────
+ * | BookListing (OLD)       | Listing (NEW)                             |
+ * |─────────────────────────|───────────────────────────────────────────|
+ * | listing.title           | listing.book.title                        |
+ * | listing.author          | listing.book.authors[0]?.name             |
+ * | listing.isbn            | listing.book.isbn                         |
+ * | listing.publisher       | listing.book.publisher                    |
+ * | listing.category        | listing.book.categories[0]?.name          |
+ * | listing.images[0]       | listing.book.coverImage                   |
+ * | listing.sold            | listing.stats.soldCount                   |
+ * | listing.views           | listing.stats.views                       |
+ * | listing.favorites       | listing.stats.favorites                   |
+ * | listing.stock           | listing.quantity                          |
+ * | listing.originalPrice   | listing.originalPrice                     |
+ * | listing.price           | listing.finalPrice                        |
+ * ─────────────────────────────────────────────────────────────────────────
+ *
+ * WHY MIGRATE:
+ * - Backend returns nested structure, flat type requires transform functions
+ * - Transform functions add bugs, maintenance burden, and runtime overhead
+ * - Vision 2.0 specifies nested structure as canonical
+ *
+ * HOW TO MIGRATE A COMPONENT:
+ * 1. Change type annotation from BookListing to Listing
+ * 2. Update all property accesses using the mapping above
+ * 3. Remove any transform function calls
+ * 4. Test thoroughly
+ *
+ * COMPONENTS STILL USING BookListing (as of Jan 2026):
+ * - ProductsTab.tsx (seller dashboard)
+ * - getMyListings() returns transformed BookListing[]
+ *
+ * @see Listing for the correct Vision-compliant type
+ * @see transformListingApiToBookListing() in services/seller.ts for the bridge
  */
 export type BookListing = {
 	id: number

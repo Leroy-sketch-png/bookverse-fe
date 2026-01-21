@@ -24,6 +24,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { AnimatedCounter, AnimatedPercent } from '@/components/ui/animated-counter'
 import { AnimatedTabs } from '@/components/ui/animated-tabs'
 import { cn, formatCurrency } from '@/lib/utils'
+import { DEFAULT_AVATAR, DEFAULT_BOOK_COVER, DEFAULT_SELLER_COVER } from '@/lib/image-fallbacks'
 import { Button } from '@/components/ui/button'
 import { toast } from 'react-toastify'
 
@@ -66,8 +67,8 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 	const isLoading = isProfileLoading && !profile
 
 	// Use branded seller cover placeholder - matches the literary design system
-	const coverImage = '/images/seller-cover-placeholder.svg'
-	const avatarImage = profile?.avatarUrl || '/images/avatar-placeholder.svg'
+	const coverImage = DEFAULT_SELLER_COVER
+	const avatarImage = profile?.avatarUrl || DEFAULT_AVATAR
 
 	// Share functionality with Web Share API fallback
 	const handleShare = async () => {
@@ -367,12 +368,12 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 												>
 													<div className='relative h-48 bg-parchment'>
 														<Image
-															src={listing.image || '/images/book-placeholder.svg'}
+															src={listing.image || DEFAULT_BOOK_COVER}
 															alt={listing.title}
 															fill
 															className='object-cover'
 															sizes='(max-width: 768px) 50vw, 33vw'
-															onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
+															onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
 														/>
 													</div>
 													<div className='p-4 space-y-2'>
