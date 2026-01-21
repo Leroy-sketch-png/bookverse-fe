@@ -1,6 +1,12 @@
 /**
  * WebSocket Hook for Real-Time Messaging
  * Uses STOMP over SockJS for reliable browser communication
+ * 
+ * ARCHITECTURE:
+ * - Single connection per conversation (not per render)
+ * - Uses intentionalDisconnect flag to prevent reconnection loops
+ * - Callbacks stored in refs to prevent dependency churn
+ * - Clean lifecycle: mount → connect, unmount → disconnect
  */
 
 import { useEffect, useRef, useCallback, useState } from 'react'
@@ -45,18 +51,35 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 	const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 	const reconnectAttempts = useRef(0)
 	const maxReconnectAttempts = 5
+	
+	// CRITICAL: Flag to prevent reconnection after intentional disconnect
+	const intentionalDisconnectRef = useRef(false)
+	
+	// Store callbacks in refs to avoid dependency issues
+	const onMessageRef = useRef(onMessage)
+	const onTypingRef = useRef(onTyping)
+	const onErrorRef = useRef(onError)
+	
+	// Keep refs updated
+	useEffect(() => {
+		onMessageRef.current = onMessage
+		onTypingRef.current = onTyping
+		onErrorRef.current = onError
+	}, [onMessage, onTyping, onError])
 
 	/**
 	 * Create and configure STOMP client
 	 */
-	const createClient = useCallback(() => {
-		// Use storage abstraction for consistency and SSR-safety
+	const createClient = useCallback((convId?: number) => {
 		const token = storage.getAccessToken()
 		
-		if (!isLoggedIn || !token) {
+		if (!token) {
+			wsLog('No token available, skipping connection')
 			return null
 		}
 
+		wsLog('Creating STOMP client for conversation:', convId)
+		
 		const client = new Client({
 			webSocketFactory: () => new SockJS(WS_URL),
 			connectHeaders: {
@@ -67,27 +90,28 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 					console.log('[STOMP]', str)
 				}
 			},
-			reconnectDelay: 5000,
+			reconnectDelay: 0, // We handle reconnection manually
 			heartbeatIncoming: 4000,
 			heartbeatOutgoing: 4000,
 		})
 
 		client.onConnect = () => {
-			wsLog('Connected')
+			wsLog('Connected successfully')
 			setIsConnected(true)
 			reconnectAttempts.current = 0
+			intentionalDisconnectRef.current = false
 
 			// Subscribe to conversation-specific messages if conversationId provided
-			if (conversationId) {
+			if (convId) {
 				// Subscribe to messages
-				client.subscribe(`/topic/conversation/${conversationId}`, (frame: IMessage) => {
+				client.subscribe(`/topic/conversation/${convId}`, (frame: IMessage) => {
 					try {
 						const message: Message = JSON.parse(frame.body)
-						onMessage?.(message)
+						onMessageRef.current?.(message)
 						
 						// Invalidate queries to refresh data
 						queryClient.invalidateQueries({ 
-							queryKey: queryKeys.conversations.detail(conversationId) 
+							queryKey: queryKeys.conversations.detail(convId) 
 						})
 					} catch (e) {
 						console.error('[WebSocket] Failed to parse message:', e)
@@ -95,10 +119,10 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 				})
 
 				// Subscribe to typing indicators
-				client.subscribe(`/topic/conversation/${conversationId}/typing`, (frame: IMessage) => {
+				client.subscribe(`/topic/conversation/${convId}/typing`, (frame: IMessage) => {
 					try {
 						const indicator: TypingIndicator = JSON.parse(frame.body)
-						onTyping?.(indicator)
+						onTypingRef.current?.(indicator)
 					} catch (e) {
 						console.error('[WebSocket] Failed to parse typing indicator:', e)
 					}
@@ -108,7 +132,6 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 			// Subscribe to user-specific notifications (unread updates)
 			client.subscribe('/user/queue/notifications', () => {
 				try {
-					// Invalidate unread count when notification received
 					queryClient.invalidateQueries({ 
 						queryKey: queryKeys.conversations.unreadCount 
 					})
@@ -122,7 +145,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 				try {
 					const error = JSON.parse(frame.body)
 					console.error('[WebSocket] Server error:', error)
-					onError?.(new Error(error.message || 'WebSocket error'))
+					onErrorRef.current?.(new Error(error.message || 'WebSocket error'))
 				} catch (e) {
 					console.error('[WebSocket] Failed to parse error:', e)
 				}
@@ -131,26 +154,27 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 
 		client.onStompError = (frame) => {
 			console.error('[WebSocket] STOMP error:', frame.headers?.message || 'Unknown error')
-			onError?.(new Error(frame.headers?.message || 'STOMP error'))
+			onErrorRef.current?.(new Error(frame.headers?.message || 'STOMP error'))
 		}
 
 		client.onWebSocketError = (event) => {
 			console.error('[WebSocket] WebSocket error:', event)
-			onError?.(new Error('WebSocket connection error'))
+			onErrorRef.current?.(new Error('WebSocket connection error'))
 		}
 
 		client.onDisconnect = () => {
-			wsLog('Disconnected')
+			wsLog('Disconnected, intentional:', intentionalDisconnectRef.current)
 			setIsConnected(false)
 			
-			// Attempt reconnection
-			if (reconnectAttempts.current < maxReconnectAttempts) {
+			// CRITICAL: Only attempt reconnection if NOT intentional
+			if (!intentionalDisconnectRef.current && reconnectAttempts.current < maxReconnectAttempts) {
 				reconnectAttempts.current++
-				const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000)
-				wsLog(`Reconnecting in ${delay}ms (attempt ${reconnectAttempts.current})`)
+				const delay = Math.min(2000 * Math.pow(2, reconnectAttempts.current), 30000)
+				wsLog(`Network disconnect - reconnecting in ${delay}ms (attempt ${reconnectAttempts.current})`)
 				
 				reconnectTimeoutRef.current = setTimeout(() => {
-					if (clientRef.current && !clientRef.current.connected) {
+					if (clientRef.current && !clientRef.current.connected && !intentionalDisconnectRef.current) {
+						wsLog('Attempting reconnection...')
 						clientRef.current.activate()
 					}
 				}, delay)
@@ -158,29 +182,47 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 		}
 
 		return client
-	}, [isLoggedIn, conversationId, onMessage, onTyping, onError, queryClient])
+	}, [queryClient])
 
 	/**
 	 * Connect to WebSocket server
 	 */
 	const connect = useCallback(() => {
+		// Prevent duplicate connections
 		if (clientRef.current?.connected) {
+			wsLog('Already connected, skipping')
 			return
 		}
+		
+		// Clear any pending reconnection
+		if (reconnectTimeoutRef.current) {
+			clearTimeout(reconnectTimeoutRef.current)
+			reconnectTimeoutRef.current = null
+		}
+		
+		intentionalDisconnectRef.current = false
+		reconnectAttempts.current = 0
 
-		const client = createClient()
+		const client = createClient(conversationId)
 		if (client) {
 			clientRef.current = client
 			client.activate()
 		}
-	}, [createClient])
+	}, [createClient, conversationId])
 
 	/**
-	 * Disconnect from WebSocket server
+	 * Disconnect from WebSocket server (intentional)
 	 */
 	const disconnect = useCallback(() => {
+		wsLog('Intentional disconnect requested')
+		
+		// CRITICAL: Set flag BEFORE deactivating to prevent reconnection
+		intentionalDisconnectRef.current = true
+		
+		// Clear any pending reconnection
 		if (reconnectTimeoutRef.current) {
 			clearTimeout(reconnectTimeoutRef.current)
+			reconnectTimeoutRef.current = null
 		}
 		
 		if (clientRef.current) {
@@ -195,7 +237,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 	 */
 	const sendMessage = useCallback((message: string, type: string = 'TEXT') => {
 		if (!clientRef.current?.connected || !conversationId) {
-			console.warn('[WebSocket] Cannot send message: not connected')
+			console.warn('[WebSocket] Cannot send message: not connected or no conversation')
 			return
 		}
 
@@ -224,25 +266,27 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 		})
 	}, [conversationId])
 
-	// Auto-connect when component mounts (if authenticated)
+	// SINGLE useEffect for lifecycle management
+	// Connects when: isLoggedIn AND conversationId is set
+	// Disconnects when: component unmounts OR conversationId changes OR logout
 	useEffect(() => {
-		if (isLoggedIn) {
-			connect()
+		if (!isLoggedIn) {
+			wsLog('Not logged in, skipping WebSocket connection')
+			return
 		}
+		
+		// Only connect if we have a conversation to subscribe to
+		// (or this is the global hook with no conversationId)
+		wsLog('Mounting WebSocket for conversation:', conversationId)
+		connect()
 
+		// Cleanup on unmount or when deps change
 		return () => {
+			wsLog('Unmounting WebSocket, disconnecting...')
 			disconnect()
 		}
-	}, [isLoggedIn, connect, disconnect])
-
-	// Reconnect when conversation changes
-	useEffect(() => {
-		if (conversationId && isLoggedIn) {
-			// Disconnect and reconnect to subscribe to new conversation
-			disconnect()
-			connect()
-		}
-	}, [conversationId]) // eslint-disable-line react-hooks/exhaustive-deps
+	}, [isLoggedIn, conversationId]) // eslint-disable-line react-hooks/exhaustive-deps
+	// Note: connect/disconnect are excluded intentionally - they would cause loops
 
 	return {
 		isConnected,
