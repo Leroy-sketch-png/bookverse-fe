@@ -106,7 +106,7 @@ export function ForYouRecommendations() {
 							</div>
 						</div>
 						<Link 
-							href='/home/my-account?tab=preferences'
+							href='/onboarding/reading'
 							className='px-4 py-2 text-white rounded-sm font-medium transition-opacity hover:opacity-90'
 							style={{ backgroundColor: designTokens.colors.burgundy }}
 						>

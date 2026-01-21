@@ -8,6 +8,7 @@ const routes = {
 	emailVerifiedSuccess: '/auth/verify-email/success',
 	setupProfile: '/onboarding/profile/setup',
 	welcome: '/onboarding/welcome',
+	readingPreferences: '/onboarding/reading', // Reading personality quiz for personalization
 	search: '/home/dashboard/search',
 	// Categories page removed — use search with category filter instead
 	categories: '/home/dashboard/search', // DEPRECATED: redirects to search
