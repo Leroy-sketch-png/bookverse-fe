@@ -43,9 +43,12 @@ const Profile = ({ user }: ProfileProps) => {
 
 	return (
 		<DropdownMenu modal={false}>
-			<DropdownMenuTrigger className='select-none border-none'>
-				<div className='flex relative items-center md:gap-3 gap-2'>
-					<Avatar>
+			<DropdownMenuTrigger asChild>
+				<button
+					type='button'
+					className='flex items-center gap-2 md:gap-3 rounded-full p-1 pr-3 hover:bg-accent/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring select-none'
+				>
+					<Avatar className='size-8'>
 						<AvatarImage
 							src={user?.profile?.avatar || DEFAULT_AVATAR}
 						/>
@@ -58,9 +61,10 @@ const Profile = ({ user }: ProfileProps) => {
 								.toUpperCase()}
 						</AvatarFallback>
 					</Avatar>
-
-					<h2>{user?.profile?.displayName || user?.username}</h2>
-				</div>
+					<span className='text-sm font-medium max-w-[150px] truncate hidden sm:inline'>
+						{user?.profile?.displayName || user?.username}
+					</span>
+				</button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className='mr-5 w-50'>
 				<DropdownMenuItem onClick={() => handleClick('/home/my-account')}>

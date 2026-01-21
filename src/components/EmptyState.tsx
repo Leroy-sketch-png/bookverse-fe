@@ -5,6 +5,7 @@ import { LucideIcon, BookOpen, ShoppingCart, Heart, Search, Package } from 'luci
 import Link from 'next/link'
 import Image from 'next/image'
 import React from 'react'
+import { CornerFlourishes } from '@/components/ui/decorative'
 
 type IllustrationType = 'cart' | 'wishlist' | 'orders' | 'search' | 'listings' | 'none'
 
@@ -55,22 +56,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
 			)}
 		>
 			{/* Decorative corner flourishes */}
-			{showFlourishes && (
-				<>
-					<div className='absolute top-4 left-4 w-16 h-16 opacity-30'>
-						<Image src='/images/decorative/corner-flourish.svg' alt='' fill className='object-contain' />
-					</div>
-					<div className='absolute top-4 right-4 w-16 h-16 opacity-30 scale-x-[-1]'>
-						<Image src='/images/decorative/corner-flourish.svg' alt='' fill className='object-contain' />
-					</div>
-					<div className='absolute bottom-4 left-4 w-16 h-16 opacity-30 scale-y-[-1]'>
-						<Image src='/images/decorative/corner-flourish.svg' alt='' fill className='object-contain' />
-					</div>
-					<div className='absolute bottom-4 right-4 w-16 h-16 opacity-30 scale-[-1]'>
-						<Image src='/images/decorative/corner-flourish.svg' alt='' fill className='object-contain' />
-					</div>
-				</>
-			)}
+			{showFlourishes && <CornerFlourishes size={64} className='opacity-30' />}
 
 			{/* Illustration or Icon */}
 			{hasIllustration ? (
