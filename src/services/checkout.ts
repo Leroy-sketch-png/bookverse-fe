@@ -66,9 +66,11 @@ export const completeCheckout = async (
 	sessionId: string,
 	request: CompleteCheckoutRequest = { paymentMethod: 'stripe' }
 ): Promise<CompleteCheckoutResponse['result']> => {
+	// Checkout completion is slow due to Stripe + SMS + Email (can take 10-15s)
 	const { data } = await api.post<CompleteCheckoutResponse>(
 		apiEndpoints.checkout.complete(sessionId),
-		request
+		request,
+		{ timeout: 30000 } // 30 seconds for checkout
 	)
 	return data.result
 }

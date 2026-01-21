@@ -38,7 +38,7 @@ export default function ShippingPage() {
 
 	// ALL HOOKS MUST BE CALLED BEFORE ANY CONDITIONAL RETURNS (React rules)
 	const createSession = useCreateCheckoutSession()
-	const { data: session, isLoading: sessionLoading } = useCheckoutSession(sessionId)
+	const { data: session, isLoading: sessionLoading, isError: sessionError } = useCheckoutSession(sessionId)
 	const { data: addresses, isLoading: addressesLoading } = useShippingAddresses()
 	const { data: cart, isLoading: cartLoading } = useCart()
 	const updateCheckout = useUpdateCheckout(sessionId || '')
@@ -73,6 +73,26 @@ export default function ShippingPage() {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [hasHydrated, isLoggedIn])
+
+	// Handle stale session (404) - clear and create new
+	useEffect(() => {
+		if (sessionError && sessionId && !createSession.isPending) {
+			console.log('[Checkout] Session not found (stale), creating new session...')
+			sessionStorage.removeItem('checkoutSessionId')
+			setSessionId(null)
+			createSession.mutate(undefined, {
+				onSuccess: (data) => {
+					const sessionIdStr = String(data.sessionId)
+					setSessionId(sessionIdStr)
+					sessionStorage.setItem('checkoutSessionId', sessionIdStr)
+					if (data.selectedAddressId) {
+						setSelectedAddressId(data.selectedAddressId)
+					}
+				},
+			})
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [sessionError, sessionId])
 
 	// Set default address when addresses load
 	useEffect(() => {
@@ -423,7 +443,7 @@ export default function ShippingPage() {
 				<div className='lg:col-span-1'>
 					<OrderSummary 
 						cart={cart || null} 
-						discount={cart?.summary?.discount} 
+						discount={session?.voucher?.discountAmount ?? cart?.summary?.discount} 
 						shippingAddress={addresses?.find(a => a.id === selectedAddressId)}
 					/>
 				</div>

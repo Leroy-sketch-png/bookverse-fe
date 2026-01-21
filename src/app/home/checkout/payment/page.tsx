@@ -45,11 +45,21 @@ export default function PaymentPage() {
 		}
 	}, [router, hasHydrated, isLoggedIn])
 
-	const { data: session, isLoading: sessionLoading } = useCheckoutSession(sessionId)
+	const { data: session, isLoading: sessionLoading, isError: sessionError } = useCheckoutSession(sessionId)
 	const { data: cart, isLoading: cartLoading } = useCart()
 	const { data: addresses } = useShippingAddresses()
 	const completeCheckout = useCompleteCheckout(sessionId || '')
 	const confirmPayment = useConfirmPayment()
+
+	// Handle stale session - redirect to shipping to create new session
+	useEffect(() => {
+		if (sessionError && sessionId) {
+			console.log('[Payment] Session not found (stale), redirecting to shipping...')
+			sessionStorage.removeItem('checkoutSessionId')
+			toast.info('Your checkout session has expired. Starting fresh.', { position: 'bottom-right' })
+			router.push('/home/checkout/shipping')
+		}
+	}, [sessionError, sessionId, router])
 
 	const handleStripeCheckout = async () => {
 		if (!sessionId) return
@@ -283,7 +293,7 @@ export default function PaymentPage() {
 				<div className='lg:col-span-1'>
 					<OrderSummary 
 						cart={cart || null} 
-						discount={cart?.summary?.discount} 
+						discount={session?.voucher?.discountAmount ?? cart?.summary?.discount} 
 						shippingAddress={selectedAddress}
 					/>
 				</div>

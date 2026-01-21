@@ -9,6 +9,14 @@ export const app = {
 	/** Default API timeout for normal endpoints (5 seconds) */
 	AXIOS_TIMEOUT: 5000,
 	
+	/** Extended timeout for checkout completion (30 seconds)
+	 * Checkout takes longer due to:
+	 * - Stripe payment intent creation
+	 * - SMS notification (synchronous)
+	 * - Email notification (synchronous)
+	 */
+	AXIOS_CHECKOUT_TIMEOUT: 30000,
+	
 	/** Extended timeout for AI endpoints that hit external LLM providers (45 seconds) 
 	 * AI calls can take 10-30+ seconds due to:
 	 * - Provider rate limiting and fallback rotation
