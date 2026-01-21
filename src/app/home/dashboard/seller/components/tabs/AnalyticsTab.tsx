@@ -186,8 +186,34 @@ const AnalyticsTab = () => {
 			)}
 
 			<div className='bg-card border border-border rounded-lg shadow-sm p-5'>
-				<h2 className='text-lg font-semibold mb-3'>Sales Overview</h2>
-				{stats?.revenue?.byDay && stats.revenue.byDay.length > 0 ? (
+				<div className='flex items-center justify-between mb-3'>
+					<h2 className='text-lg font-semibold'>Sales Overview</h2>
+					{!isPro && (
+						<span className='text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full font-medium'>
+							PRO Feature
+						</span>
+					)}
+				</div>
+				{!isPro ? (
+					// Casual sellers see teaser with blur
+					<div className='relative'>
+						<div className='blur-sm pointer-events-none select-none'>
+							<div className='h-48 bg-gradient-to-r from-orange-100 to-amber-50 rounded-lg flex items-center justify-center'>
+								<BarChart3 className='h-16 w-16 text-orange-200' />
+							</div>
+						</div>
+						<div className='absolute inset-0 flex flex-col items-center justify-center bg-white/60 backdrop-blur-[2px] rounded-lg'>
+							<Star className='h-8 w-8 text-amber-500 mb-2' />
+							<p className='text-sm font-medium text-charcoal mb-1'>Detailed Charts for PRO Sellers</p>
+							<p className='text-xs text-walnut mb-3'>Track daily revenue trends and growth</p>
+							<Link href={routes.seller.upgradeToPro}>
+								<Button size='sm' variant='outline' className='text-orange-600 border-orange-200 hover:bg-orange-50'>
+									Upgrade to PRO
+								</Button>
+							</Link>
+						</div>
+					</div>
+				) : stats?.revenue?.byDay && stats.revenue.byDay.length > 0 ? (
 					<>
 						<div className='text-sm text-muted-foreground md:mb-3 mb-2'>
 							<p>
@@ -274,19 +300,42 @@ const AnalyticsTab = () => {
 					</div>
 				</div>
 
-				{/* Top Products */}
+				{/* Top Products - PRO Feature */}
 				<div className='bg-card border border-border rounded-lg shadow-sm p-5'>
 					<div className='flex items-center justify-between mb-4'>
-						<h2 className='text-lg font-semibold'>Top Products</h2>
-						<Link
-							href='?tab=products'
-							className='text-sm text-orange-600 hover:text-orange-700 font-medium'
-						>
-							View all →
-						</Link>
+						<div className='flex items-center gap-2'>
+							<h2 className='text-lg font-semibold'>Top Products</h2>
+							{!isPro && (
+								<span className='text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full font-medium'>
+									PRO
+								</span>
+							)}
+						</div>
+						{isPro && (
+							<Link
+								href='?tab=products'
+								className='text-sm text-orange-600 hover:text-orange-700 font-medium'
+							>
+								View all →
+							</Link>
+						)}
 					</div>
 					<div className='space-y-3'>
-						{isLoadingProducts ? (
+						{!isPro ? (
+							// Casual sellers see teaser
+							<div className='text-center py-6'>
+								<div className='w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-3'>
+									<ShoppingBag className='h-6 w-6 text-amber-600' />
+								</div>
+								<p className='text-sm font-medium text-charcoal mb-1'>Product Performance Analytics</p>
+								<p className='text-xs text-walnut mb-3'>See your best-selling books and revenue breakdown</p>
+								<Link href={routes.seller.upgradeToPro}>
+									<Button size='sm' variant='outline' className='text-orange-600 border-orange-200 hover:bg-orange-50'>
+										Unlock with PRO
+									</Button>
+								</Link>
+							</div>
+						) : isLoadingProducts ? (
 							<TopProductsListSkeleton rows={3} />
 						) : topProducts.length === 0 ? (
 							<div className='text-center py-8 text-muted-foreground'>

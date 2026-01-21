@@ -132,6 +132,9 @@ export function useStartConnectOnboarding() {
         onSuccess: (data) => {
             if (data.onboardingUrl) {
                 window.location.href = data.onboardingUrl
+            } else {
+                // Backend returned null URL - Stripe Connect may be disabled or failed
+                toast.error('Unable to connect bank account. Please try again later or contact support.')
             }
         },
         onError: handleAxiosError,
@@ -147,6 +150,8 @@ export function useRefreshConnectOnboarding() {
         onSuccess: (data) => {
             if (data.onboardingUrl) {
                 window.location.href = data.onboardingUrl
+            } else {
+                toast.error('Unable to resume bank setup. Please try again later.')
             }
         },
         onError: handleAxiosError,
