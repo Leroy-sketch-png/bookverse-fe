@@ -26,20 +26,8 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useGetBookListing, useUpdateBookListing } from '@/hooks/use-seller'
+import { useCategories } from '@/hooks/use-get-categories'
 import routes from '@/configs/routes'
-
-const bookCategories = [
-	{ value: 'fiction', label: 'Fiction' },
-	{ value: 'non_fiction', label: 'Non-Fiction' },
-	{ value: 'science', label: 'Science' },
-	{ value: 'history', label: 'History' },
-	{ value: 'biography', label: 'Biography' },
-	{ value: 'self_help', label: 'Self-Help' },
-	{ value: 'technology', label: 'Technology' },
-	{ value: 'art', label: 'Art' },
-	{ value: 'children', label: 'Children' },
-	{ value: 'comics', label: 'Comics & Graphic Novels' },
-] as const
 
 const editBookListingSchema = z.object({
 	title: z
@@ -61,27 +49,9 @@ const editBookListingSchema = z.object({
 	condition: z.enum(['new', 'like_new', 'very_good', 'good', 'acceptable'], {
 		message: 'Please select the book condition',
 	}),
-	conditionNotes: z
+	category: z
 		.string()
-		.max(500, 'Condition notes must be less than 500 characters')
-		.optional(),
-	category: z.enum(
-		[
-			'fiction',
-			'non_fiction',
-			'science',
-			'history',
-			'biography',
-			'self_help',
-			'technology',
-			'art',
-			'children',
-			'comics',
-		],
-		{
-			message: 'Please select a category',
-		},
-	),
+		.min(1, 'Please select a category'),
 	price: z
 		.number()
 		.min(1000, 'Price must be at least ₫1,000')
@@ -132,7 +102,9 @@ export default function EditBookListingForm({
 	const numericId = parseInt(listingId, 10)
 	const { data: listingData, isLoading, isError } = useGetBookListing(numericId)
 	const { mutate: updateListing, isPending } = useUpdateBookListing()
+	const { data: categories = [], isLoading: categoriesLoading } = useCategories()
 	const [images, setImages] = useState<ImageFile[]>([])
+	const [originalHasIsbn, setOriginalHasIsbn] = useState(false)
 
 	const form = useForm<EditBookListingFormData, any, EditBookListingFormData>({
 		resolver: zodResolver(editBookListingSchema),
@@ -141,8 +113,7 @@ export default function EditBookListingForm({
 			author: '',
 			isbn: '',
 			condition: 'good',
-			conditionNotes: '',
-			category: 'fiction',
+			category: '',
 			price: 0,
 			originalPrice: undefined,
 			stock: 0,
@@ -170,6 +141,11 @@ export default function EditBookListingForm({
 		if (listingData?.result) {
 			const listing = listingData.result
 
+			// Track if listing originally had an ISBN (prevent data degradation)
+			if (listing.isbn && listing.isbn.trim()) {
+				setOriginalHasIsbn(true)
+			}
+
 			// Set form values
 			// Backend returns UPPERCASE condition (e.g., LIKE_NEW), but form uses lowercase
 			form.reset({
@@ -177,7 +153,6 @@ export default function EditBookListingForm({
 				author: listing.author,
 				isbn: listing.isbn,
 				condition: listing.condition.toLowerCase() as EditBookListingFormData['condition'],
-				conditionNotes: listing.conditionNotes || '',
 				category: listing.category as EditBookListingFormData['category'],
 				price: listing.price,
 				originalPrice: listing.originalPrice || undefined,
@@ -286,7 +261,6 @@ export default function EditBookListingForm({
 	}
 
 	const description = form.watch('description')
-	const conditionNotes = form.watch('conditionNotes')
 
 	return (
 		<Form {...form}>
@@ -404,9 +378,18 @@ export default function EditBookListingForm({
 								<FormItem>
 									<FormLabel>ISBN</FormLabel>
 									<FormControl>
-										<Input placeholder='Enter ISBN (optional)' {...field} />
+										<Input 
+											placeholder={originalHasIsbn ? '' : 'Enter ISBN (optional)'}
+											disabled={originalHasIsbn}
+											className={originalHasIsbn ? 'opacity-60 cursor-not-allowed bg-muted' : ''}
+											{...field} 
+										/>
 									</FormControl>
-									<FormDescription>10 or 13 digits, no hyphens</FormDescription>
+									<FormDescription>
+										{originalHasIsbn 
+											? 'ISBN cannot be changed after listing creation' 
+											: '10 or 13 digits, no hyphens'}
+									</FormDescription>
 									<FormMessage />
 								</FormItem>
 							)}
@@ -464,11 +447,13 @@ export default function EditBookListingForm({
 								<FormControl>
 									<select
 										{...field}
+										disabled={isPending || categoriesLoading}
 										className='w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring'
 									>
-										{bookCategories.map(cat => (
-											<option key={cat.value} value={cat.value}>
-												{cat.label}
+										<option value=''>Select a category...</option>
+										{categories.map(cat => (
+											<option key={cat.id} value={cat.slug}>
+												{cat.name}
 											</option>
 										))}
 									</select>
@@ -490,27 +475,6 @@ export default function EditBookListingForm({
 										onChange={field.onChange}
 									/>
 								</FormControl>
-								<FormMessage />
-							</FormItem>
-						)}
-					/>
-
-					<FormField
-						control={form.control}
-						name='conditionNotes'
-						render={({ field }) => (
-							<FormItem>
-								<FormLabel>Condition Notes (Optional)</FormLabel>
-								<FormControl>
-									<Textarea
-										placeholder='Describe any wear, markings, or defects...'
-										className='min-h-[80px] resize-none'
-										{...field}
-									/>
-								</FormControl>
-								<FormDescription>
-									{(conditionNotes || '').length}/500 characters
-								</FormDescription>
 								<FormMessage />
 							</FormItem>
 						)}

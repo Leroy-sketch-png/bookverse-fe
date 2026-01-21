@@ -17,7 +17,7 @@ import { ConditionSelector } from '@/components/ui/condition-selector'
 import { BookPreviewCard } from '@/components/ui/book-preview-card'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Upload, X, Save, Percent, Search, Loader2, TrendingUp } from 'lucide-react'
+import { Upload, X, Save, Percent, Search, Loader2, TrendingUp, EyeOff } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState, useRef, useMemo, useEffect, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
@@ -71,11 +71,6 @@ const addBookListingSchema = z.object({
 		.string()
 		.min(50, 'Description must be at least 50 characters')
 		.max(2000, 'Description must be less than 2000 characters'),
-	conditionNotes: z
-		.string()
-		.max(500, 'Condition notes must be less than 500 characters')
-		.optional()
-		.or(z.literal('')),
 	publishYear: z
 		.number()
 		.int('Year must be a whole number')
@@ -97,7 +92,7 @@ export default function AddBookListingForm() {
 	const { data: categories = [], isLoading: categoriesLoading } = useCategories()
 	const [imageFiles, setImageFiles] = useState<File[]>([])
 	const [imagePreviews, setImagePreviews] = useState<string[]>([])
-	const [isSavingDraft, setIsSavingDraft] = useState(false)
+	const [isSavingPrivate, setIsSavingPrivate] = useState(false)
 	const pendingStatusRef = useRef<ListingStatus>('ACTIVE')
 
 	const form = useForm<AddBookListingFormData>({
@@ -112,7 +107,6 @@ export default function AddBookListingForm() {
 			originalPrice: undefined,
 			stock: 1,
 			description: '',
-			conditionNotes: '',
 			publishYear: undefined,
 			publisher: '',
 		},
@@ -236,7 +230,7 @@ export default function AddBookListingForm() {
 		}
 
 		const status = pendingStatusRef.current
-		setIsSavingDraft(status === 'DRAFT')
+		setIsSavingPrivate(status === 'DRAFT')
 
 		createListing({
 			...data,
@@ -252,7 +246,7 @@ export default function AddBookListingForm() {
 		form.handleSubmit(onSubmit)()
 	}
 
-	const handleSaveAsDraft = () => {
+	const handleSaveAsPrivate = () => {
 		pendingStatusRef.current = 'DRAFT'
 		form.handleSubmit(onSubmit)()
 	}
@@ -529,29 +523,6 @@ export default function AddBookListingForm() {
 							</FormItem>
 						)}
 					/>
-
-					{/* Condition Notes */}
-					<FormField
-						control={form.control}
-						name='conditionNotes'
-						render={({ field }) => (
-							<FormItem>
-								<FormLabel>Condition Notes (Optional)</FormLabel>
-								<FormControl>
-									<Textarea
-										placeholder='Describe any specific defects, markings, or issues (e.g., "Small tear on page 42", "Previous owner name on first page", "Slight yellowing on edges")'
-										className='resize-y min-h-[80px]'
-										{...field}
-									/>
-								</FormControl>
-								<FormDescription>
-									{field.value?.length || 0}/500 characters - Be honest about
-									any imperfections to avoid disputes
-								</FormDescription>
-								<FormMessage />
-							</FormItem>
-						)}
-					/>
 				</div>
 
 				{/* Pricing & Stock */}
@@ -719,25 +690,26 @@ export default function AddBookListingForm() {
 					</Button>
 
 					<div className='flex-1 flex flex-col sm:flex-row gap-3 sm:justify-end'>
-						{isPending && isSavingDraft ? (
+						{isPending && isSavingPrivate ? (
 							<LoadingButton
-								text='Saving Draft...'
+								text='Saving...'
 								className='sm:min-w-[160px]'
 							/>
 						) : (
 							<Button
 								type='button'
 								variant='secondary'
-								onClick={handleSaveAsDraft}
+								onClick={handleSaveAsPrivate}
 								disabled={isPending}
 								className='sm:min-w-[160px]'
+								title='Save listing but keep it hidden from buyers'
 							>
-								<Save className='mr-2 h-4 w-4' />
-								Save as Draft
+								<EyeOff className='mr-2 h-4 w-4' />
+								Save as Private
 							</Button>
 						)}
 
-						{isPending && !isSavingDraft ? (
+						{isPending && !isSavingPrivate ? (
 							<LoadingButton
 								text='Publishing...'
 								className='sm:min-w-[200px]'

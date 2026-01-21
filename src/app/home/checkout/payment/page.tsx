@@ -61,6 +61,38 @@ export default function PaymentPage() {
 		}
 	}, [sessionError, sessionId, router])
 
+	// Validate session has shipping address - redirect if missing
+	useEffect(() => {
+		if (session && !session.selectedAddressId) {
+			router.push('/home/checkout/shipping')
+		}
+	}, [session, router])
+
+	// Check if session has expired
+	useEffect(() => {
+		if (session && session.expiresAt) {
+			const expiresAt = new Date(session.expiresAt)
+			if (expiresAt < new Date()) {
+				// Session expired - clear and redirect with explanation
+				sessionStorage.removeItem('checkoutSessionId')
+				toast.info('Your checkout session has expired. Please start again from your cart.', {
+					position: 'bottom-right',
+				})
+				router.push('/home/cart')
+			}
+		}
+	}, [session, router])
+
+	// Handle stale session - redirect to shipping to create new session
+	useEffect(() => {
+		if (sessionError && sessionId) {
+			console.log('[Payment] Session not found (stale), redirecting to shipping...')
+			sessionStorage.removeItem('checkoutSessionId')
+			toast.info('Your checkout session has expired. Starting fresh.', { position: 'bottom-right' })
+			router.push('/home/checkout/shipping')
+		}
+	}, [sessionError, sessionId, router])
+
 	const handleStripeCheckout = async () => {
 		if (!sessionId) return
 
@@ -145,24 +177,22 @@ export default function PaymentPage() {
 		)
 	}
 
-	// Validate session has shipping address
+	// Show loading while redirecting (handled by useEffect above)
 	if (session && !session.selectedAddressId) {
-		router.push('/home/checkout/shipping')
-		return null
+		return (
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
+			</div>
+		)
 	}
 
-	// P0 #7: Check if session has expired
-	if (session && session.expiresAt) {
-		const expiresAt = new Date(session.expiresAt)
-		if (expiresAt < new Date()) {
-			// Session expired - clear and redirect with explanation
-			sessionStorage.removeItem('checkoutSessionId')
-			toast.info('Your checkout session has expired. Please start again from your cart.', {
-				position: 'bottom-right',
-			})
-			router.push('/home/cart')
-			return null
-		}
+	// Show loading while redirecting due to expired session
+	if (session && session.expiresAt && new Date(session.expiresAt) < new Date()) {
+		return (
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
+			</div>
+		)
 	}
 
 	const selectedAddress = addresses?.find(
