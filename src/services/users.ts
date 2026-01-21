@@ -5,13 +5,53 @@ import {
 	AuthChangePasswordResponse, 
 	SetupProfileDto,
 	ProfileUpdateRequest,
-	ProfileUpdateResponse 
+	ProfileUpdateResponse,
+	GetMeResponse,
+	User
 } from '@/lib/@types'
 import { api } from '@/lib/axios'
 
-export const getMe = async () => {
+/**
+ * Transform backend ProfileResponse (flat) to frontend User type (nested profile)
+ * 
+ * Backend returns: { id, userId, displayName, avatarUrl, preferences, roles, ... }
+ * Frontend expects: { id, email, username, profile: { displayName, avatar, preferences }, roles, ... }
+ */
+function transformProfileResponseToUser(backendResponse: any): User {
+	return {
+		id: backendResponse.userId || backendResponse.id,
+		email: backendResponse.email || '', // Backend ProfileResponse doesn't include email
+		username: backendResponse.displayName || '', // Use displayName as fallback
+		profile: {
+			displayName: backendResponse.displayName || '',
+			avatar: backendResponse.avatarUrl || null,
+			bio: backendResponse.bio || null,
+			phone: backendResponse.phoneNumber || undefined,
+			location: backendResponse.location || undefined,
+			joinedAt: backendResponse.createdAt || undefined,
+			preferences: backendResponse.preferences || null,
+		},
+		roles: backendResponse.roles || [],
+		accountType: backendResponse.accountType || 'BUYER',
+		isVerified: true, // Assume verified if profile exists
+		stats: backendResponse.ratingAvg ? {
+			totalOrders: 0,
+			totalSales: 0,
+			rating: backendResponse.ratingAvg || 0,
+			reviewCount: backendResponse.ratingCount || 0,
+		} : undefined,
+	}
+}
+
+export const getMe = async (): Promise<GetMeResponse> => {
 	const response = await api.get(apiEndpoints.user.me)
-	return response.data
+	// Transform backend flat ProfileResponse to frontend nested User type
+	const user = transformProfileResponseToUser(response.data.result)
+	return {
+		code: response.data.code,
+		message: response.data.message,
+		result: user,
+	}
 }
 
 export const setupProfile = async (setupProfileDto: SetupProfileDto) => {
