@@ -35,7 +35,7 @@ import {
 	useMarkAsRead,
 } from '@/hooks/use-messaging'
 import { useWebSocket } from '@/hooks/use-websocket'
-import { useAuthStore } from '@/store'
+import { useAuthStore, useUserStore } from '@/store'
 import routes from '@/configs/routes'
 import { formatCurrency } from '@/lib/utils'
 import type { Message, ConversationDetail } from '@/lib/@types/messaging.type'
@@ -384,7 +384,11 @@ interface MessageBubbleProps {
 }
 
 function MessageBubble({ message, showAvatar }: MessageBubbleProps) {
-	const isFromMe = message.isFromMe
+	const { user } = useUserStore()
+	
+	// Calculate isFromMe locally from sender.id
+	// WebSocket broadcasts don't include isFromMe (neutral payload for all clients)
+	const isFromMe = message.sender.id === user?.id
 
 	const formatTime = (dateString: string) => {
 		const date = new Date(dateString)
