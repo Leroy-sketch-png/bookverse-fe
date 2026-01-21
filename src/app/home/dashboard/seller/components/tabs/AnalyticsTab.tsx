@@ -350,11 +350,12 @@ const AnalyticsTab = () => {
 								>
 									<div className='w-10 h-12 bg-muted rounded overflow-hidden relative flex-shrink-0'>
 										<Image
-											src={product.imageUrl || '/images/placeholder-book.jpg'}
+											src={product.imageUrl || '/images/book-placeholder.svg'}
 											alt={product.title}
 											fill
 											className='object-cover'
 											sizes='40px'
+											onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
 										/>
 									</div>
 									<div className='flex-1 min-w-0'>

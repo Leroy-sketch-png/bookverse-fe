@@ -6,6 +6,7 @@ import { formatCurrency } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Clock, X } from 'lucide-react'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 
 interface RecentlyViewedBooksProps {
 	/** Exclude a specific listing (e.g., the currently viewed one) */
@@ -95,19 +96,14 @@ export default function RecentlyViewedBooks({
 								<>
 									{/* Compact layout */}
 									<div className='w-12 h-16 flex-shrink-0 bg-parchment rounded overflow-hidden'>
-										{book.imageUrl ? (
-											<Image
-												src={book.imageUrl}
-												alt={book.title}
-												width={48}
-												height={64}
-												className='w-full h-full object-cover'
-											/>
-										) : (
-											<div className='w-full h-full flex items-center justify-center text-stone text-xs'>
-												No img
-											</div>
-										)}
+										<Image
+											src={book.imageUrl || DEFAULT_BOOK_COVER}
+											alt={book.title}
+											width={48}
+											height={64}
+											className='w-full h-full object-cover'
+											onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
+										/>
 									</div>
 									<div className='flex-1 min-w-0'>
 										<p className='text-sm font-medium text-charcoal truncate'>
@@ -123,19 +119,14 @@ export default function RecentlyViewedBooks({
 								<>
 									{/* Grid layout */}
 									<div className='aspect-[3/4] bg-parchment'>
-										{book.imageUrl ? (
-											<Image
-												src={book.imageUrl}
-												alt={book.title}
-												width={150}
-												height={200}
-												className='w-full h-full object-cover'
-											/>
-										) : (
-											<div className='w-full h-full flex items-center justify-center text-stone text-sm'>
-												No image
-											</div>
-										)}
+										<Image
+											src={book.imageUrl || DEFAULT_BOOK_COVER}
+											alt={book.title}
+											width={150}
+											height={200}
+											className='w-full h-full object-cover'
+											onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
+										/>
 									</div>
 									<div className='p-3'>
 										<p className='text-sm font-medium text-charcoal line-clamp-1'>

@@ -626,12 +626,13 @@ const ProductsTab = () => {
 									<div className='w-16 h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
 										<Image
 											src={
-												listing.images?.[0] || '/images/placeholder-book.jpg'
+												listing.images?.[0] || '/images/book-placeholder.svg'
 											}
 											alt={listing.title || 'Book cover'}
 											fill
 											className='object-cover'
 											sizes='64px'
+											onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
 										/>
 									</div>
 
@@ -820,12 +821,13 @@ const ProductsTab = () => {
 														<Image
 															src={
 																listing.images?.[0] ||
-																'/images/placeholder-book.jpg'
+																'/images/book-placeholder.svg'
 															}
 															alt={listing.title || 'Book cover'}
 															fill
 															className='object-cover'
 															sizes='48px'
+															onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
 														/>
 													</div>
 													<div className='min-w-0'>

@@ -764,11 +764,12 @@ const OrdersTab = () => {
 											<div key={index} className='flex items-start gap-4'>
 												<div className='w-12 h-16 sm:w-16 sm:h-20 bg-muted rounded flex-shrink-0 overflow-hidden relative'>
 													<Image
-														src={item.image || '/images/placeholder-book.jpg'}
+														src={item.image || '/images/book-placeholder.svg'}
 														alt={item.title || 'Book'}
 														fill
 														className='object-cover'
 														sizes='64px'
+														onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
 													/>
 												</div>
 												<div className='min-w-0'>

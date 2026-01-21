@@ -4,6 +4,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { useGetCustomerInsights, useGetTopProducts } from '@/hooks/use-seller'
 import { AnalyticsPeriod, ProductPerformance } from '@/lib/@types'
 import Image from 'next/image'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 
 interface AnalyticsInsightsProps {
 	period: AnalyticsPeriod
@@ -51,18 +52,15 @@ export default function AnalyticsInsights({
 								key={product.listingId}
 								className='flex items-center gap-4 p-3 rounded-lg border border-border hover:bg-muted/50 transition-colors'
 							>
-								<div className='w-10 h-14 bg-muted rounded flex-shrink-0 flex items-center justify-center text-2xl relative'>
-									{product.imageUrl ? (
-										<Image
-											src={product.imageUrl}
-											alt={product.title}
-											fill
-											className='object-cover rounded'
-											sizes='40px'
-										/>
-									) : (
-										'📕'
-									)}
+								<div className='w-10 h-14 bg-muted rounded flex-shrink-0 relative overflow-hidden'>
+									<Image
+										src={product.imageUrl || DEFAULT_BOOK_COVER}
+										alt={product.title}
+										fill
+										className='object-cover rounded'
+										sizes='40px'
+										onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
+									/>
 								</div>
 								<div className='flex-1 min-w-0'>
 									<p className='text-sm font-semibold text-foreground truncate'>

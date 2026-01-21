@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import routes from '@/configs/routes'
 import Image from 'next/image'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 
 interface SearchBarProps {
 	searchText: string
@@ -113,15 +114,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchText, setSearchText }) => {
 									className='px-4 py-2 hover:bg-parchment cursor-pointer flex items-center gap-3'
 									onMouseDown={() => handleSuggestionClick(listing)}
 								>
-									{(listing.book?.coverImage || listing.photos?.[0]) && (
-										<Image
-											src={listing.book?.coverImage || listing.photos?.[0] || ''}
-											alt={listing.book?.title || 'Book'}
-											width={32}
-											height={40}
-											className='w-8 h-10 object-cover rounded'
-										/>
-									)}
+									<Image
+										src={listing.book?.coverImage || listing.photos?.[0] || DEFAULT_BOOK_COVER}
+										alt={listing.book?.title || 'Book'}
+										width={32}
+										height={40}
+										className='w-8 h-10 object-cover rounded'
+										onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
+									/>
 									<div className='flex-1 min-w-0'>
 										<p className='font-medium truncate'>{listing.book?.title}</p>
 										<p className='text-xs text-stone truncate'>

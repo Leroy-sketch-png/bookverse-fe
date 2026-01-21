@@ -1,30 +1,35 @@
 /**
  * Centralized image fallback handling for Bookverse
  * Use these constants and utilities for consistent image fallbacks across the app
+ * 
+ * DESIGN PHILOSOPHY: All placeholders are branded SVGs that match the literary theme.
+ * No more ugly broken image icons or generic grays.
  */
 
-// Default fallback images
-export const DEFAULT_BOOK_COVER = 'https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg'
-export const DEFAULT_AVATAR = 'https://ui-avatars.com/api/?background=6366f1&color=fff&name=U'
+// Branded fallback images - these are local SVG assets matching the Bookverse design system
+export const DEFAULT_BOOK_COVER = '/images/book-placeholder.svg'
+export const DEFAULT_AVATAR = '/images/avatar-placeholder.svg'
+export const DEFAULT_SELLER_COVER = '/images/seller-cover-placeholder.svg'
 
 /**
  * Generate a UI Avatar URL with the user's name
+ * Falls back to branded avatar placeholder if name is not provided
  * @param name - User's name to generate initials from
  * @param size - Avatar size in pixels (default 128)
  */
 export const getAvatarFallback = (name?: string | null, size = 128): string => {
-	const initials = name?.trim() || 'User'
-	return `https://ui-avatars.com/api/?background=6366f1&color=fff&size=${size}&name=${encodeURIComponent(initials)}`
+	if (!name?.trim()) return DEFAULT_AVATAR
+	// Use UI Avatars for personalized initials, with burgundy brand color
+	return `https://ui-avatars.com/api/?background=722F37&color=fff&size=${size}&name=${encodeURIComponent(name.trim())}`
 }
 
 /**
- * Generate a placeholder book cover with title
- * Falls back to a generic cover if no title is provided
+ * Get the branded book cover placeholder
+ * No more ugly text-on-gray placeholders
  */
-export const getBookCoverFallback = (title?: string | null): string => {
-	if (!title) return DEFAULT_BOOK_COVER
-	// Use a placeholder service that generates book-like covers
-	return `https://placehold.co/300x450/f1f5f9/475569?text=${encodeURIComponent(title.slice(0, 20))}`
+export const getBookCoverFallback = (_title?: string | null): string => {
+	// Always use the branded placeholder - it's beautiful and on-theme
+	return DEFAULT_BOOK_COVER
 }
 
 /**

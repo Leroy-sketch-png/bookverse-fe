@@ -11,6 +11,7 @@ import { Sparkles, RefreshCw, ChevronRight, Star, BookOpen, Coffee, Moon, Zap, H
 import { Skeleton } from '@/components/ui/skeleton'
 import routes from '@/configs/routes'
 import { formatCurrency } from '@/lib/utils'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 
 /**
  * MoodPicks — AI-Powered Reading Mood Discovery
@@ -58,22 +59,14 @@ const MoodBookCard = ({ book, index, moodColor }: { book: MoodRecommendation; in
 			>
 				{/* Book Cover */}
 				<div className="relative aspect-[2/3] overflow-hidden">
-					{book.coverUrl ? (
-						<Image
-							src={book.coverUrl}
-							alt={book.title}
-							fill
-							sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px'
-							className="object-cover transition-transform duration-500 group-hover:scale-105"
-						/>
-					) : (
-						<div 
-							className="w-full h-full flex items-center justify-center"
-							style={{ backgroundColor: designTokens.colors.parchment }}
-						>
-							<BookOpen className="w-12 h-12 opacity-40" style={{ color: designTokens.colors.walnut }} />
-						</div>
-					)}
+					<Image
+						src={book.coverUrl || DEFAULT_BOOK_COVER}
+						alt={book.title}
+						fill
+						sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px'
+						className="object-cover transition-transform duration-500 group-hover:scale-105"
+						onError={(e) => { e.currentTarget.src = DEFAULT_BOOK_COVER }}
+					/>
 					
 					{/* Match Score Badge */}
 					<div 

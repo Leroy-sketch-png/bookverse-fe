@@ -11,6 +11,7 @@ import { useSignOut } from '@/hooks'
 import { User } from '@/lib/@types'
 import { storage } from '@/lib/storage'
 import { useRouter } from 'next/navigation'
+import { DEFAULT_AVATAR } from '@/lib/image-fallbacks'
 
 interface ProfileProps {
 	user: User | null
@@ -46,7 +47,7 @@ const Profile = ({ user }: ProfileProps) => {
 				<div className='flex relative items-center md:gap-3 gap-2'>
 					<Avatar>
 						<AvatarImage
-							src={user?.profile?.avatar || 'https://github.com/shadcn.png'}
+							src={user?.profile?.avatar || DEFAULT_AVATAR}
 						/>
 						<AvatarFallback>
 							{(user?.profile?.displayName || user?.username || 'U')

@@ -1,6 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300">
-  <rect width="200" height="300" fill="#f1f5f9"/>
-  <rect x="40" y="60" width="120" height="180" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-  <path d="M70 120 L130 120 M70 140 L120 140 M70 160 L110 160" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
-  <text x="100" y="270" text-anchor="middle" fill="#94a3b8" font-family="system-ui" font-size="14">No Cover</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">
+  <defs>
+    <!-- Parchment texture gradient -->
+    <linearGradient id="parchmentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F0E6"/>
+      <stop offset="50%" style="stop-color:#E8E2D6"/>
+      <stop offset="100%" style="stop-color:#F5F0E6"/>
+    </linearGradient>
+    <!-- Subtle book spine shadow -->
+    <linearGradient id="spineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2C2520;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#2C2520;stop-opacity:0"/>
+    </linearGradient>
+    <!-- Gold accent gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A843"/>
+      <stop offset="50%" style="stop-color:#B8860B"/>
+      <stop offset="100%" style="stop-color:#8B6914"/>
+    </linearGradient>
+    <!-- Burgundy leather gradient -->
+    <linearGradient id="leatherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B3A42"/>
+      <stop offset="50%" style="stop-color:#722F37"/>
+      <stop offset="100%" style="stop-color:#5A252C"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="300" height="450" fill="url(#parchmentGrad)"/>
+  
+  <!-- Subtle corner flourishes on background -->
+  <g opacity="0.15" fill="none" stroke="url(#goldGrad)" stroke-width="1">
+    <path d="M15,60 Q15,15 60,15"/>
+    <path d="M240,15 Q285,15 285,60"/>
+    <path d="M15,390 Q15,435 60,435"/>
+    <path d="M240,435 Q285,435 285,390"/>
+  </g>
+  
+  <!-- Book illustration -->
+  <g transform="translate(150, 195)">
+    <!-- Book shadow -->
+    <ellipse cx="5" cy="105" rx="70" ry="14" fill="#2C2520" opacity="0.12"/>
+    
+    <!-- Closed book - back cover -->
+    <rect x="-60" y="-80" width="120" height="170" rx="4" fill="#5C4A3D"/>
+    
+    <!-- Book pages (side view) with detailed lines -->
+    <rect x="-57" y="-77" width="10" height="164" fill="#FEFCF6"/>
+    <g stroke="#E8E2D6" stroke-width="0.5">
+      <line x1="-57" y1="-65" x2="-47" y2="-65"/>
+      <line x1="-57" y1="-50" x2="-47" y2="-50"/>
+      <line x1="-57" y1="-35" x2="-47" y2="-35"/>
+      <line x1="-57" y1="-20" x2="-47" y2="-20"/>
+      <line x1="-57" y1="-5" x2="-47" y2="-5"/>
+      <line x1="-57" y1="10" x2="-47" y2="10"/>
+      <line x1="-57" y1="25" x2="-47" y2="25"/>
+      <line x1="-57" y1="40" x2="-47" y2="40"/>
+      <line x1="-57" y1="55" x2="-47" y2="55"/>
+      <line x1="-57" y1="70" x2="-47" y2="70"/>
+    </g>
+    
+    <!-- Book front cover with leather texture -->
+    <rect x="-47" y="-80" width="107" height="170" rx="3" fill="url(#leatherGrad)"/>
+    
+    <!-- Embossed outer border -->
+    <rect x="-39" y="-72" width="91" height="154" rx="2" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+    
+    <!-- Inner decorative frame -->
+    <rect x="-31" y="-64" width="75" height="138" rx="2" fill="none" stroke="url(#goldGrad)" stroke-width="0.75" opacity="0.7"/>
+    
+    <!-- Ornate corner flourishes on book cover -->
+    <g fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.8">
+      <!-- Top-left corner -->
+      <path d="M-31,-64 Q-25,-64 -25,-58"/>
+      <path d="M-31,-64 L-31,-56 M-31,-64 L-23,-64"/>
+      <circle cx="-31" cy="-64" r="2" fill="url(#goldGrad)"/>
+      
+      <!-- Top-right corner -->
+      <path d="M44,-64 Q38,-64 38,-58"/>
+      <path d="M44,-64 L44,-56 M44,-64 L36,-64"/>
+      <circle cx="44" cy="-64" r="2" fill="url(#goldGrad)"/>
+      
+      <!-- Bottom-left corner -->
+      <path d="M-31,74 Q-25,74 -25,68"/>
+      <path d="M-31,74 L-31,66 M-31,74 L-23,74"/>
+      <circle cx="-31" cy="74" r="2" fill="url(#goldGrad)"/>
+      
+      <!-- Bottom-right corner -->
+      <path d="M44,74 Q38,74 38,68"/>
+      <path d="M44,74 L44,66 M44,74 L36,74"/>
+      <circle cx="44" cy="74" r="2" fill="url(#goldGrad)"/>
+    </g>
+    
+    <!-- Center emblem - open book with ornate design -->
+    <g transform="translate(6, 0)">
+      <!-- Decorative circle behind book -->
+      <circle cx="0" cy="0" r="32" fill="none" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.4"/>
+      
+      <!-- Open book icon -->
+      <path d="M-22,2 Q-22,-15 0,-22 Q22,-15 22,2 L22,28 Q0,22 -22,28 Z" 
+            fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.9"/>
+      <line x1="0" y1="-20" x2="0" y2="25" stroke="url(#goldGrad)" stroke-width="1" opacity="0.7"/>
+      
+      <!-- Page lines left -->
+      <line x1="-17" y1="-5" x2="-4" y2="-8" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.5"/>
+      <line x1="-17" y1="4" x2="-4" y2="1" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.5"/>
+      <line x1="-17" y1="13" x2="-4" y2="10" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.5"/>
+      
+      <!-- Page lines right -->
+      <line x1="4" y1="-8" x2="17" y2="-5" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.5"/>
+      <line x1="4" y1="1" x2="17" y2="4" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.5"/>
+      <line x1="4" y1="10" x2="17" y2="13" stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.5"/>
+      
+      <!-- Decorative rays -->
+      <g opacity="0.3" stroke="url(#goldGrad)" stroke-width="0.5">
+        <line x1="-28" y1="-20" x2="-35" y2="-28"/>
+        <line x1="28" y1="-20" x2="35" y2="-28"/>
+        <line x1="-32" y1="0" x2="-40" y2="0"/>
+        <line x1="32" y1="0" x2="40" y2="0"/>
+      </g>
+    </g>
+    
+    <!-- Spine highlight and details -->
+    <rect x="-47" y="-80" width="8" height="170" fill="url(#spineGrad)"/>
+    <g stroke="url(#goldGrad)" stroke-width="0.5" opacity="0.6">
+      <line x1="-43" y1="-70" x2="-43" y2="-60"/>
+      <line x1="-43" y1="70" x2="-43" y2="80"/>
+    </g>
+  </g>
+  
+  <!-- Decorative divider above text -->
+  <g transform="translate(150, 360)" opacity="0.5">
+    <line x1="-50" y1="0" x2="-10" y2="0" stroke="url(#goldGrad)" stroke-width="1"/>
+    <circle cx="0" cy="0" r="3" fill="url(#goldGrad)"/>
+    <line x1="10" y1="0" x2="50" y2="0" stroke="url(#goldGrad)" stroke-width="1"/>
+  </g>
+  
+  <!-- BookVerse wordmark -->
+  <text x="150" y="395" text-anchor="middle" fill="#5C4A3D" font-family="Georgia, serif" font-size="18" font-weight="600" letter-spacing="4">
+    BOOKVERSE
+  </text>
+  
+  <!-- Subtle tagline -->
+  <text x="150" y="420" text-anchor="middle" fill="#C4BAA8" font-family="Georgia, serif" font-size="11" font-style="italic" letter-spacing="1">
+    Cover Unavailable
+  </text>
 </svg>

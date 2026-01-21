@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250" viewBox="0 0 300 250">
+  <defs>
+    <linearGradient id="parchmentBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F0E6"/>
+      <stop offset="100%" style="stop-color:#E8E2D6"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A843"/>
+      <stop offset="50%" style="stop-color:#B8860B"/>
+      <stop offset="100%" style="stop-color:#8B6914"/>
+    </linearGradient>
+    <linearGradient id="burgundyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B3A42"/>
+      <stop offset="100%" style="stop-color:#722F37"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Subtle decorative corner flourishes -->
+  <g opacity="0.3" fill="none" stroke="url(#goldAccent)" stroke-width="1">
+    <path d="M10,40 Q10,10 40,10"/>
+    <path d="M260,10 Q290,10 290,40"/>
+    <path d="M10,210 Q10,240 40,240"/>
+    <path d="M260,240 Q290,240 290,210"/>
+  </g>
+  
+  <!-- Empty cart illustration -->
+  <g transform="translate(150, 110)">
+    <!-- Shopping cart body -->
+    <path d="M-45,20 L-55,-30 L-65,-30" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-50,-20 L45,-20 L35,30 L-40,30 Z" fill="url(#parchmentBg)" stroke="#5C4A3D" stroke-width="2"/>
+    
+    <!-- Cart grid lines -->
+    <line x1="-45" y1="-5" x2="40" y2="-5" stroke="#C4BAA8" stroke-width="1"/>
+    <line x1="-42" y1="10" x2="37" y2="10" stroke="#C4BAA8" stroke-width="1"/>
+    <line x1="-20" y1="-18" x2="-25" y2="28" stroke="#C4BAA8" stroke-width="1"/>
+    <line x1="10" y1="-18" x2="5" y2="28" stroke="#C4BAA8" stroke-width="1"/>
+    
+    <!-- Wheels -->
+    <circle cx="-30" cy="42" r="8" fill="url(#parchmentBg)" stroke="#5C4A3D" stroke-width="2"/>
+    <circle cx="-30" cy="42" r="3" fill="#5C4A3D"/>
+    <circle cx="25" cy="42" r="8" fill="url(#parchmentBg)" stroke="#5C4A3D" stroke-width="2"/>
+    <circle cx="25" cy="42" r="3" fill="#5C4A3D"/>
+    
+    <!-- Decorative book peeking out (to hint at purpose) -->
+    <rect x="-15" y="-35" width="30" height="20" rx="2" fill="url(#burgundyGrad)" transform="rotate(-8 0 -25)"/>
+    <rect x="-12" y="-33" width="24" height="16" rx="1" fill="none" stroke="url(#goldAccent)" stroke-width="0.5"/>
+  </g>
+  
+  <!-- Decorative divider below -->
+  <g transform="translate(150, 190)" opacity="0.6">
+    <circle cx="0" cy="0" r="3" fill="url(#goldAccent)"/>
+    <line x1="-60" y1="0" x2="-10" y2="0" stroke="url(#goldAccent)" stroke-width="1"/>
+    <line x1="10" y1="0" x2="60" y2="0" stroke="url(#goldAccent)" stroke-width="1"/>
+    <path d="M-8,0 L-4,-4 L0,0 L-4,4 Z" fill="url(#goldAccent)"/>
+    <path d="M8,0 L4,-4 L0,0 L4,4 Z" fill="url(#goldAccent)"/>
+  </g>
+  
+  <!-- Text placeholder area -->
+  <text x="150" y="225" text-anchor="middle" fill="#5C4A3D" font-family="Georgia, serif" font-size="14" font-style="italic">
+    Your cart awaits treasures
+  </text>
+</svg>

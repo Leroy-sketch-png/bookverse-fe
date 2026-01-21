@@ -65,8 +65,9 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 
 	const isLoading = isProfileLoading && !profile
 
-	const coverImage = '/images/stack-of-books.svg'
-	const avatarImage = profile?.avatarUrl || '/images/logo.png'
+	// Use branded seller cover placeholder - matches the literary design system
+	const coverImage = '/images/seller-cover-placeholder.svg'
+	const avatarImage = profile?.avatarUrl || '/images/avatar-placeholder.svg'
 
 	// Share functionality with Web Share API fallback
 	const handleShare = async () => {
@@ -366,11 +367,12 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 												>
 													<div className='relative h-48 bg-parchment'>
 														<Image
-															src={listing.image || '/images/logo.png'}
+															src={listing.image || '/images/book-placeholder.svg'}
 															alt={listing.title}
 															fill
 															className='object-cover'
 															sizes='(max-width: 768px) 50vw, 33vw'
+															onError={(e) => { e.currentTarget.src = '/images/book-placeholder.svg' }}
 														/>
 													</div>
 													<div className='p-4 space-y-2'>

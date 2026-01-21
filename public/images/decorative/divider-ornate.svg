@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40" viewBox="0 0 400 40">
+  <defs>
+    <linearGradient id="goldDiv" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#B8860B;stop-opacity:0"/>
+      <stop offset="20%" style="stop-color:#B8860B;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#D4A843;stop-opacity:1"/>
+      <stop offset="80%" style="stop-color:#B8860B;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#B8860B;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+  
+  <g fill="none" stroke="url(#goldDiv)" stroke-width="1" stroke-linecap="round">
+    <!-- Central ornament -->
+    <circle cx="200" cy="20" r="4" fill="url(#goldDiv)" stroke="none"/>
+    <circle cx="200" cy="20" r="8" opacity="0.6"/>
+    
+    <!-- Left flowing line with curls -->
+    <path d="M185,20 Q170,20 160,15 Q150,10 135,12 Q120,14 100,20"/>
+    <path d="M100,20 Q80,26 60,24 Q40,22 20,20"/>
+    
+    <!-- Left decorative elements -->
+    <path d="M160,15 Q155,8 148,10" opacity="0.6"/>
+    <path d="M120,14 Q115,20 108,18" opacity="0.5"/>
+    <circle cx="75" cy="23" r="2" fill="url(#goldDiv)" stroke="none" opacity="0.5"/>
+    
+    <!-- Right flowing line with curls (mirrored) -->
+    <path d="M215,20 Q230,20 240,15 Q250,10 265,12 Q280,14 300,20"/>
+    <path d="M300,20 Q320,26 340,24 Q360,22 380,20"/>
+    
+    <!-- Right decorative elements -->
+    <path d="M240,15 Q245,8 252,10" opacity="0.6"/>
+    <path d="M280,14 Q285,20 292,18" opacity="0.5"/>
+    <circle cx="325" cy="23" r="2" fill="url(#goldDiv)" stroke="none" opacity="0.5"/>
+    
+    <!-- Small diamond accents -->
+    <path d="M140,20 L143,17 L146,20 L143,23 Z" fill="url(#goldDiv)" opacity="0.4"/>
+    <path d="M254,20 L257,17 L260,20 L257,23 Z" fill="url(#goldDiv)" opacity="0.4"/>
+  </g>
+</svg>
