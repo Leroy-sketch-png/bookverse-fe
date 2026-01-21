@@ -41,6 +41,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
+import { useAuthStore } from '@/store/authStore'
 
 export function useRegisterSeller() {
 	const router = useRouter()
@@ -56,17 +57,23 @@ export function useRegisterSeller() {
 }
 
 export function useGetSellerListings() {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.listings,
 		queryFn: getSellerListings,
+		enabled: isLoggedIn, // Require auth to prevent 401
 	})
 }
 
 export function useGetSellerListingsPaginated(params: SellerListingsParams) {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: [...queryKeys.seller.listings, 'paginated', params],
 		queryFn: () => getSellerListingsPaginated(params),
 		placeholderData: previousData => previousData,
+		enabled: isLoggedIn, // Require auth to prevent 401
 	})
 }
 
@@ -86,10 +93,12 @@ export function useCreateBookListing() {
 }
 
 export function useGetBookListing(id: number) {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: [...queryKeys.seller.listing, id],
 		queryFn: () => getBookListing(id),
-		enabled: !!id,
+		enabled: !!id && isLoggedIn, // Require auth to prevent 401
 	})
 }
 
@@ -123,17 +132,23 @@ export function useDeleteBookListing() {
 }
 
 export function useGetSellerOrders() {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.orders,
 		queryFn: getSellerOrders,
+		enabled: isLoggedIn, // Require auth to prevent 401
 	})
 }
 
 export function useGetSellerOrdersPaginated(params: SellerOrdersParams) {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: [...queryKeys.seller.orders, 'paginated', params],
 		queryFn: () => getSellerOrdersPaginated(params),
 		placeholderData: previousData => previousData,
+		enabled: isLoggedIn, // Require auth to prevent 401
 	})
 }
 
@@ -217,45 +232,64 @@ export function useUpdateOrderStatus() {
 }
 
 // Analytics Hooks (BE uses auth to identify seller, no sellerId needed)
+// All require auth guard to prevent 401 errors for unauthenticated users
 export function useGetSellerStats(period: AnalyticsPeriod = '30d') {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.stats(period),
 		queryFn: () => getSellerStats(period),
+		enabled: isLoggedIn,
 	})
 }
 
 export function useGetTopProducts(period: AnalyticsPeriod = '30d') {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.topProducts(period),
 		queryFn: () => getTopProducts(period),
+		enabled: isLoggedIn,
 	})
 }
 
 export function useGetTrafficSources(period: AnalyticsPeriod = '30d') {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.trafficSources(period),
 		queryFn: () => getTrafficSources(period),
+		enabled: isLoggedIn,
 	})
 }
 
 export function useGetConversionFunnel(period: AnalyticsPeriod = '30d') {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.conversionFunnel(period),
 		queryFn: () => getConversionFunnel(period),
+		enabled: isLoggedIn,
 	})
 }
 
 export function useGetCustomerInsights(period: AnalyticsPeriod = '30d') {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.customerInsights(period),
 		queryFn: () => getCustomerInsights(period),
+		enabled: isLoggedIn,
 	})
 }
 
 export function useGetRevenueTrend(period: AnalyticsPeriod = '30d') {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.seller.analytics.revenueTrend(period),
 		queryFn: () => getRevenueTrend(period),
+		enabled: isLoggedIn,
 	})
 }
 

@@ -23,6 +23,7 @@ import type {
 import type { VerifyPaymentRequest } from '@/services/checkout'
 import { toast } from 'react-toastify'
 import { handleAxiosError } from '@/lib/utils'
+import { useAuthStore } from '@/store/authStore'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Checkout Session Hooks
@@ -128,9 +129,12 @@ export function useConfirmPayment() {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function useShippingAddresses() {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.shippingAddresses,
 		queryFn: getShippingAddresses,
+		enabled: isLoggedIn, // Require auth to prevent 401
 	})
 }
 
