@@ -33,5 +33,6 @@ export async function lookupBookByIsbn(isbn: string): Promise<EnrichedBookResult
 export async function getBookPriceStats(isbn: string): Promise<PriceStats | null> {
 	const cleanIsbn = isbn.replace(/[\s-]/g, '')
 	const { data } = await api.get<PriceStatsResponse>(apiEndpoints.book.priceStats(cleanIsbn))
-	return data.result
+	// TanStack Query requires non-undefined returns
+	return data.result ?? null
 }

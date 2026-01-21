@@ -42,7 +42,7 @@ const CreatePromotionPage = () => {
 	const { data: listingsData, isLoading: loadingListings } =
 		useGetSellerListings()
 
-	const listings = listingsData?.result || []
+	const listings = Array.isArray(listingsData?.result) ? listingsData.result : []
 
 	const [formData, setFormData] = useState<CreatePromotionDto>({
 		name: '',

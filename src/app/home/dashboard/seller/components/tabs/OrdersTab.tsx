@@ -785,11 +785,13 @@ const OrdersTab = () => {
 									<div className='space-y-1'>
 										<p className='text-sm font-semibold'>Buyer Information</p>
 										<p className='text-sm'>{order.buyerName}</p>
-										<p className='text-sm text-muted-foreground'>
-											{order.shippingAddress.addressLine1},{' '}
-											{order.shippingAddress.city}
-											{order.shippingAddress.postalCode && ` ${order.shippingAddress.postalCode}`}
-										</p>
+										{order.shippingAddress && (
+											<p className='text-sm text-muted-foreground'>
+												{order.shippingAddress.addressLine1},{' '}
+												{order.shippingAddress.city}
+												{order.shippingAddress.postalCode && ` ${order.shippingAddress.postalCode}`}
+											</p>
+										)}
 									</div>
 								</div>
 
