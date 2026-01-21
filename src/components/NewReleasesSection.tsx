@@ -18,13 +18,11 @@ const NewReleasesSection = () => {
 	const { books, loading } = useNewRelease(true)
 
 	return (
-		<div className='relative w-full pb-14'>
-			{/* Navigation arrows */}
+		<div className='relative w-full'>
+			{/* Navigation arrows - positioned top-right, inline with section header */}
 			<div
 				className='
-					absolute -bottom-10 z-10 flex items-center gap-2
-					left-1/2 -translate-x-1/2
-					md:left-auto md:right-0 md:translate-x-0
+					absolute -top-12 right-0 z-10 flex items-center gap-1.5
 				'
 			>
 				<button

@@ -16,13 +16,11 @@ const PopularBooks = () => {
 	const { books, loading } = usePopularBooks(true)
 
 	return (
-		<div className='w-full relative pb-14'>
-			{/* Navigation arrows - pb-14 on container reserves space for -bottom-10 position */}
+		<div className='w-full relative'>
+			{/* Navigation arrows - positioned top-right, inline with section header */}
 			<div
 				className='
-					absolute -bottom-10 z-10 flex items-center gap-2
-					left-1/2 -translate-x-1/2
-					md:left-auto md:right-0 md:translate-x-0
+					absolute -top-12 right-0 z-10 flex items-center gap-1.5
 				'
 			>
 				<button

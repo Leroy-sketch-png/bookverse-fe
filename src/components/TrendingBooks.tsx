@@ -17,13 +17,11 @@ const TrendingBooks = () => {
 	const { books, loading } = useTrendingBooks(true)
 
 	return (
-		<section className='relative w-full mb-3 pb-14'>
-			{/* Navigation arrows - pb-14 reserves space for -bottom-10 position */}
+		<section className='relative w-full'>
+			{/* Navigation arrows - positioned top-right, inline with section header */}
 			<div
 				className='
-					absolute -bottom-10 z-10 flex items-center gap-2
-					left-1/2 -translate-x-1/2
-					md:left-auto md:right-0 md:translate-x-0
+					absolute -top-12 right-0 z-10 flex items-center gap-1.5
 				'
 			>
 				<button
