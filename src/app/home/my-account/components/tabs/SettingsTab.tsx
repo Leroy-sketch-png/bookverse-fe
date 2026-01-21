@@ -1,54 +1,33 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Bell, Eye, Mail, MessageSquare, ShoppingCart, Save, Check, Loader2 } from 'lucide-react'
+import { Bell, Eye, Mail, MessageSquare, ShoppingCart, Save, Check, Loader2, BookOpen, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { toast } from 'react-toastify'
 import { updateProfile, getMe } from '@/services/users'
 import { handleAxiosError } from '@/lib/utils'
+import { 
+	parsePreferences, 
+	stringifyPreferences, 
+	DEFAULT_NOTIFICATIONS, 
+	DEFAULT_PRIVACY,
+	type NotificationSettings,
+	type PrivacySettings,
+	type UserPreferences
+} from '@/lib/@types/preferences.type'
+import Link from 'next/link'
 
 /**
  * P5 #172: Settings tab for buyers.
- * Previously only sellers had notification/privacy settings.
- * This gives all users control over their preferences.
+ * Now unified with reading preferences from onboarding.
+ * All preferences stored in single JSON field.
  */
 
-interface NotificationSettings {
-	emailOrderUpdates: boolean
-	emailOrderShipped: boolean
-	emailOrderDelivered: boolean
-	emailPromos: boolean
-	emailNewsletter: boolean
-	pushMessages: boolean
-	pushPriceDrops: boolean
-}
-
-interface PrivacySettings {
-	showWishlistPublic: boolean
-	showOrderHistory: boolean
-	allowSellerMessages: boolean
-}
-
-const defaultNotifications: NotificationSettings = {
-	emailOrderUpdates: true,
-	emailOrderShipped: true,
-	emailOrderDelivered: true,
-	emailPromos: false,
-	emailNewsletter: false,
-	pushMessages: true,
-	pushPriceDrops: true,
-}
-
-const defaultPrivacy: PrivacySettings = {
-	showWishlistPublic: false,
-	showOrderHistory: false,
-	allowSellerMessages: true,
-}
-
 export default function SettingsTab() {
-	const [notifications, setNotifications] = useState<NotificationSettings>(defaultNotifications)
-	const [privacy, setPrivacy] = useState<PrivacySettings>(defaultPrivacy)
+	const [fullPreferences, setFullPreferences] = useState<UserPreferences | null>(null)
+	const [notifications, setNotifications] = useState<NotificationSettings>(DEFAULT_NOTIFICATIONS)
+	const [privacy, setPrivacy] = useState<PrivacySettings>(DEFAULT_PRIVACY)
 	const [isSaving, setIsSaving] = useState(false)
 	const [isLoading, setIsLoading] = useState(true)
 	const [hasChanges, setHasChanges] = useState(false)
@@ -58,11 +37,10 @@ export default function SettingsTab() {
 		async function loadPreferences() {
 			try {
 				const { result } = await getMe()
-				if (result?.profile?.preferences) {
-					const saved = JSON.parse(result.profile.preferences)
-					if (saved.notifications) setNotifications(prev => ({ ...prev, ...saved.notifications }))
-					if (saved.privacy) setPrivacy(prev => ({ ...prev, ...saved.privacy }))
-				}
+				const prefs = parsePreferences(result?.profile?.preferences)
+				setFullPreferences(prefs)
+				setNotifications(prefs.notifications ?? DEFAULT_NOTIFICATIONS)
+				setPrivacy(prefs.privacy ?? DEFAULT_PRIVACY)
 			} catch {
 				// If preferences don't exist yet, use defaults
 			} finally {
@@ -85,9 +63,15 @@ export default function SettingsTab() {
 	const handleSave = async () => {
 		setIsSaving(true)
 		try {
-			// Save preferences as JSON string in user profile
-			const preferencesJson = JSON.stringify({ notifications, privacy })
-			await updateProfile({ preferences: preferencesJson })
+			// Merge with existing preferences (preserve reading prefs from onboarding)
+			const updatedPrefs: UserPreferences = {
+				...(fullPreferences ?? parsePreferences(null)),
+				notifications,
+				privacy,
+				lastUpdated: new Date().toISOString(),
+			}
+			await updateProfile({ preferences: stringifyPreferences(updatedPrefs) })
+			setFullPreferences(updatedPrefs)
 			toast.success('Settings saved successfully')
 			setHasChanges(false)
 		} catch (error) {
@@ -96,6 +80,9 @@ export default function SettingsTab() {
 			setIsSaving(false)
 		}
 	}
+
+	// Check if user has completed reading onboarding
+	const hasReadingPreferences = fullPreferences?.onboardingCompleted
 
 	if (isLoading) {
 		return (
@@ -134,6 +121,90 @@ export default function SettingsTab() {
 						</>
 					)}
 				</Button>
+			</div>
+
+			{/* Reading Preferences Section */}
+			<div className='bg-white rounded-lg border border-linen overflow-hidden'>
+				<div className='flex items-center gap-3 p-4 border-b border-linen bg-cream/50'>
+					<BookOpen className='w-5 h-5 text-burgundy' />
+					<div className='flex-1'>
+						<h3 className='font-semibold text-charcoal'>Reading Preferences</h3>
+						<p className='text-sm text-walnut'>Your personalized book recommendations</p>
+					</div>
+					{hasReadingPreferences && (
+						<Link 
+							href='/onboarding/reading' 
+							className='text-sm text-burgundy hover:underline flex items-center gap-1'
+						>
+							<Sparkles className='w-3 h-3' />
+							Retake Quiz
+						</Link>
+					)}
+				</div>
+
+				<div className='p-4'>
+					{hasReadingPreferences ? (
+						<div className='space-y-4'>
+							{/* Show Reading Habits */}
+							<div className='grid grid-cols-2 gap-4'>
+								<div className='bg-cream/30 rounded-lg p-3'>
+									<p className='text-xs text-walnut mb-1'>Reading Pace</p>
+									<p className='text-sm font-medium text-charcoal capitalize'>
+										{fullPreferences?.readingHabits?.pacePreference?.replace(/-/g, ' ') || 'Any'}
+									</p>
+								</div>
+								<div className='bg-cream/30 rounded-lg p-3'>
+									<p className='text-xs text-walnut mb-1'>Budget</p>
+									<p className='text-sm font-medium text-charcoal capitalize'>
+										{fullPreferences?.readingHabits?.budgetRange?.replace(/-/g, ' ') || 'Any'}
+									</p>
+								</div>
+								<div className='bg-cream/30 rounded-lg p-3'>
+									<p className='text-xs text-walnut mb-1'>Book Condition</p>
+									<p className='text-sm font-medium text-charcoal capitalize'>
+										{fullPreferences?.readingHabits?.conditionPreference?.replace(/-/g, ' ') || 'Any'}
+									</p>
+								</div>
+								<div className='bg-cream/30 rounded-lg p-3'>
+									<p className='text-xs text-walnut mb-1'>Format</p>
+									<p className='text-sm font-medium text-charcoal capitalize'>
+										{fullPreferences?.readingHabits?.formatPreference?.replace(/-/g, ' ') || 'Any'}
+									</p>
+								</div>
+							</div>
+
+							{/* Show Favorite Categories */}
+							{fullPreferences?.categories && fullPreferences.categories.length > 0 && (
+								<div>
+									<p className='text-xs text-walnut mb-2'>Favorite Genres</p>
+									<div className='flex flex-wrap gap-2'>
+										{fullPreferences.categories.map((cat) => (
+											<span 
+												key={cat.slug}
+												className='px-3 py-1 bg-burgundy/10 text-burgundy text-sm rounded-full'
+											>
+												{cat.name}
+											</span>
+										))}
+									</div>
+								</div>
+							)}
+						</div>
+					) : (
+						<div className='text-center py-6'>
+							<Sparkles className='w-8 h-8 text-burgundy/50 mx-auto mb-3' />
+							<p className='text-sm text-walnut mb-3'>
+								Take our quick reading quiz to get personalized book recommendations
+							</p>
+							<Link href='/onboarding/reading'>
+								<Button variant='outline' size='sm' className='gap-2'>
+									<BookOpen className='w-4 h-4' />
+									Take Reading Quiz
+								</Button>
+							</Link>
+						</div>
+					)}
+				</div>
 			</div>
 
 			{/* Notification Settings */}

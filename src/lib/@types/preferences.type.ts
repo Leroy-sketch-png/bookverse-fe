@@ -29,11 +29,51 @@ export type UserPreferences = {
 	excludedCategories: string[] // Category slugs to never recommend
 	onboardingCompleted: boolean
 	lastUpdated: string // ISO date
+	
+	// Notification & Privacy settings (unified with SettingsTab)
+	notifications?: NotificationSettings
+	privacy?: PrivacySettings
+}
+
+// Notification settings (from SettingsTab)
+export type NotificationSettings = {
+	emailOrderUpdates: boolean
+	emailOrderShipped: boolean
+	emailOrderDelivered: boolean
+	emailPromos: boolean
+	emailNewsletter: boolean
+	pushMessages: boolean
+	pushPriceDrops: boolean
+}
+
+// Privacy settings (from SettingsTab)
+export type PrivacySettings = {
+	showWishlistPublic: boolean
+	showOrderHistory: boolean
+	allowSellerMessages: boolean
+}
+
+// Defaults for notification settings
+export const DEFAULT_NOTIFICATIONS: NotificationSettings = {
+	emailOrderUpdates: true,
+	emailOrderShipped: true,
+	emailOrderDelivered: true,
+	emailPromos: false,
+	emailNewsletter: false,
+	pushMessages: true,
+	pushPriceDrops: true,
+}
+
+// Defaults for privacy settings
+export const DEFAULT_PRIVACY: PrivacySettings = {
+	showWishlistPublic: false,
+	showOrderHistory: false,
+	allowSellerMessages: true,
 }
 
 // Default preferences for new users
 export const DEFAULT_PREFERENCES: UserPreferences = {
-	version: 1,
+	version: 2, // Bumped: now includes notifications/privacy
 	categories: [],
 	readingHabits: {
 		pacePreference: 'any',
@@ -45,6 +85,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
 	excludedCategories: [],
 	onboardingCompleted: false,
 	lastUpdated: new Date().toISOString(),
+	notifications: DEFAULT_NOTIFICATIONS,
+	privacy: DEFAULT_PRIVACY,
 }
 
 // Helper to parse preferences from backend string

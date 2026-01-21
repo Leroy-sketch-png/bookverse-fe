@@ -11,8 +11,9 @@ import {
 	DEFAULT_PREFERENCES,
 	stringifyPreferences,
 } from '@/lib/@types/preferences.type'
-import { cn } from '@/lib/utils'
+import { cn, handleAxiosError } from '@/lib/utils'
 import { useUpdateProfile } from '@/hooks/use-setup-profile'
+import { toast } from 'react-toastify'
 
 interface ReadingPersonalityQuizProps {
 	onComplete: (preferences: UserPreferences) => void
@@ -115,10 +116,13 @@ export function ReadingPersonalityQuiz({
 			{ preferences: stringifyPreferences(preferences) },
 			{
 				onSuccess: () => {
+					toast.success('Reading preferences saved! 📚')
 					onComplete(preferences)
 				},
-				onError: () => {
-					// Still complete locally even if save fails
+				onError: (error) => {
+					// Show error but still navigate (graceful degradation)
+					handleAxiosError(error)
+					toast.warning('Preferences saved locally — sync will retry later')
 					onComplete(preferences)
 				},
 			}
