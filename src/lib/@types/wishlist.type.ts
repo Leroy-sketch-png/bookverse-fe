@@ -86,10 +86,19 @@ export interface RemoveFromWishlistResponse {
 
 export type WishlistApiResponse = WishlistResponse
 export type WishlistItemApiResponse = AddToWishlistResponse
+
+/**
+ * CRITICAL FIX: Backend returns `inWishlist`, NOT `isWishlisted`
+ * The frontend was checking `isWishlisted` which was always undefined!
+ * Mapping both for safety during transition.
+ */
 export type WishlistCheckResponse = {
 	code: number
 	result: {
-		isWishlisted: boolean
+		inWishlist: boolean        // Actual backend field name
+		isWishlisted?: boolean     // Legacy frontend name (deprecated)
+		wishlistItemId?: number
+		addedAt?: string
 	}
 }
 export type WishlistCountResponse = {

@@ -32,6 +32,7 @@ export function AnimatedCounter({
 		const startTime = performance.now()
 		const startValue = 0
 		const endValue = value
+		let animationFrameId: number | null = null
 
 		const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4)
 
@@ -44,13 +45,20 @@ export function AnimatedCounter({
 			setDisplayValue(current)
 
 			if (progress < 1) {
-				requestAnimationFrame(animate)
+				animationFrameId = requestAnimationFrame(animate)
 			} else {
 				setDisplayValue(endValue)
 			}
 		}
 
-		requestAnimationFrame(animate)
+		animationFrameId = requestAnimationFrame(animate)
+		
+		// Cleanup on unmount
+		return () => {
+			if (animationFrameId) {
+				cancelAnimationFrame(animationFrameId)
+			}
+		}
 	}, [isInView, value, duration])
 
 	return (

@@ -21,10 +21,12 @@ export function useMyOrders(params: BuyerOrdersParams = {}) {
 }
 
 export function useOrderDetail(orderId: string | null) {
+	const isLoggedIn = useAuthStore(state => state.isLoggedIn)
+	
 	return useQuery({
 		queryKey: queryKeys.orders.detail(orderId || ''),
 		queryFn: () => getOrderById(orderId!),
-		enabled: !!orderId,
+		enabled: !!orderId && isLoggedIn, // Require auth to prevent 401
 	})
 }
 

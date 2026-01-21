@@ -8,6 +8,7 @@ import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
 import AddBookListingForm from './components/AddBookListingForm'
 import { Package } from 'lucide-react'
+import { isSeller as checkIsSeller } from '@/lib/enums'
 
 export default function AddBookListingPage() {
 	const { setUser } = useUserStore()
@@ -24,8 +25,8 @@ export default function AddBookListingPage() {
 	
 	const user = freshUserData?.result
 
-	const isSeller =
-		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+	// FIX: Use helper to handle backend SELLER vs frontend CASUAL_SELLER mismatch
+	const isSeller = checkIsSeller(user?.accountType)
 
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {

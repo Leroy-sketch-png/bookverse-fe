@@ -6,7 +6,7 @@ import { getListingById } from '@/services/books'
 import { formatCurrency } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { 
 	ChevronLeft, 
 	ChevronRight,
@@ -84,8 +84,19 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 	const [showContactModal, setShowContactModal] = useState(false)
 	const [copied, setCopied] = useState(false)
 	const [showReportModal, setShowReportModal] = useState(false)
+	const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-	const isInWishlist = wishlistStatus?.isWishlisted ?? false
+	// Cleanup timeout on unmount
+	useEffect(() => {
+		return () => {
+			if (copyTimeoutRef.current) {
+				clearTimeout(copyTimeoutRef.current)
+			}
+		}
+	}, [])
+
+	// CRITICAL FIX: Backend returns `inWishlist`, not `isWishlisted`
+	const isInWishlist = wishlistStatus?.inWishlist ?? false
 
 	const { data: listing, isLoading, error } = useQuery({
 		queryKey: queryKeys.listings.detail(listingId),
@@ -170,7 +181,10 @@ export default function ListingDetailClient({ listingId }: ListingDetailClientPr
 			await navigator.clipboard.writeText(shareUrl)
 			setCopied(true)
 			toast.success('Link copied to clipboard!')
-			setTimeout(() => setCopied(false), 2000)
+			if (copyTimeoutRef.current) {
+				clearTimeout(copyTimeoutRef.current)
+			}
+			copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000)
 		} catch {
 			toast.error('Failed to copy link')
 		}

@@ -9,7 +9,7 @@ import confetti from 'canvas-confetti'
 import { BookOpen, ShoppingBag, Store, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 /**
  * Journey 3 P1.5: Buyer Welcome Celebration
@@ -41,8 +41,12 @@ export default function WelcomePage() {
 		const end = Date.now() + duration
 		// Brand colors: burgundy (#722F37), walnut (#5D4037), amber (#F59E0B), linen (#FAF0E6)
 		const brandColors = ['#722F37', '#5D4037', '#F59E0B', '#FAF0E6', '#8B4513']
+		let animationFrameId: number | null = null
+		let isCancelled = false
 
 		const frame = () => {
+			if (isCancelled) return
+			
 			confetti({
 				particleCount: 3,
 				angle: 60,
@@ -58,8 +62,8 @@ export default function WelcomePage() {
 				colors: brandColors,
 			})
 
-			if (Date.now() < end) {
-				requestAnimationFrame(frame)
+			if (Date.now() < end && !isCancelled) {
+				animationFrameId = requestAnimationFrame(frame)
 			}
 		}
 
@@ -72,6 +76,14 @@ export default function WelcomePage() {
 			origin: { y: 0.6 },
 			colors: brandColors,
 		})
+		
+		// Cleanup on unmount
+		return () => {
+			isCancelled = true
+			if (animationFrameId) {
+				cancelAnimationFrame(animationFrameId)
+			}
+		}
 	}, [])
 
 	// Show loading while checking auth

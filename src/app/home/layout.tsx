@@ -15,7 +15,7 @@ import { useCart } from '@/hooks/use-cart'
 import { useGetMe } from '@/hooks/use-get-me'
 import { useUnreadCount } from '@/hooks/use-messaging'
 import { useWishlistCount } from '@/hooks/use-wishlist'
-import { RoleEnum } from '@/lib/enums'
+import { RoleEnum, isSeller } from '@/lib/enums'
 import {
 	BellIcon,
 	Flag,
@@ -131,7 +131,8 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 				]
 			: []),
 		// POKE #16: Use roleUser (fresh data when available) to prevent stale role flickering
-		...(roleUser?.accountType === 'CASUAL_SELLER' || roleUser?.accountType === 'PRO_SELLER'
+		// FIX: Accept both "SELLER" (backend) and "CASUAL_SELLER" (legacy frontend) values
+		...(isSeller(roleUser?.accountType)
 			? [
 					{
 						name: 'Seller',

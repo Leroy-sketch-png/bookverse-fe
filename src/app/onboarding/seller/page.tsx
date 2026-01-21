@@ -9,6 +9,7 @@ import routes from '@/configs/routes'
 import SellerOnboardingForm from './components/SellerOnboardingForm'
 import { AuthRequiredModal } from '@/components/modals/AuthRequiredModal'
 import { Store } from 'lucide-react'
+import { isSeller } from '@/lib/enums'
 
 export default function SellerOnboardingPage() {
 	const { setUser } = useUserStore()
@@ -35,7 +36,7 @@ export default function SellerOnboardingPage() {
 	// Already a seller? Redirect to seller dashboard
 	useEffect(() => {
 		if (hasHydrated && isLoggedIn && !isLoading && freshUserData && 
-			(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER')) {
+			isSeller(user?.accountType)) {
 			router.replace(routes.seller.dashboard)
 		}
 	}, [hasHydrated, isLoggedIn, isLoading, freshUserData, user, router])
@@ -66,7 +67,7 @@ export default function SellerOnboardingPage() {
 	}
 
 	// Already a seller - show loading while redirecting
-	if (user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER') {
+	if (isSeller(user?.accountType)) {
 		return <Loading />
 	}
 

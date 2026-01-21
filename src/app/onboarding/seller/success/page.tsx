@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, useRef } from 'react'
 import Link from 'next/link'
 import { 
 	CheckCircle2, 
@@ -21,6 +21,8 @@ export default function SellerRegistrationSuccess() {
 	const [showContent, setShowContent] = useState(false)
 	const { hasHydrated, isLoggedIn } = useAuthStore()
 	const { setUser } = useUserStore()
+	const animationFrameRef = useRef<number | null>(null)
+	const contentTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 	
 	// POKE #18 FIX: Refresh user data to update accountType from BUYER → CASUAL_SELLER
 	// Without this, clicking "List Your First Book" would redirect back to onboarding
@@ -36,8 +38,11 @@ export default function SellerRegistrationSuccess() {
 		// Trigger confetti celebration
 		const duration = 3000
 		const end = Date.now() + duration
+		let isCancelled = false
 
 		const runConfetti = () => {
+			if (isCancelled) return
+			
 			confetti({
 				particleCount: 3,
 				angle: 60,
@@ -53,15 +58,26 @@ export default function SellerRegistrationSuccess() {
 				colors: ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b']
 			})
 
-			if (Date.now() < end) {
-				requestAnimationFrame(runConfetti)
+			if (Date.now() < end && !isCancelled) {
+				animationFrameRef.current = requestAnimationFrame(runConfetti)
 			}
 		}
 
 		runConfetti()
 
 		// Animate in content
-		setTimeout(() => setShowContent(true), 300)
+		contentTimeoutRef.current = setTimeout(() => setShowContent(true), 300)
+		
+		// Cleanup on unmount
+		return () => {
+			isCancelled = true
+			if (animationFrameRef.current) {
+				cancelAnimationFrame(animationFrameRef.current)
+			}
+			if (contentTimeoutRef.current) {
+				clearTimeout(contentTimeoutRef.current)
+			}
+		}
 	}, [])
 
 	// Generate stable sparkle positions once (not on every render)

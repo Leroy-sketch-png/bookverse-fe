@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, FormEvent, useEffect } from 'react'
+import { useState, FormEvent, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import {
 	Dialog,
@@ -43,6 +43,16 @@ export function ContactSellerModal({
 	const { isLoggedIn } = useAuthStore()
 	const [message, setMessage] = useState('')
 	const createConversation = useCreateConversation()
+	const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+	// Cleanup timeout on unmount
+	useEffect(() => {
+		return () => {
+			if (closeTimeoutRef.current) {
+				clearTimeout(closeTimeoutRef.current)
+			}
+		}
+	}, [])
 
 	// Pre-fill message with listing context
 	useEffect(() => {
@@ -104,7 +114,10 @@ export function ContactSellerModal({
 	const handleClose = () => {
 		onOpenChange(false)
 		// Reset form after closing animation
-		setTimeout(() => {
+		if (closeTimeoutRef.current) {
+			clearTimeout(closeTimeoutRef.current)
+		}
+		closeTimeoutRef.current = setTimeout(() => {
 			setMessage('')
 		}, 200)
 	}

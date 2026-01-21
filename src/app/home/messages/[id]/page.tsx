@@ -292,6 +292,7 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 						onClick={handleSend}
 						disabled={!messageText.trim() || sendMessageMutation.isPending}
 						size="icon"
+						aria-label="Send message"
 					>
 						{sendMessageMutation.isPending ? (
 							<Loader2 className="h-4 w-4 animate-spin" />
@@ -319,7 +320,7 @@ function ConversationHeader({ conversation, onBack }: ConversationHeaderProps) {
 
 	return (
 		<div className="flex items-center gap-3 border-b bg-background px-4 py-3">
-			<Button variant="ghost" size="icon" onClick={onBack}>
+			<Button variant="ghost" size="icon" onClick={onBack} aria-label="Go back to inbox">
 				<ArrowLeft className="h-5 w-5" />
 			</Button>
 
