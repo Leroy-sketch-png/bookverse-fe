@@ -70,9 +70,9 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 		conversationId: isValidId ? conversationId : undefined,
 		onMessage: () => {
 			// Message will be added via query invalidation
-			// Scroll to bottom on new message
+			// Scroll to bottom on new message - use block: 'end' to scroll within container
 			setTimeout(() => {
-				messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+				messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
 			}, 100)
 		},
 		onTyping: (indicator) => {
@@ -103,9 +103,9 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 		}
 	}, [conversation, conversationId, markAsReadMutate])
 
-	// Scroll to bottom on new messages
+	// Scroll to bottom on new messages - use block: 'end' to scroll within container
 	useEffect(() => {
-		messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+		messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
 	}, [conversation?.messages])
 
 	// Focus input on mount
@@ -242,9 +242,9 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 				</div>
 			)}
 
-			{/* Messages */}
-			<div className="flex-1 overflow-y-auto p-4">
-				<div className="mx-auto max-w-3xl space-y-4">
+			{/* Messages - flex col-reverse makes messages stack from bottom like Messenger */}
+			<div className="flex-1 overflow-y-auto p-4 flex flex-col">
+				<div className="mx-auto max-w-3xl space-y-4 mt-auto">
 					{conversation.messages.map((message, index) => (
 						<MessageBubble
 							key={message.id}
@@ -415,7 +415,7 @@ function MessageBubble({ message, showAvatar }: MessageBubbleProps) {
 			)}
 
 			{/* Message */}
-			<div className={`max-w-[70%] ${isFromMe ? 'items-end' : 'items-start'}`}>
+			<div className={`flex flex-col max-w-[70%] ${isFromMe ? 'items-end' : 'items-start'}`}>
 				{/* Shared listing */}
 				{message.sharedListing && (
 					<Link
