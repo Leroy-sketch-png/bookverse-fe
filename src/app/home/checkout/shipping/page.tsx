@@ -181,6 +181,7 @@ export default function ShippingPage() {
 			},
 			{
 				onSuccess: (updatedSession) => {
+					toast.success('Address saved!')
 					setShowNewAddressForm(false)
 					if (updatedSession.selectedAddressId) {
 						setSelectedAddressId(updatedSession.selectedAddressId)
@@ -338,10 +339,17 @@ export default function ShippingPage() {
 												type='tel'
 												autoComplete='tel'
 												value={newAddress.phoneNumber}
-												onChange={(e) => setNewAddress({ ...newAddress, phoneNumber: e.target.value })}
+												onChange={(e) => {
+													// Only allow digits, max 10 chars
+													const cleaned = e.target.value.replace(/\D/g, '').slice(0, 10)
+													setNewAddress({ ...newAddress, phoneNumber: cleaned })
+												}}
 												placeholder='0901234567'
 												className='w-full px-3 py-2 border border-stone rounded-lg focus:ring-2 focus:ring-burgundy focus:border-burgundy text-sm'
 											/>
+											<p className='text-xs text-stone mt-1'>
+												10 digits, e.g., 0901234567 (no +84 prefix)
+											</p>
 										</div>
 									</div>
 
@@ -402,8 +410,9 @@ export default function ShippingPage() {
 										</div>
 									</div>
 
-									{addresses && addresses.length > 0 && (
-										<div className='flex gap-3'>
+									{/* Save/Cancel buttons - always show Save for new address */}
+									<div className='flex gap-3 pt-2'>
+										{addresses && addresses.length > 0 && (
 											<button
 												type='button'
 												onClick={() => setShowNewAddressForm(false)}
@@ -411,16 +420,16 @@ export default function ShippingPage() {
 											>
 												Cancel
 											</button>
-											<button
-												type='button'
-												onClick={handleAddNewAddress}
-													disabled={!newAddress.fullName || !newAddress.phoneNumber || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
-												className='px-4 py-2 bg-burgundy text-white rounded-lg hover:bg-burgundy/90 transition-colors text-sm disabled:opacity-50'
-											>
-												{updateCheckout.isPending ? 'Saving...' : 'Save Address'}
-											</button>
-										</div>
-									)}
+										)}
+										<button
+											type='button'
+											onClick={handleAddNewAddress}
+											disabled={!newAddress.fullName || !newAddress.phoneNumber || newAddress.phoneNumber.length !== 10 || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
+											className='px-4 py-2 bg-burgundy text-white rounded-lg hover:bg-burgundy/90 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed'
+										>
+											{updateCheckout.isPending ? 'Saving...' : 'Save Address'}
+										</button>
+									</div>
 								</div>
 							)}
 						</div>

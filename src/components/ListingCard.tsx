@@ -7,7 +7,7 @@ import React, { useState } from 'react'
 import { Listing } from '@/lib/@types'
 import { Badge } from '@/components/ui/badge'
 import { cn, formatCurrency } from '@/lib/utils'
-import { getListingCover, DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
+import { DEFAULT_BOOK_COVER } from '@/lib/image-fallbacks'
 
 interface ListingCardProps {
 	listing: Listing
@@ -26,11 +26,21 @@ interface ListingCardProps {
  */
 const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 	const [imgError, setImgError] = useState(false)
+	const [showSellerPhoto, setShowSellerPhoto] = useState(false)
 
-	// Use centralized image fallback logic
-	const coverImage = imgError
+	// Check if seller has uploaded their own photos
+	const hasSellerPhotos = listing.photos && listing.photos.length > 0 && listing.photos[0]
+	const metaCover = listing.book?.coverImage
+	
+	// Determine which image to show:
+	// - Default: Book meta cover (polished, from Open Library/Google)
+	// - On hover: Seller's photo (authentic, shows actual condition)
+	// - Fallback chain if either is missing
+	const displayImage = imgError
 		? DEFAULT_BOOK_COVER
-		: getListingCover(listing.photos, listing.book?.coverImage, listing.book?.title)
+		: showSellerPhoto && hasSellerPhotos
+			? listing.photos![0]
+			: metaCover || (hasSellerPhotos ? listing.photos![0] : DEFAULT_BOOK_COVER)
 
 	// Discount detection: originalPrice exists and is higher than current price
 	const hasDiscount = listing.originalPrice && listing.originalPrice > (listing.finalPrice ?? listing.price)
@@ -60,15 +70,27 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing, className }) => {
 			)}
 		>
 			{/* Cover - 2:3 aspect ratio for book covers */}
-			<div className='relative aspect-[2/3] rounded-t overflow-hidden bg-linen'>
+			{/* Hover to reveal seller's actual photo (if available) */}
+			<div 
+				className='relative aspect-[2/3] rounded-t overflow-hidden bg-linen'
+				onMouseEnter={() => hasSellerPhotos && setShowSellerPhoto(true)}
+				onMouseLeave={() => setShowSellerPhoto(false)}
+			>
 				<Image
-					src={coverImage}
+					src={displayImage}
 					alt={listing.book?.title || 'Book'}
 					fill
 					sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
-					className='object-contain transition-transform duration-300 hover:scale-105'
+					className='object-contain transition-all duration-300 hover:scale-105'
 					onError={() => setImgError(true)}
 				/>
+
+				{/* Indicator: seller photos available */}
+				{hasSellerPhotos && metaCover && !showSellerPhoto && (
+					<span className='absolute bottom-2 left-2 z-10 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm'>
+						📷 Hover for seller photo
+					</span>
+				)}
 
 				{/* Discount Badge - top right with savings amount */}
 				{hasDiscount && (
