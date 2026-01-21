@@ -342,6 +342,7 @@ const SetupProfileForm = () => {
 						<LoadingButton text='Please wait...' className='w-full mt-8' />
 					) : (
 						<Button
+							type='submit'
 							className='w-full mt-8 cursor-pointer 
 							bg-gold hover:bg-gold/90 text-charcoal'
 							size='lg'

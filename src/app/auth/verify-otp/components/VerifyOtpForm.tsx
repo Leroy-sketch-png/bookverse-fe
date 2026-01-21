@@ -165,6 +165,7 @@ const VerifyOtpForm = () => {
 						/>
 					) : (
 						<Button
+							type='submit'
 							className='md:w-[80%] w-full cursor-pointer 
                         bg-gold hover:bg-gold/90 text-charcoal'
 							size='lg'
