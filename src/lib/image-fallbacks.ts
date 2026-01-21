@@ -29,18 +29,25 @@ export const getBookCoverFallback = (title?: string | null): string => {
 
 /**
  * Get the best available cover image for a listing
- * Checks photos array first, then book cover, then fallback
+ * Priority: Book meta cover (authoritative) > Seller photos > Placeholder
+ * 
+ * Rationale: Meta covers from Open Library/Google are polished and consistent.
+ * Seller photos vary wildly in quality and can hurt browse experience.
+ * Individual components (like ListingCard) can implement hover-to-reveal
+ * to show seller photos on demand.
  */
 export const getListingCover = (
 	photos?: string[] | null,
 	bookCoverImage?: string | null,
 	bookTitle?: string | null
 ): string => {
-	if (photos && photos.length > 0 && photos[0]) {
-		return photos[0]
-	}
+	// Prioritize authoritative book cover (Open Library, Google Books)
 	if (bookCoverImage) {
 		return bookCoverImage
+	}
+	// Fallback to seller photos if no meta cover
+	if (photos && photos.length > 0 && photos[0]) {
+		return photos[0]
 	}
 	return getBookCoverFallback(bookTitle)
 }
