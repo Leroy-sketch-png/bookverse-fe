@@ -36,6 +36,7 @@ import { useGetMe } from '@/hooks/use-get-me'
 import { Promotion } from '@/lib/@types'
 import { formatCurrency } from '@/lib/utils'
 import Loading from '@/components/ui/loading'
+import { isProSeller } from '@/lib/enums'
 
 type DeleteConfirmation = { id: number; name: string } | null
 
@@ -63,7 +64,8 @@ const PromotionsPage = () => {
 		: promotionsResult?.data || []
 
 	// Check if user is PRO seller
-	const isPro = user?.accountType === 'PRO_SELLER'
+	// FIX: Use helper for consistent account type checking
+	const isPro = isProSeller(user?.accountType)
 	
 	// Show loading while fetching user data
 	if (!hasHydrated || userLoading) return <Loading />

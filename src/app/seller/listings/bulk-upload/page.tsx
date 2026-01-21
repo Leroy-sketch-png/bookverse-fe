@@ -11,6 +11,7 @@ import { Crown, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import ProBadge from '@/components/ProBadge'
 import { Button } from '@/components/ui/button'
+import { isSeller as checkIsSeller, isProSeller } from '@/lib/enums'
 
 export default function BulkUploadPage() {
 	const { setUser } = useUserStore()
@@ -26,9 +27,9 @@ export default function BulkUploadPage() {
 	
 	const user = freshUserData?.result
 
-	const isPro = user?.accountType === 'PRO_SELLER'
-	const isSeller =
-		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+	// FIX: Use helpers to handle backend SELLER vs frontend CASUAL_SELLER mismatch
+	const isPro = isProSeller(user?.accountType)
+	const isSeller = checkIsSeller(user?.accountType)
 
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -40,6 +40,16 @@ interface SellerProfileClientProps {
 const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 	const [activeTab, setActiveTab] = useState<'listings' | 'reviews'>('listings')
 	const [copied, setCopied] = useState(false)
+	const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+	// Cleanup timeout on unmount
+	useEffect(() => {
+		return () => {
+			if (copyTimeoutRef.current) {
+				clearTimeout(copyTimeoutRef.current)
+			}
+		}
+	}, [])
 
 	const { data: profileData, isLoading: isProfileLoading } =
 		useGetSellerProfile(sellerId)
@@ -84,7 +94,10 @@ const SellerProfileClient = ({ sellerId }: SellerProfileClientProps) => {
 			await navigator.clipboard.writeText(shareUrl)
 			setCopied(true)
 			toast.success('Link copied to clipboard!')
-			setTimeout(() => setCopied(false), 2000)
+			if (copyTimeoutRef.current) {
+				clearTimeout(copyTimeoutRef.current)
+			}
+			copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000)
 		} catch {
 			toast.error('Failed to copy link')
 		}

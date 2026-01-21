@@ -368,6 +368,7 @@ export default function AddressTab() {
 											variant='ghost'
 											className='h-8 w-8'
 											onClick={() => handleOpenEditDialog(address)}
+											aria-label='Edit address'
 										>
 											<Pencil className='w-4 h-4' />
 										</Button>
@@ -377,6 +378,7 @@ export default function AddressTab() {
 													size='icon'
 													variant='ghost'
 													className='h-8 w-8 text-destructive hover:text-destructive'
+													aria-label='Delete address'
 												>
 													<Trash2 className='w-4 h-4' />
 												</Button>

@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/sheet'
 import { ShoppingCartIcon, BellIcon } from 'lucide-react'
 import { useUserStore } from '@/store'
-import { RoleEnum } from '@/lib/enums'
+import { RoleEnum, isSeller } from '@/lib/enums'
 
 export function MobileAuthenticatedNavbar() {
 	const pathname = usePathname()
@@ -42,7 +42,8 @@ export function MobileAuthenticatedNavbar() {
 		},
 		{ name: 'Search', icon: SearchIcon, href: '/home/dashboard/search' },
 		{ name: 'Wishlist', icon: HeartIcon, href: '/home/my-account?tab=wishlist' },
-		...(user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+		// FIX: Use isSeller() to handle backend/frontend enum mismatch
+		...(isSeller(user?.accountType)
 			? [
 					{
 						name: 'Seller',

@@ -9,6 +9,7 @@ import routes from '@/configs/routes'
 import ProSellerUpgradeCard from './components/ProSellerUpgradeCard'
 import { Crown } from 'lucide-react'
 import { toast } from 'react-toastify'
+import { isCasualSeller } from '@/lib/enums'
 
 export default function UpgradeToProPage() {
 	const { setUser } = useUserStore()
@@ -23,7 +24,8 @@ export default function UpgradeToProPage() {
 	}, [freshUserData, setUser])
 	
 	const user = freshUserData?.result
-	const isCasualSeller = user?.accountType === 'CASUAL_SELLER'
+	// FIX: Use helper to handle backend SELLER vs frontend CASUAL_SELLER mismatch
+	const isUserCasualSeller = isCasualSeller(user?.accountType)
 
 	// Redirect unauthenticated users to login
 	useEffect(() => {
@@ -35,6 +37,7 @@ export default function UpgradeToProPage() {
 	// Redirect buyers to become-seller, PRO sellers to their dashboard
 	useEffect(() => {
 		if (hasHydrated && isLoggedIn && !isLoading && freshUserData) {
+			// FIX: Only BUYER should go to onboarding (SELLER is valid casual seller)
 			if (user?.accountType === 'BUYER') {
 				toast.info('Become a seller first to upgrade to PRO')
 				router.replace(routes.seller.onboarding)
@@ -46,7 +49,7 @@ export default function UpgradeToProPage() {
 	}, [hasHydrated, isLoggedIn, isLoading, freshUserData, user, router])
 
 	// Show loading during hydration, fetch, or redirect
-	if (!hasHydrated || !isLoggedIn || isLoading || !isCasualSeller) return <Loading />
+	if (!hasHydrated || !isLoggedIn || isLoading || !isUserCasualSeller) return <Loading />
 
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-orange-500 to-orange-600 py-8 px-4 sm:px-6 lg:px-8'>

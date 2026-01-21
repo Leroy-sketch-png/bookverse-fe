@@ -17,7 +17,7 @@ import routes from '@/configs/routes'
 import { useAuthStore, useUserStore } from '@/store'
 import { useUnreadCount } from '@/hooks/use-messaging'
 import { useCart } from '@/hooks/use-cart'
-import { RoleEnum } from '@/lib/enums'
+import { RoleEnum, isSeller } from '@/lib/enums'
 import { designTokens } from '@/lib/design-tokens'
 import { Menu, Home, Search, Heart, ShoppingCart, Package, Store, Flag, Shield, MessageSquare } from 'lucide-react'
 import Link from 'next/link'
@@ -46,7 +46,8 @@ export function MobileNav() {
 		{ title: 'My Orders', href: '/home/my-account?tab=orders', icon: Package },
 	]
 
-	const sellerTabs = user?.accountType !== 'BUYER' ? [
+	// FIX: Use isSeller() helper to handle backend/frontend enum mismatch
+	const sellerTabs = isSeller(user?.accountType) ? [
 		{ title: 'Seller Dashboard', href: routes.seller.dashboard, icon: Store },
 	] : []
 

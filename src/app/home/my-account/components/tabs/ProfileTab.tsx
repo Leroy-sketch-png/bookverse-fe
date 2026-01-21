@@ -12,6 +12,7 @@ import { useUpdateProfile, useUpdateAvatar } from '@/hooks/use-setup-profile'
 import { useState, useEffect, useRef } from 'react'
 import { toast } from 'react-toastify'
 import Link from 'next/link'
+import { isSeller, isProSeller } from '@/lib/enums'
 
 const ProfileTab = () => {
 	const { data: profileData, isLoading } = useGetMe(true)
@@ -393,7 +394,7 @@ const ProfileTab = () => {
 			)}
 
 			{/* Already a Seller - Show dashboard link */}
-			{(userData?.accountType === 'CASUAL_SELLER' || userData?.accountType === 'PRO_SELLER') && (
+			{isSeller(userData?.accountType) && (
 				<Card className="border border-success/30 bg-gradient-to-br from-success/5 to-forest/5 shadow-sm">
 					<CardContent className="p-4 md:p-6">
 						<div className="flex items-center justify-between gap-4">
@@ -403,7 +404,7 @@ const ProfileTab = () => {
 								</div>
 								<div>
 									<p className="font-semibold text-neutral-800">
-										{userData?.accountType === 'PRO_SELLER' ? 'PRO Seller' : 'Seller Account'}
+										{isProSeller(userData?.accountType) ? 'PRO Seller' : 'Seller Account'}
 									</p>
 									<p className="text-sm text-neutral-600">Manage your listings and orders</p>
 								</div>

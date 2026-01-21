@@ -39,6 +39,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 					disabled={page === 1}
 					onClick={() => onChange(page - 1)}
 					className='rounded-full'
+					aria-label='Go to previous page'
 				>
 					<ChevronLeft className='w-4 h-4' />
 				</Button>
@@ -56,6 +57,8 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 							<Button
 								size='sm'
 								onClick={() => onChange(p)}
+								aria-label={`Go to page ${p}`}
+								aria-current={p === page ? 'page' : undefined}
 								className={clsx(
 									'min-w-9 rounded-full transition',
 									p === page
@@ -76,6 +79,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
 					disabled={page === totalPages}
 					onClick={() => onChange(page + 1)}
 					className='rounded-full'
+					aria-label='Go to next page'
 				>
 					<ChevronRight className='w-4 h-4' />
 				</Button>

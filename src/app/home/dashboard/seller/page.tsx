@@ -8,6 +8,7 @@ import { useGetMe } from '@/hooks/use-get-me'
 import SellerAnalyticsClient from './components/SellerAnalyticsClient'
 import Loading from '@/components/ui/loading'
 import routes from '@/configs/routes'
+import { isSeller as checkIsSeller } from '@/lib/enums'
 
 /**
  * Seller Dashboard Page
@@ -35,8 +36,8 @@ function SellerDashboardContent() {
 	
 	const user = freshUserData?.result
 
-	const isSeller =
-		user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+	// FIX: Use helper to handle backend SELLER vs frontend CASUAL_SELLER mismatch
+	const isSeller = checkIsSeller(user?.accountType)
 
 	useEffect(() => {
 		if (hasHydrated && !isLoggedIn) {

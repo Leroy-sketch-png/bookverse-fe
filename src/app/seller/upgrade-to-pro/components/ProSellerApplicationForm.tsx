@@ -257,6 +257,8 @@ export default function ProSellerApplicationForm() {
 									<FormControl>
 										<Input
 											type='number'
+											min={0}
+											max={100}
 											placeholder='0'
 											{...field}
 											onChange={e => {
@@ -282,6 +284,8 @@ export default function ProSellerApplicationForm() {
 									<FormControl>
 										<Input
 											type='number'
+											min={0}
+											max={100000}
 											placeholder='0'
 											{...field}
 											onChange={e => {
@@ -348,6 +352,7 @@ export default function ProSellerApplicationForm() {
 										type='button'
 										onClick={() => removeDocument(index)}
 										className='text-red-600 hover:text-red-700 ml-2'
+										aria-label={`Remove document ${doc.name}`}
 									>
 										<X className='h-4 w-4' />
 									</button>

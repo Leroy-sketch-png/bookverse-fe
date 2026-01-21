@@ -9,6 +9,7 @@ import routes from '@/configs/routes'
 import EditBookListingForm from './components/EditBookListingForm'
 import { toast } from 'react-toastify'
 import { Edit3 } from 'lucide-react'
+import { isSeller as checkIsSeller } from '@/lib/enums'
 
 export default function EditListingPage({
 	params,
@@ -28,7 +29,8 @@ export default function EditListingPage({
 	}, [freshUserData, setUser])
 	
 	const user = freshUserData?.result
-	const isSeller = user?.accountType === 'CASUAL_SELLER' || user?.accountType === 'PRO_SELLER'
+	// FIX: Use helper to handle backend SELLER vs frontend CASUAL_SELLER mismatch
+	const isSeller = checkIsSeller(user?.accountType)
 
 	// Redirect unauthenticated users to login
 	useEffect(() => {

@@ -344,6 +344,7 @@ export default function EditBookListingForm({
 										type='button'
 										onClick={() => removeImage(image.id)}
 										className='absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity'
+										aria-label='Remove image'
 									>
 										<X className='h-4 w-4' />
 									</button>
@@ -434,6 +435,8 @@ export default function EditBookListingForm({
 									<FormControl>
 										<Input
 											type='number'
+											min={1000}
+											max={new Date().getFullYear() + 1}
 											placeholder='Enter year'
 											{...field}
 											onChange={e =>
@@ -534,6 +537,8 @@ export default function EditBookListingForm({
 											</span>
 											<Input
 												type='number'
+												min={1000}
+												max={50000000}
 												step='1000'
 												placeholder='150000'
 												className='pl-7'
@@ -562,6 +567,8 @@ export default function EditBookListingForm({
 											</span>
 											<Input
 												type='number'
+												min={0}
+												max={50000000}
 												step='1000'
 												placeholder='200000'
 												className='pl-7'
@@ -599,6 +606,8 @@ export default function EditBookListingForm({
 									<FormControl>
 										<Input
 											type='number'
+											min={0}
+											max={1000}
 											placeholder='Enter quantity'
 											{...field}
 											onChange={e =>

@@ -308,6 +308,7 @@ export default function AddBookListingForm() {
 											type='button'
 											onClick={() => removeImage(index)}
 											className='absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full opacity-0 group-hover:opacity-100 transition-opacity'
+											aria-label={`Remove image ${index + 1}`}
 										>
 											<X className='h-4 w-4' />
 										</button>
@@ -449,6 +450,8 @@ export default function AddBookListingForm() {
 									<FormControl>
 										<Input
 											type='number'
+											min={1800}
+											max={new Date().getFullYear()}
 											placeholder='e.g., 1960'
 											{...field}
 											onChange={e =>
@@ -573,6 +576,8 @@ export default function AddBookListingForm() {
 											</span>
 											<Input
 												type='number'
+												min={1000}
+												max={50000000}
 												step='1000'
 												placeholder='150000'
 												{...field}
@@ -615,6 +620,8 @@ export default function AddBookListingForm() {
 											</span>
 											<Input
 												type='number'
+												min={0}
+												max={50000000}
 												step='1000'
 												placeholder='200000'
 												{...field}
@@ -652,6 +659,8 @@ export default function AddBookListingForm() {
 									<FormControl>
 										<Input
 											type='number'
+											min={1}
+											max={1000}
 											placeholder='1'
 											{...field}
 											onChange={e =>
