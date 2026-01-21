@@ -202,9 +202,10 @@ const CartPage = () => {
 																			getDisplayQuantity(item) - 1
 																		)
 																	}
-																	disabled={updateCartItem.isPending}
-																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																	disabled={updateCartItem.isPending || getDisplayQuantity(item) <= 1}
+																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 																	aria-label='Decrease quantity'
+																	title={getDisplayQuantity(item) <= 1 ? 'Minimum quantity is 1' : undefined}
 																>
 																	<MinusIcon className="w-3 h-3" />
 																</button>
@@ -219,9 +220,10 @@ const CartPage = () => {
 																			getDisplayQuantity(item) + 1
 																		)
 																	}
-																	disabled={updateCartItem.isPending}
-																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																	disabled={updateCartItem.isPending || getDisplayQuantity(item) >= item.listing.quantity}
+																	className="w-7 h-7 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 																	aria-label='Increase quantity'
+																	title={getDisplayQuantity(item) >= item.listing.quantity ? `Only ${item.listing.quantity} available` : undefined}
 																>
 																	<PlusIcon className="w-3 h-3" />
 																</button>
@@ -250,9 +252,10 @@ const CartPage = () => {
 																		getDisplayQuantity(item) - 1
 																	)
 																}
-																disabled={updateCartItem.isPending}
-																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																disabled={updateCartItem.isPending || getDisplayQuantity(item) <= 1}
+																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 																aria-label='Decrease quantity'
+																title={getDisplayQuantity(item) <= 1 ? 'Minimum quantity is 1' : undefined}
 															>
 																<MinusIcon className="w-4 h-4" />
 															</button>
@@ -267,9 +270,10 @@ const CartPage = () => {
 																		getDisplayQuantity(item) + 1
 																	)
 																}
-																disabled={updateCartItem.isPending}
-																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50"
+																disabled={updateCartItem.isPending || getDisplayQuantity(item) >= item.listing.quantity}
+																className="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-parchment transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 																aria-label='Increase quantity'
+																title={getDisplayQuantity(item) >= item.listing.quantity ? `Only ${item.listing.quantity} available` : undefined}
 															>
 																<PlusIcon className="w-4 h-4" />
 															</button>

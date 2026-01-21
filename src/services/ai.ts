@@ -31,7 +31,8 @@ export async function getRecommendations(
 	const { data } = await aiApi.get<RecommendationsResponse>(
 		`${apiEndpoints.ai.recommendations}?${params.toString()}`
 	)
-	return data.result
+	// TanStack Query requires non-undefined returns - use empty array as fallback
+	return data.result ?? []
 }
 
 /**
@@ -42,7 +43,8 @@ export async function parseSearchQuery(query: string): Promise<SearchFilters> {
 		apiEndpoints.ai.searchParse,
 		{ params: { query } }
 	)
-	return data.result
+	// TanStack Query requires non-undefined returns - use empty object as fallback
+	return data.result ?? { keywords: query }
 }
 
 /**
@@ -52,5 +54,6 @@ export async function getReviewSummary(bookId: number): Promise<ReviewSummary | 
 	const { data } = await aiApi.get<ReviewSummaryResponse>(
 		apiEndpoints.ai.reviewSummary(bookId)
 	)
-	return data.result
+	// TanStack Query requires non-undefined returns - use null as fallback
+	return data.result ?? null
 }
