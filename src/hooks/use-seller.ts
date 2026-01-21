@@ -45,10 +45,15 @@ import { useAuthStore } from '@/store/authStore'
 
 export function useRegisterSeller() {
 	const router = useRouter()
+	const queryClient = useQueryClient()
 
 	return useMutation({
 		mutationFn: registerAsSeller,
 		onSuccess: () => {
+			// Invalidate the /me query so all components see updated accountType
+			// This prevents stale "BUYER" state from persisting after registration
+			queryClient.invalidateQueries({ queryKey: queryKeys.me })
+			
 			// Redirect to celebration page instead of plain toast
 			router.push('/onboarding/seller/success')
 		},
