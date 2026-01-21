@@ -1,21 +1,21 @@
-import { Libre_Baskerville, Source_Sans_3 } from 'next/font/google'
+import { Merriweather, Inter } from 'next/font/google'
 
 /**
  * Bookverse Typography System
- * 
+ *
  * Philosophy: Literary Precision
- * - Serif (Libre Baskerville): Headings, display text, literary emphasis
- * - Sans (Source Sans 3): Body text, UI elements, functional copy
+ * - Serif (Merriweather): Headings, literary content
+ * - Sans (Inter): Body text, UI elements
  */
 
-const serif = Libre_Baskerville({
-	subsets: ['latin'],
-	weight: ['400', '700'],
+const serif = Merriweather({
+	subsets: ['latin', 'vietnamese'],
+	weight: ['300', '400', '700', '900'],
 	display: 'swap',
 	variable: '--font-serif',
 })
 
-const sans = Source_Sans_3({
+const sans = Inter({
 	subsets: ['latin', 'vietnamese'],
 	weight: ['300', '400', '500', '600', '700'],
 	display: 'swap',

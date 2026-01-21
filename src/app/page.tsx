@@ -66,13 +66,19 @@ const LandingPage = () => {
 
 							<span
 								className='block min-h-[1.2em]
-		bg-gradient-to-r from-burgundy to-burgundy/70
-		bg-clip-text text-transparent'
+  bg-gradient-to-r from-burgundy to-burgundy/70
+  bg-clip-text text-transparent
+'
 							>
 								<Typewriter
-									words={['Book Marketplace', 'Reading Journey', 'Literary Haven']}
-									loop={true}
+									words={[
+										'Book Marketplace',
+										'Reading Journey',
+										'Literary Haven',
+									]}
+									loop
 									cursor
+									cursorColor='#7a1f2b'
 									cursorStyle='|'
 									typeSpeed={80}
 									deleteSpeed={40}
@@ -84,9 +90,9 @@ const LandingPage = () => {
 
 					<div className='space-y-4'>
 						<p className='md:text-lg text-base text-walnut leading-relaxed'>
-							BookVerse is a marketplace for book lovers — buy and sell
-							new and pre-loved books with confidence. Discover your next
-							great read from trusted sellers in our community.
+							BookVerse is a marketplace for book lovers — buy and sell new and
+							pre-loved books with confidence. Discover your next great read
+							from trusted sellers in our community.
 						</p>
 
 						<div className='w-20 h-0.5 bg-burgundy my-6 mx-auto md:mx-0 rounded-full' />
@@ -109,10 +115,10 @@ const LandingPage = () => {
 									<span className='text-burgundy text-lg'>🛡️</span>
 								</div>
 								<div>
-									<div className='font-semibold text-charcoal'>Trusted Sellers</div>
-									<div className='text-sm text-stone'>
-										Verified reviews
+									<div className='font-semibold text-charcoal'>
+										Trusted Sellers
 									</div>
+									<div className='text-sm text-stone'>Verified reviews</div>
 								</div>
 							</div>
 						</div>

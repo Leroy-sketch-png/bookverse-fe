@@ -45,14 +45,7 @@ export default function WishlistTab() {
 	}
 
 	const handleAddToCart = (listingId: number) => {
-		addToCart(
-			{ listingId, quantity: 1 },
-			{
-				onSuccess: () => {
-					toast.success('Added to cart!')
-				},
-			}
-		)
+		addToCart({ listingId, quantity: 1 })
 	}
 
 	if (isLoading) {
