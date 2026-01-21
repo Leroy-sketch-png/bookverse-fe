@@ -84,6 +84,11 @@ export function useUpdateCheckout(sessionId: string) {
 		mutationFn: (updates: UpdateCheckoutRequest) => updateCheckoutSession(sessionId, updates),
 		onSuccess: (session) => {
 			queryClient.setQueryData(queryKeys.checkout.session(sessionId), session)
+			// If a new address was created inline, invalidate addresses cache
+			// so the UI shows the newly added address in the list
+			if (session.selectedAddressId) {
+				queryClient.invalidateQueries({ queryKey: queryKeys.shippingAddresses })
+			}
 		},
 		onError: (error) => handleAxiosError(error),
 	})
