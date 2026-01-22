@@ -1,7 +1,4 @@
-import NotFoundPage from '@/app/not-found'
 import Logo from '@/components/Logo'
-import { decryptPayload } from '@/lib/utils'
-import { headers } from 'next/headers'
 import React from 'react'
 
 export default async function ForgotPasswordLayout({
@@ -9,14 +6,8 @@ export default async function ForgotPasswordLayout({
 }: {
 	children: React.ReactNode
 }) {
-	const headersList = await headers()
-	const fullUrl = headersList.get('x-url') || ''
-	const url = new URL(fullUrl, process.env.NEXT_PUBLIC_APP_URL)
-	const token = url.searchParams.get('token')
-
-	if (!token?.trim() || (token && !decryptPayload(token))) {
-		return <NotFoundPage />
-	}
+	// Token validation moved to page.tsx - layout just provides structure
+	// Token is optional: with token = pre-fill email, without = manual entry
 
 	return (
 		<div className='px-8 py-8 max-md:px-4'>
