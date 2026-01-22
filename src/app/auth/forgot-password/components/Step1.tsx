@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input'
 import Loader from '@/components/ui/loader'
 import routes from '@/configs/routes'
 import { handleAxiosError } from '@/lib/utils'
-import { sendOtp } from '@/services'
+import { requestForgotPasswordOtp } from '@/services'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
@@ -38,7 +38,7 @@ export default function Step1({
 	})
 
 	const { mutate, isPending } = useMutation({
-		mutationFn: sendOtp,
+		mutationFn: (email: string) => requestForgotPasswordOtp(email),
 		onSuccess: () => {
 			toast.success('Please check your email to enter the OTP code.', {
 				position: 'bottom-right',
@@ -51,7 +51,7 @@ export default function Step1({
 	})
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
-		mutate({ email: values.email })
+		mutate(values.email)
 	}
 
 	return (

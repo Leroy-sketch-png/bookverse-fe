@@ -217,9 +217,9 @@ export const authHandlers = [
 		})
 	}),
 
-	// Change Forgotten Password
+	// Reset Password (Forgot Password Step 2 - OTP verification + new password)
 	http.post(
-		`${apiBaseUrl}${apiEndpoints.auth.changePassword}`,
+		`${apiBaseUrl}${apiEndpoints.auth.resetPassword}`,
 		async ({ request }) => {
 			await delay()
 			const body = (await request.json()) as {

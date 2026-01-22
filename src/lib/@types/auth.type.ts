@@ -120,7 +120,8 @@ export interface RefreshTokenResponse {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Password Change (via Forgot Password flow - email + OTP)
+// Password Reset (Forgot Password Flow - Step 2: OTP verification + new password)
+// Used by: POST /auth/change-forgot-password
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface ChangePasswordDto {

@@ -18,9 +18,10 @@ export const apiEndpoints = {
 		google: '/auth/google',
 		verifyOtp: '/auth/verify-otp',
 		sendOtp: '/auth/send-otp',
+		forgotPassword: '/auth/forgot-password',  // Step 1: Request forgot password OTP
+		resetPassword: '/auth/change-forgot-password',  // Step 2: Verify OTP + set new password
 		refreshToken: '/auth/refresh',
 		logOut: '/auth/logout',
-		changePassword: '/auth/change-forgot-password',
 		introspect: '/auth/introspect',
 	},
 	user: {

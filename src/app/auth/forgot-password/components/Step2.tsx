@@ -14,7 +14,7 @@ import { PasswordInput } from '@/components/ui/password-input'
 import patterns from '@/configs/patterns'
 import routes from '@/configs/routes'
 import { handleAxiosError } from '@/lib/utils'
-import { changePassword, sendOtp } from '@/services'
+import { resetPassword, requestForgotPasswordOtp } from '@/services'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { ArrowLeft } from 'lucide-react'
@@ -73,7 +73,7 @@ export default function Step2({
 	const router = useRouter()
 
 	const { mutate, isPending } = useMutation({
-		mutationFn: changePassword,
+		mutationFn: resetPassword,
 		onError: error => handleAxiosError(error),
 		onSuccess: () => {
 			toast.success('Password reset successfully', {
@@ -84,7 +84,7 @@ export default function Step2({
 	})
 
 	const { mutate: resendCode } = useMutation({
-		mutationFn: sendOtp,
+		mutationFn: (email: string) => requestForgotPasswordOtp(email),
 		onSuccess: () => {
 			toast.success('Please check your email to enter the OTP code.', {
 				position: 'bottom-right',
@@ -101,9 +101,7 @@ export default function Step2({
 	}, [startCountdown, stopCountdown])
 
 	function resendOtpCode() {
-		resendCode({
-			email,
-		})
+		resendCode(email)
 		resetCountdown()
 		startCountdown()
 	}

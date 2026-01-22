@@ -34,6 +34,12 @@ export const sendOtp = async (sendOtpDto: SendOtpDto) => {
 	return res.data
 }
 
+// Request OTP for forgot password flow (checks if email exists)
+export const requestForgotPasswordOtp = async (email: string) => {
+	const res = await api.post(apiEndpoints.auth.forgotPassword, { email })
+	return res.data
+}
+
 export const refreshToken = async (refreshTokenDto: RefreshTokenDto) => {
 	const res = await api.post(apiEndpoints.auth.refreshToken, refreshTokenDto)
 	return res.data
@@ -46,10 +52,11 @@ export const logOut = async (token: string) => {
 	return res.data
 }
 
-export const changePassword = async (changePasswordDto: ChangePasswordDto) => {
+// Reset password after forgot password OTP verification (Step 2 of forgot password flow)
+export const resetPassword = async (resetPasswordDto: ChangePasswordDto) => {
 	const res = await api.post(
-		apiEndpoints.auth.changePassword,
-		changePasswordDto,
+		apiEndpoints.auth.resetPassword,
+		resetPasswordDto,
 	)
 	return res.data
 }
