@@ -114,9 +114,12 @@ export function handleAxiosError(error: unknown) {
  */
 export const encryptPayload = (payload: Record<string, any>): string => {
 	try {
-		// Simple base64 encoding - NOT encryption
+		// Simple base64url encoding - NOT encryption
+		// Uses btoa() for browser compatibility (Buffer is Node.js only)
 		const jsonString = JSON.stringify(payload)
-		return Buffer.from(jsonString, 'utf8').toString('base64url')
+		// btoa produces base64, convert to base64url (replace + with -, / with _, remove =)
+		const base64 = btoa(jsonString)
+		return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 	} catch {
 		return ''
 	}
@@ -129,7 +132,11 @@ export const encryptPayload = (payload: Record<string, any>): string => {
 export function decryptPayload(token: string): Record<string, any> | null {
 	try {
 		if (!token || token.trim() === '') return null
-		const jsonString = Buffer.from(token, 'base64url').toString('utf8')
+		// Convert base64url back to base64 (replace - with +, _ with /)
+		const base64 = token.replace(/-/g, '+').replace(/_/g, '/')
+		// Add padding if needed
+		const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4)
+		const jsonString = atob(padded)
 		const parsed = JSON.parse(jsonString)
 		// Basic validation - must be an object
 		if (typeof parsed !== 'object' || parsed === null) return null
