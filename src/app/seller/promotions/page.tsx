@@ -22,6 +22,7 @@ import {
 	Play,
 	Crown,
 	Sparkles,
+	Loader2,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
@@ -29,7 +30,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import {
 	useGetPromotions,
 	useDeletePromotion,
-	useUpdatePromotion,
+	useTogglePromotionStatus,
 } from '@/hooks/use-seller'
 import { useUserStore, useAuthStore } from '@/store'
 import { useGetMe } from '@/hooks/use-get-me'
@@ -55,7 +56,7 @@ const PromotionsPage = () => {
 	
 	const { data: promotionsData, isLoading } = useGetPromotions()
 	const { mutate: deletePromotion, isPending: isDeleting } = useDeletePromotion()
-	const { mutate: updatePromotion } = useUpdatePromotion()
+	const { mutate: toggleStatus, isPending: isToggling } = useTogglePromotionStatus()
 	const [deleteConfirmation, setDeleteConfirmation] = useState<DeleteConfirmation>(null)
 
 	const promotionsResult = promotionsData?.result
@@ -114,8 +115,9 @@ const PromotionsPage = () => {
 		id: number,
 		currentStatus: Promotion['status'],
 	) => {
+		if (isToggling) return // Prevent double-clicks
 		const newStatus = currentStatus === 'PAUSED' ? 'ACTIVE' : 'PAUSED'
-		updatePromotion({ id, data: { status: newStatus } })
+		toggleStatus({ id, status: newStatus })
 	}
 
 	const getStatusBadge = (status: Promotion['status']) => {
@@ -263,9 +265,9 @@ const PromotionsPage = () => {
 									</td>
 									<td className='px-4 py-4'>
 										<span className='font-semibold text-orange-600'>
-											{promotion.type === 'PERCENTAGE'
-												? `${promotion.value}% OFF`
-												: `${formatCurrency(promotion.value)} OFF`}
+											{(promotion.type ?? promotion.discountType ?? 'PERCENTAGE') === 'PERCENTAGE'
+												? `${promotion.value ?? promotion.discountPercentage ?? 0}% OFF`
+												: `${formatCurrency(promotion.value ?? promotion.discountPercentage ?? 0)} OFF`}
 											</span>
 										</td>
 										<td className='px-4 py-4 text-sm hidden md:table-cell'>
@@ -277,7 +279,7 @@ const PromotionsPage = () => {
 											</div>
 										</td>
 										<td className='px-4 py-4 text-sm hidden lg:table-cell'>
-											{promotion.applicableListingIds.length} books
+											{(promotion.applicableListingIds ?? promotion.appliedBooks ?? []).length} books
 										</td>
 										<td className='px-4 py-4'>
 											{getStatusBadge(promotion.status)}
@@ -290,6 +292,7 @@ const PromotionsPage = () => {
 														variant='ghost'
 														size='sm'
 														className='h-8 w-8 p-0'
+														disabled={isToggling}
 														onClick={() =>
 															handleToggleStatus(promotion.id, promotion.status)
 														}
@@ -297,7 +300,9 @@ const PromotionsPage = () => {
 															promotion.status === 'PAUSED' ? 'Resume' : 'Pause'
 														}
 													>
-														{promotion.status === 'PAUSED' ? (
+														{isToggling ? (
+															<Loader2 className='h-4 w-4 animate-spin' />
+														) : promotion.status === 'PAUSED' ? (
 															<Play className='h-4 w-4' />
 														) : (
 															<Pause className='h-4 w-4' />

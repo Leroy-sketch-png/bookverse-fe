@@ -120,8 +120,8 @@ export function useConfirmPayment() {
 		mutationFn: (request: VerifyPaymentRequest) => verifyPayment(request),
 		onSuccess: (result) => {
 			toast.success('Payment confirmed!')
-			// Refetch order to get updated status
-			if (result.orderId) {
+			// Refetch order to get updated status (defensive check for null result)
+			if (result?.orderId) {
 				queryClient.invalidateQueries({ queryKey: queryKeys.orders.detail(result.orderId) })
 			}
 		},

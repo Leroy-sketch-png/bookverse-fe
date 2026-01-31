@@ -67,11 +67,11 @@ const EditPromotionPage = () => {
 		if (promotion && !initialized) {
 			setFormData({
 				name: promotion.name || '',
-				type: promotion.type || 'PERCENTAGE',
-				value: promotion.value || 10,
+				type: promotion.type || promotion.discountType || 'PERCENTAGE',
+				value: promotion.value || promotion.discountPercentage || 10,
 				startDate: promotion.startDate ? formatDateTimeLocal(promotion.startDate) : '',
 				endDate: promotion.endDate ? formatDateTimeLocal(promotion.endDate) : '',
-				applicableListingIds: promotion.applicableListingIds || [],
+				applicableListingIds: promotion.applicableListingIds || promotion.appliedBooks || [],
 				status: promotion.status === 'ACTIVE' || promotion.status === 'PAUSED' ? promotion.status : 'ACTIVE',
 			})
 			setInitialized(true)

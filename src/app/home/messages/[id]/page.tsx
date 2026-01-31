@@ -103,9 +103,17 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 		}
 	}, [conversation, conversationId, markAsReadMutate])
 
-	// Scroll to bottom on new messages - use block: 'end' to scroll within container
+	// Track if this is the initial render to use instant scroll
+	const isInitialScroll = useRef(true)
+
+	// Scroll to bottom on new messages
 	useEffect(() => {
-		messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+		if (!conversation?.messages) return
+		
+		// Use instant scroll on first render, smooth scroll for new messages
+		const behavior = isInitialScroll.current ? 'instant' : 'smooth'
+		messagesEndRef.current?.scrollIntoView({ behavior, block: 'end' })
+		isInitialScroll.current = false
 	}, [conversation?.messages])
 
 	// Focus input on mount
@@ -242,9 +250,9 @@ export default function ConversationPage({ params }: ConversationPageProps) {
 				</div>
 			)}
 
-			{/* Messages - flex col-reverse makes messages stack from bottom like Messenger */}
-			<div className="flex-1 overflow-y-auto p-4 flex flex-col">
-				<div className="mx-auto max-w-3xl space-y-4 mt-auto">
+			{/* Messages area - scroll to bottom on load/new messages */}
+			<div className="flex-1 overflow-y-auto p-4">
+				<div className="mx-auto max-w-3xl w-full space-y-4">
 					{conversation.messages.map((message, index) => (
 						<MessageBubble
 							key={message.id}

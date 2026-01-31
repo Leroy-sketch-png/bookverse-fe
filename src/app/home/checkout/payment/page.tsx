@@ -100,10 +100,17 @@ export default function PaymentPage() {
 			// Step 1: Complete checkout and get payment intent
 			const result = await completeCheckout.mutateAsync({ paymentMethod: 'stripe' })
 
-			// Step 2: In production, use Stripe.js confirmCardPayment() here
-			// For demo, we directly verify (simulating successful Stripe payment)
-			
-			// Step 3: Verify payment with backend (P0 Fix: use paymentIntent.id, NOT clientSecret)
+			// Step 2: In DEMO MODE, skip Stripe verification - order is already created
+			// The backend's completeCheckout already handles demo payment simulation
+			if (result.demoMode) {
+				// Demo mode: Order is already in PROCESSING state, skip verification
+				toast.success('Payment successful! (Demo Mode)', { position: 'bottom-right' })
+				sessionStorage.removeItem('checkoutSessionId')
+				router.push(`/home/checkout/confirmation?orderId=${result.orderId}&orderNumber=${result.orderNumber}`)
+				return
+			}
+
+			// Step 3: PRODUCTION ONLY - Verify payment with backend
 			await confirmPayment.mutateAsync({
 				paymentIntentId: result.paymentIntent.id,
 				orderId: result.orderId,

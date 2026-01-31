@@ -11,10 +11,10 @@ import {
 import { Input } from '@/components/ui/input'
 import Loader from '@/components/ui/loader'
 import routes from '@/configs/routes'
-import { handleAxiosError } from '@/lib/utils'
 import { requestForgotPasswordOtp } from '@/services'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
+import { AxiosError } from 'axios'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { useForm } from 'react-hook-form'
@@ -26,14 +26,16 @@ const formSchema = z.object({
 })
 
 export default function Step1({
+	initialEmail = '',
 	onNextStep,
 }: {
+	initialEmail?: string
 	onNextStep: (email: string) => void
 }) {
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
-			email: '',
+			email: initialEmail,
 		},
 	})
 
@@ -46,7 +48,25 @@ export default function Step1({
 			onNextStep(form.getValues('email'))
 		},
 		onError(error) {
-			handleAxiosError(error)
+			// CONTEXTUAL error handling - not generic handleAxiosError
+			const axiosError = error as AxiosError<{ message?: string }>
+			const status = axiosError.response?.status
+			const backendMessage = axiosError.response?.data?.message
+			
+			if (status === 404 || backendMessage?.includes('not found')) {
+				// User not found - contextual message for forgot password
+				toast.error('No account found with this email. Please check and try again.', {
+					position: 'bottom-right',
+				})
+			} else if (status === 429) {
+				toast.error('Too many attempts. Please wait a moment and try again.', {
+					position: 'bottom-right',
+				})
+			} else {
+				toast.error('Something went wrong. Please try again.', {
+					position: 'bottom-right',
+				})
+			}
 		},
 	})
 

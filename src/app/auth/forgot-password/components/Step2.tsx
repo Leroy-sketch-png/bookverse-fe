@@ -13,10 +13,10 @@ import Loader from '@/components/ui/loader'
 import { PasswordInput } from '@/components/ui/password-input'
 import patterns from '@/configs/patterns'
 import routes from '@/configs/routes'
-import { handleAxiosError } from '@/lib/utils'
 import { resetPassword, requestForgotPasswordOtp } from '@/services'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
+import { AxiosError } from 'axios'
 import { ArrowLeft } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -24,6 +24,27 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { useCountdown } from 'usehooks-ts'
 import { z } from 'zod'
+
+/**
+ * Contextual error handler for password reset flow
+ */
+function handleResetError(error: unknown) {
+	const axiosError = error as AxiosError<{ message?: string }>
+	const status = axiosError.response?.status
+	const backendMessage = axiosError.response?.data?.message?.toLowerCase() || ''
+	
+	if (backendMessage.includes('otp') && backendMessage.includes('expired')) {
+		toast.error('Your OTP has expired. Please request a new code.', { position: 'bottom-right' })
+	} else if (backendMessage.includes('otp') || backendMessage.includes('invalid')) {
+		toast.error('Invalid OTP code. Please check and try again.', { position: 'bottom-right' })
+	} else if (status === 404) {
+		toast.error('No account found with this email.', { position: 'bottom-right' })
+	} else if (status === 429) {
+		toast.error('Too many attempts. Please wait and try again.', { position: 'bottom-right' })
+	} else {
+		toast.error('Failed to reset password. Please try again.', { position: 'bottom-right' })
+	}
+}
 
 /**
  * P0 Security Fix #4: Strong password validation matching backend requirements.
@@ -74,7 +95,7 @@ export default function Step2({
 
 	const { mutate, isPending } = useMutation({
 		mutationFn: resetPassword,
-		onError: error => handleAxiosError(error),
+		onError: error => handleResetError(error),
 		onSuccess: () => {
 			toast.success('Password reset successfully', {
 				position: 'bottom-right',
@@ -90,7 +111,7 @@ export default function Step2({
 				position: 'bottom-right',
 			})
 		},
-		onError: error => handleAxiosError(error),
+		onError: error => handleResetError(error),
 	})
 
 	useEffect(() => {

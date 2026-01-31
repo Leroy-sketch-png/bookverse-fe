@@ -406,6 +406,25 @@ export function useUpdatePromotion() {
 	})
 }
 
+/**
+ * Toggle promotion status (ACTIVE ↔ PAUSED) without navigation.
+ * Use this for inline pause/resume buttons on the promotions list.
+ */
+export function useTogglePromotionStatus() {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: ({ id, status }: { id: number; status: 'ACTIVE' | 'PAUSED' }) =>
+			updatePromotion(id, { status }),
+		onSuccess: (_data, variables) => {
+			const action = variables.status === 'PAUSED' ? 'Paused' : 'Resumed'
+			toast.success(`Promotion ${action.toLowerCase()} successfully!`)
+			queryClient.invalidateQueries({ queryKey: queryKeys.seller.promotions })
+		},
+		onError: error => handleAxiosError(error),
+	})
+}
+
 export function useDeletePromotion() {
 	const queryClient = useQueryClient()
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { TruckIcon, ArrowLeftIcon, PlusIcon, CheckIcon, Loader2 } from 'lucide-react'
+import { TruckIcon, ArrowLeftIcon, PlusIcon, CheckIcon, Loader2, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
@@ -25,6 +25,7 @@ export default function ShippingPage() {
 	const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null)
 	const [showNewAddressForm, setShowNewAddressForm] = useState(false)
 	const [isRedirecting, setIsRedirecting] = useState(false)
+	const [sessionCreationFailed, setSessionCreationFailed] = useState(false)
 	const [newAddress, setNewAddress] = useState<CreateShippingAddressRequest>({
 		fullName: '',
 		phoneNumber: '',
@@ -62,12 +63,16 @@ export default function ShippingPage() {
 		} else {
 			createSession.mutate(undefined, {
 				onSuccess: (data) => {
+					setSessionCreationFailed(false)
 					const sessionIdStr = String(data.sessionId)
 					setSessionId(sessionIdStr)
 					sessionStorage.setItem('checkoutSessionId', sessionIdStr)
 					if (data.selectedAddressId) {
 						setSelectedAddressId(data.selectedAddressId)
 					}
+				},
+				onError: () => {
+					setSessionCreationFailed(true)
 				},
 			})
 		}
@@ -203,6 +208,9 @@ export default function ShippingPage() {
 	}
 
 	const isLoading = createSession.isPending || sessionLoading || addressesLoading || cartLoading
+	
+	// Helper: session not ready means buttons should be disabled
+	const sessionNotReady = !sessionId || createSession.isPending || sessionCreationFailed
 
 	// Show loading while auth is hydrating or redirecting
 	if (!hasHydrated || !isLoggedIn) {
@@ -217,6 +225,54 @@ export default function ShippingPage() {
 		return (
 			<div className='min-h-screen flex items-center justify-center bg-parchment'>
 				<Loader2 className='h-12 w-12 animate-spin text-burgundy' />
+			</div>
+		)
+	}
+
+	// Session creation failed - show error with retry
+	if (sessionCreationFailed) {
+		const handleRetry = () => {
+			setSessionCreationFailed(false)
+			createSession.mutate(undefined, {
+				onSuccess: (data) => {
+					setSessionCreationFailed(false)
+					const sessionIdStr = String(data.sessionId)
+					setSessionId(sessionIdStr)
+					sessionStorage.setItem('checkoutSessionId', sessionIdStr)
+					if (data.selectedAddressId) {
+						setSelectedAddressId(data.selectedAddressId)
+					}
+				},
+				onError: () => {
+					setSessionCreationFailed(true)
+				},
+			})
+		}
+		
+		return (
+			<div className='min-h-screen flex items-center justify-center bg-parchment'>
+				<div className='text-center max-w-md px-6'>
+					<AlertCircle className='h-16 w-16 text-destructive mx-auto mb-4' />
+					<h2 className='text-xl font-semibold text-walnut mb-2'>Unable to Start Checkout</h2>
+					<p className='text-stone mb-6'>
+						We couldn&apos;t create your checkout session. This might be a temporary issue.
+					</p>
+					<div className='flex gap-3 justify-center'>
+						<Link
+							href='/home/cart'
+							className='px-6 py-3 border border-stone text-walnut rounded-lg font-semibold hover:bg-linen transition-colors'
+						>
+							Back to Cart
+						</Link>
+						<button
+							onClick={handleRetry}
+							disabled={createSession.isPending}
+							className='px-6 py-3 bg-burgundy text-white rounded-lg font-semibold hover:bg-burgundy/90 transition-colors disabled:opacity-50'
+						>
+							{createSession.isPending ? 'Retrying...' : 'Try Again'}
+						</button>
+					</div>
+				</div>
 			</div>
 		)
 	}
@@ -424,7 +480,7 @@ export default function ShippingPage() {
 										<button
 											type='button'
 											onClick={handleAddNewAddress}
-											disabled={!newAddress.fullName || !newAddress.phoneNumber || newAddress.phoneNumber.length !== 10 || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
+												disabled={sessionNotReady || !newAddress.fullName || !newAddress.phoneNumber || newAddress.phoneNumber.length !== 10 || !newAddress.addressLine1 || !newAddress.city || updateCheckout.isPending}
 											className='px-4 py-2 bg-burgundy text-white rounded-lg hover:bg-burgundy/90 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed'
 										>
 											{updateCheckout.isPending ? 'Saving...' : 'Save Address'}
@@ -445,7 +501,7 @@ export default function ShippingPage() {
 								<button
 									type='button'
 									onClick={handleContinue}
-									disabled={!selectedAddressId || updateCheckout.isPending}
+									disabled={sessionNotReady || !selectedAddressId || updateCheckout.isPending}
 									className='px-6 py-3 bg-burgundy text-white rounded-lg font-semibold hover:bg-burgundy/90 transition-colors text-center text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed'
 								>
 									{updateCheckout.isPending ? 'Saving...' : 'Continue to Payment'}

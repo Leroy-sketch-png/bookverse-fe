@@ -19,7 +19,7 @@ const USER_FRIENDLY_ERROR_MESSAGES: Record<string, string> = {
 	'Unauthenticated': 'Please log in to continue.',
 	'Invalid subject in JWT': 'Your session is invalid. Please log in again.',
 	'Email not verified': 'Please verify your email before logging in.',
-	'User not found': 'Unable to find your account. Please try logging out and back in.',
+	'User not found': 'Account not found. Please check your details.',
 	'Profile not found': 'Your profile is not set up yet. Please complete your profile.',
 	
 	// Cart & Orders

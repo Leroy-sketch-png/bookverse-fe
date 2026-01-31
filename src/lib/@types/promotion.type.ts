@@ -19,17 +19,20 @@ export interface Promotion {
 	/** @deprecated Use 'type' instead */
 	discountType?: PromotionType
 	type: PromotionType
-	/** @deprecated Use 'value' instead */
+	/** @deprecated Use 'value' instead - backend sends 'discountPercentage' */
 	discountValue?: number
+	discountPercentage?: number
 	value: number
 	startDate: string
 	endDate: string
 	status: PromotionStatus
 	/** @deprecated Use 'applicableListingIds' instead */
 	listingIds?: number[]
-	applicableListingIds: number[]
+	/** Backend sends 'appliedBooks' - kept for compatibility */
+	appliedBooks?: number[]
+	applicableListingIds?: number[]
 	createdAt: string
-	updatedAt: string
+	updatedAt?: string
 	// Analytics fields
 	totalRevenue?: number
 	itemsSold?: number

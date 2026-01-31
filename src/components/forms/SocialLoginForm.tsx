@@ -37,6 +37,13 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 				if (response.code) {
 					mutate(response.code, {
 						onSuccess: async (data: SignInGoogleResponse) => {
+							// Defensive check: backend may return 200 OK with null result on auth failure
+							if (!data.result?.token) {
+								toast.error(data.message || 'Google authentication failed', {
+									position: 'bottom-right',
+								})
+								return
+							}
 							toast.success('Login successful!', {
 								position: 'bottom-right',
 							})
@@ -70,6 +77,9 @@ const SocialLoginForm: React.FC<SocialLoginFormProps> = ({
 									router.push(routes.dashboard)
 								}
 							}
+						},
+						onError: (error) => {
+							handleAxiosError(error)
 						},
 					})
 				}

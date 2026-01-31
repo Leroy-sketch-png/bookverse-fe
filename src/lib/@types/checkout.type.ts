@@ -115,6 +115,7 @@ export type CompleteCheckoutResponse = {
 	result: {
 		orderId: number
 		orderNumber: string
+		demoMode?: boolean // When true, skip Stripe verification
 		paymentIntent: PaymentIntent
 	}
 }
